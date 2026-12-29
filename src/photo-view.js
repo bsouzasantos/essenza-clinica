@@ -20,7 +20,7 @@ export function demoArt(palette,stage,prefix){
  '<path d="M291 324q39 '+(after?'15':'9')+' 78 0" stroke="#aa7272" stroke-width="6" fill="none" stroke-linecap="round"/>'+
  (!after?'<ellipse cx="254" cy="288" rx="35" ry="18" fill="#bf857d" opacity=".36"/><ellipse cx="406" cy="289" rx="33" ry="19" fill="#bf857d" opacity=".3"/>':'<ellipse cx="254" cy="289" rx="35" ry="18" fill="#ffe8d8" opacity=".26"/><ellipse cx="406" cy="289" rx="33" ry="19" fill="#ffe8d8" opacity=".24"/>')+
  '<path d="M196 205c-9 60-8 113 12 157M463 201c10 73 8 118-10 159" stroke="'+c.hair+'" stroke-width="19" fill="none" stroke-linecap="round"/>'+
- '<rect x="17" y="17" width="185" height="30" rx="15" fill="#fff" opacity=".77"/><text x="109" y="37" text-anchor="middle" font-size="12" font-weight="700" fill="#58715f" font-family="system-ui">ILUSTRAÇÃO FICTÍCIA</text></svg>';
+ '<rect x="237" y="466" width="185" height="30" rx="15" fill="#fff" opacity=".77"/><text x="330" y="486" text-anchor="middle" font-size="12" font-weight="700" fill="#58715f" font-family="system-ui">ILUSTRAÇÃO FICTÍCIA</text></svg>';
 }
 export function photoGalleryMarkup(db,patientId,ui,{esc,icon,badge,btn,prettyDate}){
  const patient=(db.patients||[]).find(p=>p.id===patientId);
