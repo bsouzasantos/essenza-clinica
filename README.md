@@ -77,3 +77,14 @@ O vínculo com Lovable Cloud é uma etapa separada, que requer aprovação espec
 - Atalho para anamnese diretamente na etapa Avaliação do atendimento, com retorno à sessão.
 - Sem dados reais, banco, diagnóstico automático ou assinatura formal.
 
+
+## V7 — fotos e evolução ilustrativas (29/12/2026)
+
+- Menu Fotos e evolução disponível e aba Fotos nas fichas demonstrativas.
+- Comparador interativo antes/depois com controle deslizante e modo lado a lado.
+- Histórico de comparativos por paciente e procedimento cadastrado.
+- Cadastro de comparativos fictícios com seleção de ilustração, datas e observações.
+- Atalho na etapa Procedimento para abrir e retornar da galeria.
+- Sem fotos reais, uploads, banco, integração externa ou publicação no portal.
+- Preview HTML completo gerado na raiz `preview.html`.
+

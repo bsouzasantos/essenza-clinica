@@ -154,6 +154,86 @@
  .anam-encounter-notice{padding:13px}
 }
 
+
+/* V7: galeria ilustrativa antes/depois; mobile-first. */
+.photo-patient-picker{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid #e6ece6;padding:13px 16px;border-radius:15px;margin-bottom:17px;flex-wrap:wrap}
+.photo-patient-picker>div{display:flex;align-items:center;gap:9px;color:#587667;font-size:12px;font-weight:800}
+.photo-patient-picker select{max-width:400px;min-width:190px;flex:1;padding:11px 12px;border:1px solid #e4ebe3;border-radius:10px;background:#f9fbf8;color:#325441}
+.photo-workspace{display:grid;grid-template-columns:minmax(0,1fr);gap:17px;align-items:start}
+.photo-gallery{min-width:0;overflow:hidden}
+.photo-panel-head,.photo-preview-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:22px 23px}
+.photo-panel-head{border-bottom:1px solid #eff2ec}
+.photo-panel-head h2{font-size:20px;margin:5px 0}
+.photo-panel-head p,.photo-preview-heading p{margin:5px 0 0;color:#7c8f81;font-size:12px}
+.photo-preview-heading{padding-top:18px;padding-bottom:16px}
+.photo-preview-heading h3{font-size:17px;margin:0}
+.photo-modes{display:inline-flex;align-items:center;padding:4px;background:#f3f6f0;border:1px solid #e5ebe3;border-radius:10px;gap:2px}
+.photo-modes button{background:none;border:0;color:#778d7b;padding:9px 12px;font-size:11px;font-weight:750;border-radius:8px;min-height:34px}
+.photo-modes button.selected{background:#fff;color:#2e5d45;box-shadow:0 1px 8px rgba(45,70,48,.06)}
+.photo-art{display:block;width:100%;height:100%;object-fit:cover}
+.photo-compare{position:relative;aspect-ratio:660/520;overflow:hidden;background:#edf3ea;margin:0 23px;border-radius:14px;isolation:isolate}
+.photo-before,.photo-after{position:absolute;inset:0}
+.photo-after{clip-path:inset(0 calc(100% - var(--reveal)) 0 0)}
+.photo-divider{position:absolute;left:var(--reveal);top:0;bottom:0;width:3px;background:#fff;transform:translateX(-50%);pointer-events:none;z-index:3;box-shadow:0 0 12px #0003}
+.photo-divider span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);height:39px;width:39px;border:3px solid #fff;border-radius:50%;background:#315e48;color:#fff;display:grid;place-items:center;font-size:19px;letter-spacing:1px;box-shadow:0 6px 20px #1d322d40}
+.photo-range{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:5;margin:0}
+.photo-compare:focus-within{outline:3px solid #82b29a;outline-offset:2px}
+.photo-corner{position:absolute;top:13px;padding:9px 13px;background:#ffffffe6;color:#385a45;border-radius:9px;font-size:10px;font-weight:850;letter-spacing:.08em;box-shadow:0 3px 13px #1d301c0d;z-index:4}
+.photo-corner-before{left:14px}
+.photo-corner-after{right:14px}
+.photo-side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 23px}
+.photo-side>div{position:relative;overflow:hidden;aspect-ratio:660/520;border-radius:13px;background:#edf3ea}
+.photo-side .photo-corner{top:10px;left:10px;right:auto;font-size:9px;padding:7px 9px}
+.photo-legal{display:flex;align-items:flex-start;gap:8px;background:#f3f7f1;border:1px solid #e7eee4;border-radius:10px;margin:17px 23px 0;padding:11px 13px;font-size:11px;color:#698572;line-height:1.55}
+.photo-legal svg{margin-top:2px}
+.photo-description{padding:20px 23px 24px}
+.photo-description span{display:block;font-size:10px;color:#90a08e;letter-spacing:.11em;font-weight:800}
+.photo-description p{font-size:12px;color:#667c6b;line-height:1.6;margin:7px 0 0}
+.photo-aside{display:flex;flex-direction:column;gap:15px;min-width:0}
+.photo-history{padding:0 0 8px;overflow:hidden}
+.photo-history-head{padding:20px 20px 15px;border-bottom:1px solid #edf2ea}
+.photo-history-head h3{font-size:16px;margin:0 0 3px}
+.photo-history-head p{font-size:11px;color:#839486;margin:0}
+.photo-history-item{width:100%;display:flex;align-items:center;gap:11px;padding:13px 15px;border:0;border-bottom:1px solid #eff2ed;background:#fff;text-align:left;min-width:0;color:#3f5e48}
+.photo-history-item:hover,.photo-history-item.selected{background:#f2f7ef}
+.photo-history-item>div:nth-child(2){min-width:0;flex:1}
+.photo-history-item strong,.photo-history-item small{display:block;overflow-wrap:anywhere}
+.photo-history-item strong{font-size:11px;font-weight:800;line-height:1.4}
+.photo-history-item small{font-size:10px;color:#899b8b;margin-top:5px;line-height:1.45}
+.photo-history-thumb{display:grid;place-items:center;width:45px;height:45px;border-radius:11px;flex:0 0 45px;color:#547967}
+.photo-color-sage{background:#dceadd}.photo-color-rose{background:#f2e1e5}.photo-color-peach{background:#f5e4d2}
+.photo-info-card{background:#eef5ee;border-radius:15px;padding:19px;color:#52745d}
+.photo-info-card h3{font-size:15px;margin:9px 0 6px}
+.photo-info-card p{font-size:11px;line-height:1.6;margin:0 0 12px}
+.photo-empty{text-align:center;padding:45px 24px;color:#698472}
+.photo-empty h3{font-size:17px;margin:13px 0 7px}
+.photo-empty p{font-size:12px;line-height:1.6;color:#879b8a}
+.photo-encounter-notice{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px 12px;align-items:center;border:1px solid #e6ebdf;border-radius:13px;background:#f4f7ef;padding:14px;margin-bottom:17px}
+.photo-encounter-notice>svg{color:#688b69}
+.photo-encounter-notice strong{font-size:12px;color:#355c44}
+.photo-encounter-notice p{font-size:11px;color:#7b8e7f;margin:4px 0 0}
+.photo-encounter-notice .btn{grid-column:1/-1;justify-content:center}
+@media(min-width:1150px){.photo-workspace{grid-template-columns:minmax(0,1fr) 300px}.photo-aside{position:sticky;top:18px}}
+@media(min-width:721px) and (max-width:1149px){.photo-aside{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
+@media(max-width:720px){
+ .photo-workspace{gap:13px}
+ .photo-panel-head,.photo-preview-heading{padding:17px 15px}
+ .photo-panel-head h2{font-size:19px}
+ .photo-panel-head .btn{width:100%;justify-content:center}
+ .photo-compare{margin:0 13px;border-radius:12px}
+ .photo-side{padding:0 13px;gap:7px}
+ .photo-side .photo-corner{font-size:8px;padding:6px}
+ .photo-corner{top:8px;font-size:9px;padding:7px 9px}
+ .photo-corner-before{left:8px}.photo-corner-after{right:8px}
+ .photo-legal{margin:12px 13px 0}
+ .photo-description{padding:18px 14px 21px}
+ .photo-patient-picker{padding:12px;gap:8px}
+ .photo-patient-picker select{width:100%;max-width:100%;flex:1 1 100%;min-width:0}
+ .photo-modes{width:100%}
+ .photo-modes button{flex:1}
+ .photo-preview-heading{gap:12px}
+}
+
 /*
  * Essenza | Refinamento v2 — área de trabalho
  * Somente acima de 720px. A interface mobile aprovada não é alterada.
@@ -326,9 +406,7 @@
 </style>
 </head>
 <body>
-<div id="app" aria-live="polite"></div>
-<noscript>Ative o JavaScript para abrir esta demonstração.</noscript>
-<script type="module">
+<div id="app" aria-live="polite"></div><noscript>Ative JavaScript para usar a demonstração.</noscript><script type="module">
 // Modelo de demonstração: sem dados reais, autenticação ou validade de prontuário.
 const STAGES = Object.freeze([
   { id:'checkin', label:'Chegada', short:'Chegada', description:'Acolhimento e identificação da paciente' },
@@ -588,6 +666,115 @@ function anamnesisQuestionModal(){
 }
 
 
+// Essenza V7. Comparativos de ILUSTRACOES ficticias, sem imagens de pacientes.
+const PHOTO_PALETTES=Object.freeze([
+  {id:'sage',name:'Verde suave'},
+  {id:'peach',name:'Pêssego'},
+  {id:'rose',name:'Rosé'}
+]);
+const text=v=>String(v??'').trim();
+const uuid=()=>globalThis.crypto?.randomUUID?.()||'demo-'+Date.now()+'-'+Math.random().toString(36).slice(2,8);
+const seeded=()=>[
+ {id:'PH-DEMO-1',patientId:'P-1001',procedureId:'PROC-3',sessionId:null,
+  title:'Evolução ilustrativa — hidratação',dateBefore:'2026-11-12',dateAfter:'2026-12-10',
+  palette:'sage',notes:'Ilustrações fictícias utilizadas somente para avaliar a interface.',
+  createdAt:'2026-12-10T15:00:00.000Z',shared:false},
+ {id:'PH-DEMO-2',patientId:'P-1001',procedureId:'PROC-3',sessionId:null,
+  title:'Comparativo ilustrativo — sessão 2',dateBefore:'2026-10-14',dateAfter:'2026-11-12',
+  palette:'rose',notes:'Exemplo visual, sem fotografia clínica.',
+  createdAt:'2026-11-12T12:00:00.000Z',shared:false},
+ {id:'PH-DEMO-3',patientId:'P-1003',procedureId:'PROC-2',sessionId:null,
+  title:'Comparativo demonstrativo — limpeza',dateBefore:'2026-11-18',dateAfter:'2026-12-05',
+  palette:'peach',notes:'Paciente e imagens fictícias.',
+  createdAt:'2026-12-05T10:00:00.000Z',shared:false}
+];
+function ensureDemoPhotos(db){
+ return {...db,photoPairs:Array.isArray(db.photoPairs)?db.photoPairs:seeded().filter(x=>(db.patients||[]).some(p=>p.id===x.patientId))};
+}
+function photoPairsForPatient(db,patientId){
+ return (db.photoPairs||[]).filter(x=>x.patientId===patientId)
+   .sort((a,b)=>b.dateAfter.localeCompare(a.dateAfter)||b.createdAt.localeCompare(a.createdAt));
+}
+function createDemoPhotoPair(db,form){
+ const patientId=text(form?.patientId),procedureId=text(form?.procedureId),sessionId=text(form?.sessionId)||null;
+ const title=text(form?.title),dateBefore=text(form?.dateBefore),dateAfter=text(form?.dateAfter),palette=text(form?.palette)||'sage';
+ const notes=text(form?.notes);
+ if(!(db.patients||[]).some(p=>p.id===patientId))throw new Error('Paciente fictícia não encontrada.');
+ if(!(db.procedures||[]).some(p=>p.id===procedureId&&p.active))throw new Error('Escolha um procedimento cadastrado.');
+ if(sessionId){
+   const s=(db.sessions||[]).find(s=>s.id===sessionId);
+   if(!s||s.patientId!==patientId)throw new Error('A sessão não pertence a esta paciente.');
+ }
+ if(title.length<5||title.length>120)throw new Error('Título deve ter entre 5 e 120 caracteres.');
+ const ISO=/^\d{4}-\d{2}-\d{2}$/;
+ if(!ISO.test(dateBefore)||!ISO.test(dateAfter)||!Number.isFinite(Date.parse(dateBefore))||!Number.isFinite(Date.parse(dateAfter))||dateAfter<dateBefore)
+   throw new Error('Informe datas válidas: o depois não pode anteceder o antes.');
+ if(!PHOTO_PALETTES.some(p=>p.id===palette))throw new Error('Ilustração não encontrada.');
+ if(notes.length>500)throw new Error('Observação excede 500 caracteres.');
+ return {id:'PH-'+uuid(),patientId,procedureId,sessionId,title,dateBefore,dateAfter,palette,notes,
+   shared:false,createdAt:new Date().toISOString()};
+}
+function photoTimeline(db,patientId){
+ return photoPairsForPatient(db,patientId).map(x=>({id:x.id,date:x.dateAfter,title:x.title,procedureId:x.procedureId}));
+}
+
+
+// Imagens ilustrativas sinteticas, apenas para testes de interface.
+const ART_COLORS={
+ sage:{bg:'#e2ece0',halo:'#b3ceb7',skin:'#e5bd9f',shadow:'#c18e77',hair:'#51473d',cloth:'#799e84',glow:'#f1f7ea'},
+ rose:{bg:'#f4e6e6',halo:'#e6cbd5',skin:'#ddb49d',shadow:'#b37d78',hair:'#57413e',cloth:'#b5879e',glow:'#fff4f3'},
+ peach:{bg:'#f5eada',halo:'#efd5b9',skin:'#e8bd9c',shadow:'#ba8d73',hair:'#503f36',cloth:'#b6a385',glow:'#fff8ec'}
+};
+function demoArt(palette,stage,prefix){
+ const c=ART_COLORS[palette]||ART_COLORS.sage,after=stage==='after',g=String(prefix||'art').replace(/[^a-zA-Z0-9-]/g,'');
+ return '<svg class="photo-art" viewBox="0 0 660 520" role="img" aria-label="Ilustração fictícia de rosto, '+(after?'depois':'antes')+'" xmlns="http://www.w3.org/2000/svg">'+
+ '<defs><linearGradient id="'+g+'-bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+c.bg+'"/><stop offset="1" stop-color="'+(after?c.glow:c.halo)+'"/></linearGradient><radialGradient id="'+g+'-face"><stop stop-color="'+(after?'#f5d5bc':c.skin)+'"/><stop offset=".82" stop-color="'+c.skin+'"/><stop offset="1" stop-color="'+c.shadow+'"/></radialGradient></defs>'+
+ '<rect width="660" height="520" fill="url(#'+g+'-bg)"/><circle cx="535" cy="75" r="150" fill="#fff" opacity=".2"/><circle cx="98" cy="490" r="240" fill="#fff" opacity=".15"/>'+
+ '<path d="M82 520c17-112 122-173 248-173s226 61 247 173Z" fill="'+c.cloth+'"/>'+
+ '<path d="M278 334h104l15 78c-29 31-103 32-135 0Z" fill="'+c.skin+'"/>'+
+ '<ellipse cx="330" cy="218" rx="126" ry="169" fill="'+c.hair+'"/>'+
+ '<path d="M216 183c0-80 47-135 114-135 72 0 117 58 115 141l-17 121c-20 60-56 92-98 92-42 0-82-34-102-93Z" fill="url(#'+g+'-face)"/>'+
+ '<path d="M207 199c-11-118 38-173 123-175 97-1 148 73 126 178-10-30-22-45-38-68-34 16-87 15-126-5-28 30-44 42-85 70Z" fill="'+c.hair+'"/>'+
+ '<path d="M247 222q27-15 57-2M356 220q26-11 55 1" stroke="'+c.hair+'" stroke-width="7" fill="none" stroke-linecap="round"/>'+
+ '<path d="M257 242q20-12 40 0M361 242q20-11 40 0" stroke="'+c.hair+'" stroke-width="4.5" fill="none" stroke-linecap="round"/>'+
+ '<path d="M326 240q-15 37-7 55 11 6 22 0" stroke="'+c.shadow+'" stroke-width="4" fill="none" stroke-linecap="round"/>'+
+ '<path d="M291 324q39 '+(after?'15':'9')+' 78 0" stroke="#aa7272" stroke-width="6" fill="none" stroke-linecap="round"/>'+
+ (!after?'<ellipse cx="254" cy="288" rx="35" ry="18" fill="#bf857d" opacity=".36"/><ellipse cx="406" cy="289" rx="33" ry="19" fill="#bf857d" opacity=".3"/>':'<ellipse cx="254" cy="289" rx="35" ry="18" fill="#ffe8d8" opacity=".26"/><ellipse cx="406" cy="289" rx="33" ry="19" fill="#ffe8d8" opacity=".24"/>')+
+ '<path d="M196 205c-9 60-8 113 12 157M463 201c10 73 8 118-10 159" stroke="'+c.hair+'" stroke-width="19" fill="none" stroke-linecap="round"/>'+
+ '<rect x="17" y="17" width="185" height="30" rx="15" fill="#fff" opacity=".77"/><text x="109" y="37" text-anchor="middle" font-size="12" font-weight="700" fill="#58715f" font-family="system-ui">ILUSTRAÇÃO FICTÍCIA</text></svg>';
+}
+function photoGalleryMarkup(db,patientId,ui,{esc,icon,badge,btn,prettyDate}){
+ const patient=(db.patients||[]).find(p=>p.id===patientId);
+ const pairs=(db.photoPairs||[]).filter(x=>x.patientId===patientId).sort((a,b)=>b.dateAfter.localeCompare(a.dateAfter)||b.createdAt.localeCompare(a.createdAt));
+ if(!patient)return '<div class="panel photo-empty">Selecione uma paciente fictícia.</div>';
+ const selected=pairs.find(x=>x.id===ui.photoSelectedId)||pairs[0],mode=ui.photoMode==='side'?'side':'compare';
+ const actions=btn(icon('plus',17)+' Novo comparativo','new-photo-pair','btn btn-primary');
+ const top='<div class="photo-panel-head"><div><span class="eyebrow">GALERIA · DADOS FICTÍCIOS</span><h2>Fotos e evolução</h2><p>'+esc(patient.name)+' · '+pairs.length+' comparativo(s) demonstrativos</p></div>'+actions+'</div>';
+ if(!selected)return '<section class="panel photo-gallery">'+top+'<div class="photo-empty">'+icon('image',28)+'<h3>Nenhum comparativo registrado</h3><p>Crie um registro com ilustrações fictícias.</p></div></section>';
+ const before=demoArt(selected.palette,'before','view-before'),after=demoArt(selected.palette,'after','view-after');
+ const viewer=mode==='side'?'<div class="photo-side"><div><span class="photo-corner">ANTES · '+esc(prettyDate(selected.dateBefore))+'</span>'+before+'</div><div><span class="photo-corner">DEPOIS · '+esc(prettyDate(selected.dateAfter))+'</span>'+after+'</div></div>':
+ '<div class="photo-compare" id="photo-compare" style="--reveal:'+(ui.photoReveal??50)+'%"><div class="photo-before">'+before+'</div><div class="photo-after">'+after+'</div><div class="photo-divider" aria-hidden="true"><span>‹ ›</span></div><span class="photo-corner photo-corner-before">ANTES</span><span class="photo-corner photo-corner-after">DEPOIS</span><input class="photo-range" type="range" min="0" max="100" value="'+(ui.photoReveal??50)+'" data-photo-range aria-label="Arraste para comparar antes e depois"/></div>';
+ const proc=db.procedures.find(x=>x.id===selected.procedureId);
+ const cards=pairs.map(x=>'<button type="button" class="photo-history-item '+(selected.id===x.id?'selected':'')+'" data-action="photo-select" data-id="'+esc(x.id)+'"><div class="photo-history-thumb photo-color-'+esc(x.palette)+'">'+icon('image',20)+'</div><div><strong>'+esc(x.title)+'</strong><small>'+esc(prettyDate(x.dateAfter))+' · '+esc(db.procedures.find(p=>p.id===x.procedureId)?.name||'Procedimento')+'</small></div>'+icon('chevron',16)+'</button>').join('');
+ return '<div class="photo-workspace"><section class="panel photo-gallery">'+top+'<div class="photo-preview-heading"><div><h3>'+esc(selected.title)+'</h3><p>'+esc(proc?.name||'Procedimento')+' · '+esc(prettyDate(selected.dateBefore))+' — '+esc(prettyDate(selected.dateAfter))+'</p></div><div class="photo-modes" role="group" aria-label="Modo de comparação"><button type="button" class="'+(mode==='compare'?'selected':'')+'" data-action="photo-mode" data-mode="compare">Comparar</button><button type="button" class="'+(mode==='side'?'selected':'')+'" data-action="photo-mode" data-mode="side">Lado a lado</button></div></div>'+
+ viewer+'<div class="photo-legal">'+icon('info',16)+' Imagens ilustrativas, sem fotografias clínicas. Nada é enviado ou compartilhado.</div>'+
+ '<div class="photo-description"><span>OBSERVAÇÕES</span><p>'+esc(selected.notes||'Sem observações adicionais.')+'</p></div></section><aside class="photo-aside"><section class="panel photo-history"><div class="photo-history-head"><h3>Histórico visual</h3><p>Comparativos em ordem cronológica</p></div>'+cards+'</section><section class="photo-info-card">'+icon('shield',20)+'<h3>Privacidade do paciente</h3><p>Este módulo usa apenas ilustrações fictícias. Fotos reais dependerão de armazenamento privado e autorização.</p>'+badge('Portal não habilitado','neutral')+'</section></aside></div>';
+}
+function photoPairModal(db,patientId,{esc,icon}){
+ const patients=(db.patients||[]).map(p=>'<option value="'+esc(p.id)+'" '+(p.id===patientId?'selected':'')+'>'+esc(p.name)+'</option>').join('');
+ const procedures=(db.procedures||[]).filter(p=>p.active).map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join('');
+ const d=new Date(),end=d.toISOString().slice(0,10),start=new Date(d.getTime()-30*86400000).toISOString().slice(0,10);
+ return '<form id="photo-pair-form" class="modal-form"><p class="modal-copy">Os dois lados serão ilustrações fictícias. Não envie fotos reais nesta etapa.</p>'+
+ '<label class="form-field"><span>Paciente fictícia *</span><select name="patientId" required>'+patients+'</select></label>'+
+ '<label class="form-field"><span>Procedimento *</span><select name="procedureId" required>'+procedures+'</select></label>'+
+ '<label class="form-field"><span>Título do comparativo *</span><input name="title" required minlength="5" maxlength="120" placeholder="Ex.: Evolução ilustrativa — sessão 1"/></label>'+
+ '<div class="field-row"><label class="form-field"><span>Data antes *</span><input type="date" name="dateBefore" required value="'+start+'"/></label><label class="form-field"><span>Data depois *</span><input type="date" name="dateAfter" required value="'+end+'"/></label></div>'+
+ '<label class="form-field"><span>Estilo da ilustração</span><select name="palette"><option value="sage">Verde suave</option><option value="rose">Rosé</option><option value="peach">Pêssego</option></select></label>'+
+ '<label class="form-field"><span>Observação fictícia</span><textarea name="notes" maxlength="500" rows="3" placeholder="Somente textos fictícios"></textarea></label>'+
+ '<div class="modal-actions"><button type="button" data-action="close-modal" class="btn btn-outline">Cancelar</button><button type="submit" class="btn btn-primary">'+icon('check',16)+' Criar comparativo</button></div></form>';
+}
+
+
 
 const STORAGE_KEY='essenza-demo-prototipo-v1';
 const app=document.querySelector('#app');
@@ -623,8 +810,8 @@ const svgPaths={
 function icon(name,size=18){return `<svg class="ic" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${svgPaths[name]||svgPaths.grid}</svg>`;}
 function esc(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function load(){try{const d=JSON.parse(localStorage.getItem(STORAGE_KEY));if(d&&d.version===1&&Array.isArray(d.patients)&&Array.isArray(d.sessions)){d.sessions=d.sessions.map(migrateSession);return d;}}catch{}return seedDemo();}
-let db=ensureDemoAnamnesis(ensureDemoCare(load()));
-let ui={page:'dashboard',modal:null,currentSessionId:null,patientId:null,patientTab:'overview',search:'',agendaDate:db.selectedDate||todayISO(),mobileMenu:false,notice:'',focusTarget:null};
+let db=ensureDemoPhotos(ensureDemoAnamnesis(ensureDemoCare(load())));
+let ui={page:'dashboard',modal:null,currentSessionId:null,patientId:null,patientTab:'overview',photoPatientId:null,photoSelectedId:null,photoMode:'compare',photoReveal:50,photoReturnSession:null,search:'',agendaDate:db.selectedDate||todayISO(),mobileMenu:false,notice:'',focusTarget:null};
 let noticeTimer=null;
 function persist(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(db));}catch(e){showNotice('Não foi possível salvar os dados deste navegador.','danger');}}
 function showNotice(msg,type='success'){ui.notice=msg;clearTimeout(noticeTimer);const el=document.querySelector('#toast');if(el){el.className='toast '+type;el.innerHTML=`${icon(type==='danger'?'warning':'circleCheck',17)} ${esc(msg)}`;el.hidden=false;}noticeTimer=setTimeout(()=>{const t=document.querySelector('#toast');if(t)t.hidden=true;ui.notice='';},3500);}
@@ -644,10 +831,10 @@ function navItem([page,ico,label],disabled=false){return `<button class="nav-lin
 function sidebar(){return `<aside class="sidebar ${ui.mobileMenu?'open':''}" aria-label="Menu principal">
   <div class="brand"><div class="brand-mark"><span>e</span><i></i></div><div><div class="brand-name">essenza<span class="brand-dot">.</span></div><div class="brand-caption">GESTÃO CLÍNICA</div></div></div>
   <div class="side-overline">ESPAÇO DE TRABALHO</div><nav class="side-nav">${navItems.map(a=>navItem(a)).join('')}</nav>
-  <div class="side-overline" style="margin-top:26px">PRÓXIMOS MÓDULOS</div><nav class="side-nav">${nextItems.map(a=>navItem(a,a[0]!=='catalog')).join('')}</nav>
+  <div class="side-overline" style="margin-top:26px">PRÓXIMOS MÓDULOS</div><nav class="side-nav">${nextItems.map(a=>navItem(a,!['catalog','gallery'].includes(a[0]))).join('')}</nav>
   <div class="sidebar-bottom"><div class="side-card">${icon('spark',19)}<div><strong>Um cuidado de cada vez.</strong><p>Da chegada ao acompanhamento, tudo em uma jornada.</p></div></div><button data-action="reset-demo" class="reset-demo">${icon('refresh',15)} Restaurar demonstração</button><div class="account">${avatar({name:'Equipe da clínica',color:'mint'},'small')}<div><strong>Equipe da clínica</strong><span>Ambiente demonstrativo</span></div>${icon('dots',19)}</div></div>
 </aside>`;}
-function topbar(){const titles={dashboard:'Visão geral',agenda:'Agenda clínica',patients:'Pacientes',attendance:'Atendimentos',catalog:'Procedimentos','patient-detail':'Ficha da paciente'};return `<header class="topbar"><div class="topbar-left"><button type="button" class="menu-toggle" data-action="toggle-menu" aria-label="Abrir menu">${icon('menu',21)}</button><div class="crumb">Área de trabalho <span class="slash">/</span> <strong>${titles[ui.page]||'Atendimento'}</strong></div></div><div class="topbar-right"><span class="today-label">${icon('calendar',16)} ${esc(formatDate(todayISO(),{day:'2-digit',month:'long',year:'numeric'}))}</span><div class="demo-indicator"><span></span> Dados fictícios</div><button class="top-icon" data-action="help" aria-label="Informações sobre o protótipo">${icon('info',18)}</button></div></header>`;}
+function topbar(){const titles={dashboard:'Visão geral',agenda:'Agenda clínica',patients:'Pacientes',attendance:'Atendimentos',catalog:'Procedimentos',gallery:'Fotos e evolução','patient-detail':'Ficha da paciente'};return `<header class="topbar"><div class="topbar-left"><button type="button" class="menu-toggle" data-action="toggle-menu" aria-label="Abrir menu">${icon('menu',21)}</button><div class="crumb">Área de trabalho <span class="slash">/</span> <strong>${titles[ui.page]||'Atendimento'}</strong></div></div><div class="topbar-right"><span class="today-label">${icon('calendar',16)} ${esc(formatDate(todayISO(),{day:'2-digit',month:'long',year:'numeric'}))}</span><div class="demo-indicator"><span></span> Dados fictícios</div><button class="top-icon" data-action="help" aria-label="Informações sobre o protótipo">${icon('info',18)}</button></div></header>`;}
 function heading(eyebrow,title,subtitle,action=''){return `<div class="heading"><div><div class="eyebrow">${eyebrow}</div><h1>${title}</h1><p>${subtitle}</p></div>${action}</div>`;}
 function stats(){let today=todayISO();let a=db.appointments.filter(a=>a.date===today&&a.status!=='cancelled');let complete=db.sessions.filter(s=>s.date===today&&s.status==='completed');let ongoing=db.sessions.filter(s=>['in_progress','paused'].includes(s.status));return [
   {label:'Atendimentos hoje',value:a.length,trend:'Na agenda de hoje',icon:'calendar',cls:'sage'},
@@ -673,7 +860,7 @@ function patientDetail(){
  const sess=db.sessions.filter(s=>s.patientId===p.id).sort((a,b)=>b.startedAt.localeCompare(a.startedAt));
  const appts=db.appointments.filter(a=>a.patientId===p.id&&a.status!=='cancelled').sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));
  const plans=db.treatmentPlans.filter(x=>x.patientId===p.id);
- const tabs=[['overview','Resumo'],['plans','Tratamentos'],['anamnesis','Anamnese'],['timeline','Linha do tempo']];
+ const tabs=[['overview','Resumo'],['plans','Tratamentos'],['anamnesis','Anamnese'],['photos','Fotos'],['timeline','Linha do tempo']];
  const tabsHtml='<div class="patient-tabs" role="tablist" aria-label="Seções da paciente">'+tabs.map(([key,label])=>'<button type="button" role="tab" aria-selected="'+(tab===key)+'" class="'+(tab===key?'selected':'')+'" data-action="patient-tab" data-tab="'+key+'">'+label+'</button>').join('')+'</div>';
  let body='';
  if(tab==='overview'){
@@ -689,12 +876,20 @@ function patientDetail(){
    (plans.length?plans.map(plan=>{const proc=db.procedures.find(item=>item.id===plan.procedureId);const prog=progressForPlan(plan,db.sessions);return '<article class="treatment-plan"><div class="plan-top">'+badge(prog.remaining===0?'Concluído':'Em acompanhamento',prog.remaining===0?'green':'neutral')+'<span class="plan-count">'+prog.completed+'/'+plan.totalSessions+' sessões</span></div><h3>'+esc(plan.title)+'</h3><p>'+esc(plan.goal||'Sem objetivo adicional cadastrado.')+'</p><div class="plan-procedure">'+icon('clipboard',16)+' '+esc(proc?.name||'Procedimento não encontrado')+'</div><div class="plan-progress"><span style="width:'+prog.percent+'%"></span></div><div class="plan-footer"><small>'+prog.percent+'% do plano registrado'+(prog.inProgress?' · '+prog.inProgress+' em andamento':'')+'</small>'+btn('Iniciar sessão '+icon('arrow',15),'start-plan','btn btn-primary', 'data-id="'+esc(plan.id)+'" '+(prog.remaining===0?'disabled':''))+'</div></article>';}).join(''):empty('clipboard','Nenhum plano de tratamento','Crie um plano para acompanhar o progresso por sessão.'))+'</div></section>';
  }
  if(tab==='anamnesis'){body=anamnesisMarkup(db,p,{esc,icon,badge,btn,getRecord:getAnamnesisRecord,getStatus:getAnamnesisStatus});}
+ if(tab==='photos'){body=photoGalleryMarkup(db,p.id,ui,{esc,icon,badge,btn,prettyDate});}
  if(tab==='timeline'){
   const entries=timelineForPatient(db,p.id);
   body='<section class="panel"><div class="panel-head"><div><h2>Linha do tempo</h2><p>Eventos locais registrados em planos e atendimentos fictícios.</p></div></div><div class="timeline-list">'+
    (entries.length?entries.map(e=>'<div class="timeline-item"><div class="timeline-mark"></div><div><time>'+esc(new Date(e.at).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}))+'</time><strong>'+esc(e.title)+'</strong><p>'+esc(e.detail)+'</p></div></div>').join(''):empty('clock','Sem eventos','Inicie um atendimento ou registre um plano.'))+'</div></section>';
  }
- return '<div class="detail-back">'+(ui.anamnesisReturnSession?btn(icon('back',18)+' Voltar ao atendimento','return-anamnesis-session','btn btn-outline'):btn(icon('back',18)+' Pacientes','back-patients','btn btn-quiet'))+'</div><div class="patient-hero"><div class="patient-hero-main">'+avatar(p,'large')+'<div><div class="eyebrow">FICHA DA PACIENTE · DEMONSTRAÇÃO</div><h1>'+esc(p.name)+'</h1><p>'+icon('phone',15)+' '+esc(p.phone||'Não informado')+' · '+esc(p.email||'E-mail não informado')+'</p></div></div>'+btn(icon('plus',18)+' Iniciar atendimento','start-patient','btn btn-primary','data-id="'+esc(p.id)+'"')+'</div>'+tabsHtml+body;
+ return '<div class="detail-back">'+(ui.photoReturnSession?btn(icon('back',18)+' Voltar ao atendimento','return-photos-session','btn btn-outline'):ui.anamnesisReturnSession?btn(icon('back',18)+' Voltar ao atendimento','return-anamnesis-session','btn btn-outline'):btn(icon('back',18)+' Pacientes','back-patients','btn btn-quiet'))+'</div><div class="patient-hero"><div class="patient-hero-main">'+avatar(p,'large')+'<div><div class="eyebrow">FICHA DA PACIENTE · DEMONSTRAÇÃO</div><h1>'+esc(p.name)+'</h1><p>'+icon('phone',15)+' '+esc(p.phone||'Não informado')+' · '+esc(p.email||'E-mail não informado')+'</p></div></div>'+btn(icon('plus',18)+' Iniciar atendimento','start-patient','btn btn-primary','data-id="'+esc(p.id)+'"')+'</div>'+tabsHtml+body;
+}
+function gallery(){
+ const pid=ui.photoPatientId||ui.patientId||db.patients[0]?.id;
+ const options=db.patients.map(p=>'<option value="'+esc(p.id)+'" '+(p.id===pid?'selected':'')+'>'+esc(p.name)+'</option>').join('');
+ return heading('REGISTROS VISUAIS · DEMONSTRAÇÃO','Fotos e evolução','Compare ilustrações fictícias e acompanhe registros associados a cada paciente.')+
+ '<div class="photo-patient-picker"><div>'+icon('users',19)+'<label for="photo-patient-select">Paciente</label></div><select id="photo-patient-select" aria-label="Selecionar paciente fictícia">'+options+'</select></div>'+
+ photoGalleryMarkup(db,pid,ui,{esc,icon,badge,btn,prettyDate});
 }
 function catalog(){
  const list=db.procedures.filter(p=>p.active);
@@ -719,6 +914,7 @@ function stageFields(s){
     case 3:forms=`${field('Resultado observado','outcome',d.outcome,'textarea','Registre o desfecho observado.',true)}${field('Orientações pós-procedimento','instructions',d.instructions,'textarea','Cuidados e recomendações documentados pela profissional.',true)}${field('Data sugerida para retorno','followup',d.followup,'date')}<div class="info-strip">${icon('calendar',18)} Uma data sugerida não cria automaticamente um agendamento. O retorno será organizado pela agenda.</div><div class="review-list" id="review-list">${reviewMarkup(s)}</div>`;break;
   }
   if(s.step===1)forms=encounterAnamnesisNotice(db,s.patientId,{getStatus:getAnamnesisStatus,icon,btn})+forms;
+  if(s.step===2)forms='<div class="photo-encounter-notice">'+icon('image',22)+'<div><strong>Fotos e evolução</strong><p>Comparativos demonstrativos vinculados a esta paciente.</p></div>'+btn('Abrir fotos '+icon('arrow',15),'open-encounter-photos','btn btn-outline')+'</div>'+forms;
   return `<div class="step-intro"><div class="section-number">0${s.step+1}</div><div><h2>${head[0]}</h2><p>${head[1]}</p></div></div><div class="step-form">${forms}</div>`;
 }
 function progressMarkup(s){const completed=completedStages(s);return `<div class="session-progress"><div class="session-progress-top"><span>${icon('activity',17)} Progresso do atendimento</span><strong><span id="progress-count">${completed}</span> de 4 etapas preenchidas</strong></div><div class="progress-track"><div id="progress-fill" style="width:${completed*25}%"></div></div></div>`;}
@@ -733,9 +929,10 @@ function encounter(){
 ${finished?`<div class="finished-screen"><div class="finish-symbol">${icon('circleCheck',38)}</div><h2>Atendimento concluído</h2><p>As quatro etapas foram revisadas neste ambiente de demonstração.</p><div class="finish-summary"><strong>${esc(s.service)}</strong><span>${prettyDate(s.date)} · ${esc(p?.name||'Paciente')}</span><p><b>Resultado:</b> ${esc(s.data.outcome)}</p><p><b>Orientações:</b> ${esc(s.data.instructions)}</p>${s.data.followup?`<p><b>Retorno sugerido:</b> ${esc(prettyDate(s.data.followup))} (não agendado)</p>`:''}</div>${btn(`${icon('back',16)} Voltar à paciente`,'open-patient','btn btn-outline',`data-id="${esc(s.patientId)}"`)}</div>`:paused?`<div class="paused-screen"><div class="paused-icon">${icon('clock',30)}</div><h2>Atendimento pausado</h2><p>Os dados permanecem salvos neste navegador. Retome para continuar.</p><div class="pause-reason"><strong>Justificativa da pausa</strong><span>${esc(s.pausedReason||'Não informada')}</span></div>${btn(`${icon('repeat',17)} Retomar atendimento`,'resume-session','btn btn-primary')}</div>`:`${stageFields(s)}<div class="step-bottom"><div class="save-label">${icon('save',16)} <span id="save-indicator">Rascunho salvo neste navegador</span></div><div class="step-actions">${s.step>0?btn(`${icon('back',16)} Anterior`,'prev-step','btn btn-outline'):''}${s.step===STAGES.length-1?btn(`${icon('circleCheck',18)} Finalizar atendimento`,'finish-session','btn btn-primary'):btn(`Continuar ${icon('arrow',17)}`,'next-step','btn btn-primary')}</div></div>`}</div></main>
 <aside class="encounter-aside"><section class="panel context-card"><div class="context-heading"><span>CONTEXTO DA PACIENTE</span>${icon('users',17)}</div><div class="context-patient">${avatar(p)}<div><strong>${esc(p?.name||'Paciente')}</strong><small>${esc(p?.id||'')}</small></div></div><div class="context-divider"></div><div class="context-info"><span>Procedimento</span><strong>${esc(s.service)}</strong></div><div class="context-info"><span>Início</span><strong>${esc(prettyDate(s.date))}</strong></div><div class="context-info"><span>Estado</span><strong>${statusLabel(s.status)}</strong></div><div class="context-info"><span>Pendências</span><strong id="pending-count">${missingRequirements(s).length} itens</strong></div>${s.data.followup?`<div class="context-info"><span>Retorno sugerido</span><strong>${esc(formatDate(s.data.followup))}</strong></div>`:''}<div class="context-divider"></div>${btn(`Abrir ficha completa ${icon('arrow',16)}`,'open-patient','btn btn-quiet',`data-id="${esc(s.patientId)}"`)}</section><section class="help-card">${icon('spark',23)}<h3>Um passo de cada vez.</h3><p>O sistema mostra o que falta para avançar. A avaliação e a conduta permanecem responsabilidade da profissional.</p></section><section class="panel journey-log"><div class="context-heading"><span>LINHA DO TEMPO LOCAL</span>${icon('clock',17)}</div><div id="event-list">${eventList(s)}</div></section></aside></div>`;
 }
-function modal(){if(!ui.modal)return '';const title={patient:'Nova paciente',appointment:'Novo agendamento',choose:'Escolher paciente',help:'Sobre esta demonstração',roadmap:'Módulo planejado',pause:'Pausar atendimento',procedure:'Novo procedimento',plan:'Novo plano de tratamento','anamnesis-question':'Personalizar anamnese'}[ui.modal]||'Ação';let contents='';
+function modal(){if(!ui.modal)return '';const title={patient:'Nova paciente',appointment:'Novo agendamento',choose:'Escolher paciente',help:'Sobre esta demonstração',roadmap:'Módulo planejado',pause:'Pausar atendimento',procedure:'Novo procedimento',plan:'Novo plano de tratamento','anamnesis-question':'Personalizar anamnese','photo-pair':'Novo comparativo ilustrativo'}[ui.modal]||'Ação';let contents='';
   if(ui.modal==='patient')contents=`<form id="new-patient-form" class="modal-form"><label class="form-field"><span>Nome completo <em>*</em></span><input name="name" maxlength="100" required autofocus placeholder="Nome da paciente" /></label><label class="form-field"><span>Telefone</span><input name="phone" type="tel" maxlength="25" placeholder="(00) 00000-0000"/></label><label class="form-field"><span>E-mail</span><input name="email" type="email" maxlength="150" placeholder="nome@exemplo.com"/></label><div class="modal-actions"><button type="button" data-action="close-modal" class="btn btn-outline">Cancelar</button><button type="submit" class="btn btn-primary">${icon('check',17)} Cadastrar paciente</button></div></form>`;
   if(ui.modal==='anamnesis-question')contents=anamnesisQuestionModal();
+  if(ui.modal==='photo-pair')contents=photoPairModal(db,ui.page==='patient-detail'?ui.patientId:(ui.photoPatientId||ui.patientId||db.patients[0]?.id),{esc,icon});
   if(ui.modal==='procedure')contents='<form id="new-procedure-form" class="modal-form"><label class="form-field"><span>Nome do procedimento <em>*</em></span><input name="name" minlength="3" maxlength="100" required placeholder="Ex.: Procedimento demonstrativo" /></label><div class="field-row"><label class="form-field"><span>Categoria</span><select name="category"><option>Facial</option><option>Corporal</option><option>Avaliação</option><option>Outros</option></select></label><label class="form-field"><span>Duração (minutos) <em>*</em></span><input name="duration" type="number" min="15" max="480" value="60" required /></label></div><label class="form-field"><span>Descrição opcional</span><textarea name="description" maxlength="300" rows="3" placeholder="Descrição fictícia do serviço"></textarea></label><div class="modal-actions"><button type="button" data-action="close-modal" class="btn btn-outline">Cancelar</button><button type="submit" class="btn btn-primary">Salvar procedimento</button></div></form>';
   if(ui.modal==='plan')contents='<form id="new-plan-form" class="modal-form"><label class="form-field"><span>Nome do plano <em>*</em></span><input name="title" minlength="3" maxlength="120" required placeholder="Ex.: Programa demonstrativo de cuidado" /></label><label class="form-field"><span>Procedimento <em>*</em></span><select name="procedureId" required>'+db.procedures.filter(p=>p.active).map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join('')+'</select></label><label class="form-field"><span>Quantidade de sessões <em>*</em></span><input name="totalSessions" type="number" min="1" max="24" required value="4"/></label><label class="form-field"><span>Objetivo do plano</span><textarea name="goal" maxlength="500" rows="3" placeholder="Descreva o objetivo demonstrativo"></textarea></label><div class="modal-actions"><button type="button" class="btn btn-outline" data-action="close-modal">Cancelar</button><button type="submit" class="btn btn-primary">Criar plano</button></div></form>';
   if(ui.modal==='appointment')contents=`<form id="new-appointment-form" class="modal-form"><label class="form-field"><span>Paciente <em>*</em></span><select name="patientId" required>${db.patients.map(p=>`<option value="${esc(p.id)}" ${p.id===ui.patientId?'selected':''}>${esc(p.name)}</option>`).join('')}</select></label><label class="form-field"><span>Procedimento <em>*</em></span><select name="service" required>${serviceOptions('Avaliação estética')}</select></label><div class="field-row"><label class="form-field"><span>Data <em>*</em></span><input name="date" type="date" required value="${esc(ui.agendaDate||todayISO())}"/></label><label class="form-field"><span>Horário <em>*</em></span><input name="time" type="time" required value="09:00"/></label></div><label class="form-field"><span>Duração</span><select name="duration"><option value="30">30 minutos</option><option value="45">45 minutos</option><option selected value="60">60 minutos</option><option value="90">90 minutos</option></select></label><div class="modal-actions"><button type="button" data-action="close-modal" class="btn btn-outline">Cancelar</button><button type="submit" class="btn btn-primary">${icon('check',17)} Salvar agendamento</button></div></form>`;
@@ -745,13 +942,18 @@ function modal(){if(!ui.modal)return '';const title={patient:'Nova paciente',app
   if(ui.modal==='roadmap')contents=`<div class="modal-copy"><p><strong>Este módulo está no plano de evolução.</strong></p><p>A primeira entrega prioriza o fluxo do atendimento: dashboard, agenda, pacientes e registro em quatro etapas. Fotos, termos, estoque, portal e financeiro serão implementados nas próximas fases, mediante autorização.</p></div><div class="modal-actions">${btn('Fechar','close-modal','btn btn-primary')}</div>`;
  return `<div class="modal-backdrop" data-action="close-modal" role="presentation"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" data-stop-modal="true"><div class="modal-head"><div><div class="eyebrow">ESSENZA · DEMONSTRAÇÃO</div><h2 id="modal-title">${title}</h2></div><button class="modal-close" type="button" data-action="close-modal" aria-label="Fechar">${icon('close',20)}</button></div>${contents}</section></div>`;}
 function mobileNav(){return `<nav class="mobile-bottom" aria-label="Navegação rápida">${navItems.map(([page,ico,label])=>`<button type="button" data-action="navigate" data-page="${page}" class="${ui.page===page?'selected':''}">${icon(ico,20)}<span>${label==='Visão geral'?'Início':label}</span></button>`).join('')}</nav>`;}
-function render(){let content=ui.page==='dashboard'?dashboard():ui.page==='agenda'?agenda():ui.page==='patients'?patients():ui.page==='patient-detail'?patientDetail():ui.page==='attendance'?attendance():ui.page==='encounter'?encounter():ui.page==='catalog'?catalog():dashboard();app.innerHTML=`<div class="app-shell">${sidebar()}<div class="main-shell">${topbar()}<main class="content" id="main-content">${content}</main></div></div>${mobileNav()}${modal()}<div class="toast" id="toast" hidden role="status"></div>`;if(ui.mobileMenu){const scrim=document.createElement('div');scrim.className='menu-scrim';scrim.dataset.action='toggle-menu';app.append(scrim);}if(ui.focusTarget){const q=app.querySelector(ui.focusTarget);if(q){q.focus();try{q.setSelectionRange(q.value.length,q.value.length)}catch{}}ui.focusTarget=null;}}
+function render(){let content=ui.page==='dashboard'?dashboard():ui.page==='agenda'?agenda():ui.page==='patients'?patients():ui.page==='patient-detail'?patientDetail():ui.page==='attendance'?attendance():ui.page==='encounter'?encounter():ui.page==='catalog'?catalog():ui.page==='gallery'?gallery():dashboard();app.innerHTML=`<div class="app-shell">${sidebar()}<div class="main-shell">${topbar()}<main class="content" id="main-content">${content}</main></div></div>${mobileNav()}${modal()}<div class="toast" id="toast" hidden role="status"></div>`;if(ui.mobileMenu){const scrim=document.createElement('div');scrim.className='menu-scrim';scrim.dataset.action='toggle-menu';app.append(scrim);}if(ui.focusTarget){const q=app.querySelector(ui.focusTarget);if(q){q.focus();try{q.setSelectionRange(q.value.length,q.value.length)}catch{}}ui.focusTarget=null;}}
 function route(page){ui.page=page;ui.modal=null;ui.mobileMenu=false;ui.search='';window.scrollTo(0,0);render();}
 function openSession(id){let s=session(id);if(!s)return;ui.currentSessionId=id;ui.page='encounter';ui.modal=null;ui.mobileMenu=false;render();window.scrollTo(0,0);}
 function startSession(patientId,service,appointmentId=null,planId=null){const existing=activeSessionForPatient(patientId);if(existing){openSession(existing.id);showNotice('Rascunho existente retomado.');return;}const newSession=createSession(patientId,service||'Avaliação estética');newSession.appointmentId=appointmentId;newSession.planId=planId;newSession.events.push({type:'started',details:'Sessão demonstrativa iniciada',at:new Date().toISOString()});db.sessions.unshift(newSession);persist();openSession(newSession.id);showNotice('Atendimento iniciado.');}
 function handleAction(el){const action=el.dataset.action,id=el.dataset.id;switch(action){case 'navigate':route(el.dataset.page);break;case 'toggle-menu':ui.mobileMenu=!ui.mobileMenu;render();break;case 'open-agenda':route('agenda');break;case 'new-appointment':ui.modal='appointment';render();break;case 'new-patient':ui.modal='patient';render();break;case 'choose-patient':ui.modal='choose';render();break;case 'close-modal':ui.modal=null;render();break;case 'roadmap':ui.modal='roadmap';render();break;case 'help':ui.modal='help';render();break;case 'open-patient':ui.patientId=id;ui.patientTab='overview';route('patient-detail');break;case 'back-patients':route('patients');break;case 'back-attend':route('attendance');break;
 case 'open-encounter-anamnesis':{const active=session(ui.currentSessionId);if(!active)return;ui.anamnesisReturnSession=active.id;ui.patientId=active.patientId;ui.patientTab='anamnesis';route('patient-detail');break;}
 case 'return-anamnesis-session':{const id=ui.anamnesisReturnSession;ui.anamnesisReturnSession=null;if(id)openSession(id);else route('patients');break;}
+case 'open-encounter-photos':{const active=session(ui.currentSessionId);if(!active)return;ui.photoReturnSession=active.id;ui.patientId=active.patientId;ui.patientTab='photos';route('patient-detail');break;}
+case 'return-photos-session':{const id=ui.photoReturnSession;ui.photoReturnSession=null;if(id)openSession(id);else route('patients');break;}
+case 'new-photo-pair':ui.modal='photo-pair';render();break;
+case 'photo-select':ui.photoSelectedId=id;ui.photoReveal=50;render();break;
+case 'photo-mode':ui.photoMode=el.dataset.mode==='side'?'side':'compare';render();break;
 case 'add-anamnesis-question':ui.modal='anamnesis-question';render();break;
 case 'review-anamnesis':{try{reviewAnamnesis(db,ui.patientId);persist();render();showNotice('Anamnese demonstrativa revisada.');}catch(err){showNotice(err.message,'danger');}break;}
 case 'new-procedure':ui.modal='procedure';render();break;
@@ -768,7 +970,7 @@ case 'prev-step':{const s=session(ui.currentSessionId);if(!s)return;s.step=Math.
 case 'next-step':{const s=session(ui.currentSessionId);if(!s||s.status!=='in_progress')return;const missing=stageRequirements(s,s.step);if(missing.length){showNotice('Para continuar: '+missing[0]+(missing.length>1?' (+'+(missing.length-1)+' pendência(s))':''),'danger');return;}if(!(s.events||[]).some(e=>e.type==='stage'&&e.details===STAGES[s.step].label))s.events.push({type:'stage',details:STAGES[s.step].label,at:new Date().toISOString()});s.step=Math.min(3,s.step+1);persist();render();break;}
 case 'finish-session':{const s=session(ui.currentSessionId);if(!s||s.status!=='in_progress')return;const problems=missingRequirements(s);if(problems.length){showNotice(`Faltam ${problems.length} registro(s) obrigatório(s).`,'danger');render();return;}if(!confirm('Finalizar este atendimento? O registro será encerrado nesta demonstração.'))return;s.status='completed';s.completedAt=new Date().toISOString();s.step=3;s.events.push({type:'completed',details:'Todas as etapas revisadas',at:s.completedAt});persist();render();showNotice('Atendimento finalizado com sucesso.');break;}
 case 'date-prev':ui.agendaDate=dateOffset(-1,new Date(`${ui.agendaDate}T12:00:00`));render();break;case 'date-next':ui.agendaDate=dateOffset(1,new Date(`${ui.agendaDate}T12:00:00`));render();break;case 'date-today':ui.agendaDate=todayISO();render();break;
-case 'reset-demo':if(confirm('Restaurar os dados demonstrativos? Esta ação apaga todos os seus testes locais.')){db=ensureDemoAnamnesis(ensureDemoCare(seedDemo()));persist();ui={...ui,page:'dashboard',currentSessionId:null,modal:null,mobileMenu:false,search:'',patientId:null};render();showNotice('Demonstração restaurada.');}break;}}
+case 'reset-demo':if(confirm('Restaurar os dados demonstrativos? Esta ação apaga todos os seus testes locais.')){db=ensureDemoPhotos(ensureDemoAnamnesis(ensureDemoCare(seedDemo())));persist();ui={...ui,page:'dashboard',currentSessionId:null,modal:null,mobileMenu:false,search:'',patientId:null};render();showNotice('Demonstração restaurada.');}break;}}
 function refreshEncounterIndicators(s){
   const done=completedStages(s),pending=missingRequirements(s).length;
   const count=document.querySelector('#progress-count');if(count)count.textContent=String(done);
@@ -778,9 +980,10 @@ function refreshEncounterIndicators(s){
   const incident=document.querySelector('#incident-details');if(incident)incident.hidden=s.data.incidentStatus!=='yes';
 }
 app.addEventListener('click',event=>{const target=event.target.closest('[data-action]');if(!target)return;if(target.dataset.action==='close-modal'&&event.target.closest('[data-stop-modal]')&&event.target!==target)return;handleAction(target);});
-app.addEventListener('input',event=>{const el=event.target;if(el.id==='patient-search'){ui.search=el.value;ui.focusTarget='#patient-search';render();return;}if(el.matches('[data-session-field]')){const s=session(ui.currentSessionId);if(!s||s.status==='completed')return;const value=el.name==='checkin'?(el.checked?'yes':''):el.value;s.data[el.name]=value;persist();const indicator=document.querySelector('#save-indicator');if(indicator)indicator.textContent='Salvo agora neste navegador';if(el.name==='checkin'){el.parentElement.querySelector('span:last-child').textContent=el.checked?'Confirmado':'Confirmar';}refreshEncounterIndicators(s);}});
-app.addEventListener('change',event=>{const el=event.target;if(el.id==='agenda-date'){ui.agendaDate=el.value||todayISO();render();return;}if(el.matches('[data-session-field]')){const s=session(ui.currentSessionId);if(s&&s.status!=='completed'){s.data[el.name]=el.name==='checkin'?(el.checked?'yes':''):el.value;persist();refreshEncounterIndicators(s);}}});
+app.addEventListener('input',event=>{const el=event.target;if(el.matches('[data-photo-range]')){ui.photoReveal=Math.max(0,Math.min(100,Number(el.value)||0));document.querySelector('#photo-compare')?.style.setProperty('--reveal',ui.photoReveal+'%');return;}if(el.id==='patient-search'){ui.search=el.value;ui.focusTarget='#patient-search';render();return;}if(el.matches('[data-session-field]')){const s=session(ui.currentSessionId);if(!s||s.status==='completed')return;const value=el.name==='checkin'?(el.checked?'yes':''):el.value;s.data[el.name]=value;persist();const indicator=document.querySelector('#save-indicator');if(indicator)indicator.textContent='Salvo agora neste navegador';if(el.name==='checkin'){el.parentElement.querySelector('span:last-child').textContent=el.checked?'Confirmado':'Confirmar';}refreshEncounterIndicators(s);}});
+app.addEventListener('change',event=>{const el=event.target;if(el.id==='agenda-date'){ui.agendaDate=el.value||todayISO();render();return;}if(el.id==='photo-patient-select'){ui.photoPatientId=el.value;ui.photoSelectedId=null;ui.photoReveal=50;render();return;}if(el.matches('[data-session-field]')){const s=session(ui.currentSessionId);if(s&&s.status!=='completed'){s.data[el.name]=el.name==='checkin'?(el.checked?'yes':''):el.value;persist();refreshEncounterIndicators(s);}}});
 app.addEventListener('submit',event=>{const form=event.target;event.preventDefault();const d=Object.fromEntries(new FormData(form));
+if(form.id==='photo-pair-form'){try{const entry=createDemoPhotoPair(db,d);db.photoPairs.unshift(entry);ui.photoSelectedId=entry.id;ui.photoReveal=50;ui.photoPatientId=entry.patientId;ui.modal=null;persist();if(ui.page==='patient-detail'&&ui.patientId===entry.patientId){ui.patientTab='photos';render();}else{route('gallery');}showNotice('Comparativo ilustrativo salvo.');}catch(err){showNotice(err.message,'danger');}return;}
 if(form.id==='anamnesis-form'){try{const answers={};for(const [key,value] of Object.entries(d))if(key.startsWith('ans:'))answers[key.slice(4)]=value;saveAnamnesis(db,ui.patientId,answers);persist();render();showNotice('Anamnese fictícia salva.');}catch(err){showNotice(err.message,'danger');}return;}
 if(form.id==='anamnesis-question-form'){try{db.anamnesisTemplate.push(makeAnamnesisQuestion(db,d));persist();ui.modal=null;render();showNotice('Pergunta adicionada à anamnese.');}catch(err){showNotice(err.message,'danger');}return;}
 if(form.id==='new-procedure-form'){try{const proc=createDemoProcedure(db,d);db.procedures.push(proc);persist();route('catalog');showNotice('Procedimento salvo na demonstração.');}catch(err){showNotice(err.message,'danger');}return;}

@@ -143,3 +143,83 @@
  .anam-actions .btn{width:100%;justify-content:center}
  .anam-encounter-notice{padding:13px}
 }
+
+
+/* V7: galeria ilustrativa antes/depois; mobile-first. */
+.photo-patient-picker{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid #e6ece6;padding:13px 16px;border-radius:15px;margin-bottom:17px;flex-wrap:wrap}
+.photo-patient-picker>div{display:flex;align-items:center;gap:9px;color:#587667;font-size:12px;font-weight:800}
+.photo-patient-picker select{max-width:400px;min-width:190px;flex:1;padding:11px 12px;border:1px solid #e4ebe3;border-radius:10px;background:#f9fbf8;color:#325441}
+.photo-workspace{display:grid;grid-template-columns:minmax(0,1fr);gap:17px;align-items:start}
+.photo-gallery{min-width:0;overflow:hidden}
+.photo-panel-head,.photo-preview-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:22px 23px}
+.photo-panel-head{border-bottom:1px solid #eff2ec}
+.photo-panel-head h2{font-size:20px;margin:5px 0}
+.photo-panel-head p,.photo-preview-heading p{margin:5px 0 0;color:#7c8f81;font-size:12px}
+.photo-preview-heading{padding-top:18px;padding-bottom:16px}
+.photo-preview-heading h3{font-size:17px;margin:0}
+.photo-modes{display:inline-flex;align-items:center;padding:4px;background:#f3f6f0;border:1px solid #e5ebe3;border-radius:10px;gap:2px}
+.photo-modes button{background:none;border:0;color:#778d7b;padding:9px 12px;font-size:11px;font-weight:750;border-radius:8px;min-height:34px}
+.photo-modes button.selected{background:#fff;color:#2e5d45;box-shadow:0 1px 8px rgba(45,70,48,.06)}
+.photo-art{display:block;width:100%;height:100%;object-fit:cover}
+.photo-compare{position:relative;aspect-ratio:660/520;overflow:hidden;background:#edf3ea;margin:0 23px;border-radius:14px;isolation:isolate}
+.photo-before,.photo-after{position:absolute;inset:0}
+.photo-after{clip-path:inset(0 calc(100% - var(--reveal)) 0 0)}
+.photo-divider{position:absolute;left:var(--reveal);top:0;bottom:0;width:3px;background:#fff;transform:translateX(-50%);pointer-events:none;z-index:3;box-shadow:0 0 12px #0003}
+.photo-divider span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);height:39px;width:39px;border:3px solid #fff;border-radius:50%;background:#315e48;color:#fff;display:grid;place-items:center;font-size:19px;letter-spacing:1px;box-shadow:0 6px 20px #1d322d40}
+.photo-range{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:5;margin:0}
+.photo-compare:focus-within{outline:3px solid #82b29a;outline-offset:2px}
+.photo-corner{position:absolute;top:13px;padding:9px 13px;background:#ffffffe6;color:#385a45;border-radius:9px;font-size:10px;font-weight:850;letter-spacing:.08em;box-shadow:0 3px 13px #1d301c0d;z-index:4}
+.photo-corner-before{left:14px}
+.photo-corner-after{right:14px}
+.photo-side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 23px}
+.photo-side>div{position:relative;overflow:hidden;aspect-ratio:660/520;border-radius:13px;background:#edf3ea}
+.photo-side .photo-corner{top:10px;left:10px;right:auto;font-size:9px;padding:7px 9px}
+.photo-legal{display:flex;align-items:flex-start;gap:8px;background:#f3f7f1;border:1px solid #e7eee4;border-radius:10px;margin:17px 23px 0;padding:11px 13px;font-size:11px;color:#698572;line-height:1.55}
+.photo-legal svg{margin-top:2px}
+.photo-description{padding:20px 23px 24px}
+.photo-description span{display:block;font-size:10px;color:#90a08e;letter-spacing:.11em;font-weight:800}
+.photo-description p{font-size:12px;color:#667c6b;line-height:1.6;margin:7px 0 0}
+.photo-aside{display:flex;flex-direction:column;gap:15px;min-width:0}
+.photo-history{padding:0 0 8px;overflow:hidden}
+.photo-history-head{padding:20px 20px 15px;border-bottom:1px solid #edf2ea}
+.photo-history-head h3{font-size:16px;margin:0 0 3px}
+.photo-history-head p{font-size:11px;color:#839486;margin:0}
+.photo-history-item{width:100%;display:flex;align-items:center;gap:11px;padding:13px 15px;border:0;border-bottom:1px solid #eff2ed;background:#fff;text-align:left;min-width:0;color:#3f5e48}
+.photo-history-item:hover,.photo-history-item.selected{background:#f2f7ef}
+.photo-history-item>div:nth-child(2){min-width:0;flex:1}
+.photo-history-item strong,.photo-history-item small{display:block;overflow-wrap:anywhere}
+.photo-history-item strong{font-size:11px;font-weight:800;line-height:1.4}
+.photo-history-item small{font-size:10px;color:#899b8b;margin-top:5px;line-height:1.45}
+.photo-history-thumb{display:grid;place-items:center;width:45px;height:45px;border-radius:11px;flex:0 0 45px;color:#547967}
+.photo-color-sage{background:#dceadd}.photo-color-rose{background:#f2e1e5}.photo-color-peach{background:#f5e4d2}
+.photo-info-card{background:#eef5ee;border-radius:15px;padding:19px;color:#52745d}
+.photo-info-card h3{font-size:15px;margin:9px 0 6px}
+.photo-info-card p{font-size:11px;line-height:1.6;margin:0 0 12px}
+.photo-empty{text-align:center;padding:45px 24px;color:#698472}
+.photo-empty h3{font-size:17px;margin:13px 0 7px}
+.photo-empty p{font-size:12px;line-height:1.6;color:#879b8a}
+.photo-encounter-notice{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px 12px;align-items:center;border:1px solid #e6ebdf;border-radius:13px;background:#f4f7ef;padding:14px;margin-bottom:17px}
+.photo-encounter-notice>svg{color:#688b69}
+.photo-encounter-notice strong{font-size:12px;color:#355c44}
+.photo-encounter-notice p{font-size:11px;color:#7b8e7f;margin:4px 0 0}
+.photo-encounter-notice .btn{grid-column:1/-1;justify-content:center}
+@media(min-width:1150px){.photo-workspace{grid-template-columns:minmax(0,1fr) 300px}.photo-aside{position:sticky;top:18px}}
+@media(min-width:721px) and (max-width:1149px){.photo-aside{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
+@media(max-width:720px){
+ .photo-workspace{gap:13px}
+ .photo-panel-head,.photo-preview-heading{padding:17px 15px}
+ .photo-panel-head h2{font-size:19px}
+ .photo-panel-head .btn{width:100%;justify-content:center}
+ .photo-compare{margin:0 13px;border-radius:12px}
+ .photo-side{padding:0 13px;gap:7px}
+ .photo-side .photo-corner{font-size:8px;padding:6px}
+ .photo-corner{top:8px;font-size:9px;padding:7px 9px}
+ .photo-corner-before{left:8px}.photo-corner-after{right:8px}
+ .photo-legal{margin:12px 13px 0}
+ .photo-description{padding:18px 14px 21px}
+ .photo-patient-picker{padding:12px;gap:8px}
+ .photo-patient-picker select{width:100%;max-width:100%;flex:1 1 100%;min-width:0}
+ .photo-modes{width:100%}
+ .photo-modes button{flex:1}
+ .photo-preview-heading{gap:12px}
+}
