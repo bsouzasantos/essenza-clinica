@@ -58,3 +58,12 @@ Consultar `docs/PLANO-MESTRE.md` e `docs/LOVABLE-GITHUB.md`.
 A visibilidade deste repositório está configurada como **pública** na criação. O conteúdo é exclusivamente demonstrativo e não contém dados reais ou credenciais. **Antes de habilitar banco de dados e inserir pacientes reais, alterar a visibilidade para privado e revisar as regras de acesso, armazenamento e auditoria.**
 
 O vínculo com Lovable Cloud é uma etapa separada, que requer aprovação específica e validação da integração GitHub sem uso do agente de geração paga.
+
+## Evolução V5 — tudo fictício, sem backend
+
+- Procedimentos editáveis no catálogo local; duração e categorias.
+- Planos demonstrativos por paciente e progresso por sessão concluída.
+- Linha do tempo vinculada ao paciente, sem compartilhamento externo.
+- Novos testes automatizados para tratamentos e evolução.
+- Nenhum crédito do Lovable e nenhuma migration executada.
+
