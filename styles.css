@@ -97,3 +97,49 @@
   .timeline-list{padding:12px 18px 22px}
   .catalog-summary{line-height:1.5}
 }
+
+
+/* Essenza V6 — anamnese demonstrativa. Estilos mobile-first. */
+.anam-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:17px;align-items:start}
+.anam-main,.anam-aside,.anam-layout>.panel{min-width:0}
+.anam-main .panel-head{padding-bottom:15px}
+.anam-progress{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 22px 12px;padding:13px 16px;border-radius:12px;background:#f0f6ef;color:#607a68}
+.anam-progress strong{color:#2b5840;font-size:17px;margin-right:5px}
+.anam-progress span{font-size:11px}
+.anam-form{padding:0 22px 23px}
+.anam-section{border:1px solid #e8ece6;border-radius:15px;padding:18px 18px 20px;margin:0 0 15px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;min-width:0}
+.anam-section legend{font-size:13px;font-weight:800;color:#365946;padding:0 8px}
+.anam-section-index{display:inline-grid;place-items:center;width:25px;height:25px;border-radius:9px;background:#e9f2e9;color:#407153;margin-right:7px;font-size:11px}
+.anam-section .form-field{min-width:0;margin:0}
+.anam-section .form-field:has(textarea){grid-column:1/-1}
+.anam-section .form-field select,.anam-section .form-field textarea{width:100%;min-width:0}
+.anam-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:5px 1px 0}
+.anam-actions span{display:flex;align-items:center;gap:7px;color:#809083;font-size:11px}
+.anam-aside{display:grid;grid-template-columns:minmax(0,1fr);gap:15px}
+.anam-aside-panel{padding:21px;min-width:0}
+.anam-aside-panel>p{color:#758b7c;font-size:12px;line-height:1.65;margin:13px 0}
+.anam-aside-panel>small{display:block;margin:10px 0 0;font-size:10px;color:#849589;line-height:1.6}
+.anam-review-button{width:100%;justify-content:center;margin-top:7px}
+.anam-pending{background:#fff9ef;border:1px solid #f1e6ce;border-radius:11px;padding:12px;margin:12px 0}
+.anam-pending>div{font-size:11px;display:flex;align-items:start;gap:7px;color:#9b793b;line-height:1.5;padding:4px 0}
+.anam-encounter-notice{display:grid;grid-template-columns:42px minmax(0,1fr);align-items:center;gap:10px 13px;padding:16px;background:#eff6ee;border:1px solid #dfeae0;border-radius:14px;margin-bottom:18px}
+.anam-encounter-icon{width:42px;height:42px;border-radius:12px;background:#dcebd9;color:#457759;display:grid;place-items:center}
+.anam-encounter-notice>div:nth-child(2){min-width:0}
+.anam-encounter-notice strong{font-size:12px;color:#345945}
+.anam-encounter-notice p{color:#738978;font-size:11px;line-height:1.5;margin:5px 0 0}
+.anam-encounter-notice .btn{grid-column:1/-1;justify-content:center;width:100%;white-space:normal}
+@media(min-width:1101px){.anam-layout{grid-template-columns:minmax(0,1fr) 295px}.anam-aside{position:sticky;top:18px}}
+@media(min-width:721px) and (max-width:1100px){.anam-aside{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
+@media(min-width:1240px){.anam-encounter-notice{grid-template-columns:42px minmax(0,1fr) auto}.anam-encounter-notice .btn{grid-column:auto;width:auto}}
+@media(max-width:720px){
+ .anam-layout{gap:12px}
+ .anam-main .panel-head{padding-bottom:14px}
+ .anam-progress{margin:0 14px 12px;padding:12px;align-items:center}
+ .anam-progress span{font-size:10px}
+ .anam-form{padding:0 14px 18px}
+ .anam-section{grid-template-columns:minmax(0,1fr);padding:15px 14px;gap:14px;margin-bottom:12px}
+ .anam-section legend{font-size:12px}
+ .anam-aside-panel{padding:17px}
+ .anam-actions .btn{width:100%;justify-content:center}
+ .anam-encounter-notice{padding:13px}
+}

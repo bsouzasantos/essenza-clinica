@@ -67,3 +67,13 @@ O vínculo com Lovable Cloud é uma etapa separada, que requer aprovação espec
 - Novos testes automatizados para tratamentos e evolução.
 - Nenhum crédito do Lovable e nenhuma migration executada.
 
+
+## V6 — Anamnese demonstrativa (29/12/2026)
+
+- Nova aba Anamnese na ficha de cada paciente fictício.
+- Perguntas agrupadas por seções e com tipos texto ou Sim/Não.
+- Salvamento local, indicador de obrigatórias e revisão profissional explícita.
+- Adição de perguntas customizadas para o modelo da clínica.
+- Atalho para anamnese diretamente na etapa Avaliação do atendimento, com retorno à sessão.
+- Sem dados reais, banco, diagnóstico automático ou assinatura formal.
+
