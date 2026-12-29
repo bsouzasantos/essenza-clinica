@@ -1,1 +1,60 @@
-# essenza-clinica
+# Essenza — protótipo de gestão clínica
+
+**Terceira entrega (jornada clínica aprimorada, mantendo mobile e desktop aprovados) da interface de uma nova plataforma de clínica de estética.** O nome Essenza é provisório. Este projeto NÃO altera o prontuário antigo. Seu código foi preparado para o repositório independente `bsouzasantos/essenza-clinica` (branch `main`), mas **não** está conectado ao Lovable Cloud.
+
+## Como experimentar
+
+Sem dependências ou instalação. Abra `preview.html` diretamente no navegador para experimentar a demonstração. Para testar a versão modular, execute:
+
+```bash
+python3 -m http.server 4173
+```
+
+Depois abra http://localhost:4173. Para instalar como PWA, sirva em localhost/HTTPS.
+
+## Funcionalidades nesta entrega
+- Dashboard com agenda do dia e resumo.
+- Agenda diária com filtro por data e criação de marcações, impedindo sobreposição.
+- Cadastro de pacientes, pesquisa e histórico básico.
+- Atendimento guiado em 4 etapas: chegada, avaliação, procedimento e conclusão.
+- Rascunho automático local; retomada e validação antes de finalizar.
+- Interface responsiva para desktop e mobile, manifesto PWA e cache de arquivos estáticos.
+
+## Limitações intencionais
+Dados totalmente **fictícios** e persistidos **somente no navegador onde foi aberto** (localStorage), como ferramenta de prototipação. Não criar pacientes reais, anexar fotos reais, inserir informações clínicas verdadeiras nem usar para assinatura formal. Não há login, dados compartilhados, upload de arquivos, banco remoto ou atendimento multiusuário nesta etapa. Outros módulos serão desenvolvidos após aprovação da experiência principal.
+
+## Qualidade
+
+```bash
+npm test
+npm run check
+```
+
+## Próximas fases
+Consultar `docs/PLANO-MESTRE.md` e `docs/LOVABLE-GITHUB.md`.
+
+## Refinamento de interface v2 (29/12/2026)
+- A experiência **mobile, aprovada**, continua usando o CSS original até 720px.
+- Em telas maiores, os indicadores foram compactados em cards horizontais, aproveitando mais o espaço.
+- Dashboard agora prioriza agenda e ações sem esmagar painéis em laptops.
+- Atendimento ampliado com conteúdo principal flexível e painel contextual fixo onde há espaço.
+- Entre 721 e 1100px, cards e painéis se reorganizam em linhas para manter legibilidade.
+- Nenhuma alteração em modelos de dados ou lógica clínica; todos os dados seguem fictícios e locais.
+- O repositório novo foi criado para receber o código na branch `main`, separadamente do projeto legado.
+
+## Evolução V3 — fluxo do atendimento (29/12/2026)
+- Navegação avança somente quando a etapa anterior está completa; retorno às etapas anteriores é livre.
+- Avaliação exige confirmação explícita da revisão pela profissional. Não equivale a consentimento formal.
+- Registro de intercorrências (sim/não), com detalhes quando ocorrerem.
+- Pausa com justificativa, retomada sem perder conteúdo e estado identificado na agenda.
+- Progresso por etapa, contador de pendências e linha do tempo **local demonstrativa**.
+- Resultado, orientações e data sugerida de retorno no contexto do paciente. A data sugerida não cria agendamento.
+- Compatibilidade com rascunhos do protótipo V2 armazenados localmente.
+- 10 testes unitários; conferência visual mobile e desktop.
+- Nenhuma alteração no projeto legado ou no Lovable. Sem backend, login ou dados reais nesta versão.
+
+## Aviso de privacidade — protótipo público
+
+A visibilidade deste repositório está configurada como **pública** na criação. O conteúdo é exclusivamente demonstrativo e não contém dados reais ou credenciais. **Antes de habilitar banco de dados e inserir pacientes reais, alterar a visibilidade para privado e revisar as regras de acesso, armazenamento e auditoria.**
+
+O vínculo com Lovable Cloud é uma etapa separada, que requer aprovação específica e validação da integração GitHub sem uso do agente de geração paga.

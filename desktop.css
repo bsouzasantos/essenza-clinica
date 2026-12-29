@@ -1,0 +1,168 @@
+/*
+ * Essenza | Refinamento v2 — área de trabalho
+ * Somente acima de 720px. A interface mobile aprovada não é alterada.
+ * As regras abaixo são sobrepostas ao layout base, sem duplicar componentes.
+ */
+@media screen and (min-width: 721px) {
+  :root { --desktop-border: #e6ebe5; --desktop-shadow: 0 7px 30px rgba(34,55,43,.035); }
+
+  /* Hierarquia consistente entre barra, navegação e área de conteúdo. */
+  .sidebar {
+    width: 226px;
+    flex-basis: 226px;
+    padding: 24px 13px 16px;
+    border-right: 1px solid var(--desktop-border);
+  }
+  .brand { margin: 4px 11px 38px; }
+  .brand-name { font-size: 24px; }
+  .side-nav { gap: 3px; }
+  .nav-link { min-height: 43px; gap: 12px; padding: 10px 12px; }
+  .sidebar-bottom { padding-top: 24px; }
+  .main-shell { min-width: 0; }
+  .topbar {
+    height: 70px;
+    padding: 0 clamp(24px, 3.2vw, 54px);
+    background: #fff;
+    border-bottom: 1px solid var(--desktop-border);
+  }
+  .content {
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 34px clamp(24px, 3.2vw, 54px) 56px;
+  }
+  .heading {
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 25px;
+  }
+  .heading > div { min-width: 0; }
+  .heading h1 { font-size: clamp(29px,2.5vw,36px); letter-spacing: -.05em; }
+  .heading .btn { min-height: 43px; flex-shrink: 0; }
+  .heading > div p { max-width: 660px; }
+  .eyebrow { margin-bottom: 8px; }
+
+  /* KPIs compactos, mas legíveis: ícone e valor ocupam a mesma unidade. */
+  .stat-grid { gap: 14px; margin-bottom: 19px; }
+  .stat-card {
+    display: grid;
+    grid-template-columns: 48px minmax(0,1fr);
+    grid-template-rows: auto auto auto;
+    column-gap: 14px;
+    align-content: center;
+    min-height: 128px;
+    padding: 18px;
+    border-radius: 15px;
+    box-shadow: var(--desktop-shadow);
+  }
+  .stat-icon { grid-column: 1; grid-row: 1 / 4; align-self: center; width: 47px; height: 47px; margin: 0; }
+  .stat-label { grid-column: 2; grid-row: 1; line-height: 1.35; font-size: 11px; }
+  .stat-number { grid-column: 2; grid-row: 2; font-size: 29px; line-height: 1.18; margin-top: 4px; }
+  .stat-caption { grid-column: 2; grid-row: 3; line-height: 1.3; margin-top: 4px; }
+
+  /* Dois blocos alinhados: agenda com maior prioridade, ações ao lado. */
+  .dashboard-grid {
+    grid-template-columns: minmax(0,1.74fr) minmax(300px,.88fr);
+    gap: 18px;
+    align-items: stretch;
+  }
+  .dashboard-grid > * { min-width: 0; }
+  .panel { border: 1px solid var(--desktop-border); box-shadow: var(--desktop-shadow); }
+  .schedule-panel { align-self: stretch; }
+  .panel-head { padding: 22px 23px 18px; }
+  .appointments-list { padding: 0 23px 11px; }
+  .appointment-row { min-height: 86px; gap: 12px; }
+  .appointment-row .badge { flex-shrink: 0; }
+  .appointment-row .btn { flex-shrink: 0; }
+  .appointment-body { min-width: 0; }
+  .appointment-body span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .right-column { gap: 18px; min-width: 0; }
+  .right-column > * { min-width: 0; }
+  .focus-card { min-height: 206px; padding: 23px 24px; border-radius: 16px; }
+  .focus-card h3 { font-size: clamp(19px, 1.55vw, 24px); max-width: 320px; }
+  .focus-card p { max-width: 320px; }
+  .compact-panel { flex: 1; min-height: 150px; }
+  .compact-panel .panel-head { padding-bottom: 8px; }
+  .compact-panel .tiny-empty { padding-top: 8px; }
+
+  /* As telas operacionais não ficam esticadas sem limite em monitores largos. */
+  .agenda-panel,.patient-panel,.attendance-panel { width: 100%; }
+  .agenda-panel .date-nav { padding: 22px 25px; }
+  .agenda-panel .agenda-overview { padding-left: 25px; padding-right: 25px; }
+  .patient-controls { gap: 16px; }
+  .search-field { min-width: 0; }
+  .table-scroll { overflow-x: auto; }
+  .patients-table { width: 100%; }
+  .patients-table td, .patients-table th { vertical-align: middle; }
+  .patients-table td { overflow-wrap: anywhere; }
+  .name-with-avatar { min-width: 0; }
+  .name-with-avatar > div:last-child { min-width: 0; }
+  .detail-grid { grid-template-columns: minmax(0,1.4fr) minmax(280px,.85fr); gap: 18px; }
+  .detail-grid > * { min-width: 0; }
+
+  /* Jornada é a área principal; contexto permanece visível sem competir. */
+  .encounter-layout {
+    grid-template-columns: minmax(0,1fr) minmax(280px,320px);
+    gap: 19px;
+    align-items: start;
+  }
+  .encounter-main,.encounter-main .step-panel { min-width: 0; }
+  .encounter-aside { position: sticky; top: 18px; min-width: 0; }
+  .context-card { padding: 22px; }
+  .stepper { padding: 22px 22px; }
+  .stepper-step { min-width: 0; }
+  .step-intro { padding: 26px 30px 10px; }
+  .step-form { padding: 16px 30px 30px; }
+  .step-bottom { padding: 18px 30px; }
+  .step-bottom > * { min-width: 0; }
+  .step-actions { flex-shrink: 0; }
+  .modal { max-width: calc(100vw - 48px); }
+}
+
+/* Laptop compacto: cards nunca espremidos em 4 colunas de texto estreitas. */
+@media screen and (min-width: 1101px) and (max-width: 1339px) {
+  .stat-card { column-gap: 10px; padding: 16px 13px; grid-template-columns: 40px minmax(0,1fr); }
+  .stat-icon { width: 39px; height: 39px; }
+  .stat-label { font-size: 10px; }
+  .stat-caption { font-size: 10px; }
+  .dashboard-grid { grid-template-columns: minmax(0,1.62fr) minmax(280px,.95fr); }
+  .appointment-row .avatar { display: none; }
+}
+
+/* Tablet paisagem e laptop estreito: prioridade ao conteúdo, sem colunas esmagadas. */
+@media screen and (min-width: 721px) and (max-width: 1100px) {
+  .content { padding: 28px 25px 44px; }
+  .topbar { padding: 0 25px; }
+  .stat-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .stat-card { min-height: 110px; padding: 15px 18px; }
+  .dashboard-grid { grid-template-columns: minmax(0,1fr); gap: 16px; }
+  .right-column { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+  .focus-card { height: 100%; min-height: 205px; }
+  .compact-panel { min-height: 205px; }
+  .encounter-layout { grid-template-columns: minmax(0,1fr); }
+  .encounter-aside { position: static; display: grid; grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); gap: 16px; }
+  .context-card { padding: 19px; }
+  .help-card { height: 100%; }
+  .stepper { padding: 23px 20px; }
+  .detail-grid { grid-template-columns: minmax(0,1fr) minmax(0,.95fr); }
+}
+
+/* Próximo do breakpoint mobile: manter interface desktop bem distribuída. */
+@media screen and (min-width: 721px) and (max-width: 850px) {
+  .topbar-right .today-label { display: none; }
+  .right-column { grid-template-columns: minmax(0,1fr); }
+  .focus-card { min-height: 180px; }
+  .compact-panel { min-height: 125px; }
+  .detail-grid,.encounter-aside { grid-template-columns: minmax(0,1fr); }
+  .appointment-row { gap: 9px; }
+  .appointment-row .avatar { display: none; }
+  .appointment-row .appt-state { display: none; }
+}
+
+/* Contraste de leitura em telas de trabalho, sem afetar o mobile. */
+@media screen and (min-width: 721px) {
+  .heading > div p,.panel-head p,.appointment-body span,.stat-caption,
+  .tiny-empty,.context-info span,.save-label,.subtle-footnote { color: #788d7f; }
+  .stat-label { color: #60776a; }
+  .compact-panel .tiny-empty { color: #849488; }
+}
