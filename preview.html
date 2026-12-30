@@ -1824,6 +1824,7 @@ function recordConsumption(db,form,today='2026-12-30'){
  const product=productBy(db,txt(form.productId)),n=qty(form.quantity);
  const procedure=db.procedures.find(p=>p.id===form.procedureId);
  if(!procedure)throw new Error('Vincule o consumo a um procedimento.');
+ if(form.patientId&&!db.patients.some(p=>p.id===form.patientId))throw new Error('Paciente não encontrada.');
  let patientId=null;
  if(form.sessionId){
   const session=db.sessions.find(s=>s.id===form.sessionId&&s.status!=='cancelled');
@@ -1916,7 +1917,7 @@ function stockPanelMarkup(db,ui,{esc,icon,btn,badge,avatar}){
   return '<div class="v10-cart-row"><div><strong>'+esc(p.name)+'</strong><small>'+line.quantity+' × '+money(p.priceCents)+'</small></div><div class="v10-qtybuttons"><button data-action="stock-cart-less" data-id="'+esc(p.id)+'" aria-label="Reduzir quantidade">−</button><span>'+line.quantity+'</span><button data-action="stock-cart-more" data-id="'+esc(p.id)+'" aria-label="Aumentar quantidade">+</button></div></div>';
  }).join('');
  const total=cart.reduce((sum,line)=>{const p=db.products.find(p=>p.id===line.productId);return sum+(p?.priceCents||0)*line.quantity;},0);
- const patients=db.patients.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join('');
+ const patients=db.patients.map(p=>'<option value="'+esc(p.id)+'" '+(ui.stockSalePatientId===p.id?'selected':'')+'>'+esc(p.name)+'</option>').join('');
  const cartPanel='<section class="panel v10-aside-card"><div class="v10-aside-header"><h3>Nova venda</h3>'+badge(cart.reduce((a,b)=>a+b.quantity,0)+' itens','neutral')+'</div><div class="v10-cart-body">'+(cartLines||'<div class="v10-aside-empty">'+icon('bag',23)+'<p>Adicione produtos para registrar uma venda fictícia.</p></div>')+'</div>'+
   '<div class="v10-cart-bottom"><label>Paciente<select id="stock-sale-patient" aria-label="Paciente da venda">'+patients+'</select></label><div class="v10-cart-total"><span>Total da venda</span><strong>'+money(total)+'</strong></div>'+
    btn('Registrar venda '+icon('arrow',15),'stock-complete-sale','btn btn-primary',''+(!cart.length?'disabled':''))+
@@ -2029,7 +2030,7 @@ function icon(name,size=18){return `<svg class="ic" width="${size}" height="${si
 function esc(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function load(){try{const d=JSON.parse(localStorage.getItem(STORAGE_KEY));if(d&&d.version===1&&Array.isArray(d.patients)&&Array.isArray(d.sessions)){d.sessions=d.sessions.map(migrateSession);return d;}}catch{}return seedDemo();}
 let db=ensureDemoStock(ensureAgendaPro(ensureDemoDocuments(ensureDemoPhotos(ensureDemoAnamnesis(ensureDemoCare(load()))))));
-let ui={page:'dashboard',modal:null,currentSessionId:null,patientId:null,patientTab:'overview',photoPatientId:null,photoSelectedId:null,photoMode:'compare',photoReveal:50,photoReturnSession:null,docPatientId:null,docSelectedId:null,docTemplateId:null,docReturnSession:null,search:'',agendaDate:db.selectedDate||todayISO(),agendaView:'week',agendaProf:'all',agendaPrefill:null,stockChannel:'internal',stockQuery:'',stockCart:[],stockSelectedProduct:null,stockSessionId:null,stockReturnSession:null,mobileMenu:false,notice:'',focusTarget:null};
+let ui={page:'dashboard',modal:null,currentSessionId:null,patientId:null,patientTab:'overview',photoPatientId:null,photoSelectedId:null,photoMode:'compare',photoReveal:50,photoReturnSession:null,docPatientId:null,docSelectedId:null,docTemplateId:null,docReturnSession:null,search:'',agendaDate:db.selectedDate||todayISO(),agendaView:'week',agendaProf:'all',agendaPrefill:null,stockChannel:'internal',stockQuery:'',stockCart:[],stockSalePatientId:null,stockSelectedProduct:null,stockSessionId:null,stockReturnSession:null,mobileMenu:false,notice:'',focusTarget:null};
 let noticeTimer=null;
 function persist(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(db));}catch(e){showNotice('Não foi possível salvar os dados deste navegador.','danger');}}
 function showNotice(msg,type='success'){ui.notice=msg;clearTimeout(noticeTimer);const el=document.querySelector('#toast');if(el){el.className='toast '+type;el.innerHTML=`${icon(type==='danger'?'warning':'circleCheck',17)} ${esc(msg)}`;el.hidden=false;}noticeTimer=setTimeout(()=>{const t=document.querySelector('#toast');if(t)t.hidden=true;ui.notice='';},3500);}
@@ -2305,6 +2306,7 @@ app.addEventListener('click',event=>{const target=event.target.closest('[data-ac
 app.addEventListener('input',event=>{const el=event.target;if(el.matches('[data-photo-range]')){ui.photoReveal=Math.max(0,Math.min(100,Number(el.value)||0));document.querySelector('#photo-compare')?.style.setProperty('--reveal',ui.photoReveal+'%');return;}if(el.id==='stock-search'){ui.stockQuery=el.value;ui.focusTarget='#stock-search';render();return;}
 if(el.id==='patient-search'){ui.search=el.value;ui.focusTarget='#patient-search';render();return;}if(el.matches('[data-session-field]')){const s=session(ui.currentSessionId);if(!s||s.status==='completed')return;const value=el.name==='checkin'?(el.checked?'yes':''):el.value;s.data[el.name]=value;persist();const indicator=document.querySelector('#save-indicator');if(indicator)indicator.textContent='Salvo agora neste navegador';if(el.name==='checkin'){el.parentElement.querySelector('span:last-child').textContent=el.checked?'Confirmado':'Confirmar';}refreshEncounterIndicators(s);}});
 app.addEventListener('change',event=>{const el=event.target;
+if(el.id==='stock-sale-patient'){ui.stockSalePatientId=el.value;return;}
 if(el.id==='doc-patient-select'){ui.docPatientId=el.value;ui.docSelectedId=null;render();return;}
 if(el.id==='doc-file-camera'||el.id==='doc-file-upload'){const files=[...(el.files||[])];addDocFiles(files);el.value='';return;}
 if(el.id==='agenda-date'){ui.agendaDate=el.value||todayISO();render();return;}if(el.id==='agenda-pro-filter'){ui.agendaProf=el.value;render();return;}

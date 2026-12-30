@@ -30,7 +30,7 @@ export function stockPanelMarkup(db,ui,{esc,icon,btn,badge,avatar}){
   return '<div class="v10-cart-row"><div><strong>'+esc(p.name)+'</strong><small>'+line.quantity+' × '+money(p.priceCents)+'</small></div><div class="v10-qtybuttons"><button data-action="stock-cart-less" data-id="'+esc(p.id)+'" aria-label="Reduzir quantidade">−</button><span>'+line.quantity+'</span><button data-action="stock-cart-more" data-id="'+esc(p.id)+'" aria-label="Aumentar quantidade">+</button></div></div>';
  }).join('');
  const total=cart.reduce((sum,line)=>{const p=db.products.find(p=>p.id===line.productId);return sum+(p?.priceCents||0)*line.quantity;},0);
- const patients=db.patients.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join('');
+ const patients=db.patients.map(p=>'<option value="'+esc(p.id)+'" '+(ui.stockSalePatientId===p.id?'selected':'')+'>'+esc(p.name)+'</option>').join('');
  const cartPanel='<section class="panel v10-aside-card"><div class="v10-aside-header"><h3>Nova venda</h3>'+badge(cart.reduce((a,b)=>a+b.quantity,0)+' itens','neutral')+'</div><div class="v10-cart-body">'+(cartLines||'<div class="v10-aside-empty">'+icon('bag',23)+'<p>Adicione produtos para registrar uma venda fictícia.</p></div>')+'</div>'+
   '<div class="v10-cart-bottom"><label>Paciente<select id="stock-sale-patient" aria-label="Paciente da venda">'+patients+'</select></label><div class="v10-cart-total"><span>Total da venda</span><strong>'+money(total)+'</strong></div>'+
    btn('Registrar venda '+icon('arrow',15),'stock-complete-sale','btn btn-primary',''+(!cart.length?'disabled':''))+

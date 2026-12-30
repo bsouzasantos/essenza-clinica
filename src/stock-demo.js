@@ -121,6 +121,7 @@ export function recordConsumption(db,form,today='2026-12-30'){
  const product=productBy(db,txt(form.productId)),n=qty(form.quantity);
  const procedure=db.procedures.find(p=>p.id===form.procedureId);
  if(!procedure)throw new Error('Vincule o consumo a um procedimento.');
+ if(form.patientId&&!db.patients.some(p=>p.id===form.patientId))throw new Error('Paciente não encontrada.');
  let patientId=null;
  if(form.sessionId){
   const session=db.sessions.find(s=>s.id===form.sessionId&&s.status!=='cancelled');
