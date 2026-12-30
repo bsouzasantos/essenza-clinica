@@ -55,7 +55,8 @@ test('troca de valor cobrado ou termo físico muda a conferência',()=>{
  db.procedureCharges[0].unitPriceCents=14000;
  assert.throws(()=>assertClinicalFinalization(db,s.id),/Confirme novamente/);
  confirmClinicalReview(db,s.id);
- doc.status='awaiting_review';assert.ok(clinicalReviewReport(db,s.id).blockers.some(x=>x.includes('Termo')));
+ doc.status='awaiting_review';assert.ok(clinicalReviewReport(db,s.id).administrativePending.some(x=>x.includes('Termo')));
+ assert.equal(clinicalReviewReport(db,s.id).validReview,true);
 });
 test('anamnese alterada requer nova revisão pela profissional',()=>{
  const {db,s}=prepared();confirmClinicalReview(db,s.id);

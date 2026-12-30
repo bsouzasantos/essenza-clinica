@@ -6,9 +6,9 @@ export function clinicalReviewMarkup(db,sessionId,{esc,icon,btn,badge},compact=f
  const r=clinicalReviewReport(db,sessionId),s=r.session;
  const reviewStatus=r.validReview?'Conferência válida':r.staleReview?'Nova conferência necessária':
    s.status==='completed'?'Atendimento legado':'Aguardando conferência';
- const rows=r.checks.map(x=>'<div class="clinical-check '+(x.ok?'ok':'missing')+'">'+
+ const rows=r.checks.map(x=>'<div class="clinical-check '+(x.ok?'ok':x.optional?'optional':'missing')+'">'+
  '<span class="clinical-check-icon">'+icon(x.ok?'circleCheck':'warning',17)+'</span>'+
- '<div><strong>'+esc(x.label)+'</strong><small>'+esc(x.ok?'Conferido no registro de demonstração':x.missing[0])+'</small></div></div>').join('');
+ '<div><strong>'+esc(x.label)+(x.optional?' · Complemento':'')+'</strong><small>'+esc(x.ok?'Conferido no registro de demonstração':x.missing[0]+(x.optional?' — não bloqueia finalização':''))+'</small></div></div>').join('');
  const evidence='<div class="clinical-evidence-stats">'+[
  ['Termos arquivados',r.docsArchived],['Comparativos ilustrativos',r.photos],
  ['Itens consumidos',r.consumptions],['Procedimentos cobrados',r.chargeCount]
@@ -23,10 +23,12 @@ export function clinicalReviewMarkup(db,sessionId,{esc,icon,btn,badge},compact=f
  btn(icon('file',16)+' Imprimir resumo','clinical-print','btn btn-outline','data-id="'+esc(s.id)+'"')+
  '</div>';
  const statusBadge=badge(reviewStatus,r.validReview?'green':r.blockers.length?'amber':'neutral');
- const info=r.staleReview?'<div class="clinical-review-warning">'+icon('warning',16)+
- 'Os registros foram alterados após a última conferência. Confirme novamente.</div>':
+ const info=(r.staleReview?'<div class="clinical-review-warning">'+icon('warning',16)+
+ 'Os registros clínicos foram alterados após a conferência. Confirme novamente.</div>':
  r.blockers.length?'<div class="clinical-review-warning">'+icon('info',16)+
- r.blockers.length+' pendência(s) para encerrar a conferência.</div>':'';
+ r.blockers.length+' pendência(s) clínica(s) para encerrar a conferência.</div>':'')+
+ (r.administrativePending.length?'<div class="clinical-review-admin-note">'+icon('info',16)+
+ r.administrativePending.length+' complemento(s) administrativo(s) pendente(s). Poderão ser resolvidos depois da finalização.</div>':'');
  return '<section class="clinical-review panel '+(compact?'compact':'')+'"><div class="clinical-review-head"><div>'+
  '<span class="clinical-micro">CONFERÊNCIA CLÍNICA · DEMONSTRAÇÃO</span><h2>Resumo e validações do atendimento</h2>'+
  '<p>Informações vinculadas à sessão, documentos, procedimento e financeiro. A conferência não é assinatura digital.</p></div>'+
@@ -35,18 +37,18 @@ export function clinicalReviewMarkup(db,sessionId,{esc,icon,btn,badge},compact=f
  '<div class="clinical-review-section-title">Registros vinculados</div>'+evidence+
  '<div class="clinical-review-section-title">Valores desta sessão</div>'+finances+
  info+finalActions+
- '<p class="clinical-review-note">A finalização exige revisão profissional da anamnese, termos físicos arquivados, registros clínicos e valor cobrado. Fotos e consumo são opcionais: quando registrados, aparecem no resumo.</p></section>';
+ '<p class="clinical-review-note">A finalização exige os registros clínicos e o valor cobrado por procedimento. O anexo dos termos assinados e o registro do valor recebido são complementos posteriores e não impedem a conclusão.</p></section>';
 }
 export function clinicalPatientMarkup(db,patientId,{esc,icon,btn,badge}){
  const results=clinicalPatientSummary(db,patientId);
  const boxes=results.map(r=>{
   const s=r.session;
-  const state=r.validReview?'Conferido':s.status==='completed'?'Histórico anterior à V16':
+  const state=r.validReview?(r.administrativePending.length?'Clínica concluída · complementos':'Conferido'):s.status==='completed'?'Histórico anterior à V16':
     r.staleReview?'Conferência vencida':'Em preparação';
   return '<article class="clinical-history-item"><div class="clinical-history-icon">'+icon('clipboard',20)+'</div>'+
  '<div class="clinical-history-main"><span>'+esc(prettyDate(s.date))+' · '+esc(s.id)+'</span>'+
  '<h3>'+esc(s.service)+'</h3><p>'+esc(r.checks.filter(x=>x.ok).length)+' de '+r.checks.length+
- ' verificações atendidas · '+r.docsArchived+' termo(s) arquivado(s)</p>'+
+ ' verificações atendidas · '+r.docsArchived+' termo(s) arquivado(s) · '+r.administrativePending.length+' complemento(s) pendente(s)</p>'+
  '<div class="clinical-history-chips"><span>'+esc(brl(r.billedCents))+' cobrado</span>'+
  '<span>'+esc(brl(r.openCents))+' em aberto</span></div></div>'+
  '<div class="clinical-history-actions">'+badge(state,r.validReview?'green':'neutral')+
@@ -85,6 +87,7 @@ export function printableClinicalSummary(db,sessionId,esc){
  ['Valor recebido',brl(r.paidCents)],
  ['Saldo a receber',brl(r.openCents)],
  ['Custo demonstrativo de materiais',brl(r.totalCostCents)],
+ ['Complementos administrativos pendentes',r.administrativePending.join(' · ')||'Nenhum'],
  ['Conferência final',r.validReview?'Registrada em '+clinicalReviewWhen(r.reviewedAt):
    s.status==='completed'?'Atendimento histórico sem confirmação V16':'Pendente / não válida']
  ];

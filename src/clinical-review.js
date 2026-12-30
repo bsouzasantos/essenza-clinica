@@ -20,13 +20,11 @@ export function ensureClinicalReview(db){
  }))};
 }
 function relevantEvidence(db,s){
- const docs=sortRecords((db.generatedDocuments||[]).filter(x=>x.sessionId===s.id&&x.patientId===s.patientId));
  const charges=sortRecords((db.procedureCharges||[]).filter(x=>x.sessionId===s.id));
  const consumption=sortRecords((db.internalConsumptions||[]).filter(x=>x.sessionId===s.id));
  const photos=sortRecords((db.photoPairs||[]).filter(x=>x.sessionId===s.id&&x.patientId===s.patientId));
  const anam=(db.anamnesisRecords||[]).find(x=>x.patientId===s.patientId);
- return {docs:docs.map(x=>({id:x.id,status:x.status,review:x.review,attachments:x.attachments?.map(a=>a.id)||[]})),
-  charges:charges.map(x=>({id:x.id,procedureId:x.procedureId,unitPriceCents:x.unitPriceCents,quantity:x.quantity,notes:x.notes})),
+ return {charges:charges.map(x=>({id:x.id,procedureId:x.procedureId,unitPriceCents:x.unitPriceCents,quantity:x.quantity,notes:x.notes})),
   consumption:consumption.map(x=>({id:x.id,productId:x.productId,quantity:x.quantity,totalCostCents:x.totalCostCents})),
   photos:photos.map(x=>({id:x.id,procedureId:x.procedureId,dateBefore:x.dateBefore,dateAfter:x.dateAfter})),
   anamnesis:anam?{id:anam.id,version:anam.version,reviewedVersion:anam.reviewedVersion,reviewedAt:anam.reviewedAt}:null};
@@ -55,14 +53,18 @@ export function clinicalReviewReport(db,sessionId){
   assessment:stage[1],documents:docsPending.map(x=>'Termo obrigatório: '+x),
   procedure:stage[2],billing:missingProcedureCharges(db,s),closing:stage[3]
  };
- const checks=CHECKS.map(([id,label])=>({id,label,ok:pending[id].length===0,missing:pending[id]}));
- const blockers=checks.filter(x=>!x.ok).flatMap(x=>x.missing);
+ const checks=CHECKS.map(([id,label])=>({id,label,
+  ok:pending[id].length===0,missing:pending[id],optional:id==='documents'}));
+ // Termos físicos assinados podem ser anexados depois da finalização clínica.
+ const blockers=checks.filter(x=>!x.optional&&!x.ok).flatMap(x=>x.missing);
+ const administrativePending=checks.filter(x=>x.optional&&!x.ok).flatMap(x=>x.missing);
+ if(billing.open>0)administrativePending.push('Pagamento pendente: saldo a receber.');
  const fingerprint=clinicalReviewFingerprint(db,s);
  const review=s.clinicalReview||null;
  const validReview=!!review?.checkedAt&&review.fingerprint===fingerprint;
  const cost=consumption.reduce((a,x)=>a+Number(x.totalCostCents||0),0);
  return {
-  session:s,patient,checks,blockers,ready:!blockers.length,validReview,
+  session:s,patient,checks,blockers,administrativePending,ready:!blockers.length,validReview,
   staleReview:!!review?.checkedAt&&!validReview,reviewedAt:review?.checkedAt||null,
   docsArchived:docCount,photos:photos.length,consumptions:consumption.length,
   totalCostCents:cost,chargeCount:billing.charges.length,

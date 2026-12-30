@@ -226,3 +226,15 @@ O HTML completo para avaliação está em `preview.html`. Para rodar de modo mod
 - Sessões finalizadas antes da V16 permanecem históricas sem ganharem falsas confirmações retroativas. Dados continuam fictícios.
 - **Sem banco, autenticação, prontuário real ou integração com Supabase**. A etapa de infraestrutura continua reservada para o final.
 
+
+## V16.1 — Complementos administrativos após conclusão (30/12/2026)
+
+- **Concluir atendimento clínico NÃO depende mais de anexar/arquivar termos assinados nem de registrar valores recebidos.** Os registros clínicos essenciais e o **valor cobrado por procedimento** continuam no fluxo profissional.
+- Os termos continuam sendo assinados fisicamente; a **digitalização e conferência do arquivo** podem ocorrer depois da conclusão. Para resolver a pendência, vincular o termo ao atendimento correto, anexar todas as páginas e conferir as assinaturas manualmente.
+- O pagamento não é presumido nem exigido para finalizar. Uma dívida em aberto permanece visível; recebimentos parciais são abatidos do saldo, inclusive após a conclusão clínica. O parcelamento V14.1 continua disponível.
+- **Complementos e pendências** aparecem na tela do atendimento concluído, na etapa Finalização, na ficha da paciente (nova aba Pendências), na Central de Operações e no Dashboard.
+- A Central continua mostrando os termos e recebimentos pendentes **mesmo para sessões concluídas**, com acesso direto ao documento e ao lançamento de pagamento.
+- A conferência clínica exige apenas os requisitos clínicos e valores cobrados. Documentos digitalizados e pagamentos são **complementos não bloqueantes**; atualizações desses itens não invalidam a revisão clínica anterior.
+- Arquivar o termo com assinaturas físicas continua exigindo a verificação de páginas e assinatura. Documentos históricos já arquivados, sessões antigas e pagamentos registrados são preservados.
+- Todas as ações são locais e fictícias; sem Supabase, autenticação ou mensageria real. O banco segue reservado para a última etapa.
+

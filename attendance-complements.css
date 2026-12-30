@@ -1,0 +1,60 @@
+/* Essenza V16.1 · Complementos pós-atendimento (não bloqueantes) */
+.compl-panel{margin-top:16px;overflow:hidden;min-width:0}
+.compl-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:18px 19px;border-bottom:1px solid #edf1eb;flex-wrap:wrap}
+.compl-overline{display:block;font-size:9px;font-weight:850;letter-spacing:.1em;color:#95ab9b}
+.compl-head h2{font-size:17px;letter-spacing:-.025em;color:#375f47;margin:8px 0 6px}
+.compl-head p{font-size:10.5px;line-height:1.6;color:#91a496;margin:0;max-width:520px}
+.compl-finance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:13px 17px}
+.compl-finance>div{background:#f2f8f0;border:1px solid #e4ede1;border-radius:10px;min-width:0;padding:12px 11px}
+.compl-finance small{display:block;font-size:9px;color:#8ba38f;line-height:1.4}
+.compl-finance strong{display:block;margin-top:6px;font-size:16px;color:#416f4f;overflow-wrap:anywhere}
+.compl-item{display:flex;align-items:center;gap:10px;min-width:0;border-top:1px solid #eef2eb;padding:14px 18px}
+.compl-symbol{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;background:#fff2df;color:#ad885b;border-radius:11px}
+.compl-item>div{min-width:0;flex:1}
+.compl-item strong{display:block;font-size:11px;color:#527358}
+.compl-item small{display:block;font-size:10px;color:#91a593;line-height:1.55;margin-top:5px}
+.compl-item .btn{font-size:10px;min-height:34px;padding:8px 10px}
+.compl-complete{display:flex;align-items:center;gap:9px;color:#659172;background:#edf6e9;margin:4px 17px 14px;border-radius:10px;padding:13px 12px;font-size:11px}
+.compl-note{display:flex;gap:8px;align-items:flex-start;background:#f7faf5;border-radius:9px;margin:8px 17px 16px;padding:11px 12px;color:#8a9f8e;font-size:10px;line-height:1.65}
+.compl-dashboard-nudge{display:flex;align-items:center;gap:12px;border:1px solid #e4e8cf;background:#fbf8ec;border-radius:13px;padding:14px 17px;margin:13px 0;color:#947d4b}
+.compl-dashboard-nudge>div{flex:1;min-width:0}
+.compl-dashboard-nudge strong{font-size:12px;display:block}
+.compl-dashboard-nudge p{font-size:10px;line-height:1.6;color:#aa9a76;margin:5px 0 0}
+.compl-dashboard-nudge .btn{font-size:10px;min-height:35px}
+.compl-history-list{padding:4px 17px}
+.compl-history{display:flex;align-items:flex-start;gap:12px;border-bottom:1px solid #edf2ec;padding:16px 0}
+.compl-history:last-child{border-bottom:0}
+.compl-history-icon{width:41px;height:41px;border-radius:12px;background:#edf5e9;color:#74977a;display:grid;place-items:center;flex:0 0 41px}
+.compl-history-content{flex:1;min-width:0}
+.compl-history-content strong{font-size:12px;color:#476e51;display:block}
+.compl-history-content small{display:block;color:#92a594;font-size:10px;line-height:1.6;margin-top:5px}
+.compl-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.compl-chips span{font-size:9px;border-radius:999px;padding:6px 9px;background:#fff3e0;border:1px solid #f3e5c9;color:#a08756}
+.compl-history-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.compl-history-actions .btn{font-size:10px;min-height:34px;padding:7px 10px}
+.clinical-check.optional .clinical-check-icon{background:#fff1dc;color:#ac8750}
+.clinical-review-admin-note{display:flex;gap:8px;align-items:center;background:#fbf5e7;border-radius:9px;color:#9c865c;margin:0 19px 12px;padding:12px;font-size:10px;line-height:1.55}
+@media(max-width:720px){
+ .compl-head{padding:15px 13px}
+ .compl-head h2{font-size:15px}
+ .compl-finance{gap:5px;padding:11px 12px}
+ .compl-finance>div{padding:9px 7px}
+ .compl-finance small{font-size:9px}
+ .compl-finance strong{font-size:12px}
+ .compl-item{padding:12px 13px;flex-wrap:wrap;align-items:flex-start}
+ .compl-symbol{width:34px;height:34px;flex-basis:34px}
+ .compl-item>div{flex:1 1 calc(100% - 48px)}
+ .compl-item .btn{width:100%;justify-content:center;margin-left:44px}
+ .compl-note{margin:8px 12px 13px}
+ .compl-complete{margin:4px 12px 12px}
+ .compl-history-list{padding:3px 12px}
+ .compl-history{gap:9px;flex-wrap:wrap}
+ .compl-history-icon{height:36px;width:36px;flex-basis:36px}
+ .compl-history-content{flex:1 1 calc(100% - 47px)}
+ .compl-history-actions{width:100%;margin-left:45px}
+ .compl-history-actions .btn{flex:1;justify-content:center}
+ .compl-dashboard-nudge{padding:13px;gap:9px;flex-wrap:wrap}
+ .compl-dashboard-nudge>div{flex:1 1 calc(100% - 33px)}
+ .compl-dashboard-nudge .btn{width:100%;justify-content:center}
+ .clinical-review-admin-note{margin:0 13px 12px}
+}

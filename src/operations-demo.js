@@ -2,6 +2,7 @@
 import {createAppointment} from './agenda-pro.js';
 import {recordRetailSale,lowStock,brl} from './stock-demo.js';
 import {pendingMandatoryDocuments} from './demo-documents.js';
+import {pendingSessionComplements} from './attendance-complements.js';
 import {submitPortalAppointmentRequest,submitPortalProductRequest} from './portal-demo.js';
 import {todayISO} from './domain.js';
 
@@ -13,15 +14,21 @@ export function operationsOverview(db,today=todayISO()){
  const pendingAppointments=pendingRequests.filter(x=>x.kind==='appointment');
  const pendingProducts=pendingRequests.filter(x=>x.kind==='product');
  const activeSessions=(db.sessions||[]).filter(s=>['in_progress','paused'].includes(s.status));
- const docPending=activeSessions.map(s=>({
+ const docPending=(db.sessions||[]).map(s=>({
    sessionId:s.id,patientId:s.patientId,service:s.service,
    missing:pendingMandatoryDocuments(db,s.id)
  })).filter(s=>s.missing.length>0);
+ const paymentPending=pendingSessionComplements(db).filter(x=>x.openCents>0).map(x=>({
+  sessionId:x.sessionId,patientId:x.patientId,
+  amountCents:x.openCents,
+  service:(db.sessions||[]).find(s=>s.id===x.sessionId)?.service||'Atendimento',
+  status:x.status
+ }));
  const lowInternal=lowStock(db,'internal',today);
  const lowRetail=lowStock(db,'retail',today);
  const scheduled=(db.appointments||[]).filter(a=>a.date>=today&&!['cancelled','no_show','completed'].includes(a.status))
   .sort((a,b)=>a.date.localeCompare(b.date)||a.time.localeCompare(b.time));
- return {pendingRequests,pendingAppointments,pendingProducts,activeSessions,docPending,
+ return {pendingRequests,pendingAppointments,pendingProducts,activeSessions,docPending,paymentPending,
   lowInternal,lowRetail,scheduled,portalResolved:(db.portalRequests||[]).filter(r=>r.status==='resolved').length};
 }
 export function seedOperationsScenario(db,today=todayISO()){

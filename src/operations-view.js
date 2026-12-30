@@ -25,7 +25,12 @@ export function operationsMarkup(db,ui,{esc,icon,btn,badge}){
  }).join('');
  const docs=v.docPending.map(s=>'<div class="ops-task"><span class="ops-task-icon docs">'+icon('file',19)+'</span><div><strong>'+esc(db.patients.find(p=>p.id===s.patientId)?.name||'Paciente')+'</strong>'+
   '<small>'+esc(s.missing.join(', '))+' · Atendimento '+esc(s.service)+'</small></div>'+
-  btn('Abrir termos','ops-open-docs','btn btn-outline','data-id="'+esc(s.patientId)+'"')+'</div>').join('');
+  btn('Anexar termos','ops-open-docs','btn btn-outline','data-id="'+esc(s.sessionId)+'"')+'</div>').join('');
+ const payList=v.paymentPending.map(s=>'<div class="ops-task"><span class="ops-task-icon stock">'+icon('wallet',19)+
+ '</span><div><strong>'+esc(db.patients.find(p=>p.id===s.patientId)?.name||'Paciente')+'</strong>'+
+ '<small>Pagamento pendente: '+esc(brl(s.amountCents))+' · '+esc(s.service)+
+ (s.status==='completed'?' · Atendimento concluído':'')+'</small></div>'+
+ btn('Receber / abater','ops-open-pay','btn btn-outline','data-id="'+esc(s.sessionId)+'"')+'</div>').join('');
  const alertList=[...v.lowInternal.slice(0,3).map(p=>({product:p,channel:'internal'})),...v.lowRetail.slice(0,3).map(p=>({product:p,channel:'retail'}))].map(x=>
  '<div class="ops-task"><span class="ops-task-icon stock">'+icon('package',19)+'</span><div><strong>'+esc(x.product.name)+'</strong><small>Estoque baixo: '+(x.channel==='internal'?'consumo interno':'produtos para venda')+'</small></div>'+
  btn('Estoque','ops-open-stock','btn btn-outline','data-channel="'+x.channel+'"')+'</div>').join('');
@@ -34,7 +39,7 @@ export function operationsMarkup(db,ui,{esc,icon,btn,badge}){
  btn('Agenda','ops-open-agenda','btn btn-quiet','data-date="'+esc(a.date)+'"')+'</div>').join('');
  const workflows=[['calendar','Agenda','Pedido transformado em horário'],['clipboard','Atendimento','Avaliação e procedimento'],['file','Documentos','Assinaturas físicas por página'],['package','Produtos','Consumo e vendas separados'],['heart','Portal','Acompanhamento autorizado']];
  const flow=workflows.map((x,i)=>'<div class="ops-flow-step"><div class="ops-flow-icon">'+icon(x[0],20)+'</div><div><strong>'+x[1]+'</strong><small>'+x[2]+'</small></div><span>'+String(i+1).padStart(2,'0')+'</span></div>').join('');
- const unresolved=v.pendingRequests.length+v.docPending.length+v.lowInternal.length+v.lowRetail.length;
+ const unresolved=v.pendingRequests.length+v.docPending.length+v.paymentPending.length+v.lowInternal.length+v.lowRetail.length;
  return '<div class="ops-root"><div class="ops-heading"><div><span class="eyebrow">INTEGRAÇÃO DE MÓDULOS · DEMONSTRAÇÃO</span>'+
  '<h1>Central de operações</h1><p>Transforme solicitações em ações e acompanhe as pendências de toda a jornada.</p></div>'+
  '<div class="ops-heading-actions">'+btn(icon('plus',16)+' Gerar cenário fictício','ops-seed','btn btn-outline')+
@@ -45,7 +50,7 @@ export function operationsMarkup(db,ui,{esc,icon,btn,badge}){
  '<div class="ops-hero-chips"><span>'+icon('circleCheck',14)+' Sem banco nesta etapa</span><span>'+icon('shield',14)+' Apenas dados fictícios</span></div></div>'+
  '<div class="ops-hero-orbit" aria-hidden="true"><div class="ops-orbit-a"></div><div class="ops-orbit-b"></div><div class="ops-orbit-inner">✳</div></div></div>'+
  '<div class="ops-kpis"><div><span class="ops-kpi-icon green">'+icon('clipboard',20)+'</span><strong>'+v.pendingRequests.length+'</strong><small>Solicitações em aberto</small></div>'+
- '<div><span class="ops-kpi-icon peach">'+icon('file',20)+'</span><strong>'+v.docPending.length+'</strong><small>Sessões com termos pendentes</small></div>'+
+ '<div><span class="ops-kpi-icon peach">'+icon('file',20)+'</span><strong>'+v.docPending.length+'</strong><small>Termos pendentes (inclusive finalizados)</small></div>'+
  '<div><span class="ops-kpi-icon lilac">'+icon('package',20)+'</span><strong>'+(v.lowInternal.length+v.lowRetail.length)+'</strong><small>Alertas de estoque</small></div>'+
  '<div><span class="ops-kpi-icon mint">'+icon('calendar',20)+'</span><strong>'+v.scheduled.length+'</strong><small>Próximos horários</small></div></div>'+
  '<div class="ops-workspace"><section class="ops-primary"><div class="panel ops-request-panel">'+
@@ -53,8 +58,8 @@ export function operationsMarkup(db,ui,{esc,icon,btn,badge}){
  badge(v.pendingRequests.length+' pendente(s)',v.pendingRequests.length?'amber':'green')+'</div>'+
  '<div class="ops-tabs">'+navTabs.map(([key,name,count])=>'<button data-action="ops-filter" data-filter="'+key+'" class="'+(filter===key?'active':'')+'">'+name+' <span>'+count+'</span></button>').join('')+'</div>'+
  '<div class="ops-requests">'+(requestList||'<div class="ops-empty">'+icon('circleCheck',28)+'<h3>Solicitações organizadas</h3><p>Quando a paciente solicitar um produto ou horário, o pedido aparecerá aqui. Para testar, use “Gerar cenário fictício”.</p></div>')+'</div></div>'+
- '<div class="panel ops-priority"><div class="ops-panel-head"><div><span class="ops-micro">PENDÊNCIAS CLÍNICAS</span><h2>Antes de concluir</h2><p>Termos físicos obrigatórios e alertas que precisam de atenção.</p></div>'+badge(unresolved+' sinais','neutral')+'</div>'+
- '<div class="ops-priority-list">'+(docs+alertList||'<div class="ops-empty small"><h3>Sem pendências prioritárias.</h3><p>Os módulos continuam disponíveis para consulta.</p></div>')+'</div></div></section>'+
+ '<div class="panel ops-priority"><div class="ops-panel-head"><div><span class="ops-micro">COMPLEMENTOS ADMINISTRATIVOS</span><h2>Pendências após o atendimento</h2><p>Termos assinados e recebimentos continuam pendentes, mesmo com o atendimento finalizado.</p></div>'+badge(unresolved+' sinais','neutral')+'</div>'+
+ '<div class="ops-priority-list">'+(docs+payList+alertList||'<div class="ops-empty small"><h3>Sem pendências prioritárias.</h3><p>Os módulos continuam disponíveis para consulta.</p></div>')+'</div></div></section>'+
  '<aside class="ops-aside"><section class="panel ops-flow-panel"><div class="ops-side-head"><span class="ops-micro">JORNADA COMPLETA</span><h2>Fluxo integrado</h2></div>'+
  '<div class="ops-flow-list">'+flow+'</div></section>'+
  '<section class="panel ops-schedule"><div class="ops-side-head"><span class="ops-micro">PRÓXIMOS COMPROMISSOS</span><h2>Agenda da clínica</h2></div>'+

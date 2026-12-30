@@ -51,13 +51,20 @@ export function documentPageMarkup(db,ui,{esc,icon,btn,badge}){
  '<input id="doc-file-camera" type="file" accept="image/*" capture="environment" multiple hidden/>'+
  '<input id="doc-file-upload" type="file" accept="application/pdf,image/png,image/jpeg,image/webp" multiple hidden/>';
 }
-export function documentGenerateModal(db,patientId,{esc}){
+export function documentGenerateModal(db,patientId,{esc,sessionId=null}){
+ const linked=db.sessions.find(s=>s.id===sessionId&&s.patientId===patientId);
  const patients=db.patients.map(p=>'<option value="'+esc(p.id)+'" '+(p.id===patientId?'selected':'')+'>'+esc(p.name)+'</option>').join('');
- const procedures=db.procedures.filter(p=>p.active).map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join('');
+ const procedures=db.procedures.filter(p=>p.active).map(p=>'<option value="'+esc(p.id)+'" '+(linked?.data?.procedure===p.name||linked?.service===p.name?'selected':'')+'>'+esc(p.name)+'</option>').join('');
  const templates=db.documentTemplates.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+(p.mandatory?' (obrigatório)':'')+'</option>').join('');
+ const sessionOptions='<option value="">Documento geral — sem vínculo com atendimento</option>'+
+  db.sessions.filter(s=>s.patientId===patientId).map(s=>'<option value="'+esc(s.id)+'" '+(sessionId===s.id?'selected':'')+'>'+
+   esc(s.service)+' · '+esc(s.date)+' · '+(s.status==='completed'?'Concluído':'Em andamento')+'</option>').join('');
  return '<form id="doc-generate-form" class="modal-form">'+
  '<div class="doc-modal-banner">O termo será preenchido automaticamente e terá campos de assinatura física em todas as páginas.</div>'+
- '<label class="form-field"><span>Paciente fictícia *</span><select name="patientId" required>'+patients+'</select></label>'+
+ '<label class="form-field"><span>Paciente fictícia *</span><select id="doc-generate-patient" name="patientId" required>'+patients+'</select></label>'+
+ '<label class="form-field"><span>Vincular a um atendimento (para resolver pendência)</span>'+
+ '<select id="doc-generate-session" name="sessionId">'+sessionOptions+'</select></label>'+
+ '<div class="doc-modal-banner">É possível gerar, anexar e conferir o termo <strong>após o atendimento concluído</strong>. Sem vínculo com a sessão, o termo não resolve a pendência daquele atendimento.</div>'+
  '<label class="form-field"><span>Modelo de documento *</span><select name="templateId" required>'+templates+'</select></label>'+
  '<label class="form-field"><span>Procedimento *</span><select name="procedureId" required>'+procedures+'</select></label>'+
  '<label class="form-field"><span>Profissional responsável *</span><input name="professional" required minlength="3" value="Dra. Profissional Exemplo"/></label>'+
