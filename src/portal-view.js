@@ -63,7 +63,7 @@ export function portalTeamMarkup(db,ui,{esc,icon,btn,badge}){
   return '<div class="v11-queue-row"><span class="v11-queue-icon">'+icon(r.kind==='product'?'bag':'calendar',19)+'</span><div class="v11-queue-main"><strong>'+esc(r.title)+'</strong><small>'+esc(p?.name||'Paciente')+' · '+(r.kind==='product'?'Qtd. '+r.quantity:esc(r.requestedService||'Procedimento')+' — '+esc(r.requestedDate))+'</small></div>'+
   '<div class="v11-queue-actions">'+badge(status,r.status==='pending'?'amber':r.status==='resolved'?'green':'neutral')+
   (['pending','contacted'].includes(r.status)?btn('Em contato','portal-request-contact','btn btn-quiet','data-id="'+esc(r.id)+'"')+
-  btn('Concluir','portal-request-resolve','btn btn-outline','data-id="'+esc(r.id)+'"'):'')+'</div></div>';
+  btn('Tratar pedido','portal-ops','btn btn-outline','data-id="'+esc(r.id)+'"'):'')+'</div></div>';
  }).join('');
  const planRows=plans.map(p=>'<div class="v11-plan-manage"><div><strong>'+esc(p.title)+'</strong><small>'+p.totalSessions+' sessões planejadas</small></div>'+
  (shared.has(p.id)?btn('Retirar acesso','portal-unshare-plan','btn btn-quiet','data-id="'+esc(p.id)+'"'):

@@ -141,3 +141,18 @@ HTML completo para demonstração: preview.html na raiz do repositório. Para ex
 
 Abra preview.html para o HTML completo. Para testar a versão modular: npm run dev.
 
+
+## V12 — Central de operações integradas (30/12/2026)
+
+- Novo módulo Central de operações: reúne pedidos do portal, termos obrigatórios pendentes, alertas de estoque e próximos agendamentos.
+- Solicitações de agendamento convertidas em **agendamentos reais do protótipo local** somente após decisão da equipe e validação dos horários disponíveis na agenda.
+- Pedidos de produtos convertidos em venda de demonstração e baixa exclusiva do estoque para venda somente após **confirmação de entrega presencial**.
+- Cada solicitação aceita apenas um vínculo final (agendamento ou venda); falhas de disponibilidade/estoque não encerram a solicitação.
+- Pedidos encerrados aparecem com novo status no portal da paciente; a projeção não disponibiliza registros clínicos ou fotos.
+- Fluxos da equipe e do portal permanecem separados e os módulos V1–V11 são preservados.
+- Botão **Gerar cenário fictício** cria dois pedidos de exemplo para testar o fluxo, sem executar reservas ou vendas automaticamente.
+- Para evitar sobreposição de comandos, o painel do portal encaminha pedidos à Central de operações em vez de marcar “Concluído” manualmente.
+- Todas as operações são feitas em memória/localStorage do navegador. Nenhum banco, login real, notificações, cobrança ou integração externa foi habilitado.
+
+Prévia HTML completa em preview.html e demo visual independente na conversa. Supabase externo é uma possibilidade para a implementação final, ainda sem decisão ou vinculação.
+

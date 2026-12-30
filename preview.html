@@ -1052,6 +1052,154 @@
  .v11-product-grid{grid-template-columns:1fr 1fr}
  .v11-patient-nav button{font-size:8px}
 }
+
+/* Essenza V12 — Central de Operações, desktop e mobile. */
+.ops-root{min-width:0}
+.ops-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-bottom:18px}
+.ops-heading h1{font-size:clamp(27px,2.7vw,34px);margin:7px 0;color:#2d5540;letter-spacing:-.035em}
+.ops-heading p{font-size:12px;color:#849889;line-height:1.6;margin:0}
+.ops-heading-actions{display:flex;gap:9px;flex-wrap:wrap}
+.ops-heading-actions .btn{min-height:39px;font-size:11px}
+.ops-hero{display:grid;grid-template-columns:minmax(0,1fr) 255px;min-height:230px;border-radius:19px;overflow:hidden;background:linear-gradient(112deg,#244c3b,#46715a 72%,#5d856b);margin-bottom:17px;position:relative;color:#fff}
+.ops-hero>div:first-child{position:relative;z-index:1;padding:31px 35px}
+.ops-hero-overline{font-size:10px;letter-spacing:.12em;font-weight:800;color:#c9e1cc;display:flex;align-items:center;gap:8px}
+.ops-hero h2{max-width:620px;font-family:Georgia,serif;font-size:clamp(23px,2.5vw,33px);font-weight:400;letter-spacing:-.035em;margin:15px 0 9px;line-height:1.24}
+.ops-hero h2 em{font-weight:400;color:#e8d1b5}
+.ops-hero p{max-width:580px;font-size:11.5px;line-height:1.75;color:#d0e2d3;margin:0}
+.ops-hero-chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.ops-hero-chips span{display:flex;align-items:center;gap:7px;border:1px solid #bde0bd36;background:#ffffff15;border-radius:999px;padding:7px 11px;color:#e0ede1;font-size:10px}
+.ops-hero-orbit{position:relative;overflow:hidden;display:grid;place-items:center}
+.ops-orbit-a,.ops-orbit-b{position:absolute;border:1px solid #d3ead03c;border-radius:50%;width:270px;height:270px;transform:rotate(18deg)}
+.ops-orbit-b{width:200px;height:200px;box-shadow:0 0 0 20px #e7f8e508}
+.ops-orbit-inner{font-size:135px;color:#d5e6c35c;text-shadow:0 8px 26px #153e2054}
+.ops-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.ops-kpis>div{border:1px solid #e8eee7;background:#fff;border-radius:14px;padding:16px;display:grid;grid-template-columns:41px 1fr;grid-template-rows:auto auto;gap:3px 9px;align-items:center;min-width:0}
+.ops-kpi-icon{grid-row:span 2;display:grid;place-items:center;width:41px;height:41px;border-radius:12px}
+.ops-kpi-icon.green{background:#e9f4e7;color:#57906a}.ops-kpi-icon.peach{background:#fcf0e4;color:#b58a59}.ops-kpi-icon.lilac{background:#f0edfa;color:#9a8abd}.ops-kpi-icon.mint{background:#e9f3f3;color:#649495}
+.ops-kpis strong{font-size:23px;line-height:1;color:#315b42;letter-spacing:-.05em}
+.ops-kpis small{font-size:10px;line-height:1.35;color:#82988a}
+.ops-workspace{display:grid;grid-template-columns:minmax(0,1fr);gap:17px;align-items:start}
+.ops-primary,.ops-aside{display:flex;flex-direction:column;gap:17px;min-width:0}
+.ops-request-panel,.ops-priority,.ops-flow-panel,.ops-schedule{overflow:hidden;min-width:0}
+.ops-panel-head,.ops-side-head{padding:19px 21px 17px;border-bottom:1px solid #edf1ea;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ops-panel-head>div{min-width:0}
+.ops-micro{display:block;font-size:9px;letter-spacing:.11em;font-weight:800;color:#92a596;margin-bottom:7px}
+.ops-panel-head h2,.ops-side-head h2{font-size:17px;color:#2f533d;letter-spacing:-.02em;margin:0}
+.ops-panel-head p{font-size:11px;color:#93a294;line-height:1.55;margin:6px 0 0}
+.ops-tabs{display:flex;align-items:center;gap:6px;border-bottom:1px solid #edf2eb;padding:10px 14px}
+.ops-tabs button{border:0;background:transparent;border-radius:9px;color:#7b9180;display:flex;gap:8px;align-items:center;padding:10px 12px;font-size:11px;font-weight:750}
+.ops-tabs button.active{background:#e9f2e7;color:#367047}
+.ops-tabs span{font-size:9px;background:#ffffffa0;color:inherit;border-radius:999px;padding:3px 6px}
+.ops-request{display:flex;align-items:center;gap:12px;padding:19px 19px;border-bottom:1px solid #eff2eb;min-width:0}
+.ops-request:last-child{border-bottom:0}
+.ops-request-glyph{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#eaf4eb;color:#60946d;flex:0 0 44px}
+.ops-request-glyph.shop{background:#f8eee3;color:#b89270}
+.ops-request-info{min-width:0;flex:1}
+.ops-request-eyebrow{font-size:9px;letter-spacing:.055em;font-weight:820;color:#9bad9f;line-height:1.45}
+.ops-request-info h3{margin:7px 0 4px;font-size:13px;color:#42634a;overflow-wrap:anywhere}
+.ops-request-info p{margin:0;font-size:11px;color:#9daa9d}
+.ops-request-state{margin-top:8px}
+.ops-request-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.ops-request-actions .btn{font-size:10px;min-height:34px;padding:7px 10px;white-space:nowrap}
+.ops-empty{text-align:center;padding:35px 20px 40px;color:#8ba493}
+.ops-empty h3{font-size:15px;color:#4e765a;margin:12px 0 6px}
+.ops-empty p{font-size:11px;line-height:1.65;margin:0 auto;max-width:380px}
+.ops-empty.small{padding:21px}
+.ops-priority-list{padding:0 13px 6px}
+.ops-task{display:flex;gap:11px;align-items:center;border-bottom:1px solid #eff2ec;padding:13px 5px}
+.ops-task:last-child{border-bottom:0}
+.ops-task-icon{display:grid;place-items:center;width:37px;height:37px;border-radius:10px;flex:0 0 37px;background:#f5eddf;color:#b08b58}
+.ops-task-icon.stock{background:#edf2ec;color:#72947c}
+.ops-task>div{min-width:0;flex:1}
+.ops-task strong,.ops-task small{display:block;overflow-wrap:anywhere}
+.ops-task strong{font-size:11px;color:#4d7056}
+.ops-task small{font-size:10px;color:#8fa395;line-height:1.45;margin-top:4px}
+.ops-task .btn{font-size:10px;min-height:34px;padding:7px 10px;flex:0 0 auto}
+.ops-side-head{padding:18px 18px 15px;display:block}
+.ops-side-head h2{font-size:16px}
+.ops-flow-list{padding:12px 17px}
+.ops-flow-step{display:flex;align-items:center;gap:11px;position:relative;padding:9px 0}
+.ops-flow-icon{width:40px;height:40px;background:#eef5ed;color:#668e70;display:grid;place-items:center;border-radius:12px;flex:0 0 40px}
+.ops-flow-step>div:nth-child(2){flex:1;min-width:0}
+.ops-flow-step strong,.ops-flow-step small{display:block}
+.ops-flow-step strong{font-size:11px;color:#476b52}
+.ops-flow-step small{font-size:10px;color:#93a296;line-height:1.5;margin-top:4px}
+.ops-flow-step>span{font-size:9px;color:#adc0ac;font-weight:800}
+.ops-timeline{padding:8px 17px 12px}
+.ops-timeline-item{display:flex;gap:10px;align-items:center;border-bottom:1px solid #edf0eb;padding:11px 0}
+.ops-timeline-dot{width:8px;height:8px;flex:0 0 8px;background:#82b48b;border-radius:50%}
+.ops-timeline-item>div{flex:1;min-width:0}
+.ops-timeline-item strong,.ops-timeline-item small{display:block}
+.ops-timeline-item strong{font-size:11px;color:#52755b}
+.ops-timeline-item small{font-size:9px;color:#95a898;line-height:1.5;margin-top:4px}
+.ops-timeline-item .btn{font-size:10px;padding:6px;min-height:30px}
+.ops-side-footer{padding:0 16px 16px}
+.ops-side-footer .btn{width:100%;justify-content:center}
+.ops-no-appointments{font-size:11px;color:#9aa89a;padding:10px 0;line-height:1.5}
+.ops-local{display:flex;gap:10px;background:#edf6e9;border-radius:14px;padding:16px;color:#6f9276}
+.ops-local strong{font-size:12px}
+.ops-local p{font-size:10px;line-height:1.7;margin:5px 0 0}
+.ops-modal-note{font-size:11px;color:#6e8676;background:#f0f6ef;border-radius:9px;padding:11px 12px;line-height:1.6;margin:0}
+.ops-request-summary{display:flex;flex-direction:column;gap:5px;padding:13px 15px;border:1px solid #e4ebe2;border-radius:10px;background:#fff}
+.ops-request-summary strong{color:#3e674d;font-size:13px}
+.ops-request-summary small{color:#8ba28e;font-size:11px}
+.ops-amount{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:14px;border-bottom:1px solid #e7ede6}
+.ops-amount span{font-size:11px;color:#88a08d}
+.ops-amount strong{font-size:18px;color:#3e7850}
+.ops-check{display:flex;align-items:flex-start;gap:10px;font-size:12px;line-height:1.6;color:#5a765f}
+.ops-check input{flex:0 0 17px;width:17px;height:17px;accent-color:#487c55}
+.ops-dashboard-nudge{display:flex;gap:11px;align-items:center;flex-wrap:wrap;border-radius:13px;border:1px solid #dae8d8;background:#edf6ec;padding:13px 17px;margin:14px 0;color:#487451}
+.ops-dashboard-nudge>div{flex:1;min-width:170px}
+.ops-dashboard-nudge strong{font-size:12px}
+.ops-dashboard-nudge p{font-size:10px;color:#79947c;margin:4px 0 0}
+.ops-dashboard-nudge .btn{font-size:11px;min-height:35px}
+@media(min-width:1180px){
+ .ops-workspace{grid-template-columns:minmax(0,1.65fr) minmax(280px,.85fr)}
+ .ops-aside{position:sticky;top:16px}
+}
+@media(min-width:721px) and (max-width:1179px){
+ .ops-aside{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+ .ops-local{grid-column:1/-1}
+}
+@media(max-width:720px){
+ .ops-heading{gap:12px}
+ .ops-heading h1{font-size:26px;margin:6px 0}
+ .ops-heading p{font-size:11px}
+ .ops-heading-actions{display:grid;grid-template-columns:1fr 1fr;width:100%}
+ .ops-heading-actions .btn{font-size:10px;min-height:39px;padding:6px 7px;justify-content:center}
+ .ops-hero{min-height:0;border-radius:15px;grid-template-columns:1fr}
+ .ops-hero>div:first-child{padding:23px 20px}
+ .ops-hero h2{font-size:25px;margin:13px 0}
+ .ops-hero p{font-size:10.5px}
+ .ops-hero-chips{margin-top:16px;gap:6px}
+ .ops-hero-chips span{font-size:9px;padding:7px 9px}
+ .ops-hero-orbit{display:none}
+ .ops-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:13px}
+ .ops-kpis>div{padding:12px 10px;grid-template-columns:33px 1fr;gap:3px 7px}
+ .ops-kpi-icon{width:33px;height:33px}
+ .ops-kpis strong{font-size:20px}
+ .ops-kpis small{font-size:9px}
+ .ops-workspace{gap:12px}
+ .ops-primary,.ops-aside{gap:12px}
+ .ops-panel-head{padding:16px 13px;align-items:flex-start}
+ .ops-panel-head h2{font-size:15px}
+ .ops-panel-head p{font-size:10px}
+ .ops-tabs{padding:9px 8px;gap:2px}
+ .ops-tabs button{padding:9px 8px;font-size:10px;gap:5px}
+ .ops-request{padding:15px 13px;gap:10px;align-items:flex-start;flex-wrap:wrap}
+ .ops-request-glyph{height:36px;width:36px;flex-basis:36px}
+ .ops-request-info{flex:1 1 calc(100% - 50px)}
+ .ops-request-eyebrow{font-size:8px}
+ .ops-request-info h3{font-size:12px}
+ .ops-request-actions{width:100%;padding-left:46px;justify-content:flex-start}
+ .ops-request-actions .btn{min-height:34px}
+ .ops-task{gap:8px}
+ .ops-task-icon{width:32px;height:32px;flex-basis:32px}
+ .ops-task .btn{font-size:9px;min-height:32px;padding:6px}
+ .ops-dashboard-nudge .btn{width:100%;justify-content:center}
+}
+@media(max-width:350px){.ops-heading-actions .btn{font-size:9px}.ops-tabs button{font-size:9px;padding:9px 6px}}
+
 </style>
 </head>
 <body>
@@ -2428,6 +2576,169 @@ function portalRequestModal(db,ui,{esc}){
 
  submitPortalProductRequest,submitPortalAppointmentRequest,changePortalRequestStatus} from './portal-demo.js';
 
+
+
+// Essenza V12 — integração demonstrativa de módulos, sem banco de dados e sem integrações externas.
+
+const opsId=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
+const terminal=new Set(['resolved','declined']);
+const iso=(date)=>{const d=new Date(date+'T12:00:00');return !Number.isNaN(d.getTime())?d:null;};
+function operationsOverview(db,today=todayISO()){
+ const pendingRequests=(db.portalRequests||[]).filter(r=>!terminal.has(r.status));
+ const pendingAppointments=pendingRequests.filter(x=>x.kind==='appointment');
+ const pendingProducts=pendingRequests.filter(x=>x.kind==='product');
+ const activeSessions=(db.sessions||[]).filter(s=>['in_progress','paused'].includes(s.status));
+ const docPending=activeSessions.map(s=>({
+   sessionId:s.id,patientId:s.patientId,service:s.service,
+   missing:pendingMandatoryDocuments(db,s.id)
+ })).filter(s=>s.missing.length>0);
+ const lowInternal=lowStock(db,'internal',today);
+ const lowRetail=lowStock(db,'retail',today);
+ const scheduled=(db.appointments||[]).filter(a=>a.date>=today&&!['cancelled','no_show','completed'].includes(a.status))
+  .sort((a,b)=>a.date.localeCompare(b.date)||a.time.localeCompare(b.time));
+ return {pendingRequests,pendingAppointments,pendingProducts,activeSessions,docPending,
+  lowInternal,lowRetail,scheduled,portalResolved:(db.portalRequests||[]).filter(r=>r.status==='resolved').length};
+}
+function seedOperationsScenario(db,today=todayISO()){
+ if(!Array.isArray(db.portalRequests))throw new Error('Inicialize o portal antes de gerar exemplos.');
+ if(db.portalRequests.some(r=>r.demoScenario==='v12'))return 0;
+ const patientOne=db.patients.find(p=>p.id==='P-1001');
+ const patientTwo=db.patients.find(p=>p.id==='P-1002');
+ const product=db.products.find(p=>p.id==='SKU-101');
+ if(!patientOne||!patientTwo||!product)throw new Error('Dados fictícios necessários não encontrados.');
+ const date=iso(today)||new Date();
+ let d=new Date(date);d.setDate(d.getDate()+5);
+ if(d.getDay()===0)d.setDate(d.getDate()+1);
+ const preferred=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+ const a=submitPortalAppointmentRequest(db,{patientId:patientTwo.id,service:'Hidratação facial',preferredDate:preferred},today);
+ const b=submitPortalProductRequest(db,{patientId:patientOne.id,productId:product.id,quantity:2},today);
+ a.demoScenario='v12';b.demoScenario='v12';return 2;
+}
+function completeAppointmentRequest(db,{requestId,professionalId,date,time,duration=60}){
+ const request=(db.portalRequests||[]).find(r=>r.id===requestId);
+ if(!request||request.kind!=='appointment')throw new Error('Solicitação de horário não encontrada.');
+ if(terminal.has(request.status)||request.linkedAppointmentId)throw new Error('Solicitação já concluída ou recusada.');
+ const appointment=createAppointment(db,{patientId:request.patientId,professionalId,
+  date,time,duration:Number(duration),service:request.requestedService,
+  sourceRequestId:request.id});
+ // Validações são realizadas ANTES da criação e resolução. Sem confirmação de disponibilidade, nada muda.
+ db.appointments.push(appointment);
+ request.status='resolved';request.updatedAt=new Date().toISOString();
+ request.linkedAppointmentId=appointment.id;
+ request.fulfillment='appointment_created';
+ return appointment;
+}
+function completeProductRequest(db,{requestId,confirmDelivery=false},today=todayISO()){
+ const request=(db.portalRequests||[]).find(r=>r.id===requestId);
+ if(!request||request.kind!=='product')throw new Error('Solicitação de produto não encontrada.');
+ if(terminal.has(request.status)||request.linkedSaleId)throw new Error('Solicitação já concluída ou recusada.');
+ if(confirmDelivery!==true)throw new Error('Confirme a entrega presencial antes de registrar a venda fictícia.');
+ const sale=recordRetailSale(db,{patientId:request.patientId,
+   lines:[{productId:request.productId,quantity:request.quantity}]},today);
+ request.status='resolved';request.updatedAt=new Date().toISOString();
+ request.linkedSaleId=sale.id;request.fulfillment='physical_delivery';
+ return sale;
+}
+function operationsRequestDetail(db,requestId){
+ const request=(db.portalRequests||[]).find(x=>x.id===requestId);
+ if(!request)throw new Error('Solicitação não encontrada.');
+ const patient=db.patients.find(p=>p.id===request.patientId);
+ const product=request.kind==='product'?db.products.find(p=>p.id===request.productId):null;
+ return {...request,patientName:patient?.name||'Paciente',productName:product?.name||null,
+  productPrice:product?.priceCents||0};
+}
+
+
+
+const pretty=day=>{if(!day)return 'Não definida';const d=new Date(day+'T12:00:00');return Number.isNaN(d.valueOf())?'Não definida':d.toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'});};
+function operationsMarkup(db,ui,{esc,icon,btn,badge}){
+ const v=operationsOverview(db,todayISO()),filter=ui.opsFilter||'all';
+ const requests=v.pendingRequests.filter(x=>filter==='all'||x.kind===filter)
+  .sort((a,b)=>a.createdAt&&b.createdAt?b.createdAt.localeCompare(a.createdAt):0);
+ const status=x=>PORTAL_REQUEST_STATUS[x]||x;
+ const navTabs=[['all','Todas',v.pendingRequests.length],['appointment','Agendamentos',v.pendingAppointments.length],['product','Produtos',v.pendingProducts.length]];
+ const requestList=requests.map(r=>{
+  const p=db.patients.find(x=>x.id===r.patientId);
+  const product=db.products.find(x=>x.id===r.productId);
+  const when=r.kind==='appointment'?'Data desejada: '+pretty(r.requestedDate):'Quantidade: '+r.quantity+' · '+esc(brl((product?.priceCents||0)*Number(r.quantity||1)));
+  return '<article class="ops-request"><div class="ops-request-glyph '+(r.kind==='product'?'shop':'agenda')+'">'+icon(r.kind==='product'?'bag':'calendar',20)+'</div>'+
+  '<div class="ops-request-info"><div class="ops-request-eyebrow">'+(r.kind==='product'?'PEDIDO DE PRODUTO':'SOLICITAÇÃO DE HORÁRIO')+
+  ' · '+esc(p?.name||'Paciente fictícia')+'</div><h3>'+esc(r.kind==='product'?product?.name||r.title:r.requestedService)+'</h3>'+
+  '<p>'+when+'</p><div class="ops-request-state">'+badge(status(r.status),r.status==='contacted'?'neutral':'amber')+'</div></div>'+
+  '<div class="ops-request-actions">'+btn(r.kind==='product'?'Registrar entrega':'Agendar','ops-fulfill','btn btn-primary','data-id="'+esc(r.id)+'"')+
+  btn('Não atender','ops-decline','btn btn-quiet','data-id="'+esc(r.id)+'"')+'</div></article>';
+ }).join('');
+ const docs=v.docPending.map(s=>'<div class="ops-task"><span class="ops-task-icon docs">'+icon('file',19)+'</span><div><strong>'+esc(db.patients.find(p=>p.id===s.patientId)?.name||'Paciente')+'</strong>'+
+  '<small>'+esc(s.missing.join(', '))+' · Atendimento '+esc(s.service)+'</small></div>'+
+  btn('Abrir termos','ops-open-docs','btn btn-outline','data-id="'+esc(s.patientId)+'"')+'</div>').join('');
+ const alertList=[...v.lowInternal.slice(0,3).map(p=>({product:p,channel:'internal'})),...v.lowRetail.slice(0,3).map(p=>({product:p,channel:'retail'}))].map(x=>
+ '<div class="ops-task"><span class="ops-task-icon stock">'+icon('package',19)+'</span><div><strong>'+esc(x.product.name)+'</strong><small>Estoque baixo: '+(x.channel==='internal'?'consumo interno':'produtos para venda')+'</small></div>'+
+ btn('Estoque','ops-open-stock','btn btn-outline','data-channel="'+x.channel+'"')+'</div>').join('');
+ const appointments=v.scheduled.slice(0,3).map(a=>'<div class="ops-timeline-item"><span class="ops-timeline-dot"></span><div><strong>'+esc(db.patients.find(p=>p.id===a.patientId)?.name||'Paciente')+'</strong>'+
+ '<small>'+esc(a.service)+' · '+pretty(a.date)+' às '+esc(a.time)+'</small></div>'+
+ btn('Agenda','ops-open-agenda','btn btn-quiet','data-date="'+esc(a.date)+'"')+'</div>').join('');
+ const workflows=[['calendar','Agenda','Pedido transformado em horário'],['clipboard','Atendimento','Avaliação e procedimento'],['file','Documentos','Assinaturas físicas por página'],['package','Produtos','Consumo e vendas separados'],['heart','Portal','Acompanhamento autorizado']];
+ const flow=workflows.map((x,i)=>'<div class="ops-flow-step"><div class="ops-flow-icon">'+icon(x[0],20)+'</div><div><strong>'+x[1]+'</strong><small>'+x[2]+'</small></div><span>'+String(i+1).padStart(2,'0')+'</span></div>').join('');
+ const unresolved=v.pendingRequests.length+v.docPending.length+v.lowInternal.length+v.lowRetail.length;
+ return '<div class="ops-root"><div class="ops-heading"><div><span class="eyebrow">INTEGRAÇÃO DE MÓDULOS · DEMONSTRAÇÃO</span>'+
+ '<h1>Central de operações</h1><p>Transforme solicitações em ações e acompanhe as pendências de toda a jornada.</p></div>'+
+ '<div class="ops-heading-actions">'+btn(icon('plus',16)+' Gerar cenário fictício','ops-seed','btn btn-outline')+
+ btn('Abrir portal '+icon('arrow',15),'ops-open-portal','btn btn-primary')+'</div></div>'+
+ '<div class="ops-hero"><div><div class="ops-hero-overline">'+icon('spark',16)+' ROTINA INTEGRADA</div>'+
+ '<h2>Da solicitação ao cuidado, <em>tudo conectado.</em></h2>'+
+ '<p>Um único fluxo para recepção, profissional e paciente. A equipe continua responsável por confirmar cada ação.</p>'+
+ '<div class="ops-hero-chips"><span>'+icon('circleCheck',14)+' Sem banco nesta etapa</span><span>'+icon('shield',14)+' Apenas dados fictícios</span></div></div>'+
+ '<div class="ops-hero-orbit" aria-hidden="true"><div class="ops-orbit-a"></div><div class="ops-orbit-b"></div><div class="ops-orbit-inner">✳</div></div></div>'+
+ '<div class="ops-kpis"><div><span class="ops-kpi-icon green">'+icon('clipboard',20)+'</span><strong>'+v.pendingRequests.length+'</strong><small>Solicitações em aberto</small></div>'+
+ '<div><span class="ops-kpi-icon peach">'+icon('file',20)+'</span><strong>'+v.docPending.length+'</strong><small>Sessões com termos pendentes</small></div>'+
+ '<div><span class="ops-kpi-icon lilac">'+icon('package',20)+'</span><strong>'+(v.lowInternal.length+v.lowRetail.length)+'</strong><small>Alertas de estoque</small></div>'+
+ '<div><span class="ops-kpi-icon mint">'+icon('calendar',20)+'</span><strong>'+v.scheduled.length+'</strong><small>Próximos horários</small></div></div>'+
+ '<div class="ops-workspace"><section class="ops-primary"><div class="panel ops-request-panel">'+
+ '<div class="ops-panel-head"><div><span class="ops-micro">ACOMPANHAMENTO</span><h2>Solicitações do portal</h2><p>Pedidos que aguardam ação da equipe, sem conversão automática.</p></div>'+
+ badge(v.pendingRequests.length+' pendente(s)',v.pendingRequests.length?'amber':'green')+'</div>'+
+ '<div class="ops-tabs">'+navTabs.map(([key,name,count])=>'<button data-action="ops-filter" data-filter="'+key+'" class="'+(filter===key?'active':'')+'">'+name+' <span>'+count+'</span></button>').join('')+'</div>'+
+ '<div class="ops-requests">'+(requestList||'<div class="ops-empty">'+icon('circleCheck',28)+'<h3>Solicitações organizadas</h3><p>Quando a paciente solicitar um produto ou horário, o pedido aparecerá aqui. Para testar, use “Gerar cenário fictício”.</p></div>')+'</div></div>'+
+ '<div class="panel ops-priority"><div class="ops-panel-head"><div><span class="ops-micro">PENDÊNCIAS CLÍNICAS</span><h2>Antes de concluir</h2><p>Termos físicos obrigatórios e alertas que precisam de atenção.</p></div>'+badge(unresolved+' sinais','neutral')+'</div>'+
+ '<div class="ops-priority-list">'+(docs+alertList||'<div class="ops-empty small"><h3>Sem pendências prioritárias.</h3><p>Os módulos continuam disponíveis para consulta.</p></div>')+'</div></div></section>'+
+ '<aside class="ops-aside"><section class="panel ops-flow-panel"><div class="ops-side-head"><span class="ops-micro">JORNADA COMPLETA</span><h2>Fluxo integrado</h2></div>'+
+ '<div class="ops-flow-list">'+flow+'</div></section>'+
+ '<section class="panel ops-schedule"><div class="ops-side-head"><span class="ops-micro">PRÓXIMOS COMPROMISSOS</span><h2>Agenda da clínica</h2></div>'+
+ '<div class="ops-timeline">'+(appointments||'<p class="ops-no-appointments">Sem agendamentos futuros.</p>')+'</div>'+
+ '<div class="ops-side-footer">'+btn('Ver agenda completa '+icon('arrow',15),'ops-open-agenda','btn btn-outline')+'</div></section>'+
+ '<div class="ops-local"><span>'+icon('shield',18)+'</span><div><strong>Simulação local</strong><p>O estado fica neste navegador. Supabase ou outra base será decidido somente na etapa final.</p></div></div></aside></div></div>';
+}
+function operationsAppointmentModal(db,request,{esc,icon}){
+ const professional=db.professionals.filter(x=>x.active);
+ const professionalId=professional[0]?.id||'';
+ const day=request.requestedDate||todayISO();
+ const times=availableSlots(db,{date:day,professionalId,duration:60});
+ const options=professional.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join('');
+ const slots=times.map(t=>'<option value="'+esc(t)+'">'+esc(t)+'</option>').join('');
+ return '<form id="ops-appointment-form" class="modal-form"><p class="ops-modal-note">A paciente solicitou um horário. A equipe deve selecionar uma profissional e confirmar um horário disponível. Só então será criado o agendamento.</p>'+
+ '<input type="hidden" name="requestId" value="'+esc(request.id)+'"/>'+
+ '<div class="ops-request-summary"><strong>'+esc(db.patients.find(p=>p.id===request.patientId)?.name||'Paciente')+'</strong>'+
+ '<small>'+esc(request.requestedService)+' · Data sugerida: '+pretty(day)+'</small></div>'+
+ '<label class="form-field"><span>Profissional *</span><select name="professionalId" id="ops-appointment-prof" required>'+options+'</select></label>'+
+ '<div class="field-row"><label class="form-field"><span>Data *</span><input type="date" name="date" id="ops-appointment-date" value="'+esc(day)+'" required/></label>'+
+ '<label class="form-field"><span>Duração</span><select name="duration" id="ops-appointment-duration">'+[30,45,60,75,90,120].map(v=>'<option value="'+v+'" '+(v===60?'selected':'')+'>'+v+' min</option>').join('')+'</select></label></div>'+
+ '<label class="form-field"><span>Horários disponíveis *</span><select name="time" id="ops-appointment-time" required>'+slots+'</select></label>'+
+ '<div class="modal-actions"><button type="button" class="btn btn-outline" data-action="close-modal">Cancelar</button>'+
+ '<button type="submit" class="btn btn-primary">'+icon('check',16)+' Confirmar agendamento</button></div></form>';
+}
+function operationsProductModal(db,request,{esc,icon}){
+ const r=operationsRequestDetail(db,request.id);
+ return '<form id="ops-product-form" class="modal-form"><p class="ops-modal-note">Registre a entrega somente depois de confirmar presencialmente o produto e a quantidade. Esta operação gera uma venda fictícia e baixa o estoque para venda; não há cobrança integrada.</p>'+
+ '<input type="hidden" name="requestId" value="'+esc(request.id)+'"/>'+
+ '<div class="ops-request-summary"><strong>'+esc(r.patientName)+'</strong><small>'+esc(r.productName||'Produto')+' · '+r.quantity+' unidade(s)</small></div>'+
+ '<div class="ops-amount"><span>Valor demonstrativo</span><strong>'+esc(brl(r.quantity*r.productPrice))+'</strong></div>'+
+ '<label class="ops-check"><input type="checkbox" name="confirmDelivery" value="yes" required/><span>Confirmo a entrega física fictícia para esta paciente.</span></label>'+
+ '<div class="modal-actions"><button type="button" class="btn btn-outline" data-action="close-modal">Cancelar</button>'+
+ '<button type="submit" class="btn btn-primary">'+icon('check',16)+' Registrar entrega e venda</button></div></form>';
+}
+
+
+ submitPortalProductRequest,submitPortalAppointmentRequest,changePortalRequestStatus} from './portal-demo.js';
+
 const STORAGE_KEY='essenza-demo-prototipo-v1';
 const app=document.querySelector('#app');
 const svgPaths={
@@ -2466,7 +2777,7 @@ function icon(name,size=18){return `<svg class="ic" width="${size}" height="${si
 function esc(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function load(){try{const d=JSON.parse(localStorage.getItem(STORAGE_KEY));if(d&&d.version===1&&Array.isArray(d.patients)&&Array.isArray(d.sessions)){d.sessions=d.sessions.map(migrateSession);return d;}}catch{}return seedDemo();}
 let db=ensureDemoPortal(ensureDemoStock(ensureAgendaPro(ensureDemoDocuments(ensureDemoPhotos(ensureDemoAnamnesis(ensureDemoCare(load()))))));
-let ui={page:'dashboard',modal:null,currentSessionId:null,patientId:null,patientTab:'overview',photoPatientId:null,photoSelectedId:null,photoMode:'compare',photoReveal:50,photoReturnSession:null,docPatientId:null,docSelectedId:null,docTemplateId:null,docReturnSession:null,search:'',agendaDate:db.selectedDate||todayISO(),agendaView:'week',agendaProf:'all',agendaPrefill:null,stockChannel:'internal',stockQuery:'',stockCart:[],stockSalePatientId:null,stockSelectedProduct:null,stockSessionId:null,stockReturnSession:null,portalPatientId:'P-1001',portalMode:'team',portalTab:'home',portalProductId:null,mobileMenu:false,notice:'',focusTarget:null};
+let ui={page:'dashboard',modal:null,currentSessionId:null,patientId:null,patientTab:'overview',photoPatientId:null,photoSelectedId:null,photoMode:'compare',photoReveal:50,photoReturnSession:null,docPatientId:null,docSelectedId:null,docTemplateId:null,docReturnSession:null,search:'',agendaDate:db.selectedDate||todayISO(),agendaView:'week',agendaProf:'all',agendaPrefill:null,stockChannel:'internal',stockQuery:'',stockCart:[],stockSalePatientId:null,stockSelectedProduct:null,stockSessionId:null,stockReturnSession:null,portalPatientId:'P-1001',portalMode:'team',portalTab:'home',portalProductId:null,opsFilter:'all',opsRequestId:null,mobileMenu:false,notice:'',focusTarget:null};
 let noticeTimer=null;
 function persist(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(db));}catch(e){showNotice('Não foi possível salvar os dados deste navegador.','danger');}}
 function showNotice(msg,type='success'){ui.notice=msg;clearTimeout(noticeTimer);const el=document.querySelector('#toast');if(el){el.className='toast '+type;el.innerHTML=`${icon(type==='danger'?'warning':'circleCheck',17)} ${esc(msg)}`;el.hidden=false;}noticeTimer=setTimeout(()=>{const t=document.querySelector('#toast');if(t)t.hidden=true;ui.notice='';},3500);}
@@ -2481,15 +2792,15 @@ function btn(label,action,cls='btn btn-primary',extra=''){return `<button type="
 function serviceOptions(selected=''){const names=db?.procedures?.filter(p=>p.active).map(p=>p.name)||SERVICES;return [...new Set([...names,selected].filter(Boolean))].map(x=>`<option value="${esc(x)}" ${x===selected?'selected':''}>${esc(x)}</option>`).join('');}
 function money(n){return new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(n);}
 const navItems=[['dashboard','grid','Visão geral'],['agenda','calendar','Agenda'],['patients','users','Pacientes'],['attendance','clipboard','Atendimentos']];
-const nextItems=[['catalog','bag','Procedimentos'],['gallery','image','Fotos e evolução'],['documents','file','Documentos'],['products','bag','Produtos e estoque'],['portal','heart','Portal do cliente']];
+const nextItems=[['catalog','bag','Procedimentos'],['gallery','image','Fotos e evolução'],['documents','file','Documentos'],['products','bag','Produtos e estoque'],['portal','heart','Portal do cliente'],['operations','activity','Central de operações']];
 function navItem([page,ico,label],disabled=false){return `<button class="nav-link ${ui.page===page?'active':''} ${disabled?'dim':''}" data-action="${disabled?'roadmap':'navigate'}" data-page="${page}" aria-label="${esc(label)}${disabled?' (próxima etapa)':''}">${icon(ico,19)}<span>${label}</span>${disabled?'<span class="nav-soon">Breve</span>':''}</button>`;}
 function sidebar(){return `<aside class="sidebar ${ui.mobileMenu?'open':''}" aria-label="Menu principal">
   <div class="brand"><div class="brand-mark"><span>e</span><i></i></div><div><div class="brand-name">essenza<span class="brand-dot">.</span></div><div class="brand-caption">GESTÃO CLÍNICA</div></div></div>
   <div class="side-overline">ESPAÇO DE TRABALHO</div><nav class="side-nav">${navItems.map(a=>navItem(a)).join('')}</nav>
-  <div class="side-overline" style="margin-top:26px">PRÓXIMOS MÓDULOS</div><nav class="side-nav">${nextItems.map(a=>navItem(a,!['catalog','gallery','documents','products','portal'].includes(a[0]))).join('')}</nav>
+  <div class="side-overline" style="margin-top:26px">PRÓXIMOS MÓDULOS</div><nav class="side-nav">${nextItems.map(a=>navItem(a,!['catalog','gallery','documents','products','portal','operations'].includes(a[0]))).join('')}</nav>
   <div class="sidebar-bottom"><div class="side-card">${icon('spark',19)}<div><strong>Um cuidado de cada vez.</strong><p>Da chegada ao acompanhamento, tudo em uma jornada.</p></div></div><button data-action="reset-demo" class="reset-demo">${icon('refresh',15)} Restaurar demonstração</button><div class="account">${avatar({name:'Equipe da clínica',color:'mint'},'small')}<div><strong>Equipe da clínica</strong><span>Ambiente demonstrativo</span></div>${icon('dots',19)}</div></div>
 </aside>`;}
-function topbar(){const titles={dashboard:'Visão geral',agenda:'Agenda clínica',patients:'Pacientes',attendance:'Atendimentos',catalog:'Procedimentos',gallery:'Fotos e evolução',documents:'Documentos e termos',products:'Produtos e estoque',portal:'Portal do paciente','patient-detail':'Ficha da paciente'};return `<header class="topbar"><div class="topbar-left"><button type="button" class="menu-toggle" data-action="toggle-menu" aria-label="Abrir menu">${icon('menu',21)}</button><div class="crumb">Área de trabalho <span class="slash">/</span> <strong>${titles[ui.page]||'Atendimento'}</strong></div></div><div class="topbar-right"><span class="today-label">${icon('calendar',16)} ${esc(formatDate(todayISO(),{day:'2-digit',month:'long',year:'numeric'}))}</span><div class="demo-indicator"><span></span> Dados fictícios</div><button class="top-icon" data-action="help" aria-label="Informações sobre o protótipo">${icon('info',18)}</button></div></header>`;}
+function topbar(){const titles={dashboard:'Visão geral',agenda:'Agenda clínica',patients:'Pacientes',attendance:'Atendimentos',catalog:'Procedimentos',gallery:'Fotos e evolução',documents:'Documentos e termos',products:'Produtos e estoque',portal:'Portal do paciente',operations:'Central de operações','patient-detail':'Ficha da paciente'};return `<header class="topbar"><div class="topbar-left"><button type="button" class="menu-toggle" data-action="toggle-menu" aria-label="Abrir menu">${icon('menu',21)}</button><div class="crumb">Área de trabalho <span class="slash">/</span> <strong>${titles[ui.page]||'Atendimento'}</strong></div></div><div class="topbar-right"><span class="today-label">${icon('calendar',16)} ${esc(formatDate(todayISO(),{day:'2-digit',month:'long',year:'numeric'}))}</span><div class="demo-indicator"><span></span> Dados fictícios</div><button class="top-icon" data-action="help" aria-label="Informações sobre o protótipo">${icon('info',18)}</button></div></header>`;}
 function heading(eyebrow,title,subtitle,action=''){return `<div class="heading"><div><div class="eyebrow">${eyebrow}</div><h1>${title}</h1><p>${subtitle}</p></div>${action}</div>`;}
 function stats(){let today=todayISO();let a=db.appointments.filter(a=>a.date===today&&a.status!=='cancelled');let complete=db.sessions.filter(s=>s.date===today&&s.status==='completed');let ongoing=db.sessions.filter(s=>['in_progress','paused'].includes(s.status));return [
   {label:'Atendimentos hoje',value:a.length,trend:'Na agenda de hoje',icon:'calendar',cls:'sage'},
@@ -2498,6 +2809,7 @@ function stats(){let today=todayISO();let a=db.appointments.filter(a=>a.date===t
   {label:'Pacientes cadastrados',value:db.patients.length,trend:'Base demonstrativa',icon:'users',cls:'blue'},
 ];}
 function dashboard(){const upcoming=db.appointments.filter(a=>a.date===todayISO()&&a.status!=='cancelled').sort((a,b)=>a.time.localeCompare(b.time));const inprog=db.sessions.filter(s=>['in_progress','paused'].includes(s.status));return `${heading('GESTÃO CLÍNICA · VISÃO DO DIA','Bom dia, equipe <span class="sun">✳</span>','Organize os atendimentos e acompanhe a jornada de cada paciente.',btn(`${icon('plus',18)} Novo agendamento`,'new-appointment'))}
+  ${operationsOverview(db,todayISO()).pendingRequests.length?'<div class="ops-dashboard-nudge">'+icon('activity',19)+'<div><strong>'+operationsOverview(db,todayISO()).pendingRequests.length+' solicitação(ões) do portal aguardando ação</strong><p>Agende horários e confirme entregas pela Central de Operações.</p></div>'+btn('Abrir central '+icon('arrow',14),'navigate','btn btn-primary','data-page="operations"')+'</div>':''}
   <div class="stat-grid">${stats().map(s=>`<div class="stat-card"><div class="stat-icon ${s.cls}">${icon(s.icon,21)}</div><div class="stat-label">${s.label}</div><div class="stat-number">${s.value.toString().padStart(2,'0')}</div><div class="stat-caption">${s.trend}</div></div>`).join('')}</div>
   <div class="dashboard-grid"><section class="panel schedule-panel"><div class="panel-head"><div><h2>Agenda de hoje</h2><p>${esc(formatDate(todayISO(),{weekday:'long',day:'2-digit',month:'long'}))} · ${upcoming.length} agendamento(s)</p></div>${btn(`Ver agenda ${icon('arrow',15)}`,'open-agenda','btn btn-quiet')}</div><div class="appointments-list">${upcoming.length?upcoming.map(a=>appointmentRow(a,true)).join(''):empty('calendar','Sua agenda está livre','Adicione um agendamento para começar o dia.')}</div></section>
   <aside class="right-column"><div class="focus-card"><div class="focus-overline">SUA ROTINA, MAIS SIMPLES</div><h3>O atendimento começa aqui.</h3><p>Uma experiência guiada para registrar cada etapa, sem perder o contexto do paciente.</p>${btn(`Iniciar atendimento ${icon('arrow',16)}`,'choose-patient','btn btn-light')}</div>
@@ -2590,6 +2902,7 @@ async function openDocAttachment(id){
 }
 function products(){return stockPanelMarkup(db,ui,{esc,icon,btn,badge,avatar});}
 function portal(){return portalTeamMarkup(db,ui,{esc,icon,btn,badge});}
+function operations(){return operationsMarkup(db,ui,{esc,icon,btn,badge});}
 function catalog(){
  const list=db.procedures.filter(p=>p.active);
  return heading('PROTOCOLOS FICTÍCIOS','Procedimentos','Cadastre os serviços para usá-los em agendamentos e planos de tratamento.',btn(icon('plus',18)+' Novo procedimento','new-procedure'))+
@@ -2629,7 +2942,7 @@ function encounter(){
 ${finished?`<div class="finished-screen"><div class="finish-symbol">${icon('circleCheck',38)}</div><h2>Atendimento concluído</h2><p>As quatro etapas foram revisadas neste ambiente de demonstração.</p><div class="finish-summary"><strong>${esc(s.service)}</strong><span>${prettyDate(s.date)} · ${esc(p?.name||'Paciente')}</span><p><b>Resultado:</b> ${esc(s.data.outcome)}</p><p><b>Orientações:</b> ${esc(s.data.instructions)}</p>${s.data.followup?`<p><b>Retorno sugerido:</b> ${esc(prettyDate(s.data.followup))} (não agendado)</p>`:''}</div>${btn(`${icon('back',16)} Voltar à paciente`,'open-patient','btn btn-outline',`data-id="${esc(s.patientId)}"`)}</div>`:paused?`<div class="paused-screen"><div class="paused-icon">${icon('clock',30)}</div><h2>Atendimento pausado</h2><p>Os dados permanecem salvos neste navegador. Retome para continuar.</p><div class="pause-reason"><strong>Justificativa da pausa</strong><span>${esc(s.pausedReason||'Não informada')}</span></div>${btn(`${icon('repeat',17)} Retomar atendimento`,'resume-session','btn btn-primary')}</div>`:`${stageFields(s)}<div class="step-bottom"><div class="save-label">${icon('save',16)} <span id="save-indicator">Rascunho salvo neste navegador</span></div><div class="step-actions">${s.step>0?btn(`${icon('back',16)} Anterior`,'prev-step','btn btn-outline'):''}${s.step===STAGES.length-1?btn(`${icon('circleCheck',18)} Finalizar atendimento`,'finish-session','btn btn-primary'):btn(`Continuar ${icon('arrow',17)}`,'next-step','btn btn-primary')}</div></div>`}</div></main>
 <aside class="encounter-aside"><section class="panel context-card"><div class="context-heading"><span>CONTEXTO DA PACIENTE</span>${icon('users',17)}</div><div class="context-patient">${avatar(p)}<div><strong>${esc(p?.name||'Paciente')}</strong><small>${esc(p?.id||'')}</small></div></div><div class="context-divider"></div><div class="context-info"><span>Procedimento</span><strong>${esc(s.service)}</strong></div><div class="context-info"><span>Início</span><strong>${esc(prettyDate(s.date))}</strong></div><div class="context-info"><span>Estado</span><strong>${statusLabel(s.status)}</strong></div><div class="context-info"><span>Pendências</span><strong id="pending-count">${missingRequirements(s).length} itens</strong></div>${s.data.followup?`<div class="context-info"><span>Retorno sugerido</span><strong>${esc(formatDate(s.data.followup))}</strong></div>`:''}<div class="context-divider"></div>${btn(`Abrir ficha completa ${icon('arrow',16)}`,'open-patient','btn btn-quiet',`data-id="${esc(s.patientId)}"`)}</section><section class="help-card">${icon('spark',23)}<h3>Um passo de cada vez.</h3><p>O sistema mostra o que falta para avançar. A avaliação e a conduta permanecem responsabilidade da profissional.</p></section><section class="panel journey-log"><div class="context-heading"><span>LINHA DO TEMPO LOCAL</span>${icon('clock',17)}</div><div id="event-list">${eventList(s)}</div></section></aside></div>`;
 }
-function modal(){if(!ui.modal)return '';const title={patient:'Nova paciente',appointment:'Novo agendamento',choose:'Escolher paciente',help:'Sobre esta demonstração',roadmap:'Módulo planejado',pause:'Pausar atendimento',procedure:'Novo procedimento',plan:'Novo plano de tratamento','anamnesis-question':'Personalizar anamnese','photo-pair':'Novo comparativo ilustrativo','doc-create':'Gerar termo personalizado','doc-template':'Editor de modelo','agenda-block':'Bloquear horário','stock-product':'Cadastrar produto','stock-receive':'Entrada de estoque','stock-consume':'Registrar consumo interno','stock-transfer':'Transferir produtos','portal-product':'Solicitar produto','portal-appointment':'Solicitar agendamento'}[ui.modal]||'Ação';let contents='';
+function modal(){if(!ui.modal)return '';const title={patient:'Nova paciente',appointment:'Novo agendamento',choose:'Escolher paciente',help:'Sobre esta demonstração',roadmap:'Módulo planejado',pause:'Pausar atendimento',procedure:'Novo procedimento',plan:'Novo plano de tratamento','anamnesis-question':'Personalizar anamnese','photo-pair':'Novo comparativo ilustrativo','doc-create':'Gerar termo personalizado','doc-template':'Editor de modelo','agenda-block':'Bloquear horário','stock-product':'Cadastrar produto','stock-receive':'Entrada de estoque','stock-consume':'Registrar consumo interno','stock-transfer':'Transferir produtos','portal-product':'Solicitar produto','portal-appointment':'Solicitar agendamento','ops-appointment':'Confirmar solicitação de horário','ops-product':'Registrar entrega presencial'}[ui.modal]||'Ação';let contents='';
   if(ui.modal==='patient')contents=`<form id="new-patient-form" class="modal-form"><label class="form-field"><span>Nome completo <em>*</em></span><input name="name" maxlength="100" required autofocus placeholder="Nome da paciente" /></label><label class="form-field"><span>Telefone</span><input name="phone" type="tel" maxlength="25" placeholder="(00) 00000-0000"/></label><label class="form-field"><span>E-mail</span><input name="email" type="email" maxlength="150" placeholder="nome@exemplo.com"/></label><div class="modal-actions"><button type="button" data-action="close-modal" class="btn btn-outline">Cancelar</button><button type="submit" class="btn btn-primary">${icon('check',17)} Cadastrar paciente</button></div></form>`;
   if(ui.modal==='anamnesis-question')contents=anamnesisQuestionModal();
   if(ui.modal==='photo-pair')contents=photoPairModal(db,ui.page==='patient-detail'?ui.patientId:(ui.photoPatientId||ui.patientId||db.patients[0]?.id),{esc,icon});
@@ -2641,6 +2954,10 @@ function modal(){if(!ui.modal)return '';const title={patient:'Nova paciente',app
   if(ui.modal==='agenda-block')contents=agendaBlockForm(db,ui.agendaDate,{esc});
   if(['stock-product','stock-receive','stock-consume','stock-transfer'].includes(ui.modal))contents=stockFormMarkup(db,ui.modal.slice(6),ui,{esc,icon});
   if(ui.modal==='portal-product'||ui.modal==='portal-appointment')contents=portalRequestModal(db,ui,{esc,icon});
+  if(ui.modal==='ops-appointment'||ui.modal==='ops-product'){
+   const req=db.portalRequests.find(x=>x.id===ui.opsRequestId);
+   if(req)contents=ui.modal==='ops-appointment'?operationsAppointmentModal(db,req,{esc,icon}):operationsProductModal(db,req,{esc,icon});
+  }
   if(ui.modal==='choose')contents=`<div class="choose-list">${db.patients.map(p=>`<button class="choose-row" data-action="start-patient" data-id="${esc(p.id)}">${avatar(p,'small')}<span>${esc(p.name)}</span>${icon('arrow',17)}</button>`).join('')}</div><div class="modal-actions">${btn(`${icon('plus',16)} Cadastrar nova paciente`,'new-patient','btn btn-outline')}</div>`;
   if(ui.modal==='pause')contents=`<form id="pause-form" class="modal-form"><p class="modal-copy">Você poderá retomar a sessão exatamente de onde parou.</p><label class="form-field"><span>Motivo da pausa <em>*</em></span><textarea name="reason" maxlength="400" rows="3" required placeholder="Ex.: atendimento interrompido para aguardar avaliação"></textarea></label><div class="modal-actions"><button type="button" data-action="close-modal" class="btn btn-outline">Voltar</button><button type="submit" class="btn btn-primary">${icon('clock',16)} Confirmar pausa</button></div></form>`;
   if(ui.modal==='help')contents=`<div class="modal-copy"><p>Esta versão permite validar a navegação e o fluxo do atendimento. Os dados são fictícios e ficam apenas neste navegador.</p><p><strong>Não use com pacientes reais.</strong> Ainda não há autenticação, banco de dados, compartilhamento, backup clínico ou assinatura eletrônica.</p><p>GitHub e Lovable Cloud serão conectados somente quando a estratégia de publicação for aprovada.</p></div><div class="modal-actions">${btn('Entendi','close-modal','btn btn-primary')}</div>`;
@@ -2652,11 +2969,21 @@ function render(){
   app.innerHTML=portalPatientMarkup(db,ui,{esc,icon,btn})+modal()+'<div class="toast" id="toast" hidden role="status"></div>';
   return;
  }
- let content=ui.page==='dashboard'?dashboard():ui.page==='agenda'?agenda():ui.page==='patients'?patients():ui.page==='patient-detail'?patientDetail():ui.page==='attendance'?attendance():ui.page==='encounter'?encounter():ui.page==='catalog'?catalog():ui.page==='gallery'?gallery():ui.page==='documents'?documents():ui.page==='products'?products():ui.page==='portal'?portal():dashboard();app.innerHTML=`<div class="app-shell">${sidebar()}<div class="main-shell">${topbar()}<main class="content" id="main-content">${content}</main></div></div>${mobileNav()}${modal()}<div class="toast" id="toast" hidden role="status"></div>`;if(ui.mobileMenu){const scrim=document.createElement('div');scrim.className='menu-scrim';scrim.dataset.action='toggle-menu';app.append(scrim);}if(ui.focusTarget){const q=app.querySelector(ui.focusTarget);if(q){q.focus();try{q.setSelectionRange(q.value.length,q.value.length)}catch{}}ui.focusTarget=null;}}
+ let content=ui.page==='dashboard'?dashboard():ui.page==='agenda'?agenda():ui.page==='patients'?patients():ui.page==='patient-detail'?patientDetail():ui.page==='attendance'?attendance():ui.page==='encounter'?encounter():ui.page==='catalog'?catalog():ui.page==='gallery'?gallery():ui.page==='documents'?documents():ui.page==='products'?products():ui.page==='portal'?portal():ui.page==='operations'?operations():dashboard();app.innerHTML=`<div class="app-shell">${sidebar()}<div class="main-shell">${topbar()}<main class="content" id="main-content">${content}</main></div></div>${mobileNav()}${modal()}<div class="toast" id="toast" hidden role="status"></div>`;if(ui.mobileMenu){const scrim=document.createElement('div');scrim.className='menu-scrim';scrim.dataset.action='toggle-menu';app.append(scrim);}if(ui.focusTarget){const q=app.querySelector(ui.focusTarget);if(q){q.focus();try{q.setSelectionRange(q.value.length,q.value.length)}catch{}}ui.focusTarget=null;}}
 function route(page){ui.page=page;ui.modal=null;ui.mobileMenu=false;ui.search='';window.scrollTo(0,0);render();}
 function openSession(id){let s=session(id);if(!s)return;ui.currentSessionId=id;ui.page='encounter';ui.modal=null;ui.mobileMenu=false;render();window.scrollTo(0,0);}
 function startSession(patientId,service,appointmentId=null,planId=null){const existing=activeSessionForPatient(patientId);if(existing){openSession(existing.id);showNotice('Rascunho existente retomado.');return;}const newSession=createSession(patientId,service||'Avaliação estética');newSession.appointmentId=appointmentId;newSession.planId=planId;newSession.events.push({type:'started',details:'Sessão demonstrativa iniciada',at:new Date().toISOString()});db.sessions.unshift(newSession);persist();openSession(newSession.id);showNotice('Atendimento iniciado.');}
 function handleAction(el){const action=el.dataset.action,id=el.dataset.id;switch(action){case 'navigate':route(el.dataset.page);break;case 'toggle-menu':ui.mobileMenu=!ui.mobileMenu;render();break;case 'open-agenda':route('agenda');break;case 'portal-team':ui.portalMode='team';route('portal');break;
+case 'portal-ops':ui.opsFilter='all';route('operations');break;
+case 'ops-filter':ui.opsFilter=el.dataset.filter||'all';render();break;
+case 'ops-seed':{try{const n=seedOperationsScenario(db,todayISO());persist();render();showNotice(n?n+' solicitações fictícias criadas.':'O cenário fictício já foi gerado.');}catch(err){showNotice(err.message,'danger');}break;}
+case 'ops-fulfill':{const req=db.portalRequests.find(x=>x.id===id);if(!req)return;ui.opsRequestId=id;ui.modal=req.kind==='appointment'?'ops-appointment':'ops-product';render();break;}
+case 'ops-decline':{const req=db.portalRequests.find(x=>x.id===id);if(!req||!confirm('Marcar a solicitação fictícia como não atendida?'))return;
+ try{changePortalRequestStatus(db,{requestId:id,status:'declined'});persist();render();showNotice('Solicitação encerrada sem agendamento ou venda.');}catch(err){showNotice(err.message,'danger');}break;}
+case 'ops-open-portal':ui.portalMode='team';route('portal');break;
+case 'ops-open-docs':ui.patientId=id;ui.patientTab='documents';route('patient-detail');break;
+case 'ops-open-stock':ui.stockChannel=el.dataset.channel==='retail'?'retail':'internal';route('products');break;
+case 'ops-open-agenda':if(el.dataset.date)ui.agendaDate=el.dataset.date;route('agenda');break;
 case 'portal-patient':ui.portalMode='patient';ui.portalTab='home';route('portal');break;
 case 'portal-tab':ui.portalTab=el.dataset.tab||'home';render();break;
 case 'portal-shop':ui.portalTab='shop';render();break;
@@ -2759,6 +3086,16 @@ app.addEventListener('input',event=>{const el=event.target;if(el.matches('[data-
 if(el.id==='patient-search'){ui.search=el.value;ui.focusTarget='#patient-search';render();return;}if(el.matches('[data-session-field]')){const s=session(ui.currentSessionId);if(!s||s.status==='completed')return;const value=el.name==='checkin'?(el.checked?'yes':''):el.value;s.data[el.name]=value;persist();const indicator=document.querySelector('#save-indicator');if(indicator)indicator.textContent='Salvo agora neste navegador';if(el.name==='checkin'){el.parentElement.querySelector('span:last-child').textContent=el.checked?'Confirmado':'Confirmar';}refreshEncounterIndicators(s);}});
 app.addEventListener('change',event=>{const el=event.target;
 if(el.id==='stock-sale-patient'){ui.stockSalePatientId=el.value;return;}
+if(['ops-appointment-date','ops-appointment-prof','ops-appointment-duration'].includes(el.id)){
+ const form=el.closest('form'),picker=form?.querySelector('#ops-appointment-time');if(picker){
+ const date=form.querySelector('[name="date"]').value,professionalId=form.querySelector('[name="professionalId"]').value;
+ const duration=Number(form.querySelector('[name="duration"]').value),previous=picker.value;
+ const slots=availableSlots(db,{date,professionalId,duration});
+ picker.innerHTML=slots.map(x=>'<option value="'+x+'">'+x+'</option>').join('');
+ if(slots.includes(previous))picker.value=previous;
+ }
+ return;
+}
 if(el.id==='portal-patient-selector'||el.id==='portal-team-patient'){
  ui.portalPatientId=el.value;render();return;
 }
@@ -2795,6 +3132,15 @@ if(form.id==='new-procedure-form'){try{const proc=createDemoProcedure(db,d);db.p
 if(form.id==='new-plan-form'){try{const plan=createDemoPlan(db,{...d,patientId:ui.patientId});db.treatmentPlans.push(plan);persist();ui.patientTab='plans';route('patient-detail');showNotice('Plano de tratamento criado.');}catch(err){showNotice(err.message,'danger');}return;}
 if(form.id==='pause-form'){const s=session(ui.currentSessionId);if(!s||s.status!=='in_progress')return;const reason=String(d.reason||'').trim();if(reason.length<4){showNotice('Informe um motivo para a pausa.','danger');return;}s.status='paused';s.pausedAt=new Date().toISOString();s.pausedReason=reason;s.events.push({type:'paused',details:reason,at:s.pausedAt});persist();ui.modal=null;render();showNotice('Atendimento pausado.');return;}
 if(form.id==='new-patient-form'){const name=String(d.name||'').trim();if(name.length<3){showNotice('Informe o nome completo da paciente.','danger');return;}const patientNew={id:`P-${Date.now()}`,name,phone:String(d.phone||'').trim(),email:String(d.email||'').trim(),createdAt:todayISO(),tag:'Novo cadastro',color:['sand','rose','mint','lilac'][db.patients.length%4]};db.patients.push(patientNew);persist();ui.patientId=patientNew.id;route('patient-detail');showNotice('Paciente cadastrada na demonstração.');}
+if(form.id==='ops-appointment-form'){
+ try{const appointment=completeAppointmentRequest(db,{...d,duration:Number(d.duration)});ui.opsRequestId=null;ui.modal=null;ui.agendaDate=appointment.date;persist();render();showNotice('Horário confirmado pela equipe e liberado no portal fictício.');}
+ catch(err){showNotice(err.message,'danger');}return;
+}
+if(form.id==='ops-product-form'){
+ try{const sale=completeProductRequest(db,{requestId:d.requestId,confirmDelivery:d.confirmDelivery==='yes'},todayISO());
+ ui.opsRequestId=null;ui.modal=null;persist();render();showNotice('Entrega e venda fictícias registradas: '+brl(sale.totalCents));}
+ catch(err){showNotice(err.message,'danger');}return;
+}
 if(form.id==='portal-guidance-form'){
  try{publishPortalGuidance(db,d);persist();render();showNotice('Orientação fictícia compartilhada com a paciente.');}
  catch(err){showNotice(err.message,'danger');}return;
