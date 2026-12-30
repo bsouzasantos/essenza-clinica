@@ -156,3 +156,19 @@ Abra preview.html para o HTML completo. Para testar a versão modular: npm run d
 
 Prévia HTML completa em preview.html e demo visual independente na conversa. Supabase externo é uma possibilidade para a implementação final, ainda sem decisão ou vinculação.
 
+
+## V13 — Administração e Configurações da Clínica (30/12/2026)
+
+- Novo menu Administração com cinco abas: Profissionais, Horários, Salas, Funções e equipe e Clínica.
+- Profissionais: cadastro e edição de nome, especialidade, atividade e procedimentos habilitados; preserva agendamentos existentes.
+- Escalas individuais: sete dias, com início/fim e intervalo por dia; agenda calcula disponibilidade a partir da escala do profissional.
+- Alterar uma escala que conflite com compromissos existentes é impedido. A grade permanece de 15 em 15 minutos.
+- Salas: cadastro/edição, situação e bloqueio de dupla reserva no mesmo horário para profissionais diferentes.
+- Agenda e Central de Operações recebem seleção de sala (opcional no padrão) e validações de sala/procedimento/profissional.
+- Funções da equipe: cadastros de exemplo e perfis **sem criar contas reais, senhas ou controles de acesso**.
+- Clínica: nome, intervalo de retorno sugerido, grade de 15 minutos e opção de sala obrigatória; assinaturas físicas em todas as páginas continuam obrigatórias.
+- V1–V12 preservados, dados apenas fictícios e persistência exclusivamente neste navegador.
+- Nenhum Supabase, Lovable Cloud, SQL ou migração foi usado. A infraestrutura continua para a fase final.
+
+O HTML completo para avaliação está em `preview.html`. Para rodar de modo modular use `npm run dev`.
+

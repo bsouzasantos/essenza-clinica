@@ -1,4 +1,5 @@
-// Essenza V9 — agenda avançada local, exclusivamente dados fictícios.
+// Essenza V9/V13 — agenda avançada local, exclusivamente dados fictícios.
+import {scheduleFor,professionalOffers,validateRoomBooking} from './admin-demo.js';
 export const DEMO_PROFESSIONALS=Object.freeze([
  {id:'PRO-01',name:'Dra. Helena Costa',specialty:'Estética facial',color:'sage',active:true},
  {id:'PRO-02',name:'Dra. Lívia Martins',specialty:'Estética integrativa',color:'rose',active:true},
@@ -23,7 +24,14 @@ export const monthDates=date=>{
  const start=datePlus(first,-day);
  return Array.from({length:42},(_,i)=>datePlus(start,i));
 };
-function rangeForDay(date){
+function rangeForDay(date,db=null,professionalId=null){
+ const pro=db?.professionals?.find(p=>p.id===professionalId);
+ if(pro?.weeklySchedule){
+  const row=scheduleFor(db,professionalId,date);
+  if(!row)return null;
+  return [toMinutes(row.start),toMinutes(row.end),
+    row.breakStart&&row.breakEnd?[toMinutes(row.breakStart),toMinutes(row.breakEnd)]:null];
+ }
  const day=new Date(date+'T12:00:00').getDay();
  if(day===0)return null;
  if(day===6)return [8*60,12*60,null];
@@ -51,7 +59,7 @@ export function validateAppointment(db,input,{exceptId=null}={}){
  if(!isoDate(date))throw new Error('Data inválida.');
  if(!Number.isInteger(duration)||duration<15||duration>240||duration%15!==0)throw new Error('Duração deve estar entre 15 e 240 minutos (passos de 15).');
  if(!Number.isFinite(start)||start%15!==0)throw new Error('Selecione um horário em intervalos de 15 minutos.');
- const window=rangeForDay(date);
+ const window=rangeForDay(date,db,professionalId);
  if(!window||start<window[0]||start+duration>window[1])throw new Error('Fora do expediente da clínica.');
  if(window[2]&&start<window[2][1]&&start+duration>window[2][0])throw new Error('Horário dentro da pausa de almoço.');
  const conflicts=db.appointments.some(a=>a.id!==exceptId&&a.professionalId===professionalId&&a.date===date&&!excludes(a)&&start<endOf(a)&&toMinutes(a.time)<start+duration);
@@ -64,15 +72,20 @@ export function validateAppointment(db,input,{exceptId=null}={}){
   if(db.appointments.some(a=>a.returnFromSessionId===s.id&&a.id!==exceptId&&!excludes(a)))throw new Error('Já existe retorno agendado desta sessão.');
  }
  if(!String(input.service||'').trim())throw new Error('Selecione o procedimento.');
- return {...input,patientId,professionalId,date,time,duration,kind:input.returnFromSessionId?'return':'regular'};
+ if((db.procedures||[]).length&&!professionalOffers(db,professionalId,input.service))throw new Error('Esta profissional não realiza o procedimento selecionado.');
+ const roomId=String(input.roomId||'')||null;
+ validateRoomBooking(db,{roomId,date,time,duration});
+ return {...input,patientId,professionalId,date,time,duration,roomId,kind:input.returnFromSessionId?'return':'regular'};
 }
-export function availableSlots(db,{date,professionalId,duration=60}){
+export function availableSlots(db,{date,professionalId,duration=60,service=null,roomId=null}){
  if(!isoDate(date))return [];
- const hours=rangeForDay(date);if(!hours)return [];
+ const pro=db.professionals.find(p=>p.id===professionalId);
+ const fallbackService=service||(db.procedures||[]).find(p=>p.active&&(!pro?.procedureIds||pro.procedureIds.includes(p.id)))?.name||'Avaliação estética';
+ const hours=rangeForDay(date,db,professionalId);if(!hours)return [];
  const result=[];
  for(let m=hours[0];m+duration<=hours[1];m+=15){
   const time=toTime(m);
-  try{validateAppointment(db,{date,time,duration,professionalId,patientId:db.patients[0]?.id,service:'Avaliação estética'});result.push(time);}
+  try{validateAppointment(db,{date,time,duration,professionalId,patientId:db.patients[0]?.id,service:fallbackService,roomId});result.push(time);}
   catch{}
  }
  return result;
@@ -81,7 +94,7 @@ export function createAppointment(db,values){
  const item=validateAppointment(db,values);
  return {id:'G-'+(globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2,8)),
   patientId:item.patientId,professionalId:item.professionalId,service:item.service,date:item.date,time:item.time,
-  duration:item.duration,kind:item.kind,returnFromSessionId:item.returnFromSessionId||null,status:'scheduled',
+  duration:item.duration,roomId:item.roomId,kind:item.kind,returnFromSessionId:item.returnFromSessionId||null,status:'scheduled',
   createdAt:new Date().toISOString()};
 }
 export function changeAppointmentStatus(db,id,status){

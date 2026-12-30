@@ -38,7 +38,7 @@ export function agendaProMarkup(db,ui,{esc,icon,btn,badge,avatar}){
   const label=a.status==='confirmed'?'Confirmado':a.status==='checked_in'?'Presente':a.status==='cancelled'?'Cancelado':a.status==='no_show'?'Não compareceu':a.status==='completed'?'Finalizado':'Agendado';
   return '<article class="agenda-v9-appointment '+(['cancelled','no_show'].includes(a.status)?'muted':'')+'">'+
    '<div class="agenda-v9-appointment-time"><strong>'+esc(a.time)+'</strong><small>'+a.duration+' min</small></div>'+
-   '<div class="agenda-v9-appointment-person">'+avatar(pat,'small')+'<div><strong>'+esc(pat?.name||'Paciente')+'</strong><span>'+esc(a.service)+'</span><small>'+esc(pr?.name||'Profissional')+'</small></div></div>'+
+   '<div class="agenda-v9-appointment-person">'+avatar(pat,'small')+'<div><strong>'+esc(pat?.name||'Paciente')+'</strong><span>'+esc(a.service)+'</span><small>'+esc(pr?.name||'Profissional')+(a.roomId?' · '+esc(db.rooms.find(r=>r.id===a.roomId)?.name||'Sala'):'')+'</small></div></div>'+
    '<div class="agenda-v9-appointment-last">'+kind+'<span class="v9-tag status-'+esc(a.status)+'">'+label+'</span>'+
    '<div class="agenda-v9-actions">'+(a.status==='scheduled'?btn('Confirmar','agenda-confirm','btn btn-quiet','data-id="'+esc(a.id)+'"'):'')+
    (['scheduled','confirmed'].includes(a.status)?btn('Cancelar','agenda-cancel','btn btn-quiet','data-id="'+esc(a.id)+'"'):'')+
@@ -60,7 +60,7 @@ export function agendaProMarkup(db,ui,{esc,icon,btn,badge,avatar}){
  const availableProf=prof==='all'?pros[0]?.id:prof;
  const slots=availableProf?availableSlots(db,{date,professionalId:availableProf,duration:60}):[];
  const slotPanel='<section class="panel agenda-v9-sidepanel"><div class="agenda-v9-panel-head"><h3>Horários livres</h3><p>'+esc(pros.find(p=>p.id===availableProf)?.name||'Profissional')+' · '+shortDate(date)+'</p></div>'+
- '<div class="agenda-v9-freegrid">'+(slots.length?slots.slice(0,14).map(x=>'<button type="button" data-action="agenda-book-slot" data-time="'+x+'">'+x+'</button>').join(''):'<p>Sem horários disponíveis nesta data.</p>')+'</div><p class="agenda-v9-sidehint">Disponibilidade demonstrativa, das 8h às 18h (pausa 12h–13h). Sábado até 12h.</p></section>';
+ '<div class="agenda-v9-freegrid">'+(slots.length?slots.slice(0,14).map(x=>'<button type="button" data-action="agenda-book-slot" data-time="'+x+'">'+x+'</button>').join(''):'<p>Sem horários disponíveis nesta data.</p>')+'</div><p class="agenda-v9-sidehint">Disponibilidade conforme a escala individual cadastrada em Administração.</p></section>';
  const returnPanel='<section class="panel agenda-v9-sidepanel"><div class="agenda-v9-panel-head"><h3>Retornos sugeridos</h3><p>Gerados pelas datas registradas ao concluir atendimentos.</p></div>'+
  (returns.length?returns.slice(0,4).map(s=>{
  const pat=db.patients.find(p=>p.id===s.patientId);
@@ -77,15 +77,20 @@ export function agendaAppointmentForm(db,ui,{esc,icon}){
  const pref=ui.agendaPrefill||{},day=pref.date||ui.agendaDate;
  const pId=pref.patientId||ui.patientId||db.patients[0]?.id;
  const proId=pref.professionalId||(ui.agendaProf!=='all'?ui.agendaProf:null)||db.professionals[0]?.id;
+ const selectedPro=db.professionals.find(p=>p.id===proId);
+ const activeService=db.procedures.find(p=>p.name===pref.service&&p.active&&(!selectedPro?.procedureIds||selectedPro.procedureIds.includes(p.id)))?.name||db.procedures.find(p=>p.active&&(!selectedPro?.procedureIds||selectedPro.procedureIds.includes(p.id)))?.name||'';
+ const roomId=pref.roomId||'';
  const professionalOptions=db.professionals.filter(x=>x.active).map(x=>'<option value="'+esc(x.id)+'" '+(x.id===proId?'selected':'')+'>'+esc(x.name)+'</option>').join('');
  const patientOptions=db.patients.map(x=>'<option value="'+esc(x.id)+'" '+(x.id===pId?'selected':'')+'>'+esc(x.name)+'</option>').join('');
- const serviceOptions=db.procedures.filter(x=>x.active).map(x=>'<option value="'+esc(x.name)+'" '+(x.name===pref.service?'selected':'')+'>'+esc(x.name)+'</option>').join('');
- const slots=availableSlots(db,{date:day,professionalId:proId,duration:pref.duration||60});
+ const serviceOptions=db.procedures.filter(x=>x.active&&(!selectedPro?.procedureIds||selectedPro.procedureIds.includes(x.id))).map(x=>'<option value="'+esc(x.name)+'" '+(x.name===activeService?'selected':'')+'>'+esc(x.name)+'</option>').join('');
+ const roomOptions='<option value="">'+(db.clinicSettings?.requireRoom?'Escolha uma sala':'Sem sala definida')+'</option>'+db.rooms.filter(x=>x.active).map(x=>'<option value="'+esc(x.id)+'" '+(x.id===roomId?'selected':'')+'>'+esc(x.name)+'</option>').join('');
+ const slots=availableSlots(db,{date:day,professionalId:proId,duration:pref.duration||60,service:activeService||null,roomId:roomId||null});
  const timeOptions=slots.map(x=>'<option value="'+x+'" '+(x===pref.time?'selected':'')+'>'+x+'</option>').join('');
  return '<form id="new-appointment-form" class="modal-form"><div class="agenda-v9-modal-hint">Agendamento fictício · verificação por profissional e horário.</div>'+
  '<label class="form-field"><span>Paciente *</span><select name="patientId" required>'+patientOptions+'</select></label>'+
  '<label class="form-field"><span>Profissional *</span><select name="professionalId" id="agenda-form-professional" required>'+professionalOptions+'</select></label>'+
- '<label class="form-field"><span>Procedimento *</span><select name="service" required>'+serviceOptions+'</select></label>'+
+ '<label class="form-field"><span>Procedimento *</span><select name="service" id="agenda-form-service" required>'+serviceOptions+'</select></label>'+ 
+ '<label class="form-field"><span>Sala '+(db.clinicSettings?.requireRoom?'*':'(opcional)')+'</span><select id="agenda-form-room" name="roomId" '+(db.clinicSettings?.requireRoom?'required':'')+'>'+roomOptions+'</select></label>'+
  '<div class="field-row"><label class="form-field"><span>Data *</span><input name="date" type="date" id="agenda-form-date" value="'+esc(day)+'" required/></label>'+
  '<label class="form-field"><span>Duração *</span><select name="duration" id="agenda-form-duration">'+[30,45,60,75,90,120].map(n=>'<option value="'+n+'" '+(n===(pref.duration||60)?'selected':'')+'>'+n+' minutos</option>').join('')+'</select></label></div>'+
  '<label class="form-field"><span>Horário disponível *</span><select name="time" id="agenda-form-time" required>'+timeOptions+'</select></label>'+

@@ -39,12 +39,12 @@ export function seedOperationsScenario(db,today=todayISO()){
  const b=submitPortalProductRequest(db,{patientId:patientOne.id,productId:product.id,quantity:2},today);
  a.demoScenario='v12';b.demoScenario='v12';return 2;
 }
-export function completeAppointmentRequest(db,{requestId,professionalId,date,time,duration=60}){
+export function completeAppointmentRequest(db,{requestId,professionalId,date,time,duration=60,roomId=null}){
  const request=(db.portalRequests||[]).find(r=>r.id===requestId);
  if(!request||request.kind!=='appointment')throw new Error('Solicitação de horário não encontrada.');
  if(terminal.has(request.status)||request.linkedAppointmentId)throw new Error('Solicitação já concluída ou recusada.');
  const appointment=createAppointment(db,{patientId:request.patientId,professionalId,
-  date,time,duration:Number(duration),service:request.requestedService,
+  date,time,duration:Number(duration),roomId,service:request.requestedService,
   sourceRequestId:request.id});
  // Validações são realizadas ANTES da criação e resolução. Sem confirmação de disponibilidade, nada muda.
  db.appointments.push(appointment);
