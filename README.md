@@ -113,3 +113,18 @@ O vínculo com Lovable Cloud é uma etapa separada, que requer aprovação espec
 - Dados fictícios permanecem no armazenamento local; banco de dados continua para a última fase.
 - HTML completo: `preview.html`; módulo: `index.html` no servidor local.
 
+
+## V10 — Produtos e estoque: consumo e venda (30/12/2026)
+
+- Uma aba de **Consumo interno** e outra de **Produtos para venda** com estoques segregados.
+- Catálogo único de produtos com custos, preços, descrição e estoques mínimos por setor.
+- Entradas por lote e validade; utilização dos lotes válidos com vencimento mais próximo.
+- Registro de consumo ligado a um procedimento, com custo da operação; acesso pela etapa de procedimento no atendimento.
+- Carrinho demonstrativo para registrar venda presencial de múltiplos itens, sem pagamentos.
+- Histórico de compras fictícias na ficha da paciente, separado do prontuário clínico.
+- Transferência rastreável entre os dois setores, com lançamentos de origem e destino.
+- Alertas de estoque baixo e vencimento, histórico de movimentações e testes de consistência.
+- Todas as operações são **locais**, sem banco de dados, meios de pagamento, loja online ou portal público.
+
+HTML completo para demonstração: preview.html na raiz do repositório. Para executar o app modularmente: npm run dev.
+
