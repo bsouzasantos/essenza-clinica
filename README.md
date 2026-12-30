@@ -100,3 +100,16 @@ O vínculo com Lovable Cloud é uma etapa separada, que requer aprovação espec
 - Sem assinatura eletrônica, sem reconhecimento automático de assinatura, sem banco Lovable Cloud e sem documentos reais.
 - Demo: abrir `preview.html` ou `index.html` via servidor local. Arquivo HTML visual separado também entregue na conversa.
 
+
+## V9 — Agenda avançada fictícia (30/12/2026)
+
+- Novo calendário em visões mês, semana e dia, com filtro de profissional.
+- Equipe demonstrativa com 3 profissionais e migração de agendamentos anteriores preservando IDs.
+- Disponibilidade calculada de 15 em 15 minutos; expediente seg-sex 08h–18h com pausa 12h–13h; sábado 08h–12h.
+- Impede sobreposição por profissional e bloqueios de agenda; outras profissionais podem atender simultaneamente.
+- Confirmação e cancelamento local de agendamentos, com consistência de status.
+- Retornos sugeridos ao concluir sessões com data de retorno, vinculados à sessão original.
+- Criação de bloqueios de agenda de demonstração.
+- Dados fictícios permanecem no armazenamento local; banco de dados continua para a última fase.
+- HTML completo: `preview.html`; módulo: `index.html` no servidor local.
+
