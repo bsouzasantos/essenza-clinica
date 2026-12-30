@@ -7,7 +7,15 @@ import {ensureDemoDocuments,generateDemoDocument,addDemoAttachments,archiveDemoD
 import {ensureDemoStock,recordConsumption} from '../src/stock-demo.js';
 import {ensureDemoFinance,addProcedureCharge} from '../src/finance-demo.js';
 import {ensureClinicalReview,clinicalReviewReport,confirmClinicalReview,assertClinicalFinalization,clinicalPatientSummary} from '../src/clinical-review.js';
-const make=()=>ensureClinicalReview(ensureDemoFinance(ensureDemoStock(ensureDemoDocuments(ensureDemoAnamnesis(ensureDemoCare(seedDemo(new Date('2026-12-30T12:00:00Z')))))));
+const make=()=>{
+ let db=seedDemo(new Date('2026-12-30T12:00:00Z'));
+ db=ensureDemoCare(db);
+ db=ensureDemoAnamnesis(db);
+ db=ensureDemoDocuments(db);
+ db=ensureDemoStock(db);
+ db=ensureDemoFinance(db);
+ return ensureClinicalReview(db);
+};
 const prepared=()=>{
  const db=make();const s=createSession('P-1001','Hidratação facial','2026-12-30','SESS-V16');db.sessions.push(s);s.step=3;
  Object.assign(s.data,{checkin:'yes',goal:'Hidratação de demonstração',assessment:'Avaliação fictícia realizada',
