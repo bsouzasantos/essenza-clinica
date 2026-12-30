@@ -1,0 +1,127 @@
+/* Essenza V14 — módulo Financeiro e valores efetivamente cobrados no atendimento */
+.fin-root{min-width:0}
+.fin-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-bottom:19px}
+.fin-head h1{font-size:clamp(27px,2.6vw,36px);letter-spacing:-.04em;color:#30553d;margin:8px 0}
+.fin-head p{font-size:12px;line-height:1.6;color:#85988b;margin:0;max-width:690px}
+.fin-period{font-size:11px;color:#799281;font-weight:750;display:flex;flex-direction:column;gap:8px}
+.fin-period input{font-size:12px;color:#3b694c;border:1px solid #dce9db;border-radius:10px;background:#fff;padding:11px 13px;min-width:190px}
+.fin-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:18px}
+.fin-stat{min-width:0;display:flex;flex-direction:column;align-items:flex-start;padding:17px 18px;border-radius:15px;border:1px solid #e6eee4;background:#fff;box-shadow:0 4px 16px #345b3a08}
+.fin-stat-icon{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;color:#568b66;background:#e8f3e7;margin-bottom:10px}
+.fin-stat-icon.mint{background:#e5f3f0;color:#5b9d88}
+.fin-stat-icon.sand{background:#fff1e5;color:#b38b61}
+.fin-stat-icon.rose{background:#f7eae8;color:#b98d88}
+.fin-stat-label{font-size:10px;line-height:1.4;color:#899d8b;font-weight:800}
+.fin-stat strong{color:#345e46;font-size:clamp(18px,2vw,25px);letter-spacing:-.04em;line-height:1.2;overflow-wrap:anywhere;margin:8px 0}
+.fin-stat small{font-size:9px;color:#a0afa2;line-height:1.5}
+.fin-tabs{display:flex;max-width:590px;background:#eaf2e8;border-radius:13px;padding:5px;gap:5px;margin-bottom:18px}
+.fin-tabs button{flex:1;min-height:41px;padding:9px;border:0;border-radius:9px;font-size:11px;font-weight:750;color:#79947e;background:transparent}
+.fin-tabs button.active{background:#fff;color:#3c7650;box-shadow:0 4px 17px #3f64451b}
+.fin-overview{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:16px;align-items:start;margin-bottom:18px}
+.fin-card{min-width:0;overflow:hidden}
+.fin-card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:21px 22px 18px;border-bottom:1px solid #edf2ec}
+.fin-eyebrow{font-size:9px;color:#92a998;font-weight:850;letter-spacing:.11em}
+.fin-card-head h2{font-size:18px;color:#305d43;letter-spacing:-.02em;margin:7px 0}
+.fin-card-head p{font-size:10px;color:#97a798;line-height:1.5;margin:0}
+.fin-card-head .btn{min-height:34px;font-size:10px}
+.fin-chart-wrap{height:214px;padding:32px 22px 18px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;align-items:end}
+.fin-chart-column{display:flex;flex-direction:column;align-items:center;gap:12px;justify-content:flex-end;height:100%;min-width:0}
+.fin-chart-column>small{font-size:9px;font-weight:750;color:#9baba0}
+.fin-bars{height:159px;width:100%;max-width:68px;display:flex;align-items:end;justify-content:center;gap:6px;border-bottom:1px solid #e5ede5}
+.fin-bar{border-radius:6px 6px 0 0;width:30%;max-width:22px;min-height:3px}
+.fin-bar.billed{background:#a8c6a8}
+.fin-bar.received{background:#3b7052}
+.fin-legend{display:flex;justify-content:center;gap:18px;align-items:center;padding:10px 16px 20px}
+.fin-legend span{font-size:10px;color:#8ca091;display:flex;align-items:center;gap:7px}
+.fin-legend i{height:9px;width:9px;border-radius:3px}
+.fin-legend .billed{background:#a8c6a8}.fin-legend .received{background:#3b7052}
+.fin-breakdown{padding:9px 21px}
+.fin-breakdown>div{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid #ecf1ea}
+.fin-breakdown span{font-size:11px;color:#809688;line-height:1.5}
+.fin-breakdown strong{font-size:12px;color:#4b6f55;white-space:nowrap}
+.fin-breakdown .fin-total{border:0}
+.fin-breakdown .fin-total span,.fin-breakdown .fin-total strong{font-weight:850;color:#325f46}
+.fin-breakdown .fin-total strong{font-size:17px}
+.fin-card-footnote{font-size:10px;line-height:1.6;color:#92a592;padding:0 21px 17px;margin:0}
+.fin-secondary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.fin-invoice-list,.fin-expenses{padding:4px 15px 12px}
+.fin-invoice,.fin-expense{display:flex;align-items:center;gap:10px;border-bottom:1px solid #edf2eb;padding:14px 2px;min-width:0}
+.fin-invoice:last-child,.fin-expense:last-child{border-bottom:0}
+.fin-invoice-icon,.fin-expense-icon{height:36px;width:36px;flex:0 0 36px;border-radius:11px;background:#eaf4e7;color:#6b9a73;display:grid;place-items:center}
+.fin-expense-icon{background:#f7ede5;color:#af896b}
+.fin-invoice-main,.fin-expense-main{flex:1;min-width:0}
+.fin-invoice-main strong,.fin-invoice-main span,.fin-expense-main strong,.fin-expense-main small{display:block;overflow-wrap:anywhere}
+.fin-invoice-main strong,.fin-expense-main strong{font-size:11px;color:#466a50}
+.fin-invoice-main span,.fin-expense-main small{font-size:10px;color:#99aa9a;line-height:1.45;margin-top:4px}
+.fin-invoice-values,.fin-expense-amount{display:flex;flex-direction:column;gap:4px;align-items:flex-end;flex:0 0 auto}
+.fin-invoice-values strong,.fin-expense-amount strong{font-size:11px;color:#426a4d}
+.fin-invoice-values small,.fin-expense-amount small{font-size:9px;color:#9eaa9d;white-space:nowrap}
+.fin-expense-amount small.open{color:#b18e65}
+.fin-expense-amount small.paid{color:#579069}
+.fin-invoice>.btn,.fin-expense>.btn{min-height:33px;font-size:10px;padding:7px 9px}
+.fin-paid-status{font-size:10px;color:#5b946d;display:flex;align-items:center;gap:5px}
+.fin-empty{text-align:center;padding:27px 12px;color:#98ae9d}
+.fin-empty h3{font-size:13px;margin:9px 0;color:#52785a}
+.fin-empty p{font-size:11px;line-height:1.6;margin:0}
+.fin-explainer{display:flex;gap:10px;color:#789280;font-size:11px;line-height:1.7;border-radius:12px;background:#eaf4e8;padding:15px;margin-top:18px}
+.fin-explainer p{margin:0}
+.fin-encounter-card{background:#f9fbf8;border:1px solid #dae8da;border-radius:14px;padding:16px;margin-bottom:16px}
+.fin-encounter-heading{display:flex;justify-content:space-between;align-items:center;gap:11px;flex-wrap:wrap}
+.fin-encounter-heading h3{font-size:15px;margin:6px 0;color:#335d46}
+.fin-encounter-heading p{font-size:11px;color:#8aa08d;line-height:1.6;margin:0}
+.fin-encounter-heading .btn{min-height:35px;font-size:10px}
+.fin-encounter-rows{margin-top:11px}
+.fin-procedure-row{display:flex;gap:11px;align-items:center;border-bottom:1px solid #e4eee4;padding:11px 0}
+.fin-procedure-row>div{flex:1;min-width:0}
+.fin-procedure-row strong,.fin-procedure-row small{display:block}
+.fin-procedure-row strong{font-size:12px;color:#456b4e}
+.fin-procedure-row small{font-size:10px;color:#8e9f92;margin-top:4px;line-height:1.5}
+.fin-procedure-row>.btn{min-height:30px;padding:6px}
+.fin-charge-empty{display:flex;gap:8px;align-items:center;color:#95a99a;font-size:11px;line-height:1.5;padding:12px 0}
+.fin-charge-warning{background:#fff2df;color:#ad8857;border:1px solid #f6dfbf;border-radius:8px;padding:9px 10px;margin-top:9px;font-size:10px;display:flex;gap:8px;align-items:center;line-height:1.45}
+.fin-encounter-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:15px}
+.fin-encounter-summary>div{background:#fff;border:1px solid #e5ede4;border-radius:9px;padding:11px;min-width:0}
+.fin-encounter-summary span,.fin-encounter-summary strong{display:block}
+.fin-encounter-summary span{font-size:9px;color:#91a396;line-height:1.4}
+.fin-encounter-summary strong{font-size:15px;color:#3b684a;margin-top:5px;overflow-wrap:anywhere}
+.fin-encounter-summary .open strong{color:#aa8956}
+.fin-encounter-cost{display:flex;gap:7px;align-items:center;padding:12px 0;color:#7c9680;font-size:10px;line-height:1.6}
+.fin-encounter-cost strong{color:#4c7856}
+.fin-encounter-pay .btn{font-size:11px}
+.fin-encounter-note{font-size:10px;color:#9aab9d;line-height:1.5;margin:11px 0 0}
+.fin-form-hint{font-size:11px;line-height:1.6;background:#eef6eb;border-radius:10px;color:#6e8d72;padding:11px;margin:0}
+.fin-price-service,.fin-payment-summary{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid #e4eee2;color:#476b4c}
+.fin-price-service strong,.fin-payment-summary strong{font-size:12px}
+.fin-payment-summary span{font-size:12px;font-weight:760;color:#386f4c}
+.fin-catalog-price{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-top:1px solid #eef2ec;margin-top:12px;align-items:center}
+.fin-catalog-price span{font-size:10px;color:#869d89}
+.fin-catalog-price strong{font-size:16px;color:#3b7851}
+@media(max-width:1200px){.fin-overview{grid-template-columns:1fr 1fr}.fin-secondary{grid-template-columns:1fr 1fr}}
+@media(max-width:970px){.fin-overview,.fin-secondary{grid-template-columns:1fr}.fin-invoice-list,.fin-expenses{padding:6px 17px 12px}}
+@media(max-width:720px){
+ .fin-head h1{font-size:27px}
+ .fin-head p{font-size:11px}
+ .fin-period{width:100%}.fin-period input{width:100%;min-width:0}
+ .fin-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:13px}
+ .fin-stat{padding:12px}
+ .fin-stat-icon{width:31px;height:31px;margin-bottom:8px}
+ .fin-stat strong{font-size:19px;margin:5px 0}
+ .fin-stat small{font-size:9px}
+ .fin-tabs{margin-bottom:12px}.fin-tabs button{font-size:10px;min-height:39px}
+ .fin-card-head{padding:15px 14px}.fin-card-head h2{font-size:15px}
+ .fin-card-head .btn{width:100%;justify-content:center}
+ .fin-chart-wrap{padding:27px 13px 12px;height:190px;gap:5px}
+ .fin-bars{height:140px;gap:4px}
+ .fin-breakdown{padding:7px 13px}
+ .fin-breakdown span{font-size:10px}.fin-breakdown strong{font-size:11px}
+ .fin-invoice,.fin-expense{align-items:flex-start;flex-wrap:wrap;gap:8px}
+ .fin-invoice-main,.fin-expense-main{flex:1 1 calc(100% - 47px)}
+ .fin-invoice-values,.fin-expense-amount{margin-left:44px;align-items:flex-start}
+ .fin-invoice>.btn,.fin-expense>.btn{margin-left:auto;min-height:32px}
+ .fin-encounter-card{padding:12px}
+ .fin-encounter-heading .btn{width:100%;justify-content:center}
+ .fin-encounter-heading h3{font-size:14px}
+ .fin-encounter-summary{gap:5px}.fin-encounter-summary>div{padding:8px 6px}
+ .fin-encounter-summary span{font-size:9px}.fin-encounter-summary strong{font-size:12px}
+ .fin-procedure-row{flex-wrap:wrap}.fin-procedure-row>div{flex-basis:60%}
+}

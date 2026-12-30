@@ -172,3 +172,17 @@ Prévia HTML completa em preview.html e demo visual independente na conversa. Su
 
 O HTML completo para avaliação está em `preview.html`. Para rodar de modo modular use `npm run dev`.
 
+
+## V14 — Financeiro e valor cobrado por procedimento (30/12/2026)
+
+- Novo módulo **Financeiro** com visão mensal (mês/ano), contas a receber, contas a pagar e gráfico comparativo entre lançamentos e recebimentos.
+- No **fluxo de atendimento, etapa Procedimento**, registre explicitamente o **valor efetivamente cobrado por cada procedimento realizado**, além da quantidade e de observações opcionais.
+- O preço padrão do catálogo é apenas sugerido. Descontos, condições especiais e procedimentos gratuitos (R$ 0,00) ficam registrados no valor de cada sessão. Alterar a tabela não altera cobranças anteriores.
+- É obrigatório registrar ao menos um valor, inclusive zero explícito, para o procedimento principal antes de avançar para a finalização; atendimentos já concluídos em versões anteriores NÃO ganham cobrança inventada.
+- A etapa de Finalização resume total cobrado, recebido e saldo a receber. **Não** exige pagamento integral para concluir a sessão clínica.
+- Pagamentos de sessões e vendas fictícias podem ser totais ou parciais e são lançados somente quando o usuário os registra; não ultrapassam o saldo em aberto.
+- Despesas por vencimento e confirmação de quitação, sem tratá-las como pagas no lançamento.
+- Custo demonstrativo de materiais consumidos vinculado à sessão, permitindo análise dos valores cobrados e dos custos, sem confundir lançamento com caixa.
+- Dados locais e fictícios, sem banco, cobrança automática, emissão fiscal ou integração bancária.
+- O sistema mantém as V1–V13 e o HTML completo para testes em `preview.html`.
+
