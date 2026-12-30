@@ -186,3 +186,17 @@ O HTML completo para avaliação está em `preview.html`. Para rodar de modo mod
 - Dados locais e fictícios, sem banco, cobrança automática, emissão fiscal ou integração bancária.
 - O sistema mantém as V1–V13 e o HTML completo para testes em `preview.html`.
 
+
+## V14.1 — Parcelamento de dívidas e abatimentos (30/12/2026)
+
+- Acordos de **1 a 36 parcelas** para cobranças de procedimentos, vendas a pacientes e contas de fornecedores. Calendário mensal com vencimentos calculados corretamente mesmo no fim do mês.
+- **Pagamentos de qualquer valor**, inclusive menores que a parcela, baixam a dívida e são atribuídos automaticamente à parcela mais antiga. Juros ou multa **não são gerados automaticamente**.
+- Recebimentos de pacientes mantêm registros de valor, forma e data; compras a pagar agora têm pagamentos parciais rastreáveis.
+- Renegociação do saldo em aberto preserva o histórico do acordo anterior e gera novas parcelas apenas sobre o saldo não pago.
+- Nova aba **Parcelamentos** no Financeiro com acordos, parcelas, progresso de abatimento e alertas de atraso.
+- **Estoque > Entrada** permite indicar compra parcelada: cadastra lote e conta do fornecedor, com quantidade, custo unitário, fornecedor e vencimentos. Falhas de validação não deixam estoque ou dívida parcialmente registrados.
+- **Contas a pagar** permite fornecedor e produto vinculados, com parcelamento no cadastro; o pagamento efetivo continua separado da dívida.
+- Valores cobrados por procedimento e preço padrão permanecem independentes. Cobranças clínicas com acordo ativo não podem ser alteradas sem renegociação.
+- Total a receber e a pagar preserva os saldos remanescentes, não contabilizando todo o parcelamento a cada mês. Caixa reflete somente pagamentos explicitamente lançados.
+- Todos os dados continuam fictícios, em memória/localStorage, sem integração bancária, juros automáticos, emissão fiscal ou banco Supabase.
+

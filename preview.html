@@ -1448,6 +1448,79 @@
  .fin-procedure-row{flex-wrap:wrap}.fin-procedure-row>div{flex-basis:60%}
 }
 
+
+
+
+/* V14.1: parcelas, fornecedores e abatimentos parciais */
+.fin-agreements-heading{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.fin-agreements-heading h2{font-size:22px;margin:7px 0;color:#355c44;letter-spacing:-.03em}
+.fin-agreements-heading p{font-size:11px;color:#8aa18e;line-height:1.6;margin:0}
+.fin-plan-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin-bottom:16px}
+.fin-plan-kpis>div{display:flex;flex-direction:column;gap:7px;background:#fff;border:1px solid #e4ece3;border-radius:12px;padding:16px;min-width:0}
+.fin-plan-kpis span{font-size:10px;color:#8b9d90}
+.fin-plan-kpis strong{font-size:18px;color:#3e684b;overflow-wrap:anywhere}
+.fin-plan-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.fin-plan-card{padding:0}
+.fin-plan-card-head{display:flex;justify-content:space-between;gap:12px;align-items:start;padding:18px 19px;border-bottom:1px solid #e9f0e9}
+.fin-plan-card-head h3{font-size:15px;color:#365f46;margin:6px 0}
+.fin-plan-card-head p{font-size:11px;color:#8ba18f;margin:0}
+.fin-plan-totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:17px 18px}
+.fin-plan-totals>div{min-width:0}
+.fin-plan-totals span{display:block;font-size:9px;color:#8da18f;line-height:1.45}
+.fin-plan-totals strong{display:block;font-size:14px;color:#426b4d;margin-top:7px;overflow-wrap:anywhere}
+.fin-plan-progress{height:7px;background:#ecf3eb;margin:0 18px;border-radius:999px;overflow:hidden}
+.fin-plan-progress>span{display:block;background:#78a67f;height:100%;border-radius:999px}
+.fin-plan-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:7px;padding:12px 18px;color:#7f9a84;font-size:10px;line-height:1.45}
+.fin-plan-details{margin:0 18px 14px;border:1px solid #e9efe7;border-radius:10px;overflow:hidden}
+.fin-plan-details>summary{font-size:11px;cursor:pointer;padding:12px 13px;background:#f7faf6;color:#527c5d;font-weight:800}
+.fin-plan-details>div{padding:0 12px}
+.fin-plan-installment{display:flex;gap:9px;align-items:center;padding:11px 0;border-bottom:1px solid #edf2eb}
+.fin-plan-installment:last-child{border-bottom:0}
+.fin-plan-number{flex:0 0 28px;border-radius:8px;background:#edf4e9;color:#719477;font-size:10px;font-weight:850;padding:7px;text-align:center}
+.fin-plan-installment>div:nth-child(2){flex:1;min-width:0}
+.fin-plan-installment strong{display:block;font-size:11px;color:#4b7056}
+.fin-plan-installment small{display:block;color:#97a99a;font-size:9px;margin-top:5px}
+.fin-plan-values{text-align:right}
+.fin-plan-values small{white-space:nowrap}
+.fin-plan-actions{display:flex;gap:7px;flex-wrap:wrap;padding:0 18px 18px}
+.fin-plan-actions .btn{font-size:10px;min-height:35px;flex:1;justify-content:center}
+.fin-plan-empty{padding:32px;text-align:center;color:#94a998;grid-column:1/-1}
+.fin-plan-empty h3{font-size:15px;color:#467153}
+.fin-plan-empty p{font-size:11px;line-height:1.65;max-width:480px;margin:auto}
+.fin-install-summary{display:flex;justify-content:space-between;gap:13px;align-items:center;padding:12px 0;border-bottom:1px solid #e8eee5}
+.fin-install-summary>div{min-width:0}
+.fin-install-summary>div strong,.fin-install-summary small{display:block}
+.fin-install-summary>div strong{font-size:12px;color:#4e7557}
+.fin-install-summary small{font-size:10px;color:#9cac9c;margin-top:4px}
+.fin-install-summary>strong{font-size:13px;color:#3c704c;text-align:right}
+.fin-expense-actions,.fin-expense-heading-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.fin-expense-actions .btn,.fin-expense-heading-actions .btn{font-size:10px;min-height:34px;padding:7px 9px}
+.fin-encounter-pay{display:flex;flex-wrap:wrap;gap:9px}
+.fin-purchase-option{border:1px solid #d8e7d8;background:#f4f9f2;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:11px}
+.fin-purchase-option>label{font-size:12px;font-weight:850;color:#436e50;display:flex;align-items:center;gap:9px}
+.fin-purchase-option input[type="checkbox"]{accent-color:#4d8e5f;width:17px;height:17px}
+.fin-purchase-option>p{font-size:10px;color:#829b85;line-height:1.6;margin:0}
+.fin-tabs{max-width:740px}
+@media(max-width:1090px){.fin-plan-list{grid-template-columns:1fr}}
+@media(max-width:720px){
+.fin-plan-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.fin-plan-kpis>div{padding:12px}
+.fin-plan-kpis strong{font-size:15px}
+.fin-plan-list{grid-template-columns:1fr;gap:11px}
+.fin-plan-card-head{padding:14px}
+.fin-plan-totals{padding:14px}
+.fin-plan-totals strong{font-size:12px}
+.fin-plan-meta{padding:10px 14px}
+.fin-plan-actions{padding:0 14px 14px}
+.fin-install-summary{flex-wrap:wrap}
+.fin-install-summary>strong{text-align:left}
+.fin-expense-actions{width:100%;padding-left:43px}
+.fin-expense-heading-actions{width:100%;justify-content:stretch}
+.fin-expense-heading-actions .btn{flex:1}
+.fin-encounter-pay .btn{width:100%;justify-content:center}
+.fin-tabs button{font-size:9px}
+}
+
 </style>
 </head>
 <body>
@@ -3324,7 +3397,9 @@ function ensureDemoFinance(data){
   procedures:(data.procedures||[]).map(p=>Number.isInteger(p.priceCents)&&p.priceCents>=0?p:{...p,priceCents:initialPrices[p.id]??0}),
   procedureCharges:Array.isArray(data.procedureCharges)?data.procedureCharges:[],
   financePayments:Array.isArray(data.financePayments)?data.financePayments:[],
-  financeExpenses:Array.isArray(data.financeExpenses)?data.financeExpenses:[]
+  financeExpenses:Array.isArray(data.financeExpenses)?data.financeExpenses:[],
+  financeExpensePayments:Array.isArray(data.financeExpensePayments)?data.financeExpensePayments:[],
+  financePlans:Array.isArray(data.financePlans)?data.financePlans:[]
  };
 }
 function procedurePrice(db,procedureId){
@@ -3359,6 +3434,7 @@ function sessionBilling(db,sessionId){
 }
 function addProcedureCharge(db,{sessionId,procedureId,quantity=1,unitPrice,notes=''}) {
  const s=getSession(db,sessionId);
+ if(db.financePlans?.some(p=>p.kind==='session'&&p.referenceId===sessionId&&p.status==='active'))throw new Error('Existe acordo ativo. Renegocie o parcelamento antes de alterar cobranças.');
  if(s.status!=='in_progress')throw new Error('Só é possível lançar procedimento durante atendimento em andamento.');
  const p=db.procedures.find(x=>x.id===procedureId&&x.active);
  if(!p)throw new Error('Selecione um procedimento do catálogo.');
@@ -3379,6 +3455,7 @@ function removeProcedureCharge(db,id){
  const c=db.procedureCharges.find(x=>x.id===id);
  if(!c)throw new Error('Cobrança não encontrada.');
  const s=getSession(db,c.sessionId);
+ if(db.financePlans?.some(p=>p.kind==='session'&&p.referenceId===s.id&&p.status==='active'))throw new Error('Existe acordo ativo. Renegocie antes de excluir cobranças.');
  if(s.status!=='in_progress')throw new Error('Atendimento concluído ou pausado: não é possível alterar valores.');
  const paid=sessionBilling(db,s.id).paid,remaining=sessionBilling(db,s.id).charged-c.totalCents;
  if(paid>remaining)throw new Error('Existem pagamentos que excederiam o novo total. Regularize o financeiro primeiro.');
@@ -3411,23 +3488,50 @@ function recordPayment(db,{kind,referenceId,amount,method,date=todayISO(),notes=
   notes:moneyName(notes).slice(0,200),createdAt:new Date().toISOString()};
  db.financePayments.push(item);return item;
 }
-function addFinanceExpense(db,{description,category='Outros',amount,dueDate,notes=''}) {
+function addFinanceExpense(db,{description,category='Outros',amount,dueDate,notes='',supplierName='',productId=null,sourceLotId=null}) {
  description=moneyName(description);
  if(description.length<3||description.length>130)throw new Error('Descrição da despesa inválida.');
  if(!FINANCE_EXPENSE_CATEGORIES.includes(category))throw new Error('Categoria inválida.');
  if(!validDay(dueDate))throw new Error('Data de vencimento inválida.');
  const amountCents=centsOf(amount);
  if(!amountCents)throw new Error('Despesa deve ter valor maior que zero.');
+ if(productId&&!db.products.some(p=>p.id===productId))throw new Error('Produto da compra não encontrado.');
  const e={id:nextFinId('EXP'),description,category,amountCents,dueDate,status:'open',
-  paidOn:null,notes:moneyName(notes).slice(0,200),createdAt:new Date().toISOString()};
+  paidOn:null,supplierName:moneyName(supplierName).slice(0,110),productId:productId||null,sourceLotId,
+  notes:moneyName(notes).slice(0,200),createdAt:new Date().toISOString()};
  db.financeExpenses.push(e);return e;
+}
+function expenseBilling(db,expenseId){
+ const e=(db.financeExpenses||[]).find(x=>x.id===expenseId);
+ if(!e)throw new Error('Despesa não encontrada.');
+ const payments=(db.financeExpensePayments||[]).filter(p=>p.expenseId===expenseId);
+ const paid=payments.length?payments.reduce((a,p)=>a+p.amountCents,0):(e.status==='paid'?e.amountCents:0);
+ return {charged:e.amountCents,paid,open:Math.max(0,e.amountCents-paid),payments};
+}
+function recordExpensePayment(db,{expenseId,amount,method='other',date=todayISO(),notes=''}){
+ const e=(db.financeExpenses||[]).find(x=>x.id===expenseId);
+ if(!e)throw new Error('Despesa não encontrada.');
+ const billing=expenseBilling(db,expenseId);
+ if(e.status==='paid'||billing.open===0)throw new Error('Esta despesa já foi paga.');
+ const amountCents=centsOf(amount);
+ if(!amountCents||amountCents>billing.open)throw new Error('Valor pago deve ser positivo e não ultrapassar o saldo devido.');
+ if(!paymentMethods.includes(method))throw new Error('Selecione uma forma de pagamento.');
+ if(!validDay(date))throw new Error('Data de pagamento inválida.');
+ const pay={id:nextFinId('EXPPAY'),expenseId,amountCents,method,date,
+  notes:moneyName(notes).slice(0,200),createdAt:new Date().toISOString()};
+ if(!Array.isArray(db.financeExpensePayments))db.financeExpensePayments=[];
+ db.financeExpensePayments.push(pay);
+ e.status=amountCents===billing.open?'paid':'open';
+ e.paidOn=e.status==='paid'?date:null;
+ return pay;
 }
 function payFinanceExpense(db,id,paidOn=todayISO()){
  const e=db.financeExpenses.find(x=>x.id===id);
  if(!e)throw new Error('Conta não encontrada.');
- if(e.status!=='open')throw new Error('A conta já foi paga.');
- if(!validDay(paidOn))throw new Error('Data de quitação inválida.');
- e.status='paid';e.paidOn=paidOn;return e;
+ const billing=expenseBilling(db,id);
+ if(!billing.open||e.status==='paid')throw new Error('A conta já foi paga.');
+ recordExpensePayment(db,{expenseId:id,amount:(billing.open/100).toFixed(2),method:'other',date:paidOn});
+ return e;
 }
 function financeItems(db,{month}={}){
  const within=(date)=>!month||String(date||'').slice(0,7)===month;
@@ -3452,16 +3556,18 @@ function financeSummary(db,{month=todayISO().slice(0,7)}={}){
  const list=financeItems(db,{month}),charges=list.filter(x=>x.kind==='session');
  const paidDuring=db.financePayments.filter(p=>String(p.date).slice(0,7)===month);
  const expenses=db.financeExpenses.filter(e=>e.dueDate.slice(0,7)===month);
- const expensePayments=db.financeExpenses.filter(e=>e.status==='paid'&&e.paidOn?.slice(0,7)===month);
+ const expensePayments=(db.financeExpensePayments||[]).filter(e=>e.date?.slice(0,7)===month);
+ const legacyExpensePayments=db.financeExpenses.filter(e=>e.status==='paid'&&e.paidOn?.slice(0,7)===month&&
+   !(db.financeExpensePayments||[]).some(p=>p.expenseId===e.id));
  const costs=db.internalConsumptions.filter(c=>c.at?.slice(0,7)===month);
  const sum=(arr,field)=>arr.reduce((a,x)=>a+Number(x[field]||0),0);
  const billed=sum(list,'charged'),received=sum(paidDuring,'amountCents');
  const outstandingAll=financeItems(db,{}).reduce((sum,x)=>sum+x.open,0);
- const paidExpenses=sum(expensePayments,'amountCents'),materialsCost=sum(costs,'totalCostCents');
+ const paidExpenses=sum(expensePayments,'amountCents')+sum(legacyExpensePayments,'amountCents'),materialsCost=sum(costs,'totalCostCents');
  return {
   month,billedServices:sum(charges,'charged'),billedRetail:sum(list.filter(x=>x.kind==='retail'),'charged'),
   billed,received,
-  receivableOpen:outstandingAll,payableOpen:db.financeExpenses.filter(x=>x.status==='open').reduce((s,x)=>s+x.amountCents,0),
+  receivableOpen:outstandingAll,payableOpen:db.financeExpenses.reduce((s,x)=>s+expenseBilling(db,x.id).open,0),
   dueExpenses:sum(expenses,'amountCents'),paidExpenses,materialsCost,
   netCash:received-paidExpenses,estimatedGrossMargin:billed-materialsCost,
   items:list,expenses:db.financeExpenses.filter(e=>e.dueDate.slice(0,7)===month)
@@ -3471,8 +3577,186 @@ function financeSummary(db,{month=todayISO().slice(0,7)}={}){
 }
 
 
+// V14.1 — Acordos de parcelamento e abatimentos, sem juros automáticos.
+const planDayPlus=(first,offset)=>{
+ const [y,m,d]=first.split('-').map(Number);
+ const target=new Date(Date.UTC(y,m-1+offset,1));
+ const year=target.getUTCFullYear(),month=target.getUTCMonth();
+ const last=new Date(Date.UTC(year,month+1,0)).getUTCDate();
+ return year+'-'+String(month+1).padStart(2,'0')+'-'+String(Math.min(d,last)).padStart(2,'0');
+};
+function planForDebt(db,kind,referenceId){
+ return (db.financePlans||[]).find(p=>p.kind===kind&&p.referenceId===referenceId&&p.status==='active')||null;
+}
+const financeDebtBilling=(db,kind,id)=>kind==='expense'?expenseBilling(db,id):
+ kind==='session'?sessionBilling(db,id):kind==='retail'?retailBilling(db,id):null;
+function createInstallmentPlan(db,{kind,referenceId,installments,firstDueDate,notes='' }){
+ if(!['session','retail','expense'].includes(kind))throw new Error('Tipo de acordo inválido.');
+ const debt=financeDebtBilling(db,kind,referenceId);
+ if(!debt)throw new Error('Dívida não encontrada.');
+ if(!debt.open)throw new Error('Esta dívida não possui saldo em aberto.');
+ if(planForDebt(db,kind,referenceId))throw new Error('Já existe parcelamento ativo para esta dívida.');
+ const n=Number(installments);
+ if(!Number.isInteger(n)||n<1||n>36)throw new Error('Escolha de 1 a 36 parcelas.');
+ if(!validDay(firstDueDate))throw new Error('Data do primeiro vencimento inválida.');
+ const base=Math.floor(debt.open/n),extra=debt.open%n;
+ const entries=Array.from({length:n},(_,i)=>({
+  number:i+1,dueDate:planDayPlus(firstDueDate,i),amountCents:base+(i<extra?1:0)
+ }));
+ const plan={id:nextFinId('PLAN'),kind,referenceId,amountCents:debt.open,
+  basePaidCents:debt.paid,installments:entries,notes:moneyName(notes).slice(0,200),
+  status:'active',createdAt:new Date().toISOString()};
+ if(!Array.isArray(db.financePlans))db.financePlans=[];
+ db.financePlans.push(plan);return plan;
+}
+function installmentProgress(db,plan,{today=todayISO()}={}){
+ if(!plan||!Array.isArray(plan.installments))throw new Error('Acordo inválido.');
+ const bill=financeDebtBilling(db,plan.kind,plan.referenceId);
+ const totalApplied=Math.min(plan.amountCents,Math.max(0,
+  (plan.frozenPaidCents??bill.paid)-plan.basePaidCents));
+ let left=totalApplied;
+ const entries=plan.installments.map(x=>{
+  const paidCents=Math.min(x.amountCents,left);left-=paidCents;
+  const openCents=x.amountCents-paidCents;
+  const status=!openCents?'paid':paidCents?'partial':x.dueDate<today?'overdue':'pending';
+  return {...x,paidCents,openCents,status,overdue:x.dueDate<today&&openCents>0};
+ });
+ return {plan,charged:plan.amountCents,paid:totalApplied,open:plan.amountCents-totalApplied,
+  entries,overdueCents:entries.filter(e=>e.overdue).reduce((a,e)=>a+e.openCents,0),
+  nextDue:entries.find(e=>e.openCents>0)||null};
+}
+function replaceInstallmentPlan(db,planId,{installments,firstDueDate,notes=''}) {
+ const old=(db.financePlans||[]).find(p=>p.id===planId&&p.status==='active');
+ if(!old)throw new Error('Acordo ativo não encontrado.');
+ const bill=financeDebtBilling(db,old.kind,old.referenceId);
+ if(!bill.open)throw new Error('A dívida já está quitada.');
+ const clone={...db,financePlans:db.financePlans.filter(p=>p.id!==planId)};
+ // Valida as novas parcelas ANTES de encerrar o acordo anterior.
+ const next=createInstallmentPlan(clone,{kind:old.kind,referenceId:old.referenceId,installments,firstDueDate,notes});
+ old.frozenPaidCents=bill.paid;
+ old.status='renegotiated';
+ old.replacedBy=next.id;
+ db.financePlans.push(next);
+ return next;
+}
+function createSupplierStockPurchase(db,{productId,channel,quantity,code,expiresAt='',
+ supplierName,unitCost,installments=1,firstDueDate=todayISO(),notes=''}) {
+ const product=db.products.find(p=>p.id===productId&&p.active);
+ if(!product)throw new Error('Produto inválido para a compra.');
+ const count=Number(quantity);
+ if(!Number.isInteger(count)||count<1||count>100000)throw new Error('Quantidade inválida.');
+ const costCents=centsOf(unitCost);
+ if(!costCents)throw new Error('Informe o custo da compra.');
+ if(count*costCents>100000000)throw new Error('Valor da compra excede o limite demonstrativo.');
+ if(moneyName(supplierName).length<3)throw new Error('Informe o fornecedor fictício.');
+ if(!validDay(firstDueDate))throw new Error('Primeiro vencimento inválido.');
+ const draft={...db,stockLots:[...(db.stockLots||[])],stockMovements:[...(db.stockMovements||[])],
+  financeExpenses:[...(db.financeExpenses||[])],financePlans:[...(db.financePlans||[])]};
+ const lot=receiveStock(draft,{productId,channel,quantity:count,code,expiresAt});
+ const expense=addFinanceExpense(draft,{
+  description:'Compra de '+product.name+' · '+code,category:'Materiais',
+  amount:(costCents*count/100).toFixed(2),dueDate:firstDueDate,notes,
+  supplierName,productId,sourceLotId:lot.id
+ });
+ const plan=createInstallmentPlan(draft,{kind:'expense',referenceId:expense.id,installments,firstDueDate,notes});
+ lot.financeExpenseId=expense.id;lot.purchaseUnitCostCents=costCents;
+ const movement=draft.stockMovements.find(m=>m.lotId===lot.id&&m.reason==='receipt');
+ if(movement){movement.unitCostCents=costCents;movement.referenceId=expense.id;}
+ db.stockLots=draft.stockLots;db.stockMovements=draft.stockMovements;
+ db.financeExpenses=draft.financeExpenses;db.financePlans=draft.financePlans;
+ return {lot,expense,plan};
+}
+
+
+// Essenza V14.1 — Visualização de acordos e amortizações fictícias, sem bancos.
+ FINANCE_METHODS} from './finance-demo.js';
+const instDate=value=>{const d=new Date(value+'T12:00:00');return Number.isNaN(d.getTime())?'—':d.toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'});};
+const instMoney=v=>(v/100).toFixed(2).replace('.',',');
+const instReference=(db,p)=>{
+ if(p.kind==='expense'){const exp=db.financeExpenses.find(e=>e.id===p.referenceId);return {title:exp?.description||'Conta do fornecedor',
+  party:exp?.supplierName||'Fornecedor / despesa da clínica'};}
+ if(p.kind==='retail'){const sale=db.retailSales.find(s=>s.id===p.referenceId);return {title:'Compra de produtos',party:db.patients.find(x=>x.id===sale?.patientId)?.name||'Cliente fictícia'};}
+ const session=db.sessions.find(x=>x.id===p.referenceId);
+ return {title:session?.service||'Atendimento',party:db.patients.find(x=>x.id===session?.patientId)?.name||'Cliente fictícia'};
+};
+const financeLabel=kind=>kind==='expense'?'A pagar':kind==='retail'?'Venda de produtos':'Procedimento';
+function financeAgreementsMarkup(db,{esc,icon,btn,badge}){
+ const all=(db.financePlans||[]).slice().reverse(),plans=all.filter(x=>x.status==='active'),archived=all.filter(x=>x.status!=='active');
+ const totalReceivable=plans.filter(p=>p.kind!=='expense').reduce((a,p)=>a+installmentProgress(db,p).open,0);
+ const totalPayable=plans.filter(p=>p.kind==='expense').reduce((a,p)=>a+installmentProgress(db,p).open,0);
+ const overdue=plans.reduce((a,p)=>a+installmentProgress(db,p).overdueCents,0);
+ const overview='<div class="fin-plan-kpis">'+[
+  ['Acordos ativos',String(plans.length)],['Parcelado a receber',brl(totalReceivable)],
+  ['Parcelado a pagar',brl(totalPayable)],['Vencido em aberto',brl(overdue)]
+ ].map(([label,value])=>'<div><span>'+esc(label)+'</span><strong>'+esc(value)+'</strong></div>').join('')+'</div>';
+ const planRows=all.map(plan=>{
+  const ref=instReference(db,plan),p=installmentProgress(db,plan),status=plan.status==='renegotiated'?'Renegociado':p.open===0?'Quitado':'Ativo';
+  const rows=p.entries.map(part=>
+   '<div class="fin-plan-installment"><span class="fin-plan-number">'+String(part.number).padStart(2,'0')+'</span>'+
+   '<div><strong>'+instDate(part.dueDate)+'</strong><small>'+(
+    part.openCents===0?'Quitada':part.paidCents?'Pagamento parcial':part.overdue?'Vencida':'Aguardando vencimento')+
+   '</small></div><div class="fin-plan-values"><strong>'+esc(brl(part.amountCents))+'</strong>'+
+   '<small>'+esc(brl(part.openCents))+' em aberto</small></div></div>'
+  ).join('');
+  const action=plan.status==='active'&&p.open>0?(
+   btn(plan.kind==='expense'?'Pagar / abater':'Receber / abater','fin-pay-agreement','btn btn-primary',
+    'data-kind="'+plan.kind+'" data-id="'+esc(plan.referenceId)+'"')+
+   btn('Renegociar','fin-renegotiate','btn btn-outline','data-id="'+esc(plan.id)+'"')
+  ):'';
+  return '<article class="panel fin-plan-card"><div class="fin-plan-card-head"><div><span class="fin-eyebrow">'+financeLabel(plan.kind)+
+   '</span><h3>'+esc(ref.title)+'</h3><p>'+esc(ref.party)+'</p></div>'+badge(status,plan.status!=='active'?'neutral':p.open===0?'green':p.overdueCents?'amber':'neutral')+'</div>'+
+   '<div class="fin-plan-totals"><div><span>Valor acordado</span><strong>'+esc(brl(p.charged))+'</strong></div>'+
+   '<div><span>Abatido</span><strong>'+esc(brl(p.paid))+'</strong></div>'+
+   '<div><span>Saldo parcelado</span><strong>'+esc(brl(p.open))+'</strong></div></div>'+
+   '<div class="fin-plan-progress"><span style="width:'+(p.charged?Math.round(p.paid/p.charged*100):0)+'%"></span></div>'+
+   '<div class="fin-plan-meta"><span>'+plan.installments.length+' parcela(s)</span><span>'+
+   (p.nextDue?'Próximo vencimento: '+instDate(p.nextDue.dueDate):'Acordo quitado')+'</span></div>'+
+   '<details class="fin-plan-details"><summary>Ver todas as parcelas</summary><div>'+rows+'</div></details>'+
+   (action?'<div class="fin-plan-actions">'+action+'</div>':'')+'</article>';
+ }).join('');
+ return '<section class="fin-agreements"><div class="fin-agreements-heading"><div><span class="fin-eyebrow">ACORDOS FINANCEIROS</span><h2>Parcelamentos e abatimentos</h2>'+
+ '<p>Cada pagamento, mesmo menor que uma parcela, é abatido das parcelas mais antigas. Sem juros ou encargos automáticos.</p></div></div>'+
+ overview+'<div class="fin-plan-list">'+(planRows||'<div class="panel fin-plan-empty">'+icon('calendar',28)+
+ '<h3>Nenhum acordo cadastrado</h3><p>Nas contas a receber, selecione Parcelar. Para compras da clínica, abra uma despesa ou registre uma entrada parcelada no estoque.</p></div>')+
+ '</div></section>';
+}
+function financeAgreementModal(db,{kind,referenceId,planId=null},{esc,icon}){
+ const old=planId?(db.financePlans||[]).find(p=>p.id===planId):planForDebt(db,kind,referenceId);
+ const bill=kind==='expense'?expenseBilling(db,referenceId):kind==='retail'?retailBilling(db,referenceId):sessionBilling(db,referenceId);
+ const ref=instReference(db,{kind,referenceId}),remaining=bill.open;
+ const first=new Date();first.setDate(first.getDate()+30);
+ const date=first.toLocaleDateString('sv-SE');
+ return '<form id="fin-plan-form" class="modal-form"><div class="fin-form-hint">Acordo fictício com parcelas mensais e sem juros. Pagamentos de qualquer valor serão abatidos do saldo, mesmo menores que uma parcela.</div>'+
+ '<input type="hidden" name="kind" value="'+esc(kind)+'"/><input type="hidden" name="referenceId" value="'+esc(referenceId)+'"/>'+
+ (old?'<input type="hidden" name="planId" value="'+esc(old.id)+'"/>':'')+
+ '<div class="fin-install-summary"><div><strong>'+esc(ref.party)+'</strong><small>'+esc(ref.title)+'</small></div>'+
+ '<strong>'+esc(brl(remaining))+' pendente</strong></div>'+
+ '<div class="field-row"><label class="form-field"><span>Quantidade de parcelas</span><input type="number" name="installments" min="1" max="36" value="3" required/></label>'+
+ '<label class="form-field"><span>Primeiro vencimento</span><input type="date" name="firstDueDate" required value="'+date+'"/></label></div>'+
+ '<label class="form-field"><span>Observação do acordo (opcional)</span><textarea name="notes" rows="2" maxlength="200" placeholder="Ex.: acordo verbal com cliente ou fornecedor"></textarea></label>'+
+ '<div class="fin-form-hint">O valor da dívida não aumenta com este acordo. Para renegociar, será parcelado apenas o saldo não pago; o histórico anterior permanece.</div>'+
+ '<div class="modal-actions"><button type="button" class="btn btn-outline" data-action="close-modal">Cancelar</button>'+
+ '<button type="submit" class="btn btn-primary">'+icon('check',16)+' '+(old?'Confirmar renegociação':'Criar acordo')+'</button></div></form>';
+}
+function financeExpensePaymentModal(db,expenseId,{esc,icon}){
+ const e=db.financeExpenses.find(x=>x.id===expenseId),bill=expenseBilling(db,expenseId);
+ const plan=planForDebt(db,'expense',expenseId),progress=plan?installmentProgress(db,plan):null;
+ const initial=progress?.nextDue?Math.min(progress.nextDue.openCents,bill.open):bill.open;
+ return '<form id="fin-expense-payment-form" class="modal-form"><div class="fin-form-hint">Pague ou abata somente o valor efetivamente entregue ao fornecedor. Você pode pagar menos de uma parcela.</div>'+
+ '<input type="hidden" name="expenseId" value="'+esc(expenseId)+'"/><div class="fin-install-summary"><div><strong>'+esc(e.description)+'</strong>'+
+ '<small>'+esc(e.supplierName||'Fornecedor fictício')+'</small></div><strong>'+esc(brl(bill.open))+' a pagar</strong></div>'+
+ (progress?.nextDue?'<div class="fin-form-hint">Próxima parcela: '+instDate(progress.nextDue.dueDate)+' · Restante: '+esc(brl(progress.nextDue.openCents))+'</div>':'')+
+ '<label class="form-field"><span>Valor efetivamente pago (R$)</span><input name="amount" inputmode="decimal" value="'+instMoney(initial)+'" required/></label>'+
+ '<div class="field-row"><label class="form-field"><span>Forma de pagamento</span><select name="method">'+FINANCE_METHODS.map(([k,n])=>'<option value="'+k+'">'+n+'</option>').join('')+'</select></label>'+
+ '<label class="form-field"><span>Data do pagamento</span><input name="date" type="date" value="'+todayISO()+'" required/></label></div>'+
+ '<label class="form-field"><span>Observações (opcional)</span><input name="notes" maxlength="200" placeholder="Ex.: abatimento parcial"/></label>'+
+ '<div class="modal-actions"><button type="button" class="btn btn-outline" data-action="close-modal">Cancelar</button>'+
+ '<button type="submit" class="btn btn-primary">'+icon('check',16)+' Registrar abatimento</button></div></form>';
+}
+
+
 // V14 — Financeiro visual da demonstração. Sem cobrança, emissão fiscal ou dados reais.
- chargesForSession,missingProcedureCharges,retailBilling} from './finance-demo.js';
+ chargesForSession,missingProcedureCharges,retailBilling,expenseBilling,planForDebt,installmentProgress} from './finance-demo.js';
 const finDate=day=>{if(!day)return '—';const d=new Date(day+'T12:00:00');return Number.isNaN(d.getTime())?'—':d.toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'});};
 const finMoney=cents=>(Number(cents)/100).toFixed(2).replace('.',',');
 const statBadge=(status)=>status==='paid'?'Quitado':status==='open'?'Em aberto':status;
@@ -3511,6 +3795,9 @@ function financePageMarkup(db,ui,{esc,icon,btn,badge}){
  const patient=db.patients.find(p=>p.id===x.patientId);
  return '<article class="fin-invoice"><div class="fin-invoice-icon">'+icon(x.kind==='retail'?'bag':'heart',19)+'</div><div class="fin-invoice-main"><strong>'+esc(patient?.name||'Paciente fictícia')+'</strong><span>'+esc(x.label)+' · '+finDate(x.date)+'</span></div>'+
  '<div class="fin-invoice-values"><strong>'+esc(brl(x.charged))+'</strong><small>Em aberto: '+esc(brl(x.open))+'</small></div>'+
+ (x.open>0?(planForDebt(db,x.kind,x.id)?
+ btn('Ver parcelas','fin-go-plans','btn btn-quiet'):
+ btn('Parcelar','fin-create-plan','btn btn-quiet','data-kind="'+x.kind+'" data-id="'+esc(x.id)+'"')):'')+
  (x.open>0?btn('Receber','fin-open-payment','btn btn-outline','data-kind="'+x.kind+'" data-id="'+esc(x.id)+'"'):
  '<span class="fin-paid-status">'+icon('check',13)+' Quitado</span>')+'</article>';
  }).join('');
@@ -3518,21 +3805,29 @@ function financePageMarkup(db,ui,{esc,icon,btn,badge}){
  '<p>Registro dos pagamentos recebidos, inclusive parciais.</p></div>'+badge(openItems.length+' pendente(s)',openItems.length?'amber':'green')+'</div>'+
  '<div class="fin-invoice-list">'+(rows(allItems)||'<div class="fin-empty">'+icon('clipboard',28)+'<h3>Sem cobranças nesta competência</h3><p>Ao lançar valores no atendimento ou registrar vendas, eles aparecerão aqui.</p></div>')+'</div></section>';
  const expenses=summary.expenses;
- const expRows=expenses.map(e=>
- '<div class="fin-expense"><div class="fin-expense-icon">'+icon('file',19)+'</div><div class="fin-expense-main"><strong>'+esc(e.description)+'</strong>'+
- '<small>'+esc(e.category)+' · Vencimento '+finDate(e.dueDate)+'</small></div><div class="fin-expense-amount"><strong>'+esc(brl(e.amountCents))+'</strong>'+
- '<small class="'+(e.status==='paid'?'paid':'open')+'">'+(e.status==='paid'?'Pago em '+finDate(e.paidOn):'A pagar')+'</small></div>'+
- (e.status==='open'?btn('Quitar','fin-pay-expense','btn btn-outline','data-id="'+esc(e.id)+'"'):'')+'</div>'
- ).join('');
+ const expRows=expenses.map(e=>{
+ const bill=expenseBilling(db,e.id),agreement=planForDebt(db,'expense',e.id);
+ const next=agreement?installmentProgress(db,agreement).nextDue:null;
+ return '<div class="fin-expense"><div class="fin-expense-icon">'+icon('file',19)+'</div><div class="fin-expense-main"><strong>'+esc(e.description)+'</strong>'+
+ '<small>'+esc(e.category)+(e.supplierName?' · '+esc(e.supplierName):'')+' · Vencimento '+finDate(e.dueDate)+'</small>'+
+ (next?'<small>Próxima parcela: '+finDate(next.dueDate)+'</small>':'')+'</div><div class="fin-expense-amount"><strong>'+esc(brl(e.amountCents))+'</strong>'+
+ '<small>'+esc(brl(bill.paid))+' pago · '+esc(brl(bill.open))+' a pagar</small></div>'+
+ (bill.open>0?'<div class="fin-expense-actions">'+
+ btn('Pagar / abater','fin-open-expense-payment','btn btn-outline','data-id="'+esc(e.id)+'"')+
+ (agreement?btn('Parcelas','fin-go-plans','btn btn-quiet'):
+ btn('Parcelar','fin-create-plan','btn btn-quiet','data-kind="expense" data-id="'+esc(e.id)+'"'))+
+ '</div>':'<span class="fin-paid-status">'+icon('check',13)+' Quitado</span>')+'</div>';
+ }).join('');
  const expensePanel='<section class="panel fin-card"><div class="fin-card-head"><div><span class="fin-eyebrow">CONTAS A PAGAR</span><h2>Despesas da clínica</h2>'+
  '<p>Registre uma despesa e confirme quando ela realmente for paga.</p></div>'+
- btn(icon('plus',16)+' Nova despesa','fin-new-expense','btn btn-primary')+'</div><div class="fin-expenses">'+
+ '<div class="fin-expense-heading-actions">'+btn(icon('plus',16)+' Nova despesa','fin-new-expense','btn btn-primary')+
+ btn('Compra de produtos','fin-stock-purchase','btn btn-outline')+'</div></div><div class="fin-expenses">'+
  (expRows||'<div class="fin-empty">'+icon('file',28)+'<h3>Sem despesas nesta competência</h3><p>Cadastre uma despesa fictícia para começar.</p></div>')+'</div></section>';
  const notes='<div class="fin-explainer">'+icon('info',18)+'<p><strong>Financeiro demonstrativo.</strong> Um procedimento gera cobrança pelo valor efetivamente informado no atendimento. O recebimento só é computado quando registrado. Nenhum pagamento real ou nota fiscal é processado.</p></div>';
- const tabs='<nav class="fin-tabs">'+[['overview','Visão geral'],['receivables','A receber'],['expenses','A pagar']].map(([key,label])=>
+ const tabs='<nav class="fin-tabs">'+[['overview','Visão geral'],['receivables','A receber'],['expenses','A pagar'],['agreements','Parcelamentos']].map(([key,label])=>
  '<button type="button" data-action="fin-tab" data-tab="'+key+'" class="'+(tab===key?'active':'')+'">'+label+'</button>').join('')+'</nav>';
  const overview='<div class="fin-overview">'+bars+settlement+'</div><div class="fin-secondary">'+receivables+expensePanel+'</div>';
- const content=tab==='expenses'?expensePanel:tab==='receivables'?receivables:overview;
+ const content=tab==='expenses'?expensePanel:tab==='receivables'?receivables:tab==='agreements'?financeAgreementsMarkup(db,{esc,icon,btn,badge}):overview;
  return '<div class="fin-root"><div class="fin-head"><div><span class="eyebrow">CONTROLE FINANCEIRO · DEMONSTRAÇÃO</span><h1>Financeiro da clínica</h1>'+
  '<p>Receitas, despesas e valores cobrados em cada atendimento, sem confundir faturamento com recebimento.</p></div>'+
  '<label class="fin-period">Competência<input type="month" id="fin-month" value="'+esc(month)+'"/></label></div>'+cards+tabs+content+notes+'</div>';
@@ -3552,7 +3847,11 @@ function financeEncounterMarkup(db,s,{esc,icon,btn}){
  '<div><span>Já recebido</span><strong>'+esc(brl(bill.paid))+'</strong></div>'+
  '<div class="open"><span>Pendente de recebimento</span><strong>'+esc(brl(bill.open))+'</strong></div></div>'+
  '<div class="fin-encounter-cost">'+icon('package',16)+' Materiais consumidos nesta sessão: <strong>'+esc(brl(cost))+'</strong></div>'+
- (bill.open>0?'<div class="fin-encounter-pay">'+btn('Registrar pagamento '+icon('arrow',15),'fin-pay-session','btn btn-outline','data-id="'+esc(s.id)+'"')+'</div>':'')+
+ (bill.open>0?'<div class="fin-encounter-pay">'+
+ btn('Registrar pagamento '+icon('arrow',15),'fin-pay-session','btn btn-outline','data-id="'+esc(s.id)+'"')+
+ (planForDebt(db,'session',s.id)?btn('Ver parcelas','fin-go-plans','btn btn-quiet'):
+ btn('Criar parcelamento','fin-create-plan','btn btn-outline','data-kind="session" data-id="'+esc(s.id)+'"'))+
+ '</div>':'')+
  '<p class="fin-encounter-note">Valor lançado não é pagamento recebido. Você pode concluir o atendimento mesmo com saldo a receber.</p></section>';
 }
 function financeChargeModal(db,s,{esc,icon}){
@@ -3580,24 +3879,32 @@ function financePriceModal(db,procedureId,{esc,icon}){
 }
 function financePaymentModal(db,{kind,id},{esc,icon}){
  const bill=kind==='session'?sessionBilling(db,id):retailBilling(db,id);
+ const agreement=planForDebt(db,kind,id),next=agreement?installmentProgress(db,agreement).nextDue:null;
  const s=kind==='session'?db.sessions.find(x=>x.id===id):null;
  const sale=kind==='retail'?db.retailSales.find(x=>x.id===id):null;
  const person=db.patients.find(p=>p.id===(s?.patientId||sale?.patientId));
  return '<form id="fin-payment-form" class="modal-form"><p class="fin-form-hint">O lançamento de um pagamento é apenas uma simulação. Registre somente valores efetivamente recebidos.</p>'+
  '<input type="hidden" name="kind" value="'+esc(kind)+'"/><input type="hidden" name="referenceId" value="'+esc(id)+'"/>'+
  '<div class="fin-payment-summary"><strong>'+esc(person?.name||'Paciente fictícia')+'</strong><span>Saldo em aberto: '+esc(brl(bill.open))+'</span></div>'+
- '<label class="form-field"><span>Valor recebido (R$) *</span><input name="amount" required inputmode="decimal" value="'+esc(finMoney(bill.open))+'"/></label>'+
+ (next?'<div class="fin-form-hint">Próxima parcela: '+finDate(next.dueDate)+' · Resta '+esc(brl(next.openCents))+
+ '. Informe qualquer valor recebido, mesmo menor que a parcela.</div>':'')+
+ '<label class="form-field"><span>Valor recebido / abatimento (R$) *</span><input name="amount" required inputmode="decimal" value="'+esc(finMoney(next?Math.min(next.openCents,bill.open):bill.open))+'"/></label>'+
  '<div class="field-row"><label class="form-field"><span>Forma de pagamento *</span><select name="method">'+FINANCE_METHODS.map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')+'</select></label>'+
  '<label class="form-field"><span>Data do recebimento *</span><input name="date" type="date" value="'+todayISO()+'" required/></label></div>'+
  '<label class="form-field"><span>Observação</span><textarea name="notes" maxlength="200" rows="2"></textarea></label>'+
  '<div class="modal-actions"><button type="button" class="btn btn-outline" data-action="close-modal">Cancelar</button><button type="submit" class="btn btn-primary">'+icon('check',16)+' Confirmar recebimento</button></div></form>';
 }
-function financeExpenseModal({esc,icon}){
+function financeExpenseModal(db,{esc,icon}){
  return '<form id="fin-expense-form" class="modal-form"><p class="fin-form-hint">Cadastre uma conta a pagar. A criação da despesa não significa que ela já foi paga.</p>'+
  '<label class="form-field"><span>Descrição *</span><input name="description" required minlength="3" maxlength="130" placeholder="Ex.: Material de escritório fictício"/></label>'+
  '<label class="form-field"><span>Categoria</span><select name="category">'+FINANCE_EXPENSE_CATEGORIES.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join('')+'</select></label>'+
+ '<label class="form-field"><span>Fornecedor (opcional)</span><input name="supplierName" maxlength="110" placeholder="Fornecedor fictício"/></label>'+
+ '<label class="form-field"><span>Produto vinculado (opcional)</span><select name="productId"><option value="">Não vincular a produto</option>'+
+ db.products.filter(x=>x.active).map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join('')+'</select></label>'+
  '<div class="field-row"><label class="form-field"><span>Valor (R$) *</span><input name="amount" inputmode="decimal" required value="100,00"/></label>'+
  '<label class="form-field"><span>Vencimento *</span><input name="dueDate" type="date" required value="'+todayISO()+'"/></label></div>'+
+ '<label class="form-field"><span>Número de parcelas (1 = à vista / pagamento único)</span><input type="number" name="installments" min="1" max="36" required value="1"/></label>'+
+ '<div class="fin-form-hint">O vencimento informado será o da primeira parcela. O saldo poderá ser abatido aos poucos no Financeiro, independentemente do valor previsto.</div>'+
  '<label class="form-field"><span>Observações</span><textarea name="notes" maxlength="200" rows="2"></textarea></label>'+
  '<div class="modal-actions"><button type="button" class="btn btn-outline" data-action="close-modal">Cancelar</button><button type="submit" class="btn btn-primary">Registrar conta</button></div></form>';
 }
@@ -3605,7 +3912,8 @@ function financeExpenseModal({esc,icon}){
 
  submitPortalProductRequest,submitPortalAppointmentRequest,changePortalRequestStatus} from './portal-demo.js';
  addRoom,updateRoom,addStaffMember,updateClinicSettings} from './admin-demo.js';
- addFinanceExpense,payFinanceExpense,sessionBilling,missingProcedureCharges,financeSummary} from './finance-demo.js';
+ addFinanceExpense,payFinanceExpense,sessionBilling,missingProcedureCharges,financeSummary,
+ createInstallmentPlan,replaceInstallmentPlan,recordExpensePayment,createSupplierStockPurchase} from './finance-demo.js';
  financePaymentModal,financeExpenseModal} from './finance-view.js';
 
 const STORAGE_KEY='essenza-demo-prototipo-v1';
@@ -3646,7 +3954,7 @@ function icon(name,size=18){return `<svg class="ic" width="${size}" height="${si
 function esc(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function load(){try{const d=JSON.parse(localStorage.getItem(STORAGE_KEY));if(d&&d.version===1&&Array.isArray(d.patients)&&Array.isArray(d.sessions)){d.sessions=d.sessions.map(migrateSession);return d;}}catch{}return seedDemo();}
 let db=ensureDemoFinance(ensureDemoAdministration(ensureDemoPortal(ensureDemoStock(ensureAgendaPro(ensureDemoDocuments(ensureDemoPhotos(ensureDemoAnamnesis(ensureDemoCare(load())))))))));
-let ui={page:'dashboard',modal:null,currentSessionId:null,patientId:null,patientTab:'overview',photoPatientId:null,photoSelectedId:null,photoMode:'compare',photoReveal:50,photoReturnSession:null,docPatientId:null,docSelectedId:null,docTemplateId:null,docReturnSession:null,search:'',agendaDate:db.selectedDate||todayISO(),agendaView:'week',agendaProf:'all',agendaPrefill:null,stockChannel:'internal',stockQuery:'',stockCart:[],stockSalePatientId:null,stockSelectedProduct:null,stockSessionId:null,stockReturnSession:null,portalPatientId:'P-1001',portalMode:'team',portalTab:'home',portalProductId:null,opsFilter:'all',opsRequestId:null,adminTab:'team',adminSelectedPro:'PRO-01',adminEditId:null,financeMonth:todayISO().slice(0,7),financeTab:'overview',finRefKind:null,finRefId:null,finPriceId:null,mobileMenu:false,notice:'',focusTarget:null};
+let ui={page:'dashboard',modal:null,currentSessionId:null,patientId:null,patientTab:'overview',photoPatientId:null,photoSelectedId:null,photoMode:'compare',photoReveal:50,photoReturnSession:null,docPatientId:null,docSelectedId:null,docTemplateId:null,docReturnSession:null,search:'',agendaDate:db.selectedDate||todayISO(),agendaView:'week',agendaProf:'all',agendaPrefill:null,stockChannel:'internal',stockQuery:'',stockCart:[],stockSalePatientId:null,stockSelectedProduct:null,stockSessionId:null,stockReturnSession:null,portalPatientId:'P-1001',portalMode:'team',portalTab:'home',portalProductId:null,opsFilter:'all',opsRequestId:null,adminTab:'team',adminSelectedPro:'PRO-01',adminEditId:null,financeMonth:todayISO().slice(0,7),financeTab:'overview',finRefKind:null,finRefId:null,finPriceId:null,finPlanId:null,stockPurchaseMode:false,mobileMenu:false,notice:'',focusTarget:null};
 let noticeTimer=null;
 function persist(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(db));}catch(e){showNotice('Não foi possível salvar os dados deste navegador.','danger');}}
 function showNotice(msg,type='success'){ui.notice=msg;clearTimeout(noticeTimer);const el=document.querySelector('#toast');if(el){el.className='toast '+type;el.innerHTML=`${icon(type==='danger'?'warning':'circleCheck',17)} ${esc(msg)}`;el.hidden=false;}noticeTimer=setTimeout(()=>{const t=document.querySelector('#toast');if(t)t.hidden=true;ui.notice='';},3500);}
@@ -3815,7 +4123,7 @@ function encounter(){
 ${finished?`<div class="finished-screen"><div class="finish-symbol">${icon('circleCheck',38)}</div><h2>Atendimento concluído</h2><p>As quatro etapas foram revisadas neste ambiente de demonstração.</p><div class="finish-summary"><strong>${esc(s.service)}</strong><span>${prettyDate(s.date)} · ${esc(p?.name||'Paciente')}</span><p><b>Resultado:</b> ${esc(s.data.outcome)}</p><p><b>Orientações:</b> ${esc(s.data.instructions)}</p>${s.data.followup?`<p><b>Retorno sugerido:</b> ${esc(prettyDate(s.data.followup))} (não agendado)</p>`:''}<p><b>Valor cobrado:</b> ${sessionBilling(db,s.id).hasPricing?esc(brl(sessionBilling(db,s.id).charged)):'Não registrado (sessão antiga)'}</p><p><b>Valor a receber:</b> ${esc(brl(sessionBilling(db,s.id).open))}</p></div>${btn(`${icon('back',16)} Voltar à paciente`,'open-patient','btn btn-outline',`data-id="${esc(s.patientId)}"`)}</div>`:paused?`<div class="paused-screen"><div class="paused-icon">${icon('clock',30)}</div><h2>Atendimento pausado</h2><p>Os dados permanecem salvos neste navegador. Retome para continuar.</p><div class="pause-reason"><strong>Justificativa da pausa</strong><span>${esc(s.pausedReason||'Não informada')}</span></div>${btn(`${icon('repeat',17)} Retomar atendimento`,'resume-session','btn btn-primary')}</div>`:`${stageFields(s)}<div class="step-bottom"><div class="save-label">${icon('save',16)} <span id="save-indicator">Rascunho salvo neste navegador</span></div><div class="step-actions">${s.step>0?btn(`${icon('back',16)} Anterior`,'prev-step','btn btn-outline'):''}${s.step===STAGES.length-1?btn(`${icon('circleCheck',18)} Finalizar atendimento`,'finish-session','btn btn-primary'):btn(`Continuar ${icon('arrow',17)}`,'next-step','btn btn-primary')}</div></div>`}</div></main>
 <aside class="encounter-aside"><section class="panel context-card"><div class="context-heading"><span>CONTEXTO DA PACIENTE</span>${icon('users',17)}</div><div class="context-patient">${avatar(p)}<div><strong>${esc(p?.name||'Paciente')}</strong><small>${esc(p?.id||'')}</small></div></div><div class="context-divider"></div><div class="context-info"><span>Procedimento</span><strong>${esc(s.service)}</strong></div><div class="context-info"><span>Início</span><strong>${esc(prettyDate(s.date))}</strong></div><div class="context-info"><span>Estado</span><strong>${statusLabel(s.status)}</strong></div><div class="context-info"><span>Pendências</span><strong id="pending-count">${missingRequirements(s).length+missingProcedureCharges(db,s).length} itens</strong></div><div class="context-info"><span>Cobrado</span><strong>${sessionBilling(db,s.id).hasPricing?esc(brl(sessionBilling(db,s.id).charged)):'Não informado'}</strong></div>${s.data.followup?`<div class="context-info"><span>Retorno sugerido</span><strong>${esc(formatDate(s.data.followup))}</strong></div>`:''}<div class="context-divider"></div>${btn(`Abrir ficha completa ${icon('arrow',16)}`,'open-patient','btn btn-quiet',`data-id="${esc(s.patientId)}"`)}</section><section class="help-card">${icon('spark',23)}<h3>Um passo de cada vez.</h3><p>O sistema mostra o que falta para avançar. A avaliação e a conduta permanecem responsabilidade da profissional.</p></section><section class="panel journey-log"><div class="context-heading"><span>LINHA DO TEMPO LOCAL</span>${icon('clock',17)}</div><div id="event-list">${eventList(s)}</div></section></aside></div>`;
 }
-function modal(){if(!ui.modal)return '';const title={patient:'Nova paciente',appointment:'Novo agendamento',choose:'Escolher paciente',help:'Sobre esta demonstração',roadmap:'Módulo planejado',pause:'Pausar atendimento',procedure:'Novo procedimento',plan:'Novo plano de tratamento','anamnesis-question':'Personalizar anamnese','photo-pair':'Novo comparativo ilustrativo','doc-create':'Gerar termo personalizado','doc-template':'Editor de modelo','agenda-block':'Bloquear horário','stock-product':'Cadastrar produto','stock-receive':'Entrada de estoque','stock-consume':'Registrar consumo interno','stock-transfer':'Transferir produtos','portal-product':'Solicitar produto','portal-appointment':'Solicitar agendamento','ops-appointment':'Confirmar solicitação de horário','ops-product':'Registrar entrega presencial','admin-professional':'Cadastro de profissional','admin-schedule':'Horários da profissional','admin-room':'Sala de atendimento','admin-staff':'Cadastro da equipe','admin-settings':'Configurações gerais','fin-charge':'Valor cobrado no atendimento','fin-price':'Preço padrão do procedimento','fin-payment':'Registrar pagamento recebido','fin-expense':'Nova conta a pagar'}[ui.modal]||'Ação';let contents='';
+function modal(){if(!ui.modal)return '';const title={patient:'Nova paciente',appointment:'Novo agendamento',choose:'Escolher paciente',help:'Sobre esta demonstração',roadmap:'Módulo planejado',pause:'Pausar atendimento',procedure:'Novo procedimento',plan:'Novo plano de tratamento','anamnesis-question':'Personalizar anamnese','photo-pair':'Novo comparativo ilustrativo','doc-create':'Gerar termo personalizado','doc-template':'Editor de modelo','agenda-block':'Bloquear horário','stock-product':'Cadastrar produto','stock-receive':'Entrada de estoque','stock-consume':'Registrar consumo interno','stock-transfer':'Transferir produtos','portal-product':'Solicitar produto','portal-appointment':'Solicitar agendamento','ops-appointment':'Confirmar solicitação de horário','ops-product':'Registrar entrega presencial','admin-professional':'Cadastro de profissional','admin-schedule':'Horários da profissional','admin-room':'Sala de atendimento','admin-staff':'Cadastro da equipe','admin-settings':'Configurações gerais','fin-charge':'Valor cobrado no atendimento','fin-price':'Preço padrão do procedimento','fin-payment':'Registrar pagamento recebido','fin-expense':'Nova conta a pagar','fin-plan':'Acordo de parcelamento','fin-expense-payment':'Pagar ou abater dívida com fornecedor'}[ui.modal]||'Ação';let contents='';
   if(ui.modal==='patient')contents=`<form id="new-patient-form" class="modal-form"><label class="form-field"><span>Nome completo <em>*</em></span><input name="name" maxlength="100" required autofocus placeholder="Nome da paciente" /></label><label class="form-field"><span>Telefone</span><input name="phone" type="tel" maxlength="25" placeholder="(00) 00000-0000"/></label><label class="form-field"><span>E-mail</span><input name="email" type="email" maxlength="150" placeholder="nome@exemplo.com"/></label><div class="modal-actions"><button type="button" data-action="close-modal" class="btn btn-outline">Cancelar</button><button type="submit" class="btn btn-primary">${icon('check',17)} Cadastrar paciente</button></div></form>`;
   if(ui.modal==='anamnesis-question')contents=anamnesisQuestionModal();
   if(ui.modal==='photo-pair')contents=photoPairModal(db,ui.page==='patient-detail'?ui.patientId:(ui.photoPatientId||ui.patientId||db.patients[0]?.id),{esc,icon});
@@ -3830,7 +4138,9 @@ function modal(){if(!ui.modal)return '';const title={patient:'Nova paciente',app
   if(ui.modal==='fin-charge'){const s=session(ui.currentSessionId);if(s)contents=financeChargeModal(db,s,{esc,icon});}
   if(ui.modal==='fin-price')contents=financePriceModal(db,ui.finPriceId,{esc,icon});
   if(ui.modal==='fin-payment')contents=financePaymentModal(db,{kind:ui.finRefKind,id:ui.finRefId},{esc,icon});
-  if(ui.modal==='fin-expense')contents=financeExpenseModal({esc,icon});
+  if(ui.modal==='fin-expense')contents=financeExpenseModal(db,{esc,icon});
+  if(ui.modal==='fin-plan')contents=financeAgreementModal(db,{kind:ui.finRefKind,referenceId:ui.finRefId,planId:ui.finPlanId},{esc,icon});
+  if(ui.modal==='fin-expense-payment')contents=financeExpensePaymentModal(db,ui.finRefId,{esc,icon});
   if(['admin-professional','admin-schedule','admin-room','admin-staff','admin-settings'].includes(ui.modal))
    contents=adminModalMarkup(db,ui,{esc,icon});
   if(ui.modal==='ops-appointment'||ui.modal==='ops-product'){
@@ -3859,7 +4169,16 @@ case 'fin-remove-charge':{try{if(!confirm('Excluir este lançamento de valor cob
 case 'fin-pay-session':ui.finRefKind='session';ui.finRefId=id;ui.modal='fin-payment';render();break;
 case 'fin-open-payment':ui.finRefKind=el.dataset.kind;ui.finRefId=id;ui.modal='fin-payment';render();break;
 case 'fin-new-expense':ui.modal='fin-expense';render();break;
-case 'fin-pay-expense':try{if(!confirm('Confirmar quitação fictícia desta despesa na data de hoje?'))return;payFinanceExpense(db,id,todayISO());persist();render();showNotice('Despesa marcada como paga.');}catch(err){showNotice(err.message,'danger');}break;
+case 'fin-create-plan':ui.finRefKind=el.dataset.kind;ui.finRefId=id;ui.finPlanId=null;ui.modal='fin-plan';render();break;
+case 'fin-renegotiate':{const plan=db.financePlans.find(p=>p.id===id);if(!plan)return;
+ ui.finRefKind=plan.kind;ui.finRefId=plan.referenceId;ui.finPlanId=plan.id;ui.modal='fin-plan';render();break;}
+case 'fin-go-plans':ui.financeTab='agreements';route('finance');break;
+case 'fin-pay-agreement':ui.finRefKind=el.dataset.kind;ui.finRefId=id;
+ ui.modal=ui.finRefKind==='expense'?'fin-expense-payment':'fin-payment';render();break;
+case 'fin-open-expense-payment':case 'fin-pay-expense':ui.finRefKind='expense';ui.finRefId=id;
+ ui.modal='fin-expense-payment';render();break;
+case 'fin-stock-purchase':ui.stockPurchaseMode=true;ui.stockChannel='internal';route('products');
+ ui.modal='stock-receive';render();break;
 case 'fin-edit-price':ui.finPriceId=id;ui.modal='fin-price';render();break;
 case 'admin-tab':ui.adminTab=el.dataset.tab||'team';render();break;
 case 'admin-open-agenda':route('agenda');break;
@@ -3982,6 +4301,12 @@ app.addEventListener('input',event=>{const el=event.target;if(el.matches('[data-
 if(el.id==='patient-search'){ui.search=el.value;ui.focusTarget='#patient-search';render();return;}if(el.matches('[data-session-field]')){const s=session(ui.currentSessionId);if(!s||s.status==='completed')return;const value=el.name==='checkin'?(el.checked?'yes':''):el.value;s.data[el.name]=value;persist();const indicator=document.querySelector('#save-indicator');if(indicator)indicator.textContent='Salvo agora neste navegador';if(el.name==='checkin'){el.parentElement.querySelector('span:last-child').textContent=el.checked?'Confirmado':'Confirmar';}refreshEncounterIndicators(s);}});
 app.addEventListener('change',event=>{const el=event.target;
 if(el.id==='fin-month'){ui.financeMonth=el.value;render();return;}
+if(el.id==='stock-receive-product'){
+ const product=db.products.find(x=>x.id===el.value);
+ const amount=app.querySelector('#stock-receive-unit-cost');
+ if(product&&amount)amount.value=(product.costCents/100).toFixed(2).replace('.',',');
+ return;
+}
 if(el.id==='fin-charge-procedure'){
  const p=db.procedures.find(x=>x.id===el.value),input=app.querySelector('#fin-charge-amount');
  if(input)input.value=((p?.priceCents||0)/100).toFixed(2).replace('.',',');return;
@@ -4056,7 +4381,24 @@ if(form.id==='fin-payment-form'){
  catch(err){showNotice(err.message,'danger');}return;
 }
 if(form.id==='fin-expense-form'){
- try{addFinanceExpense(db,d);ui.modal=null;persist();render();showNotice('Conta a pagar cadastrada.');}
+ try{
+ const clone={...db,financeExpenses:[...db.financeExpenses],financePlans:[...db.financePlans]};
+ const expense=addFinanceExpense(clone,{...d,productId:d.productId||null});
+ if(Number(d.installments)>1)createInstallmentPlan(clone,{kind:'expense',referenceId:expense.id,installments:d.installments,firstDueDate:d.dueDate});
+ db.financeExpenses=clone.financeExpenses;db.financePlans=clone.financePlans;
+ ui.modal=null;persist();render();showNotice(Number(d.installments)>1?'Conta parcelada cadastrada.':'Conta a pagar cadastrada.');
+}
+ catch(err){showNotice(err.message,'danger');}return;
+}
+if(form.id==='fin-plan-form'){
+ try{const plan=d.planId?replaceInstallmentPlan(db,d.planId,d):createInstallmentPlan(db,d);
+ ui.finPlanId=null;ui.modal=null;ui.financeTab='agreements';persist();route('finance');
+ showNotice('Acordo fictício criado: '+plan.installments.length+' parcela(s), sem juros.');}
+ catch(err){showNotice(err.message,'danger');}return;
+}
+if(form.id==='fin-expense-payment-form'){
+ try{const item=recordExpensePayment(db,d);ui.modal=null;persist();render();
+ showNotice('Pagamento ao fornecedor registrado e abatido do saldo: '+brl(item.amountCents));}
  catch(err){showNotice(err.message,'danger');}return;
 }
 if(form.id==='fin-price-form'){
@@ -4123,7 +4465,16 @@ if(form.id==='stock-product-form'){
  return;
 }
 if(form.id==='stock-receive-form'){
- try{receiveStock(db,d);persist();ui.modal=null;render();showNotice('Entrada de lote registrada.');}catch(err){showNotice(err.message,'danger');}return;
+ try{
+ if(d.purchaseOnCredit==='yes'){
+  const purchase=createSupplierStockPurchase(db,d);
+  showNotice('Entrada e compra parcelada registradas: '+brl(purchase.expense.amountCents));
+ }else{
+  receiveStock(db,d);
+  showNotice('Entrada de lote registrada.');
+ }
+ ui.stockPurchaseMode=false;persist();ui.modal=null;render();
+}catch(err){showNotice(err.message,'danger');}return;
 }
 if(form.id==='stock-consume-form'){
  try{const sessionId=form.querySelector('[name="sessionId"]')?.value||null;

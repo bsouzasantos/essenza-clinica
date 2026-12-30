@@ -125,3 +125,74 @@
  .fin-encounter-summary span{font-size:9px}.fin-encounter-summary strong{font-size:12px}
  .fin-procedure-row{flex-wrap:wrap}.fin-procedure-row>div{flex-basis:60%}
 }
+
+
+/* V14.1: parcelas, fornecedores e abatimentos parciais */
+.fin-agreements-heading{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.fin-agreements-heading h2{font-size:22px;margin:7px 0;color:#355c44;letter-spacing:-.03em}
+.fin-agreements-heading p{font-size:11px;color:#8aa18e;line-height:1.6;margin:0}
+.fin-plan-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin-bottom:16px}
+.fin-plan-kpis>div{display:flex;flex-direction:column;gap:7px;background:#fff;border:1px solid #e4ece3;border-radius:12px;padding:16px;min-width:0}
+.fin-plan-kpis span{font-size:10px;color:#8b9d90}
+.fin-plan-kpis strong{font-size:18px;color:#3e684b;overflow-wrap:anywhere}
+.fin-plan-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.fin-plan-card{padding:0}
+.fin-plan-card-head{display:flex;justify-content:space-between;gap:12px;align-items:start;padding:18px 19px;border-bottom:1px solid #e9f0e9}
+.fin-plan-card-head h3{font-size:15px;color:#365f46;margin:6px 0}
+.fin-plan-card-head p{font-size:11px;color:#8ba18f;margin:0}
+.fin-plan-totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:17px 18px}
+.fin-plan-totals>div{min-width:0}
+.fin-plan-totals span{display:block;font-size:9px;color:#8da18f;line-height:1.45}
+.fin-plan-totals strong{display:block;font-size:14px;color:#426b4d;margin-top:7px;overflow-wrap:anywhere}
+.fin-plan-progress{height:7px;background:#ecf3eb;margin:0 18px;border-radius:999px;overflow:hidden}
+.fin-plan-progress>span{display:block;background:#78a67f;height:100%;border-radius:999px}
+.fin-plan-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:7px;padding:12px 18px;color:#7f9a84;font-size:10px;line-height:1.45}
+.fin-plan-details{margin:0 18px 14px;border:1px solid #e9efe7;border-radius:10px;overflow:hidden}
+.fin-plan-details>summary{font-size:11px;cursor:pointer;padding:12px 13px;background:#f7faf6;color:#527c5d;font-weight:800}
+.fin-plan-details>div{padding:0 12px}
+.fin-plan-installment{display:flex;gap:9px;align-items:center;padding:11px 0;border-bottom:1px solid #edf2eb}
+.fin-plan-installment:last-child{border-bottom:0}
+.fin-plan-number{flex:0 0 28px;border-radius:8px;background:#edf4e9;color:#719477;font-size:10px;font-weight:850;padding:7px;text-align:center}
+.fin-plan-installment>div:nth-child(2){flex:1;min-width:0}
+.fin-plan-installment strong{display:block;font-size:11px;color:#4b7056}
+.fin-plan-installment small{display:block;color:#97a99a;font-size:9px;margin-top:5px}
+.fin-plan-values{text-align:right}
+.fin-plan-values small{white-space:nowrap}
+.fin-plan-actions{display:flex;gap:7px;flex-wrap:wrap;padding:0 18px 18px}
+.fin-plan-actions .btn{font-size:10px;min-height:35px;flex:1;justify-content:center}
+.fin-plan-empty{padding:32px;text-align:center;color:#94a998;grid-column:1/-1}
+.fin-plan-empty h3{font-size:15px;color:#467153}
+.fin-plan-empty p{font-size:11px;line-height:1.65;max-width:480px;margin:auto}
+.fin-install-summary{display:flex;justify-content:space-between;gap:13px;align-items:center;padding:12px 0;border-bottom:1px solid #e8eee5}
+.fin-install-summary>div{min-width:0}
+.fin-install-summary>div strong,.fin-install-summary small{display:block}
+.fin-install-summary>div strong{font-size:12px;color:#4e7557}
+.fin-install-summary small{font-size:10px;color:#9cac9c;margin-top:4px}
+.fin-install-summary>strong{font-size:13px;color:#3c704c;text-align:right}
+.fin-expense-actions,.fin-expense-heading-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.fin-expense-actions .btn,.fin-expense-heading-actions .btn{font-size:10px;min-height:34px;padding:7px 9px}
+.fin-encounter-pay{display:flex;flex-wrap:wrap;gap:9px}
+.fin-purchase-option{border:1px solid #d8e7d8;background:#f4f9f2;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:11px}
+.fin-purchase-option>label{font-size:12px;font-weight:850;color:#436e50;display:flex;align-items:center;gap:9px}
+.fin-purchase-option input[type="checkbox"]{accent-color:#4d8e5f;width:17px;height:17px}
+.fin-purchase-option>p{font-size:10px;color:#829b85;line-height:1.6;margin:0}
+.fin-tabs{max-width:740px}
+@media(max-width:1090px){.fin-plan-list{grid-template-columns:1fr}}
+@media(max-width:720px){
+.fin-plan-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.fin-plan-kpis>div{padding:12px}
+.fin-plan-kpis strong{font-size:15px}
+.fin-plan-list{grid-template-columns:1fr;gap:11px}
+.fin-plan-card-head{padding:14px}
+.fin-plan-totals{padding:14px}
+.fin-plan-totals strong{font-size:12px}
+.fin-plan-meta{padding:10px 14px}
+.fin-plan-actions{padding:0 14px 14px}
+.fin-install-summary{flex-wrap:wrap}
+.fin-install-summary>strong{text-align:left}
+.fin-expense-actions{width:100%;padding-left:43px}
+.fin-expense-heading-actions{width:100%;justify-content:stretch}
+.fin-expense-heading-actions .btn{flex:1}
+.fin-encounter-pay .btn{width:100%;justify-content:center}
+.fin-tabs button{font-size:9px}
+}

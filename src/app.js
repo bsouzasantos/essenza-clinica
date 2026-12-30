@@ -20,9 +20,11 @@ import {ensureDemoAdministration,addProfessional,updateProfessional,updateProfes
  addRoom,updateRoom,addStaffMember,updateClinicSettings} from './admin-demo.js';
 import {adminPanelMarkup,adminModalMarkup} from './admin-view.js';
 import {ensureDemoFinance,setProcedurePrice,addProcedureCharge,removeProcedureCharge,recordPayment,
- addFinanceExpense,payFinanceExpense,sessionBilling,missingProcedureCharges,financeSummary} from './finance-demo.js';
+ addFinanceExpense,payFinanceExpense,sessionBilling,missingProcedureCharges,financeSummary,
+ createInstallmentPlan,replaceInstallmentPlan,recordExpensePayment,createSupplierStockPurchase} from './finance-demo.js';
 import {financePageMarkup,financeEncounterMarkup,financeChargeModal,financePriceModal,
  financePaymentModal,financeExpenseModal} from './finance-view.js';
+import {financeAgreementModal,financeExpensePaymentModal} from './finance-installments-view.js';
 
 const STORAGE_KEY='essenza-demo-prototipo-v1';
 const app=document.querySelector('#app');
@@ -62,7 +64,7 @@ function icon(name,size=18){return `<svg class="ic" width="${size}" height="${si
 function esc(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function load(){try{const d=JSON.parse(localStorage.getItem(STORAGE_KEY));if(d&&d.version===1&&Array.isArray(d.patients)&&Array.isArray(d.sessions)){d.sessions=d.sessions.map(migrateSession);return d;}}catch{}return seedDemo();}
 let db=ensureDemoFinance(ensureDemoAdministration(ensureDemoPortal(ensureDemoStock(ensureAgendaPro(ensureDemoDocuments(ensureDemoPhotos(ensureDemoAnamnesis(ensureDemoCare(load())))))))));
-let ui={page:'dashboard',modal:null,currentSessionId:null,patientId:null,patientTab:'overview',photoPatientId:null,photoSelectedId:null,photoMode:'compare',photoReveal:50,photoReturnSession:null,docPatientId:null,docSelectedId:null,docTemplateId:null,docReturnSession:null,search:'',agendaDate:db.selectedDate||todayISO(),agendaView:'week',agendaProf:'all',agendaPrefill:null,stockChannel:'internal',stockQuery:'',stockCart:[],stockSalePatientId:null,stockSelectedProduct:null,stockSessionId:null,stockReturnSession:null,portalPatientId:'P-1001',portalMode:'team',portalTab:'home',portalProductId:null,opsFilter:'all',opsRequestId:null,adminTab:'team',adminSelectedPro:'PRO-01',adminEditId:null,financeMonth:todayISO().slice(0,7),financeTab:'overview',finRefKind:null,finRefId:null,finPriceId:null,mobileMenu:false,notice:'',focusTarget:null};
+let ui={page:'dashboard',modal:null,currentSessionId:null,patientId:null,patientTab:'overview',photoPatientId:null,photoSelectedId:null,photoMode:'compare',photoReveal:50,photoReturnSession:null,docPatientId:null,docSelectedId:null,docTemplateId:null,docReturnSession:null,search:'',agendaDate:db.selectedDate||todayISO(),agendaView:'week',agendaProf:'all',agendaPrefill:null,stockChannel:'internal',stockQuery:'',stockCart:[],stockSalePatientId:null,stockSelectedProduct:null,stockSessionId:null,stockReturnSession:null,portalPatientId:'P-1001',portalMode:'team',portalTab:'home',portalProductId:null,opsFilter:'all',opsRequestId:null,adminTab:'team',adminSelectedPro:'PRO-01',adminEditId:null,financeMonth:todayISO().slice(0,7),financeTab:'overview',finRefKind:null,finRefId:null,finPriceId:null,finPlanId:null,stockPurchaseMode:false,mobileMenu:false,notice:'',focusTarget:null};
 let noticeTimer=null;
 function persist(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(db));}catch(e){showNotice('Não foi possível salvar os dados deste navegador.','danger');}}
 function showNotice(msg,type='success'){ui.notice=msg;clearTimeout(noticeTimer);const el=document.querySelector('#toast');if(el){el.className='toast '+type;el.innerHTML=`${icon(type==='danger'?'warning':'circleCheck',17)} ${esc(msg)}`;el.hidden=false;}noticeTimer=setTimeout(()=>{const t=document.querySelector('#toast');if(t)t.hidden=true;ui.notice='';},3500);}
@@ -231,7 +233,7 @@ function encounter(){
 ${finished?`<div class="finished-screen"><div class="finish-symbol">${icon('circleCheck',38)}</div><h2>Atendimento concluído</h2><p>As quatro etapas foram revisadas neste ambiente de demonstração.</p><div class="finish-summary"><strong>${esc(s.service)}</strong><span>${prettyDate(s.date)} · ${esc(p?.name||'Paciente')}</span><p><b>Resultado:</b> ${esc(s.data.outcome)}</p><p><b>Orientações:</b> ${esc(s.data.instructions)}</p>${s.data.followup?`<p><b>Retorno sugerido:</b> ${esc(prettyDate(s.data.followup))} (não agendado)</p>`:''}<p><b>Valor cobrado:</b> ${sessionBilling(db,s.id).hasPricing?esc(brl(sessionBilling(db,s.id).charged)):'Não registrado (sessão antiga)'}</p><p><b>Valor a receber:</b> ${esc(brl(sessionBilling(db,s.id).open))}</p></div>${btn(`${icon('back',16)} Voltar à paciente`,'open-patient','btn btn-outline',`data-id="${esc(s.patientId)}"`)}</div>`:paused?`<div class="paused-screen"><div class="paused-icon">${icon('clock',30)}</div><h2>Atendimento pausado</h2><p>Os dados permanecem salvos neste navegador. Retome para continuar.</p><div class="pause-reason"><strong>Justificativa da pausa</strong><span>${esc(s.pausedReason||'Não informada')}</span></div>${btn(`${icon('repeat',17)} Retomar atendimento`,'resume-session','btn btn-primary')}</div>`:`${stageFields(s)}<div class="step-bottom"><div class="save-label">${icon('save',16)} <span id="save-indicator">Rascunho salvo neste navegador</span></div><div class="step-actions">${s.step>0?btn(`${icon('back',16)} Anterior`,'prev-step','btn btn-outline'):''}${s.step===STAGES.length-1?btn(`${icon('circleCheck',18)} Finalizar atendimento`,'finish-session','btn btn-primary'):btn(`Continuar ${icon('arrow',17)}`,'next-step','btn btn-primary')}</div></div>`}</div></main>
 <aside class="encounter-aside"><section class="panel context-card"><div class="context-heading"><span>CONTEXTO DA PACIENTE</span>${icon('users',17)}</div><div class="context-patient">${avatar(p)}<div><strong>${esc(p?.name||'Paciente')}</strong><small>${esc(p?.id||'')}</small></div></div><div class="context-divider"></div><div class="context-info"><span>Procedimento</span><strong>${esc(s.service)}</strong></div><div class="context-info"><span>Início</span><strong>${esc(prettyDate(s.date))}</strong></div><div class="context-info"><span>Estado</span><strong>${statusLabel(s.status)}</strong></div><div class="context-info"><span>Pendências</span><strong id="pending-count">${missingRequirements(s).length+missingProcedureCharges(db,s).length} itens</strong></div><div class="context-info"><span>Cobrado</span><strong>${sessionBilling(db,s.id).hasPricing?esc(brl(sessionBilling(db,s.id).charged)):'Não informado'}</strong></div>${s.data.followup?`<div class="context-info"><span>Retorno sugerido</span><strong>${esc(formatDate(s.data.followup))}</strong></div>`:''}<div class="context-divider"></div>${btn(`Abrir ficha completa ${icon('arrow',16)}`,'open-patient','btn btn-quiet',`data-id="${esc(s.patientId)}"`)}</section><section class="help-card">${icon('spark',23)}<h3>Um passo de cada vez.</h3><p>O sistema mostra o que falta para avançar. A avaliação e a conduta permanecem responsabilidade da profissional.</p></section><section class="panel journey-log"><div class="context-heading"><span>LINHA DO TEMPO LOCAL</span>${icon('clock',17)}</div><div id="event-list">${eventList(s)}</div></section></aside></div>`;
 }
-function modal(){if(!ui.modal)return '';const title={patient:'Nova paciente',appointment:'Novo agendamento',choose:'Escolher paciente',help:'Sobre esta demonstração',roadmap:'Módulo planejado',pause:'Pausar atendimento',procedure:'Novo procedimento',plan:'Novo plano de tratamento','anamnesis-question':'Personalizar anamnese','photo-pair':'Novo comparativo ilustrativo','doc-create':'Gerar termo personalizado','doc-template':'Editor de modelo','agenda-block':'Bloquear horário','stock-product':'Cadastrar produto','stock-receive':'Entrada de estoque','stock-consume':'Registrar consumo interno','stock-transfer':'Transferir produtos','portal-product':'Solicitar produto','portal-appointment':'Solicitar agendamento','ops-appointment':'Confirmar solicitação de horário','ops-product':'Registrar entrega presencial','admin-professional':'Cadastro de profissional','admin-schedule':'Horários da profissional','admin-room':'Sala de atendimento','admin-staff':'Cadastro da equipe','admin-settings':'Configurações gerais','fin-charge':'Valor cobrado no atendimento','fin-price':'Preço padrão do procedimento','fin-payment':'Registrar pagamento recebido','fin-expense':'Nova conta a pagar'}[ui.modal]||'Ação';let contents='';
+function modal(){if(!ui.modal)return '';const title={patient:'Nova paciente',appointment:'Novo agendamento',choose:'Escolher paciente',help:'Sobre esta demonstração',roadmap:'Módulo planejado',pause:'Pausar atendimento',procedure:'Novo procedimento',plan:'Novo plano de tratamento','anamnesis-question':'Personalizar anamnese','photo-pair':'Novo comparativo ilustrativo','doc-create':'Gerar termo personalizado','doc-template':'Editor de modelo','agenda-block':'Bloquear horário','stock-product':'Cadastrar produto','stock-receive':'Entrada de estoque','stock-consume':'Registrar consumo interno','stock-transfer':'Transferir produtos','portal-product':'Solicitar produto','portal-appointment':'Solicitar agendamento','ops-appointment':'Confirmar solicitação de horário','ops-product':'Registrar entrega presencial','admin-professional':'Cadastro de profissional','admin-schedule':'Horários da profissional','admin-room':'Sala de atendimento','admin-staff':'Cadastro da equipe','admin-settings':'Configurações gerais','fin-charge':'Valor cobrado no atendimento','fin-price':'Preço padrão do procedimento','fin-payment':'Registrar pagamento recebido','fin-expense':'Nova conta a pagar','fin-plan':'Acordo de parcelamento','fin-expense-payment':'Pagar ou abater dívida com fornecedor'}[ui.modal]||'Ação';let contents='';
   if(ui.modal==='patient')contents=`<form id="new-patient-form" class="modal-form"><label class="form-field"><span>Nome completo <em>*</em></span><input name="name" maxlength="100" required autofocus placeholder="Nome da paciente" /></label><label class="form-field"><span>Telefone</span><input name="phone" type="tel" maxlength="25" placeholder="(00) 00000-0000"/></label><label class="form-field"><span>E-mail</span><input name="email" type="email" maxlength="150" placeholder="nome@exemplo.com"/></label><div class="modal-actions"><button type="button" data-action="close-modal" class="btn btn-outline">Cancelar</button><button type="submit" class="btn btn-primary">${icon('check',17)} Cadastrar paciente</button></div></form>`;
   if(ui.modal==='anamnesis-question')contents=anamnesisQuestionModal();
   if(ui.modal==='photo-pair')contents=photoPairModal(db,ui.page==='patient-detail'?ui.patientId:(ui.photoPatientId||ui.patientId||db.patients[0]?.id),{esc,icon});
@@ -246,7 +248,9 @@ function modal(){if(!ui.modal)return '';const title={patient:'Nova paciente',app
   if(ui.modal==='fin-charge'){const s=session(ui.currentSessionId);if(s)contents=financeChargeModal(db,s,{esc,icon});}
   if(ui.modal==='fin-price')contents=financePriceModal(db,ui.finPriceId,{esc,icon});
   if(ui.modal==='fin-payment')contents=financePaymentModal(db,{kind:ui.finRefKind,id:ui.finRefId},{esc,icon});
-  if(ui.modal==='fin-expense')contents=financeExpenseModal({esc,icon});
+  if(ui.modal==='fin-expense')contents=financeExpenseModal(db,{esc,icon});
+  if(ui.modal==='fin-plan')contents=financeAgreementModal(db,{kind:ui.finRefKind,referenceId:ui.finRefId,planId:ui.finPlanId},{esc,icon});
+  if(ui.modal==='fin-expense-payment')contents=financeExpensePaymentModal(db,ui.finRefId,{esc,icon});
   if(['admin-professional','admin-schedule','admin-room','admin-staff','admin-settings'].includes(ui.modal))
    contents=adminModalMarkup(db,ui,{esc,icon});
   if(ui.modal==='ops-appointment'||ui.modal==='ops-product'){
@@ -275,7 +279,16 @@ case 'fin-remove-charge':{try{if(!confirm('Excluir este lançamento de valor cob
 case 'fin-pay-session':ui.finRefKind='session';ui.finRefId=id;ui.modal='fin-payment';render();break;
 case 'fin-open-payment':ui.finRefKind=el.dataset.kind;ui.finRefId=id;ui.modal='fin-payment';render();break;
 case 'fin-new-expense':ui.modal='fin-expense';render();break;
-case 'fin-pay-expense':try{if(!confirm('Confirmar quitação fictícia desta despesa na data de hoje?'))return;payFinanceExpense(db,id,todayISO());persist();render();showNotice('Despesa marcada como paga.');}catch(err){showNotice(err.message,'danger');}break;
+case 'fin-create-plan':ui.finRefKind=el.dataset.kind;ui.finRefId=id;ui.finPlanId=null;ui.modal='fin-plan';render();break;
+case 'fin-renegotiate':{const plan=db.financePlans.find(p=>p.id===id);if(!plan)return;
+ ui.finRefKind=plan.kind;ui.finRefId=plan.referenceId;ui.finPlanId=plan.id;ui.modal='fin-plan';render();break;}
+case 'fin-go-plans':ui.financeTab='agreements';route('finance');break;
+case 'fin-pay-agreement':ui.finRefKind=el.dataset.kind;ui.finRefId=id;
+ ui.modal=ui.finRefKind==='expense'?'fin-expense-payment':'fin-payment';render();break;
+case 'fin-open-expense-payment':case 'fin-pay-expense':ui.finRefKind='expense';ui.finRefId=id;
+ ui.modal='fin-expense-payment';render();break;
+case 'fin-stock-purchase':ui.stockPurchaseMode=true;ui.stockChannel='internal';route('products');
+ ui.modal='stock-receive';render();break;
 case 'fin-edit-price':ui.finPriceId=id;ui.modal='fin-price';render();break;
 case 'admin-tab':ui.adminTab=el.dataset.tab||'team';render();break;
 case 'admin-open-agenda':route('agenda');break;
@@ -398,6 +411,12 @@ app.addEventListener('input',event=>{const el=event.target;if(el.matches('[data-
 if(el.id==='patient-search'){ui.search=el.value;ui.focusTarget='#patient-search';render();return;}if(el.matches('[data-session-field]')){const s=session(ui.currentSessionId);if(!s||s.status==='completed')return;const value=el.name==='checkin'?(el.checked?'yes':''):el.value;s.data[el.name]=value;persist();const indicator=document.querySelector('#save-indicator');if(indicator)indicator.textContent='Salvo agora neste navegador';if(el.name==='checkin'){el.parentElement.querySelector('span:last-child').textContent=el.checked?'Confirmado':'Confirmar';}refreshEncounterIndicators(s);}});
 app.addEventListener('change',event=>{const el=event.target;
 if(el.id==='fin-month'){ui.financeMonth=el.value;render();return;}
+if(el.id==='stock-receive-product'){
+ const product=db.products.find(x=>x.id===el.value);
+ const amount=app.querySelector('#stock-receive-unit-cost');
+ if(product&&amount)amount.value=(product.costCents/100).toFixed(2).replace('.',',');
+ return;
+}
 if(el.id==='fin-charge-procedure'){
  const p=db.procedures.find(x=>x.id===el.value),input=app.querySelector('#fin-charge-amount');
  if(input)input.value=((p?.priceCents||0)/100).toFixed(2).replace('.',',');return;
@@ -472,7 +491,24 @@ if(form.id==='fin-payment-form'){
  catch(err){showNotice(err.message,'danger');}return;
 }
 if(form.id==='fin-expense-form'){
- try{addFinanceExpense(db,d);ui.modal=null;persist();render();showNotice('Conta a pagar cadastrada.');}
+ try{
+ const clone={...db,financeExpenses:[...db.financeExpenses],financePlans:[...db.financePlans]};
+ const expense=addFinanceExpense(clone,{...d,productId:d.productId||null});
+ if(Number(d.installments)>1)createInstallmentPlan(clone,{kind:'expense',referenceId:expense.id,installments:d.installments,firstDueDate:d.dueDate});
+ db.financeExpenses=clone.financeExpenses;db.financePlans=clone.financePlans;
+ ui.modal=null;persist();render();showNotice(Number(d.installments)>1?'Conta parcelada cadastrada.':'Conta a pagar cadastrada.');
+}
+ catch(err){showNotice(err.message,'danger');}return;
+}
+if(form.id==='fin-plan-form'){
+ try{const plan=d.planId?replaceInstallmentPlan(db,d.planId,d):createInstallmentPlan(db,d);
+ ui.finPlanId=null;ui.modal=null;ui.financeTab='agreements';persist();route('finance');
+ showNotice('Acordo fictício criado: '+plan.installments.length+' parcela(s), sem juros.');}
+ catch(err){showNotice(err.message,'danger');}return;
+}
+if(form.id==='fin-expense-payment-form'){
+ try{const item=recordExpensePayment(db,d);ui.modal=null;persist();render();
+ showNotice('Pagamento ao fornecedor registrado e abatido do saldo: '+brl(item.amountCents));}
  catch(err){showNotice(err.message,'danger');}return;
 }
 if(form.id==='fin-price-form'){
@@ -539,7 +575,16 @@ if(form.id==='stock-product-form'){
  return;
 }
 if(form.id==='stock-receive-form'){
- try{receiveStock(db,d);persist();ui.modal=null;render();showNotice('Entrada de lote registrada.');}catch(err){showNotice(err.message,'danger');}return;
+ try{
+ if(d.purchaseOnCredit==='yes'){
+  const purchase=createSupplierStockPurchase(db,d);
+  showNotice('Entrada e compra parcelada registradas: '+brl(purchase.expense.amountCents));
+ }else{
+  receiveStock(db,d);
+  showNotice('Entrada de lote registrada.');
+ }
+ ui.stockPurchaseMode=false;persist();ui.modal=null;render();
+}catch(err){showNotice(err.message,'danger');}return;
 }
 if(form.id==='stock-consume-form'){
  try{const sessionId=form.querySelector('[name="sessionId"]')?.value||null;

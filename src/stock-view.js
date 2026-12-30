@@ -79,11 +79,19 @@ export function stockFormMarkup(db,type,ui,{esc,icon}){
  field('minRetail','Mínimo para venda','<input type="number" name="minRetail" value="3" min="0" required/>')+'</div>'+
  field('description','Descrição','<textarea name="description" maxlength="250" rows="3" placeholder="Descrição fictícia"></textarea>')+actions+'</form>';
  if(type==='receive')return '<form id="stock-receive-form" class="modal-form"><p class="v10-modal-note">Entrada de lote e quantidade no destino selecionado.</p>'+
- field('productId','Produto *','<select name="productId" required>'+opts+'</select>')+
+ field('productId','Produto *','<select id="stock-receive-product" name="productId" required>'+opts+'</select>')+
  field('channel','Destino *','<select name="channel"><option value="internal" '+(channel==='internal'?'selected':'')+'>Consumo interno</option><option value="retail" '+(channel==='retail'?'selected':'')+'>Produtos para venda</option></select>')+
  '<div class="field-row">'+field('quantity','Quantidade *','<input type="number" name="quantity" required min="1" max="100000" value="10"/>')+
  field('code','Lote *','<input name="code" required minlength="3" maxlength="60" placeholder="LOTE-2027-A"/>')+'</div>'+
- field('expiresAt','Validade (quando aplicável)','<input type="date" name="expiresAt"/>')+actions+'</form>';
+ field('expiresAt','Validade (quando aplicável)','<input type="date" name="expiresAt"/>')+
+ '<div class="fin-purchase-option"><label><input type="checkbox" name="purchaseOnCredit" value="yes" '+(ui.stockPurchaseMode?'checked':'')+'/>Registrar também como compra a prazo / parcelada</label>'+
+ '<p>Ao marcar, o lote entrará no estoque e uma dívida do fornecedor será criada no Financeiro. Nenhum pagamento será feito automaticamente.</p>'+
+ field('supplierName','Fornecedor fictício','<input name="supplierName" maxlength="110" placeholder="Ex.: Distribuidora Exemplo"/>')+
+ '<div class="field-row">'+field('unitCost','Custo real por unidade (R$)','<input name="unitCost" id="stock-receive-unit-cost" inputmode="decimal" value="'+
+ ((db.products.find(p=>p.id===selected)?.costCents||0)/100).toFixed(2).replace('.',',')+'"/>')+
+ field('installments','Parcelas','<input name="installments" type="number" min="1" max="36" value="3"/>')+'</div>'+
+ field('firstDueDate','Primeiro vencimento','<input name="firstDueDate" type="date" value="'+new Date(Date.now()+30*86400000).toLocaleDateString('sv-SE')+'"/>')+
+ '</div>'+actions+'</form>';
  if(type==='consume')return '<form id="stock-consume-form" class="modal-form"><p class="v10-modal-note">O consumo será lançado somente no estoque interno. Os lotes válidos mais próximos do vencimento são usados primeiro.</p>'+
  field('procedureId','Procedimento *','<select name="procedureId" required>'+proc+'</select>')+
  (ui.stockSessionId?'<input type="hidden" name="sessionId" value="'+esc(ui.stockSessionId)+'"/><div class="v10-modal-note">Consumo vinculado ao atendimento em andamento.</div>':'')+
