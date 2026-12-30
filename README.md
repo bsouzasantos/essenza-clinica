@@ -213,3 +213,16 @@ O HTML completo para avaliação está em `preview.html`. Para rodar de modo mod
 - Sem integração efetiva com WhatsApp, SMS, e-mail, notificações push, contas reais ou banco de dados.
 - V14.1 (parcelamentos e abatimentos) e módulos anteriores preservados. HTML completo na raiz em preview.html.
 
+
+## V16 — Conferência Clínica e Revisão dos Fluxos (30/12/2026)
+
+- Nova **Conferência Clínica Final**, no atendimento, com sete grupos: Chegada, Anamnese, Avaliação, Documentos, Procedimento, Valores cobrados e Finalização.
+- **Revisão da anamnese antes de finalizar**; documentos físicos assinados continuam exigindo digitalização completa e conferência manual.
+- A profissional precisa confirmar explicitamente a conferência antes de finalizar a sessão em andamento. Qualquer mudança relevante após a confirmação exige nova conferência.
+- O resumo vincula termos físicos arquivados, procedimentos cobrados, valores recebidos e a receber, comparativos fictícios, consumos e custos de estoque, resultado, orientações, retorno e eventos da sessão.
+- Nova aba **Conferência** na ficha da paciente com visão de cada sessão e resumo imprimível local. O documento é uma visualização de demonstração, NÃO substitui os termos assinados.
+- Comparativos de fotos demonstrativas agora podem ser vinculados a uma sessão específica, sem upload de fotografia real.
+- Correção de mensagens antigas que ainda anunciavam módulos já existentes como futuros.
+- Sessões finalizadas antes da V16 permanecem históricas sem ganharem falsas confirmações retroativas. Dados continuam fictícios.
+- **Sem banco, autenticação, prontuário real ou integração com Supabase**. A etapa de infraestrutura continua reservada para o final.
+

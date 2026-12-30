@@ -39,13 +39,17 @@ export function photoGalleryMarkup(db,patientId,ui,{esc,icon,badge,btn,prettyDat
  viewer+'<div class="photo-legal">'+icon('info',16)+' Imagens ilustrativas, sem fotografias clínicas. Nada é enviado ou compartilhado.</div>'+
  '<div class="photo-description"><span>OBSERVAÇÕES</span><p>'+esc(selected.notes||'Sem observações adicionais.')+'</p></div></section><aside class="photo-aside"><section class="panel photo-history"><div class="photo-history-head"><h3>Histórico visual</h3><p>Comparativos em ordem cronológica</p></div>'+cards+'</section><section class="photo-info-card">'+icon('shield',20)+'<h3>Privacidade do paciente</h3><p>Este módulo usa apenas ilustrações fictícias. Fotos reais dependerão de armazenamento privado e autorização.</p>'+badge('Portal não habilitado','neutral')+'</section></aside></div>';
 }
-export function photoPairModal(db,patientId,{esc,icon}){
+export function photoPairModal(db,patientId,{esc,icon,sessionId=null}){
  const patients=(db.patients||[]).map(p=>'<option value="'+esc(p.id)+'" '+(p.id===patientId?'selected':'')+'>'+esc(p.name)+'</option>').join('');
  const procedures=(db.procedures||[]).filter(p=>p.active).map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join('');
+ const sessions=(db.sessions||[]).filter(s=>s.patientId===patientId).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+ const sessionOptions='<option value="">Comparativo geral da paciente</option>'+sessions.map(s=>
+ '<option value="'+esc(s.id)+'" '+(s.id===sessionId?'selected':'')+'>'+esc(s.service)+' · '+esc(s.date)+' · '+esc(s.id)+'</option>').join('');
  const d=new Date(),end=d.toISOString().slice(0,10),start=new Date(d.getTime()-30*86400000).toISOString().slice(0,10);
  return '<form id="photo-pair-form" class="modal-form"><p class="modal-copy">Os dois lados serão ilustrações fictícias. Não envie fotos reais nesta etapa.</p>'+
  '<label class="form-field"><span>Paciente fictícia *</span><select name="patientId" required>'+patients+'</select></label>'+
  '<label class="form-field"><span>Procedimento *</span><select name="procedureId" required>'+procedures+'</select></label>'+
+ '<label class="form-field"><span>Atendimento vinculado (opcional)</span><select name="sessionId">'+sessionOptions+'</select></label>'+
  '<label class="form-field"><span>Título do comparativo *</span><input name="title" required minlength="5" maxlength="120" placeholder="Ex.: Evolução ilustrativa — sessão 1"/></label>'+
  '<div class="field-row"><label class="form-field"><span>Data antes *</span><input type="date" name="dateBefore" required value="'+start+'"/></label><label class="form-field"><span>Data depois *</span><input type="date" name="dateAfter" required value="'+end+'"/></label></div>'+
  '<label class="form-field"><span>Estilo da ilustração</span><select name="palette"><option value="sage">Verde suave</option><option value="rose">Rosé</option><option value="peach">Pêssego</option></select></label>'+
