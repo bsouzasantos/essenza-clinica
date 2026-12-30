@@ -1,13 +1,13 @@
 {
   "name": "essenza-clinica-prototipo",
   "private": true,
-  "version": "0.7.0",
-  "description": "Protótipo mobile-first com galeria ilustrativa e comparação antes/depois, tudo fictício",
+  "version": "0.8.0",
+  "description": "Protótipo Essenza mobile-first: termos físicos, assinaturas impressas por página, anexos locais fictícios",
   "type": "module",
   "scripts": {
     "dev": "python3 -m http.server 4173",
     "test": "node --test tests/*.test.js",
-    "check": "node --check src/app.js && node --check src/domain.js && node --check src/demo-care.js && node --check src/anamnesis-demo.js && node --check src/anamnesis-view.js && node --check src/demo-photos.js && node --check src/photo-view.js && node --check src/clinical-core.js && npm test"
+    "check": "node --check src/app.js && node --check src/domain.js && node --check src/demo-care.js && node --check src/anamnesis-demo.js && node --check src/anamnesis-view.js && node --check src/demo-photos.js && node --check src/photo-view.js && node --check src/demo-documents.js && node --check src/documents-view.js && node --check src/document-files.js && node --check src/clinical-core.js && npm test"
   },
   "engines": {
     "node": ">=20"

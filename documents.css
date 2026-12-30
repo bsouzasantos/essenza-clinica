@@ -1,0 +1,139 @@
+/* Essenza V8 — documentos físicos assinados e digitalização demonstrativa.
+   O rodapé de cada página é fixado ao fundo da sua própria folha. */
+.docs-workspace{display:grid;grid-template-columns:minmax(0,1fr);gap:15px;align-items:start}
+.docs-workspace>*{min-width:0}
+.docs-sidebar{display:flex;flex-direction:column;gap:14px;min-width:0}
+.docs-panel-header{padding:20px;border-bottom:1px solid #edf2ec}
+.docs-panel-header .eyebrow{margin:0 0 7px}
+.docs-panel-header h2{font-size:21px;letter-spacing:-.035em;margin:0 0 7px}
+.docs-panel-header h3{font-size:15px;margin:0 0 5px}
+.docs-panel-header p{font-size:11px;color:#7d8e80;line-height:1.55;margin:0}
+.docs-patient-panel{overflow:hidden}
+.docs-patient-field{display:flex;flex-direction:column;gap:9px;padding:15px 19px 11px;color:#617a67;font-size:11px;font-weight:750}
+.docs-patient-field select{min-width:0;width:100%;height:41px;background:#f9fbf7;border:1px solid #e3ebe1;border-radius:10px;padding:0 12px;color:#315340}
+.docs-sidebar-actions{padding:6px 18px 18px}
+.docs-sidebar-actions .btn{width:100%;justify-content:center;min-height:42px}
+.docs-library{overflow:hidden}
+.docs-header-split{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.docs-header-split h3{margin:0}
+.docs-list-item{border:0;border-bottom:1px solid #edf1eb;background:#fff;padding:13px 12px 13px 16px;display:flex;gap:10px;text-align:left;width:100%;align-items:center;min-width:0}
+.docs-list-item:last-child{border-bottom:0}
+.docs-list-item:hover,.docs-list-item.selected{background:#f2f7f1}
+.docs-list-item>span:nth-child(2){flex:1;min-width:0}
+.docs-list-item strong,.docs-list-item small{display:block;overflow-wrap:anywhere}
+.docs-list-item strong{font-size:11px;color:#385d48;line-height:1.35}
+.docs-list-item small{font-size:10px;color:#92a092;margin-top:5px;line-height:1.45}
+.docs-list-item .badge{font-size:9px;padding:4px 6px;flex:0 0 auto}
+.docs-list-icon{height:36px;width:36px;flex:0 0 36px;display:grid;place-items:center;border-radius:10px;background:#e9f2e7;color:#5c8163}
+.docs-model{padding:13px 16px;display:flex;gap:10px;align-items:center;justify-content:space-between;border-bottom:1px solid #edf2ec}
+.docs-model:last-child{border-bottom:0}
+.docs-model>div{min-width:0}
+.docs-model strong,.docs-model small{display:block;overflow-wrap:anywhere}
+.docs-model strong{font-size:11px;color:#41614d}
+.docs-model small{font-size:10px;color:#92a092;margin-top:5px}
+.docs-model .btn{flex:0 0 auto}
+.docs-empty{margin:0;padding:18px;color:#91a195;font-size:11px;line-height:1.55}
+.docs-preview-col{min-width:0}
+.docs-preview-top{padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.docs-preview-top h3{font-size:17px;margin:5px 0 6px}
+.docs-preview-top p{font-size:11px;color:#8a988d;margin:0}
+.docs-paper-scroll{display:flex;flex-direction:column;gap:16px;min-width:0}
+.doc-print-page{width:100%;min-height:700px;background:white;box-shadow:0 8px 34px #233d3420;border:1px solid #e7eee6;border-radius:9px;padding:27px 30px 24px;display:flex;flex-direction:column;color:#253a30;overflow-wrap:anywhere;box-sizing:border-box}
+.doc-print-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:17px;border-bottom:1px solid #e9eee7}
+.doc-paper-logo{font-family:Georgia,serif;font-size:26px;color:#2b4c3c}
+.doc-paper-logo>span{color:#d8b197}
+.doc-paper-logo small{font-family:system-ui,sans-serif;font-size:8px;letter-spacing:.11em;display:block;color:#9ba99e;margin-top:3px}
+.doc-paper-meta{font-size:9px;color:#7c9181;text-align:right;line-height:1.5}
+.doc-print-body{flex:1;padding:20px 0 20px;font-size:12px;line-height:1.75;white-space:normal;min-height:0}
+.doc-print-body h2{font-size:15px;text-align:center;text-transform:uppercase;margin:0 0 23px;color:#273d32;letter-spacing:.035em}
+.doc-print-body p{font-size:11.5px;line-height:1.8;margin:0 0 13px}
+.doc-print-footer{margin-top:auto;border-top:1px solid #dce7dd;padding-top:20px;flex:0 0 auto}
+.doc-print-signs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.doc-print-signs>div{text-align:center;min-width:0}
+.doc-sign-line{height:35px;display:block;border-bottom:1px solid #50685b}
+.doc-print-signs strong{display:block;margin-top:7px;font-size:9px;font-weight:650;color:#567063}
+.doc-print-page-info{margin-top:23px;display:flex;justify-content:space-between;gap:5px;font-size:8px;color:#93a097}
+.docs-no-preview{text-align:center;min-height:540px;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#66806c;padding:35px;background:#fff;border:1px dashed #d9e5d9;border-radius:13px}
+.docs-no-preview h3{font-size:17px;margin:15px 0 7px}
+.docs-no-preview p{font-size:12px;line-height:1.65;color:#91a094;max-width:260px}
+.docs-inspector{display:flex;flex-direction:column;gap:15px}
+.docs-attach-panel{min-width:0;overflow:hidden}
+.doc-signature-note{margin:16px;background:#edf5eb;padding:12px;border:1px solid #dcebd9;border-radius:11px;display:flex;align-items:flex-start;gap:9px;line-height:1.5;font-size:11px;color:#4d7657}
+.docs-upload-actions{display:flex;flex-direction:column;gap:9px;padding:0 16px 18px}
+.docs-upload-actions .btn{width:100%;justify-content:center;white-space:normal;min-height:39px}
+.docs-file-list{margin:0 16px 17px;border-top:1px solid #edf1eb}
+.docs-file-row{display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid #edf1eb}
+.docs-file-row>svg{color:#638b69}
+.docs-file-row>span{flex:1;min-width:0;overflow-wrap:anywhere}
+.docs-file-row strong{display:block;font-size:11px;color:#4c6b56}
+.docs-file-row small{display:block;font-size:9px;color:#91a093;margin-top:4px}
+.docs-file-row .btn{flex:0 0 auto;padding:7px;font-size:10px}
+.doc-review-list{margin:15px 16px 18px;border-top:1px solid #e7eee5;padding-top:13px}
+.doc-review-list>p{font-size:11px;color:#7b8f7d;line-height:1.6;margin:0 0 12px}
+.doc-review-list>label{display:flex;align-items:start;gap:10px;margin:12px 0;color:#536e5b;line-height:1.55;font-size:11px}
+.doc-review-list input{width:17px;height:17px;accent-color:#477658;margin-top:2px;flex:0 0 17px}
+.doc-review-list>.btn{width:100%;justify-content:center;margin-top:15px}
+.doc-review-ok{display:flex;gap:10px;align-items:start;margin:16px;padding:13px;background:#eff7ed;border-radius:10px;font-size:11px;color:#36734a;line-height:1.6}
+.docs-info{padding:16px;border-radius:15px;background:#edf5ec;color:#58735e;display:flex;align-items:start;gap:10px}
+.docs-info strong{font-size:12px;display:block}
+.docs-info p{font-size:10px;line-height:1.65;margin:7px 0 0}
+.doc-modal-banner{padding:12px 15px;border-radius:11px;background:#f0f7ef;color:#527a59;font-size:12px;line-height:1.6}
+.doc-editor-field{min-height:300px;line-height:1.7}
+.doc-placeholders{font-size:11px;line-height:2;color:#728875}
+.doc-placeholders code{padding:4px 6px;border-radius:5px;background:#eef5ed;font-size:10px}
+.doc-model-caveat{font-size:11px;color:#899b8d;line-height:1.5}
+.docs-encounter-tip{display:grid;grid-template-columns:28px minmax(0,1fr);align-items:center;gap:10px 12px;padding:13px 15px;margin-bottom:15px;background:#f1f6ee;border:1px solid #e1ecdd;border-radius:13px;color:#55765c}
+.docs-encounter-tip strong{font-size:12px}
+.docs-encounter-tip p{font-size:11px;color:#839580;margin:4px 0 0}
+.docs-encounter-tip .btn{grid-column:1/-1;justify-content:center}
+#essenza-print-root{display:none}
+@media(min-width:1200px){
+ .docs-workspace{grid-template-columns:235px minmax(0,1fr) 270px;gap:17px}
+ .docs-sidebar,.docs-inspector{position:sticky;top:14px}
+ .doc-print-page{min-height:720px}
+}
+@media(min-width:721px) and (max-width:1199px){
+ .docs-workspace{grid-template-columns:minmax(0,1fr) minmax(260px,.72fr)}
+ .docs-sidebar{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr 1fr;align-items:start}
+ .docs-preview-col{grid-column:1}
+ .docs-inspector{grid-column:2}
+}
+@media(max-width:720px){
+ .docs-workspace{gap:13px}
+ .docs-panel-header{padding:17px 16px}
+ .docs-sidebar{gap:12px}
+ .docs-preview-top{padding:16px}
+ .docs-preview-top .btn{width:100%;justify-content:center}
+ .docs-patient-field{padding:13px 16px}
+ .docs-sidebar-actions{padding:4px 16px 16px}
+ .doc-print-page{min-height:560px;padding:17px 13px 15px}
+ .doc-paper-logo{font-size:22px}
+ .doc-paper-meta{font-size:8px}
+ .doc-print-body{padding:17px 0}
+ .doc-print-body h2{font-size:12px;margin-bottom:14px}
+ .doc-print-body p{font-size:10px;line-height:1.6;margin-bottom:9px}
+ .doc-print-footer{padding-top:12px}
+ .doc-print-signs{gap:10px}
+ .doc-sign-line{height:35px}
+ .doc-print-signs strong{font-size:8px}
+ .doc-print-page-info{font-size:7px;margin-top:15px}
+ .docs-upload-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .docs-upload-actions .btn:last-child{grid-column:1/-1}
+}
+@page{size:A4;margin:0}
+@media print{
+ body{margin:0!important;background:white!important}
+ body>#app{display:none!important}
+ body>#essenza-print-root{display:block!important;margin:0!important;padding:0!important}
+ #essenza-print-root .doc-print-page{width:210mm!important;height:297mm!important;min-height:297mm!important;
+  max-height:297mm!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+  padding:18mm 18mm 13mm!important;margin:0!important;break-after:page;page-break-after:always;
+  overflow:hidden!important;box-sizing:border-box!important;print-color-adjust:exact}
+ #essenza-print-root .doc-print-body{padding:9mm 0 4mm!important;font-size:10pt!important;line-height:1.52!important}
+ #essenza-print-root .doc-print-body h2{font-size:12pt!important;margin-bottom:7mm!important}
+ #essenza-print-root .doc-print-body p{font-size:9.5pt!important;line-height:1.55!important;margin-bottom:3.5mm!important}
+ #essenza-print-root .doc-print-header{padding-bottom:6mm!important}
+ #essenza-print-root .doc-print-footer{padding-top:4mm!important}
+ #essenza-print-root .doc-sign-line{height:14mm!important}
+ #essenza-print-root .doc-print-page-info{margin-top:8mm!important}
+}

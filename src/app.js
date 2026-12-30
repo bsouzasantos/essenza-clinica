@@ -4,6 +4,9 @@ import {ensureDemoAnamnesis,getAnamnesisRecord,getAnamnesisStatus,makeAnamnesisQ
 import {anamnesisMarkup,encounterAnamnesisNotice,anamnesisQuestionModal} from './anamnesis-view.js';
 import {ensureDemoPhotos,photoPairsForPatient,createDemoPhotoPair} from './demo-photos.js';
 import {photoGalleryMarkup,photoPairModal} from './photo-view.js';
+import {ensureDemoDocuments,generateDemoDocument,addDemoAttachments,archiveDemoDocument,pendingMandatoryDocuments} from './demo-documents.js';
+import {documentPageMarkup,documentGenerateModal,templateModal,printableDocumentMarkup} from './documents-view.js';
+import {saveDocumentFiles,getDocumentFile,createSampleScans} from './document-files.js';
 
 const STORAGE_KEY='essenza-demo-prototipo-v1';
 const app=document.querySelector('#app');
@@ -39,8 +42,8 @@ const svgPaths={
 function icon(name,size=18){return `<svg class="ic" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${svgPaths[name]||svgPaths.grid}</svg>`;}
 function esc(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function load(){try{const d=JSON.parse(localStorage.getItem(STORAGE_KEY));if(d&&d.version===1&&Array.isArray(d.patients)&&Array.isArray(d.sessions)){d.sessions=d.sessions.map(migrateSession);return d;}}catch{}return seedDemo();}
-let db=ensureDemoPhotos(ensureDemoAnamnesis(ensureDemoCare(load())));
-let ui={page:'dashboard',modal:null,currentSessionId:null,patientId:null,patientTab:'overview',photoPatientId:null,photoSelectedId:null,photoMode:'compare',photoReveal:50,photoReturnSession:null,search:'',agendaDate:db.selectedDate||todayISO(),mobileMenu:false,notice:'',focusTarget:null};
+let db=ensureDemoDocuments(ensureDemoPhotos(ensureDemoAnamnesis(ensureDemoCare(load()))));
+let ui={page:'dashboard',modal:null,currentSessionId:null,patientId:null,patientTab:'overview',photoPatientId:null,photoSelectedId:null,photoMode:'compare',photoReveal:50,photoReturnSession:null,docPatientId:null,docSelectedId:null,docTemplateId:null,docReturnSession:null,search:'',agendaDate:db.selectedDate||todayISO(),mobileMenu:false,notice:'',focusTarget:null};
 let noticeTimer=null;
 function persist(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(db));}catch(e){showNotice('Não foi possível salvar os dados deste navegador.','danger');}}
 function showNotice(msg,type='success'){ui.notice=msg;clearTimeout(noticeTimer);const el=document.querySelector('#toast');if(el){el.className='toast '+type;el.innerHTML=`${icon(type==='danger'?'warning':'circleCheck',17)} ${esc(msg)}`;el.hidden=false;}noticeTimer=setTimeout(()=>{const t=document.querySelector('#toast');if(t)t.hidden=true;ui.notice='';},3500);}
@@ -60,10 +63,10 @@ function navItem([page,ico,label],disabled=false){return `<button class="nav-lin
 function sidebar(){return `<aside class="sidebar ${ui.mobileMenu?'open':''}" aria-label="Menu principal">
   <div class="brand"><div class="brand-mark"><span>e</span><i></i></div><div><div class="brand-name">essenza<span class="brand-dot">.</span></div><div class="brand-caption">GESTÃO CLÍNICA</div></div></div>
   <div class="side-overline">ESPAÇO DE TRABALHO</div><nav class="side-nav">${navItems.map(a=>navItem(a)).join('')}</nav>
-  <div class="side-overline" style="margin-top:26px">PRÓXIMOS MÓDULOS</div><nav class="side-nav">${nextItems.map(a=>navItem(a,!['catalog','gallery'].includes(a[0]))).join('')}</nav>
+  <div class="side-overline" style="margin-top:26px">PRÓXIMOS MÓDULOS</div><nav class="side-nav">${nextItems.map(a=>navItem(a,!['catalog','gallery','documents'].includes(a[0]))).join('')}</nav>
   <div class="sidebar-bottom"><div class="side-card">${icon('spark',19)}<div><strong>Um cuidado de cada vez.</strong><p>Da chegada ao acompanhamento, tudo em uma jornada.</p></div></div><button data-action="reset-demo" class="reset-demo">${icon('refresh',15)} Restaurar demonstração</button><div class="account">${avatar({name:'Equipe da clínica',color:'mint'},'small')}<div><strong>Equipe da clínica</strong><span>Ambiente demonstrativo</span></div>${icon('dots',19)}</div></div>
 </aside>`;}
-function topbar(){const titles={dashboard:'Visão geral',agenda:'Agenda clínica',patients:'Pacientes',attendance:'Atendimentos',catalog:'Procedimentos',gallery:'Fotos e evolução','patient-detail':'Ficha da paciente'};return `<header class="topbar"><div class="topbar-left"><button type="button" class="menu-toggle" data-action="toggle-menu" aria-label="Abrir menu">${icon('menu',21)}</button><div class="crumb">Área de trabalho <span class="slash">/</span> <strong>${titles[ui.page]||'Atendimento'}</strong></div></div><div class="topbar-right"><span class="today-label">${icon('calendar',16)} ${esc(formatDate(todayISO(),{day:'2-digit',month:'long',year:'numeric'}))}</span><div class="demo-indicator"><span></span> Dados fictícios</div><button class="top-icon" data-action="help" aria-label="Informações sobre o protótipo">${icon('info',18)}</button></div></header>`;}
+function topbar(){const titles={dashboard:'Visão geral',agenda:'Agenda clínica',patients:'Pacientes',attendance:'Atendimentos',catalog:'Procedimentos',gallery:'Fotos e evolução',documents:'Documentos e termos','patient-detail':'Ficha da paciente'};return `<header class="topbar"><div class="topbar-left"><button type="button" class="menu-toggle" data-action="toggle-menu" aria-label="Abrir menu">${icon('menu',21)}</button><div class="crumb">Área de trabalho <span class="slash">/</span> <strong>${titles[ui.page]||'Atendimento'}</strong></div></div><div class="topbar-right"><span class="today-label">${icon('calendar',16)} ${esc(formatDate(todayISO(),{day:'2-digit',month:'long',year:'numeric'}))}</span><div class="demo-indicator"><span></span> Dados fictícios</div><button class="top-icon" data-action="help" aria-label="Informações sobre o protótipo">${icon('info',18)}</button></div></header>`;}
 function heading(eyebrow,title,subtitle,action=''){return `<div class="heading"><div><div class="eyebrow">${eyebrow}</div><h1>${title}</h1><p>${subtitle}</p></div>${action}</div>`;}
 function stats(){let today=todayISO();let a=db.appointments.filter(a=>a.date===today&&a.status!=='cancelled');let complete=db.sessions.filter(s=>s.date===today&&s.status==='completed');let ongoing=db.sessions.filter(s=>['in_progress','paused'].includes(s.status));return [
   {label:'Atendimentos hoje',value:a.length,trend:'Na agenda de hoje',icon:'calendar',cls:'sage'},
@@ -89,7 +92,7 @@ function patientDetail(){
  const sess=db.sessions.filter(s=>s.patientId===p.id).sort((a,b)=>b.startedAt.localeCompare(a.startedAt));
  const appts=db.appointments.filter(a=>a.patientId===p.id&&a.status!=='cancelled').sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));
  const plans=db.treatmentPlans.filter(x=>x.patientId===p.id);
- const tabs=[['overview','Resumo'],['plans','Tratamentos'],['anamnesis','Anamnese'],['photos','Fotos'],['timeline','Linha do tempo']];
+ const tabs=[['overview','Resumo'],['plans','Tratamentos'],['anamnesis','Anamnese'],['photos','Fotos'],['documents','Documentos'],['timeline','Linha do tempo']];
  const tabsHtml='<div class="patient-tabs" role="tablist" aria-label="Seções da paciente">'+tabs.map(([key,label])=>'<button type="button" role="tab" aria-selected="'+(tab===key)+'" class="'+(tab===key?'selected':'')+'" data-action="patient-tab" data-tab="'+key+'">'+label+'</button>').join('')+'</div>';
  let body='';
  if(tab==='overview'){
@@ -106,12 +109,13 @@ function patientDetail(){
  }
  if(tab==='anamnesis'){body=anamnesisMarkup(db,p,{esc,icon,badge,btn,getRecord:getAnamnesisRecord,getStatus:getAnamnesisStatus});}
  if(tab==='photos'){body=photoGalleryMarkup(db,p.id,ui,{esc,icon,badge,btn,prettyDate});}
+ if(tab==='documents'){body=documentPageMarkup(db,{...ui,docPatientId:p.id},{esc,icon,badge,btn});}
  if(tab==='timeline'){
   const entries=timelineForPatient(db,p.id);
   body='<section class="panel"><div class="panel-head"><div><h2>Linha do tempo</h2><p>Eventos locais registrados em planos e atendimentos fictícios.</p></div></div><div class="timeline-list">'+
    (entries.length?entries.map(e=>'<div class="timeline-item"><div class="timeline-mark"></div><div><time>'+esc(new Date(e.at).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}))+'</time><strong>'+esc(e.title)+'</strong><p>'+esc(e.detail)+'</p></div></div>').join(''):empty('clock','Sem eventos','Inicie um atendimento ou registre um plano.'))+'</div></section>';
  }
- return '<div class="detail-back">'+(ui.photoReturnSession?btn(icon('back',18)+' Voltar ao atendimento','return-photos-session','btn btn-outline'):ui.anamnesisReturnSession?btn(icon('back',18)+' Voltar ao atendimento','return-anamnesis-session','btn btn-outline'):btn(icon('back',18)+' Pacientes','back-patients','btn btn-quiet'))+'</div><div class="patient-hero"><div class="patient-hero-main">'+avatar(p,'large')+'<div><div class="eyebrow">FICHA DA PACIENTE · DEMONSTRAÇÃO</div><h1>'+esc(p.name)+'</h1><p>'+icon('phone',15)+' '+esc(p.phone||'Não informado')+' · '+esc(p.email||'E-mail não informado')+'</p></div></div>'+btn(icon('plus',18)+' Iniciar atendimento','start-patient','btn btn-primary','data-id="'+esc(p.id)+'"')+'</div>'+tabsHtml+body;
+ return '<div class="detail-back">'+(ui.docReturnSession?btn(icon('back',18)+' Voltar ao atendimento','return-docs-session','btn btn-outline'):ui.photoReturnSession?btn(icon('back',18)+' Voltar ao atendimento','return-photos-session','btn btn-outline'):ui.anamnesisReturnSession?btn(icon('back',18)+' Voltar ao atendimento','return-anamnesis-session','btn btn-outline'):btn(icon('back',18)+' Pacientes','back-patients','btn btn-quiet'))+'</div><div class="patient-hero"><div class="patient-hero-main">'+avatar(p,'large')+'<div><div class="eyebrow">FICHA DA PACIENTE · DEMONSTRAÇÃO</div><h1>'+esc(p.name)+'</h1><p>'+icon('phone',15)+' '+esc(p.phone||'Não informado')+' · '+esc(p.email||'E-mail não informado')+'</p></div></div>'+btn(icon('plus',18)+' Iniciar atendimento','start-patient','btn btn-primary','data-id="'+esc(p.id)+'"')+'</div>'+tabsHtml+body;
 }
 function gallery(){
  const pid=ui.photoPatientId||ui.patientId||db.patients[0]?.id;
@@ -119,6 +123,47 @@ function gallery(){
  return heading('REGISTROS VISUAIS · DEMONSTRAÇÃO','Fotos e evolução','Compare ilustrações fictícias e acompanhe registros associados a cada paciente.')+
  '<div class="photo-patient-picker"><div>'+icon('users',19)+'<label for="photo-patient-select">Paciente</label></div><select id="photo-patient-select" aria-label="Selecionar paciente fictícia">'+options+'</select></div>'+
  photoGalleryMarkup(db,pid,ui,{esc,icon,badge,btn,prettyDate});
+}
+function documents(){
+ return heading('DOCUMENTOS FÍSICOS · DEMONSTRAÇÃO','Documentos e termos','Gere, imprima, assine presencialmente e anexe o arquivo digitalizado.')+
+  documentPageMarkup(db,ui,{esc,icon,btn,badge});
+}
+function currentDoc(){
+ const pid=ui.page==='patient-detail'?ui.patientId:(ui.docPatientId||ui.patientId||db.patients[0]?.id);
+ const list=db.generatedDocuments.filter(d=>d.patientId===pid).sort((a,b)=>b.createdAt.localeCompare(a.createdAt));
+ return list.find(d=>d.id===ui.docSelectedId)||list[0]||null;
+}
+function printDoc(doc){
+ if(!doc)return;
+ document.querySelector('#essenza-print-root')?.remove();
+ const root=document.createElement('div');root.id='essenza-print-root';
+ root.innerHTML=printableDocumentMarkup(doc,esc);
+ document.body.append(root);
+ window.addEventListener('afterprint',()=>root.remove(),{once:true});
+ window.print();
+}
+async function addDocFiles(files){
+ const doc=currentDoc();if(!doc||doc.status==='archived'){showNotice('Selecione um documento não arquivado.','danger');return;}
+ if(!files?.length)return;
+ try{
+  const allowed=['application/pdf','image/png','image/jpeg','image/webp'];
+  for(const f of files)if(!allowed.includes(f.type)||f.size<=0||f.size>6*1024*1024)throw Error('Somente PDF/imagens fictícios até 6 MB por arquivo.');
+  if(doc.attachments.length+files.length>12)throw Error('Máximo de 12 arquivos por documento.');
+  const metadata=await saveDocumentFiles(doc.id,files);
+  addDemoAttachments(db,doc.id,metadata);persist();render();
+  showNotice(files.length+' arquivo(s) de teste anexado(s) neste navegador.');
+ }catch(err){showNotice(err.message||'Falha ao anexar.','danger');}
+}
+async function openDocAttachment(id){
+ try{
+  const win=window.open('about:blank','_blank');
+  const file=await getDocumentFile(id);
+  if(!file){win?.close();throw Error('Arquivo não localizado neste navegador.');}
+  const url=URL.createObjectURL(file.blob);
+  if(win)win.location.href=url;
+  else {const a=document.createElement('a');a.href=url;a.download=file.name;a.click();}
+  setTimeout(()=>URL.revokeObjectURL(url),120000);
+ }catch(err){showNotice(err.message,'danger');}
 }
 function catalog(){
  const list=db.procedures.filter(p=>p.active);
@@ -142,7 +187,7 @@ function stageFields(s){
     case 2:forms=`<label class="form-field"><span>Procedimento realizado <em>*</em></span><select data-session-field="procedure" name="procedure">${serviceOptions(d.procedure)}</select></label>${field('Técnica utilizada','technique',d.technique,'textarea','Descreva a técnica utilizada, quando aplicável.')}${field('Produtos e quantidades','products',d.products,'text','Ex.: Produto demonstrativo, quantidade e lote')}${field('Registro técnico do procedimento','notes',d.notes,'textarea','Registre cada etapa executada.',true)}<label class="form-field"><span>Houve intercorrências? <em>*</em></span><select data-session-field="incidentStatus" name="incidentStatus"><option value="">Selecione uma resposta</option><option value="no" ${d.incidentStatus==='no'?'selected':''}>Não foram registradas intercorrências</option><option value="yes" ${d.incidentStatus==='yes'?'selected':''}>Sim, registrar detalhes</option></select></label><div id="incident-details" ${d.incidentStatus!=='yes'?'hidden':''}>${field('Descrição das intercorrências','incidentNotes',d.incidentNotes,'textarea','Descreva os fatos observados e medidas realizadas.')}</div><div class="upload-placeholder">${icon('image',20)}<div><strong>Fotos e documentos</strong><small>Captura segura e vinculação à sessão entram na próxima fase.</small></div>${badge('Planejado','neutral')}</div>`;break;
     case 3:forms=`${field('Resultado observado','outcome',d.outcome,'textarea','Registre o desfecho observado.',true)}${field('Orientações pós-procedimento','instructions',d.instructions,'textarea','Cuidados e recomendações documentados pela profissional.',true)}${field('Data sugerida para retorno','followup',d.followup,'date')}<div class="info-strip">${icon('calendar',18)} Uma data sugerida não cria automaticamente um agendamento. O retorno será organizado pela agenda.</div><div class="review-list" id="review-list">${reviewMarkup(s)}</div>`;break;
   }
-  if(s.step===1)forms=encounterAnamnesisNotice(db,s.patientId,{getStatus:getAnamnesisStatus,icon,btn})+forms;
+  if(s.step===1)forms=`<div class="docs-encounter-tip">${icon('file',20)}<div><strong>Termos da sessão</strong><p>${pendingMandatoryDocuments(db,s.id).length} termo(s) obrigatório(s) pendente(s) de digitalização.</p></div>${btn('Abrir termos '+icon('arrow',15),'open-encounter-docs','btn btn-outline')}</div>`+forms;
   if(s.step===2)forms='<div class="photo-encounter-notice">'+icon('image',22)+'<div><strong>Fotos e evolução</strong><p>Comparativos demonstrativos vinculados a esta paciente.</p></div>'+btn('Abrir fotos '+icon('arrow',15),'open-encounter-photos','btn btn-outline')+'</div>'+forms;
   return `<div class="step-intro"><div class="section-number">0${s.step+1}</div><div><h2>${head[0]}</h2><p>${head[1]}</p></div></div><div class="step-form">${forms}</div>`;
 }
@@ -158,10 +203,12 @@ function encounter(){
 ${finished?`<div class="finished-screen"><div class="finish-symbol">${icon('circleCheck',38)}</div><h2>Atendimento concluído</h2><p>As quatro etapas foram revisadas neste ambiente de demonstração.</p><div class="finish-summary"><strong>${esc(s.service)}</strong><span>${prettyDate(s.date)} · ${esc(p?.name||'Paciente')}</span><p><b>Resultado:</b> ${esc(s.data.outcome)}</p><p><b>Orientações:</b> ${esc(s.data.instructions)}</p>${s.data.followup?`<p><b>Retorno sugerido:</b> ${esc(prettyDate(s.data.followup))} (não agendado)</p>`:''}</div>${btn(`${icon('back',16)} Voltar à paciente`,'open-patient','btn btn-outline',`data-id="${esc(s.patientId)}"`)}</div>`:paused?`<div class="paused-screen"><div class="paused-icon">${icon('clock',30)}</div><h2>Atendimento pausado</h2><p>Os dados permanecem salvos neste navegador. Retome para continuar.</p><div class="pause-reason"><strong>Justificativa da pausa</strong><span>${esc(s.pausedReason||'Não informada')}</span></div>${btn(`${icon('repeat',17)} Retomar atendimento`,'resume-session','btn btn-primary')}</div>`:`${stageFields(s)}<div class="step-bottom"><div class="save-label">${icon('save',16)} <span id="save-indicator">Rascunho salvo neste navegador</span></div><div class="step-actions">${s.step>0?btn(`${icon('back',16)} Anterior`,'prev-step','btn btn-outline'):''}${s.step===STAGES.length-1?btn(`${icon('circleCheck',18)} Finalizar atendimento`,'finish-session','btn btn-primary'):btn(`Continuar ${icon('arrow',17)}`,'next-step','btn btn-primary')}</div></div>`}</div></main>
 <aside class="encounter-aside"><section class="panel context-card"><div class="context-heading"><span>CONTEXTO DA PACIENTE</span>${icon('users',17)}</div><div class="context-patient">${avatar(p)}<div><strong>${esc(p?.name||'Paciente')}</strong><small>${esc(p?.id||'')}</small></div></div><div class="context-divider"></div><div class="context-info"><span>Procedimento</span><strong>${esc(s.service)}</strong></div><div class="context-info"><span>Início</span><strong>${esc(prettyDate(s.date))}</strong></div><div class="context-info"><span>Estado</span><strong>${statusLabel(s.status)}</strong></div><div class="context-info"><span>Pendências</span><strong id="pending-count">${missingRequirements(s).length} itens</strong></div>${s.data.followup?`<div class="context-info"><span>Retorno sugerido</span><strong>${esc(formatDate(s.data.followup))}</strong></div>`:''}<div class="context-divider"></div>${btn(`Abrir ficha completa ${icon('arrow',16)}`,'open-patient','btn btn-quiet',`data-id="${esc(s.patientId)}"`)}</section><section class="help-card">${icon('spark',23)}<h3>Um passo de cada vez.</h3><p>O sistema mostra o que falta para avançar. A avaliação e a conduta permanecem responsabilidade da profissional.</p></section><section class="panel journey-log"><div class="context-heading"><span>LINHA DO TEMPO LOCAL</span>${icon('clock',17)}</div><div id="event-list">${eventList(s)}</div></section></aside></div>`;
 }
-function modal(){if(!ui.modal)return '';const title={patient:'Nova paciente',appointment:'Novo agendamento',choose:'Escolher paciente',help:'Sobre esta demonstração',roadmap:'Módulo planejado',pause:'Pausar atendimento',procedure:'Novo procedimento',plan:'Novo plano de tratamento','anamnesis-question':'Personalizar anamnese','photo-pair':'Novo comparativo ilustrativo'}[ui.modal]||'Ação';let contents='';
+function modal(){if(!ui.modal)return '';const title={patient:'Nova paciente',appointment:'Novo agendamento',choose:'Escolher paciente',help:'Sobre esta demonstração',roadmap:'Módulo planejado',pause:'Pausar atendimento',procedure:'Novo procedimento',plan:'Novo plano de tratamento','anamnesis-question':'Personalizar anamnese','photo-pair':'Novo comparativo ilustrativo','doc-create':'Gerar termo personalizado','doc-template':'Editor de modelo'}[ui.modal]||'Ação';let contents='';
   if(ui.modal==='patient')contents=`<form id="new-patient-form" class="modal-form"><label class="form-field"><span>Nome completo <em>*</em></span><input name="name" maxlength="100" required autofocus placeholder="Nome da paciente" /></label><label class="form-field"><span>Telefone</span><input name="phone" type="tel" maxlength="25" placeholder="(00) 00000-0000"/></label><label class="form-field"><span>E-mail</span><input name="email" type="email" maxlength="150" placeholder="nome@exemplo.com"/></label><div class="modal-actions"><button type="button" data-action="close-modal" class="btn btn-outline">Cancelar</button><button type="submit" class="btn btn-primary">${icon('check',17)} Cadastrar paciente</button></div></form>`;
   if(ui.modal==='anamnesis-question')contents=anamnesisQuestionModal();
   if(ui.modal==='photo-pair')contents=photoPairModal(db,ui.page==='patient-detail'?ui.patientId:(ui.photoPatientId||ui.patientId||db.patients[0]?.id),{esc,icon});
+  if(ui.modal==='doc-create')contents=documentGenerateModal(db,ui.page==='patient-detail'?ui.patientId:(ui.docPatientId||ui.patientId||db.patients[0]?.id),{esc});
+  if(ui.modal==='doc-template')contents=templateModal(db,ui.docTemplateId,{esc});
   if(ui.modal==='procedure')contents='<form id="new-procedure-form" class="modal-form"><label class="form-field"><span>Nome do procedimento <em>*</em></span><input name="name" minlength="3" maxlength="100" required placeholder="Ex.: Procedimento demonstrativo" /></label><div class="field-row"><label class="form-field"><span>Categoria</span><select name="category"><option>Facial</option><option>Corporal</option><option>Avaliação</option><option>Outros</option></select></label><label class="form-field"><span>Duração (minutos) <em>*</em></span><input name="duration" type="number" min="15" max="480" value="60" required /></label></div><label class="form-field"><span>Descrição opcional</span><textarea name="description" maxlength="300" rows="3" placeholder="Descrição fictícia do serviço"></textarea></label><div class="modal-actions"><button type="button" data-action="close-modal" class="btn btn-outline">Cancelar</button><button type="submit" class="btn btn-primary">Salvar procedimento</button></div></form>';
   if(ui.modal==='plan')contents='<form id="new-plan-form" class="modal-form"><label class="form-field"><span>Nome do plano <em>*</em></span><input name="title" minlength="3" maxlength="120" required placeholder="Ex.: Programa demonstrativo de cuidado" /></label><label class="form-field"><span>Procedimento <em>*</em></span><select name="procedureId" required>'+db.procedures.filter(p=>p.active).map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join('')+'</select></label><label class="form-field"><span>Quantidade de sessões <em>*</em></span><input name="totalSessions" type="number" min="1" max="24" required value="4"/></label><label class="form-field"><span>Objetivo do plano</span><textarea name="goal" maxlength="500" rows="3" placeholder="Descreva o objetivo demonstrativo"></textarea></label><div class="modal-actions"><button type="button" class="btn btn-outline" data-action="close-modal">Cancelar</button><button type="submit" class="btn btn-primary">Criar plano</button></div></form>';
   if(ui.modal==='appointment')contents=`<form id="new-appointment-form" class="modal-form"><label class="form-field"><span>Paciente <em>*</em></span><select name="patientId" required>${db.patients.map(p=>`<option value="${esc(p.id)}" ${p.id===ui.patientId?'selected':''}>${esc(p.name)}</option>`).join('')}</select></label><label class="form-field"><span>Procedimento <em>*</em></span><select name="service" required>${serviceOptions('Avaliação estética')}</select></label><div class="field-row"><label class="form-field"><span>Data <em>*</em></span><input name="date" type="date" required value="${esc(ui.agendaDate||todayISO())}"/></label><label class="form-field"><span>Horário <em>*</em></span><input name="time" type="time" required value="09:00"/></label></div><label class="form-field"><span>Duração</span><select name="duration"><option value="30">30 minutos</option><option value="45">45 minutos</option><option selected value="60">60 minutos</option><option value="90">90 minutos</option></select></label><div class="modal-actions"><button type="button" data-action="close-modal" class="btn btn-outline">Cancelar</button><button type="submit" class="btn btn-primary">${icon('check',17)} Salvar agendamento</button></div></form>`;
@@ -171,7 +218,7 @@ function modal(){if(!ui.modal)return '';const title={patient:'Nova paciente',app
   if(ui.modal==='roadmap')contents=`<div class="modal-copy"><p><strong>Este módulo está no plano de evolução.</strong></p><p>A primeira entrega prioriza o fluxo do atendimento: dashboard, agenda, pacientes e registro em quatro etapas. Fotos, termos, estoque, portal e financeiro serão implementados nas próximas fases, mediante autorização.</p></div><div class="modal-actions">${btn('Fechar','close-modal','btn btn-primary')}</div>`;
  return `<div class="modal-backdrop" data-action="close-modal" role="presentation"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" data-stop-modal="true"><div class="modal-head"><div><div class="eyebrow">ESSENZA · DEMONSTRAÇÃO</div><h2 id="modal-title">${title}</h2></div><button class="modal-close" type="button" data-action="close-modal" aria-label="Fechar">${icon('close',20)}</button></div>${contents}</section></div>`;}
 function mobileNav(){return `<nav class="mobile-bottom" aria-label="Navegação rápida">${navItems.map(([page,ico,label])=>`<button type="button" data-action="navigate" data-page="${page}" class="${ui.page===page?'selected':''}">${icon(ico,20)}<span>${label==='Visão geral'?'Início':label}</span></button>`).join('')}</nav>`;}
-function render(){let content=ui.page==='dashboard'?dashboard():ui.page==='agenda'?agenda():ui.page==='patients'?patients():ui.page==='patient-detail'?patientDetail():ui.page==='attendance'?attendance():ui.page==='encounter'?encounter():ui.page==='catalog'?catalog():ui.page==='gallery'?gallery():dashboard();app.innerHTML=`<div class="app-shell">${sidebar()}<div class="main-shell">${topbar()}<main class="content" id="main-content">${content}</main></div></div>${mobileNav()}${modal()}<div class="toast" id="toast" hidden role="status"></div>`;if(ui.mobileMenu){const scrim=document.createElement('div');scrim.className='menu-scrim';scrim.dataset.action='toggle-menu';app.append(scrim);}if(ui.focusTarget){const q=app.querySelector(ui.focusTarget);if(q){q.focus();try{q.setSelectionRange(q.value.length,q.value.length)}catch{}}ui.focusTarget=null;}}
+function render(){let content=ui.page==='dashboard'?dashboard():ui.page==='agenda'?agenda():ui.page==='patients'?patients():ui.page==='patient-detail'?patientDetail():ui.page==='attendance'?attendance():ui.page==='encounter'?encounter():ui.page==='catalog'?catalog():ui.page==='gallery'?gallery():ui.page==='documents'?documents():dashboard();app.innerHTML=`<div class="app-shell">${sidebar()}<div class="main-shell">${topbar()}<main class="content" id="main-content">${content}</main></div></div>${mobileNav()}${modal()}<div class="toast" id="toast" hidden role="status"></div>`;if(ui.mobileMenu){const scrim=document.createElement('div');scrim.className='menu-scrim';scrim.dataset.action='toggle-menu';app.append(scrim);}if(ui.focusTarget){const q=app.querySelector(ui.focusTarget);if(q){q.focus();try{q.setSelectionRange(q.value.length,q.value.length)}catch{}}ui.focusTarget=null;}}
 function route(page){ui.page=page;ui.modal=null;ui.mobileMenu=false;ui.search='';window.scrollTo(0,0);render();}
 function openSession(id){let s=session(id);if(!s)return;ui.currentSessionId=id;ui.page='encounter';ui.modal=null;ui.mobileMenu=false;render();window.scrollTo(0,0);}
 function startSession(patientId,service,appointmentId=null,planId=null){const existing=activeSessionForPatient(patientId);if(existing){openSession(existing.id);showNotice('Rascunho existente retomado.');return;}const newSession=createSession(patientId,service||'Avaliação estética');newSession.appointmentId=appointmentId;newSession.planId=planId;newSession.events.push({type:'started',details:'Sessão demonstrativa iniciada',at:new Date().toISOString()});db.sessions.unshift(newSession);persist();openSession(newSession.id);showNotice('Atendimento iniciado.');}
@@ -180,6 +227,21 @@ case 'open-encounter-anamnesis':{const active=session(ui.currentSessionId);if(!a
 case 'return-anamnesis-session':{const id=ui.anamnesisReturnSession;ui.anamnesisReturnSession=null;if(id)openSession(id);else route('patients');break;}
 case 'open-encounter-photos':{const active=session(ui.currentSessionId);if(!active)return;ui.photoReturnSession=active.id;ui.patientId=active.patientId;ui.patientTab='photos';route('patient-detail');break;}
 case 'return-photos-session':{const id=ui.photoReturnSession;ui.photoReturnSession=null;if(id)openSession(id);else route('patients');break;}
+case 'open-encounter-docs':{const current=session(ui.currentSessionId);if(!current)return;ui.docReturnSession=current.id;ui.patientId=current.patientId;ui.docPatientId=current.patientId;ui.patientTab='documents';route('patient-detail');break;}
+case 'return-docs-session':{const id=ui.docReturnSession;ui.docReturnSession=null;if(id)openSession(id);else route('patients');break;}
+case 'doc-new':ui.modal='doc-create';render();break;
+case 'doc-new-template':ui.docTemplateId=null;ui.modal='doc-template';render();break;
+case 'doc-edit-template':ui.docTemplateId=id;ui.modal='doc-template';render();break;
+case 'doc-select':ui.docSelectedId=id;render();break;
+case 'doc-print':printDoc(currentDoc());break;
+case 'doc-camera':app.querySelector('#doc-file-camera')?.click();break;
+case 'doc-upload':app.querySelector('#doc-file-upload')?.click();break;
+case 'doc-sample-scan':{const doc=currentDoc();if(!doc)return;createSampleScans(doc.pageCount).then(addDocFiles).catch(err=>showNotice(err.message,'danger'));break;}
+case 'doc-view-file':openDocAttachment(id);break;
+case 'doc-archive':{const doc=currentDoc();if(!doc)return;try{archiveDemoDocument(db,doc.id,{
+ allPages:!!app.querySelector('#doc-confirm-pages')?.checked,
+ signatures:!!app.querySelector('#doc-confirm-signatures')?.checked
+});persist();render();showNotice('Digitalização fictícia conferida e arquivada.');}catch(err){showNotice(err.message,'danger');}break;}
 case 'new-photo-pair':ui.modal='photo-pair';render();break;
 case 'photo-select':ui.photoSelectedId=id;ui.photoReveal=50;render();break;
 case 'photo-mode':ui.photoMode=el.dataset.mode==='side'?'side':'compare';render();break;
@@ -194,12 +256,16 @@ case 'start-appointment':{const a=appointment(id);if(!a)return;const s=sessionFo
 case 'open-session':openSession(id);break;
 case 'pause-session':{const s=session(ui.currentSessionId);if(!s||s.status!=='in_progress')return;ui.modal='pause';render();break;}
 case 'resume-session':{const s=session(ui.currentSessionId);if(!s||s.status!=='paused')return;s.status='in_progress';s.pausedAt=null;s.events.push({type:'resumed',details:'Sessão retomada',at:new Date().toISOString()});persist();render();showNotice('Atendimento retomado.');break;}
-case 'set-step':{const s=session(ui.currentSessionId);if(!s||s.status!=='in_progress')return;const target=Number(el.dataset.step);if(!canNavigateTo(s,target)){const failed=STAGES.findIndex((_,i)=>i<target&&stageRequirements(s,i).length>0);showNotice('Complete '+(STAGES[failed]?.label||'a etapa anterior')+' antes de avançar.','danger');return;}s.step=target;persist();render();break;}
+case 'set-step':{const s=session(ui.currentSessionId);if(!s||s.status!=='in_progress')return;const target=Number(el.dataset.step);if(target>=2&&pendingMandatoryDocuments(db,s.id).length){showNotice('O termo obrigatório da sessão ainda não foi digitalizado e arquivado.','danger');return;}if(!canNavigateTo(s,target)){const failed=STAGES.findIndex((_,i)=>i<target&&stageRequirements(s,i).length>0);showNotice('Complete '+(STAGES[failed]?.label||'a etapa anterior')+' antes de avançar.','danger');return;}s.step=target;persist();render();break;}
 case 'prev-step':{const s=session(ui.currentSessionId);if(!s)return;s.step=Math.max(s.step-1,0);persist();render();break;}
-case 'next-step':{const s=session(ui.currentSessionId);if(!s||s.status!=='in_progress')return;const missing=stageRequirements(s,s.step);if(missing.length){showNotice('Para continuar: '+missing[0]+(missing.length>1?' (+'+(missing.length-1)+' pendência(s))':''),'danger');return;}if(!(s.events||[]).some(e=>e.type==='stage'&&e.details===STAGES[s.step].label))s.events.push({type:'stage',details:STAGES[s.step].label,at:new Date().toISOString()});s.step=Math.min(3,s.step+1);persist();render();break;}
-case 'finish-session':{const s=session(ui.currentSessionId);if(!s||s.status!=='in_progress')return;const problems=missingRequirements(s);if(problems.length){showNotice(`Faltam ${problems.length} registro(s) obrigatório(s).`,'danger');render();return;}if(!confirm('Finalizar este atendimento? O registro será encerrado nesta demonstração.'))return;s.status='completed';s.completedAt=new Date().toISOString();s.step=3;s.events.push({type:'completed',details:'Todas as etapas revisadas',at:s.completedAt});persist();render();showNotice('Atendimento finalizado com sucesso.');break;}
+case 'next-step':{const s=session(ui.currentSessionId);if(!s||s.status!=='in_progress')return;
+if(s.step===1){const docs=pendingMandatoryDocuments(db,s.id);if(docs.length){showNotice('Termo obrigatório pendente: '+docs[0]+'. Gere, assine e anexe a digitalização.','danger');return;}}
+const missing=stageRequirements(s,s.step);if(missing.length){showNotice('Para continuar: '+missing[0]+(missing.length>1?' (+'+(missing.length-1)+' pendência(s))':''),'danger');return;}if(!(s.events||[]).some(e=>e.type==='stage'&&e.details===STAGES[s.step].label))s.events.push({type:'stage',details:STAGES[s.step].label,at:new Date().toISOString()});s.step=Math.min(3,s.step+1);persist();render();break;}
+case 'finish-session':{const s=session(ui.currentSessionId);if(!s||s.status!=='in_progress')return;
+const docs=pendingMandatoryDocuments(db,s.id);if(docs.length){showNotice('Documento físico obrigatório não arquivado: '+docs[0],'danger');return;}
+const problems=missingRequirements(s);if(problems.length){showNotice(`Faltam ${problems.length} registro(s) obrigatório(s).`,'danger');render();return;}if(!confirm('Finalizar este atendimento? O registro será encerrado nesta demonstração.'))return;s.status='completed';s.completedAt=new Date().toISOString();s.step=3;s.events.push({type:'completed',details:'Todas as etapas revisadas',at:s.completedAt});persist();render();showNotice('Atendimento finalizado com sucesso.');break;}
 case 'date-prev':ui.agendaDate=dateOffset(-1,new Date(`${ui.agendaDate}T12:00:00`));render();break;case 'date-next':ui.agendaDate=dateOffset(1,new Date(`${ui.agendaDate}T12:00:00`));render();break;case 'date-today':ui.agendaDate=todayISO();render();break;
-case 'reset-demo':if(confirm('Restaurar os dados demonstrativos? Esta ação apaga todos os seus testes locais.')){db=ensureDemoPhotos(ensureDemoAnamnesis(ensureDemoCare(seedDemo())));persist();ui={...ui,page:'dashboard',currentSessionId:null,modal:null,mobileMenu:false,search:'',patientId:null};render();showNotice('Demonstração restaurada.');}break;}}
+case 'reset-demo':if(confirm('Restaurar os dados demonstrativos? Esta ação apaga todos os seus testes locais.')){db=ensureDemoDocuments(ensureDemoPhotos(ensureDemoAnamnesis(ensureDemoCare(seedDemo()))));persist();ui={...ui,page:'dashboard',currentSessionId:null,modal:null,mobileMenu:false,search:'',patientId:null};render();showNotice('Demonstração restaurada.');}break;}}
 function refreshEncounterIndicators(s){
   const done=completedStages(s),pending=missingRequirements(s).length;
   const count=document.querySelector('#progress-count');if(count)count.textContent=String(done);
@@ -210,8 +276,29 @@ function refreshEncounterIndicators(s){
 }
 app.addEventListener('click',event=>{const target=event.target.closest('[data-action]');if(!target)return;if(target.dataset.action==='close-modal'&&event.target.closest('[data-stop-modal]')&&event.target!==target)return;handleAction(target);});
 app.addEventListener('input',event=>{const el=event.target;if(el.matches('[data-photo-range]')){ui.photoReveal=Math.max(0,Math.min(100,Number(el.value)||0));document.querySelector('#photo-compare')?.style.setProperty('--reveal',ui.photoReveal+'%');return;}if(el.id==='patient-search'){ui.search=el.value;ui.focusTarget='#patient-search';render();return;}if(el.matches('[data-session-field]')){const s=session(ui.currentSessionId);if(!s||s.status==='completed')return;const value=el.name==='checkin'?(el.checked?'yes':''):el.value;s.data[el.name]=value;persist();const indicator=document.querySelector('#save-indicator');if(indicator)indicator.textContent='Salvo agora neste navegador';if(el.name==='checkin'){el.parentElement.querySelector('span:last-child').textContent=el.checked?'Confirmado':'Confirmar';}refreshEncounterIndicators(s);}});
-app.addEventListener('change',event=>{const el=event.target;if(el.id==='agenda-date'){ui.agendaDate=el.value||todayISO();render();return;}if(el.id==='photo-patient-select'){ui.photoPatientId=el.value;ui.photoSelectedId=null;ui.photoReveal=50;render();return;}if(el.matches('[data-session-field]')){const s=session(ui.currentSessionId);if(s&&s.status!=='completed'){s.data[el.name]=el.name==='checkin'?(el.checked?'yes':''):el.value;persist();refreshEncounterIndicators(s);}}});
+app.addEventListener('change',event=>{const el=event.target;
+if(el.id==='doc-patient-select'){ui.docPatientId=el.value;ui.docSelectedId=null;render();return;}
+if(el.id==='doc-file-camera'||el.id==='doc-file-upload'){const files=[...(el.files||[])];addDocFiles(files);el.value='';return;}
+if(el.id==='agenda-date'){ui.agendaDate=el.value||todayISO();render();return;}if(el.id==='photo-patient-select'){ui.photoPatientId=el.value;ui.photoSelectedId=null;ui.photoReveal=50;render();return;}if(el.matches('[data-session-field]')){const s=session(ui.currentSessionId);if(s&&s.status!=='completed'){s.data[el.name]=el.name==='checkin'?(el.checked?'yes':''):el.value;persist();refreshEncounterIndicators(s);}}});
 app.addEventListener('submit',event=>{const form=event.target;event.preventDefault();const d=Object.fromEntries(new FormData(form));
+if(form.id==='doc-generate-form'){
+ try{
+  const sessionId=ui.docReturnSession&&ui.docReturnSession===ui.currentSessionId?ui.docReturnSession:null;
+  const doc=generateDemoDocument(db,{...d,sessionId:sessionId||null});
+  db.generatedDocuments.unshift(doc);ui.docPatientId=doc.patientId;ui.docSelectedId=doc.id;ui.modal=null;persist();
+  if(ui.page==='patient-detail'&&ui.patientId===doc.patientId){ui.patientTab='documents';render();}else route('documents');
+  showNotice('Termo personalizado gerado. Assinaturas em todas as páginas.');
+ }catch(err){showNotice(err.message,'danger');}return;
+}
+if(form.id==='doc-template-form'){
+ try{const name=String(d.name||'').trim(),body=String(d.body||''),id=form.dataset.templateId;
+ if(name.length<4||body.length<50||body.length>20000)throw Error('Informe nome e texto válido de 50 a 20.000 caracteres.');
+ const existing=db.documentTemplates.find(x=>x.id===id);
+ if(existing){Object.assign(existing,{name,kind:d.kind,mandatory:d.mandatory==='yes',body});}
+ else db.documentTemplates.push({id:'CUSTOM-'+(crypto.randomUUID?.()||Date.now()),name,kind:d.kind,mandatory:d.mandatory==='yes',body});
+ ui.modal=null;persist();render();showNotice('Modelo de documento atualizado.');}
+ catch(err){showNotice(err.message,'danger');}return;
+}
 if(form.id==='photo-pair-form'){try{const entry=createDemoPhotoPair(db,d);db.photoPairs.unshift(entry);ui.photoSelectedId=entry.id;ui.photoReveal=50;ui.photoPatientId=entry.patientId;ui.modal=null;persist();if(ui.page==='patient-detail'&&ui.patientId===entry.patientId){ui.patientTab='photos';render();}else{route('gallery');}showNotice('Comparativo ilustrativo salvo.');}catch(err){showNotice(err.message,'danger');}return;}
 if(form.id==='anamnesis-form'){try{const answers={};for(const [key,value] of Object.entries(d))if(key.startsWith('ans:'))answers[key.slice(4)]=value;saveAnamnesis(db,ui.patientId,answers);persist();render();showNotice('Anamnese fictícia salva.');}catch(err){showNotice(err.message,'danger');}return;}
 if(form.id==='anamnesis-question-form'){try{db.anamnesisTemplate.push(makeAnamnesisQuestion(db,d));persist();ui.modal=null;render();showNotice('Pergunta adicionada à anamnese.');}catch(err){showNotice(err.message,'danger');}return;}

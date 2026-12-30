@@ -88,3 +88,15 @@ O vínculo com Lovable Cloud é uma etapa separada, que requer aprovação espec
 - Sem fotos reais, uploads, banco, integração externa ou publicação no portal.
 - Preview HTML completo gerado na raiz `preview.html`.
 
+
+## V8 — Termos físicos e digitalização fictícia (30/12/2026)
+
+- Biblioteca de modelos personalizáveis, com campos automáticos da paciente, procedimento, clínica, data e profissional.
+- Impressão/salvamento em PDF pelo diálogo de impressão do navegador; em **cada página** existe um rodapé fixo com campos físicos para assinatura da paciente e do profissional.
+- Visualização A4 paginada; prévia separada para desktop e mobile.
+- Câmera do celular ou PDF/imagens escaneadas (somente arquivos fictícios de teste); armazenamento de blobs apenas no IndexedDB do navegador.
+- Conferência manual da presença de todas as páginas e das assinaturas; estados Gerado / Aguardando conferência / Arquivado.
+- Integração à etapa Avaliação do atendimento; termos obrigatórios da sessão impedem o avanço para o procedimento até serem arquivados.
+- Sem assinatura eletrônica, sem reconhecimento automático de assinatura, sem banco Lovable Cloud e sem documentos reais.
+- Demo: abrir `preview.html` ou `index.html` via servidor local. Arquivo HTML visual separado também entregue na conversa.
+
