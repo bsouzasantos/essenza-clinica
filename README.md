@@ -200,3 +200,16 @@ O HTML completo para avaliação está em `preview.html`. Para rodar de modo mod
 - Total a receber e a pagar preserva os saldos remanescentes, não contabilizando todo o parcelamento a cada mês. Caixa reflete somente pagamentos explicitamente lançados.
 - Todos os dados continuam fictícios, em memória/localStorage, sem integração bancária, juros automáticos, emissão fiscal ou banco Supabase.
 
+
+## V15 — Comunicação e Lembretes manuais (30/12/2026)
+
+- Novo módulo **Comunicação**, ligado à agenda, às confirmações, aos lembretes e às datas de retorno do atendimento.
+- Fila de mensagens propostas, com data prevista, paciente fictícia, contato e texto pré-visualizável.
+- Quatro modelos editáveis: confirmação de horário, lembrete, convite para retorno e acompanhamento pós-atendimento.
+- Campos automáticos limitados: {{paciente}}, {{nome_completo}}, {{clinica}}, {{data}}, {{horario}}, {{procedimento}}.
+- Filtragem entre pendentes, todas, manualmente enviadas e dispensadas.
+- **Copiar mensagem** apenas copia o texto quando o navegador permite; não envia nada. **Marcar enviada** exige confirmação explícita de que o contato aconteceu fora do Essenza.
+- Cancelamento ou ausência de horário futuro não gera novo lembrete; notas clínicas, anamnese, fotos e documentos não entram nos textos automáticos.
+- Sem integração efetiva com WhatsApp, SMS, e-mail, notificações push, contas reais ou banco de dados.
+- V14.1 (parcelamentos e abatimentos) e módulos anteriores preservados. HTML completo na raiz em preview.html.
+

@@ -1521,6 +1521,87 @@
 .fin-tabs button{font-size:9px}
 }
 
+
+/* Essenza V15 — Comunicação manual e fila de modelos, sem mensageria externa */
+.comm-root{min-width:0}
+.comm-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;margin-bottom:17px}
+.comm-header h1{font-size:clamp(27px,2.8vw,35px);color:#2f5740;letter-spacing:-.04em;margin:7px 0}
+.comm-header p{font-size:12px;color:#8b9e90;line-height:1.65;margin:0}
+.comm-header .btn{min-height:40px;font-size:11px}
+.comm-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.comm-stats>div{background:#fff;border:1px solid #e5eee4;border-radius:14px;padding:16px;display:grid;grid-template-columns:39px 1fr;gap:3px 9px;align-items:center}
+.comm-stats>div>span{display:grid;place-items:center;border-radius:10px;width:39px;height:39px;background:#e9f3e8;color:#6b9875;grid-row:span 2}
+.comm-stats strong{font-size:22px;color:#3c684b}
+.comm-stats small{font-size:10px;color:#8da090;line-height:1.45}
+.comm-main-tabs{display:flex;background:#ecf3e9;padding:5px;max-width:520px;margin-bottom:17px;border-radius:12px}
+.comm-main-tabs button{flex:1;min-height:42px;border:0;background:transparent;border-radius:9px;color:#7c9881;font-weight:780;font-size:11px}
+.comm-main-tabs button.active{background:#fff;color:#386b4b;box-shadow:0 3px 12px #2c5c411c}
+.comm-panel{min-width:0;overflow:hidden}
+.comm-panel-head{padding:20px 21px;border-bottom:1px solid #eaf0e8}
+.comm-overline{color:#95ab98;font-size:9px;letter-spacing:.12em;font-weight:850}
+.comm-panel-head h2{font-size:19px;margin:7px 0 6px;color:#376147}
+.comm-panel-head p{font-size:11px;color:#9aaa9d;line-height:1.6;margin:0}
+.comm-filters{padding:10px 15px;display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid #ecf1eb}
+.comm-filters button{background:transparent;border:0;border-radius:8px;color:#869c89;font-size:10px;padding:10px 12px;font-weight:760}
+.comm-filters button.active{background:#e7f2e7;color:#497d57}
+.comm-list{padding:5px 16px}
+.comm-message{border-bottom:1px solid #eaf0e8;padding:19px 4px}
+.comm-message:last-child{border-bottom:0}
+.comm-message-head{display:flex;align-items:start;gap:12px}
+.comm-message-icon,.comm-template-icon{display:grid;place-items:center;background:#edf5eb;color:#6d9674;width:42px;height:42px;border-radius:12px;flex:0 0 42px}
+.comm-message-head>div:nth-child(2){flex:1;min-width:0}
+.comm-kind{font-size:9px;color:#92a596;text-transform:uppercase;letter-spacing:.08em;font-weight:820}
+.comm-message-head h3{font-size:14px;color:#456c4e;margin:5px 0 3px}
+.comm-message-head small{font-size:10px;color:#9cac9e;line-height:1.55}
+.comm-preview{background:#f6faf4;border:1px solid #e9f0e6;border-radius:12px;padding:15px;margin:13px 0;color:#587862;font-size:12px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text}
+.comm-message-bottom{display:flex;justify-content:space-between;align-items:center;gap:9px;flex-wrap:wrap}
+.comm-message-bottom>span{display:flex;gap:7px;align-items:center;color:#91a495;font-size:10px}
+.comm-message-bottom>div{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.comm-message-bottom .btn{font-size:10px;min-height:35px;padding:8px 12px}
+.comm-template-list{padding:3px 17px}
+.comm-template-row{display:flex;gap:13px;align-items:start;padding:17px 2px;border-bottom:1px solid #edf1eb}
+.comm-template-row:last-child{border-bottom:0}
+.comm-template-row>div:nth-child(2){min-width:0;flex:1}
+.comm-template-row strong{color:#466b4f;font-size:13px}
+.comm-template-row p{color:#91a595;font-size:11px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;margin:7px 0 0}
+.comm-template-row .btn{font-size:10px;min-height:35px}
+.comm-notice{margin-top:17px;background:#edf6ea;border-radius:12px;padding:14px 16px;color:#708a77;display:flex;align-items:start;gap:10px}
+.comm-notice p{font-size:11px;line-height:1.7;margin:0}
+.comm-empty{padding:36px 15px;text-align:center;color:#8ba392}
+.comm-empty h3{font-size:15px;margin:10px 0;color:#52765b}
+.comm-empty p{font-size:11px;line-height:1.6;margin:0}
+.comm-hint{background:#eff6ec;border-radius:11px;padding:12px;color:#6e8a75;font-size:11px;line-height:1.65}
+@media(max-width:800px){.comm-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){
+ .comm-header h1{font-size:26px}
+ .comm-header p{font-size:11px}
+ .comm-header .btn{width:100%;justify-content:center}
+ .comm-stats{gap:8px}
+ .comm-stats>div{padding:12px;grid-template-columns:32px 1fr;gap:4px 7px}
+ .comm-stats>div>span{width:32px;height:32px}
+ .comm-stats strong{font-size:19px}.comm-stats small{font-size:9px}
+ .comm-main-tabs{margin-bottom:12px}
+ .comm-main-tabs button{font-size:10px;min-height:38px}
+ .comm-panel-head{padding:16px}
+ .comm-panel-head h2{font-size:16px}
+ .comm-filters{padding:8px;gap:4px}
+ .comm-filters button{font-size:9px;padding:8px}
+ .comm-list{padding:4px 11px}
+ .comm-message{padding:15px 2px}
+ .comm-message-icon{height:35px;width:35px;flex-basis:35px}
+ .comm-message-head{gap:8px;flex-wrap:wrap}
+ .comm-message-head>div:nth-child(2){flex:1 1 calc(100% - 48px)}
+ .comm-message-head>.badge{margin-left:43px}
+ .comm-preview{margin:11px 0;padding:12px;font-size:11px}
+ .comm-message-bottom>div{width:100%}
+ .comm-message-bottom .btn{flex:1;justify-content:center;min-width:0;font-size:9px;padding:8px}
+ .comm-template-list{padding:3px 11px}
+ .comm-template-row{flex-wrap:wrap;gap:9px}
+ .comm-template-icon{width:35px;height:35px;flex-basis:35px}
+ .comm-template-row>div:nth-child(2){flex-basis:calc(100% - 48px)}
+ .comm-template-row .btn{margin-left:44px;flex:1;justify-content:center}
+}
+
 </style>
 </head>
 <body>
@@ -3916,6 +3997,179 @@ function financeExpenseModal(db,{esc,icon}){
  createInstallmentPlan,replaceInstallmentPlan,recordExpensePayment,createSupplierStockPurchase} from './finance-demo.js';
  financePaymentModal,financeExpenseModal} from './finance-view.js';
 
+
+
+// Essenza V15 — Central de comunicação 100% local e fictícia.
+// Nunca envia WhatsApp, SMS, e-mail ou notificações reais.
+const COMMS_DEFAULT_TEMPLATES=Object.freeze([
+ {id:'COM-TPL-CONF',kind:'confirmation',name:'Confirmação de agendamento',
+ body:'Olá, {{paciente}}! Seu horário na {{clinica}} está agendado para {{data}}, às {{horario}}. Caso precise remarcar, fale com a equipe.'},
+ {id:'COM-TPL-REM',kind:'reminder',name:'Lembrete do agendamento',
+ body:'Olá, {{paciente}}! Este é um lembrete do seu horário na {{clinica}}: {{data}} às {{horario}}. Se precisar alterar, entre em contato.'},
+ {id:'COM-TPL-RET',kind:'return',name:'Convite para retorno',
+ body:'Olá, {{paciente}}! A equipe da {{clinica}} deixou uma sugestão de retorno para {{data}}. Se desejar, fale conosco para combinar um horário.'},
+ {id:'COM-TPL-POST',kind:'aftercare',name:'Acompanhamento após atendimento',
+ body:'Olá, {{paciente}}! Esperamos que esteja bem após o atendimento na {{clinica}}. Se tiver dúvidas sobre as orientações recebidas, fale com nossa equipe.'}
+]);
+const COMM_TYPES={confirmation:'Confirmação',reminder:'Lembrete',return:'Retorno',aftercare:'Acompanhamento'};
+const commValidDate=iso=>/^\d{4}-\d{2}-\d{2}$/.test(iso)&&!Number.isNaN(new Date(iso+'T12:00:00').getTime());
+const addDays=(iso,days)=>{const d=new Date(iso+'T12:00:00');d.setDate(d.getDate()+days);return d.toLocaleDateString('sv-SE');};
+const commPrettyDate=iso=>new Date(iso+'T12:00:00').toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'});
+function ensureDemoCommunications(data){
+ return {...data,
+  communicationTemplates:Array.isArray(data.communicationTemplates)?data.communicationTemplates:
+   COMMS_DEFAULT_TEMPLATES.map(t=>({...t})),
+  communicationLog:Array.isArray(data.communicationLog)?data.communicationLog:[]};
+}
+const patientBy=(db,id)=>db.patients.find(p=>p.id===id);
+const templateBy=(db,kind)=>db.communicationTemplates.find(t=>t.kind===kind);
+const idFor=(kind,referenceId)=>'COMM-'+kind.toUpperCase()+'-'+referenceId;
+function communicationsOutbox(db,{today=todayISO(),daysAhead=30}={}){
+ if(!commValidDate(today))throw new Error('Data inválida para a comunicação.');
+ const cutoff=addDays(today,daysAhead);
+ const result=[];
+ const log=new Map((db.communicationLog||[]).map(x=>[x.id,x]));
+ const push=(kind,referenceId,patientId,scheduledFor,sourceDate,time,service='')=>{
+  const patient=patientBy(db,patientId),template=templateBy(db,kind);
+  if(!patient||!template||!scheduledFor||scheduledFor>cutoff)return;
+  const item={
+   id:idFor(kind,referenceId),kind,kindLabel:COMM_TYPES[kind],patientId,
+   patientName:patient.name,contact:patient.phone||'',email:patient.email||'',
+   referenceId,scheduledFor,sourceDate,time:time||'',service,
+   templateId:template.id,
+   status:log.get(idFor(kind,referenceId))?.status||'pending',
+   lastActionAt:log.get(idFor(kind,referenceId))?.at||null
+  };
+  result.push(item);
+ };
+ for(const a of db.appointments||[]){
+  if(!['scheduled','confirmed'].includes(a.status)||a.date<today)continue;
+  push('confirmation',a.id,a.patientId,today,a.date,a.time,a.service);
+  push('reminder',a.id,a.patientId,addDays(a.date,-1),a.date,a.time,a.service);
+ }
+ for(const s of db.sessions||[]){
+  if(s.status!=='completed')continue;
+  if(s.data?.followup&&s.data.followup>=today)
+   push('return',s.id,s.patientId,addDays(s.data.followup,-7),s.data.followup,'',s.service);
+  if(s.completedAt&&s.date>=addDays(today,-4)&&s.date<=today)
+   push('aftercare',s.id,s.patientId,addDays(s.date,1),s.date,'',s.service);
+ }
+ return result.sort((a,b)=>Number(a.status!=='pending')-Number(b.status!=='pending')||
+  a.scheduledFor.localeCompare(b.scheduledFor)||a.patientName.localeCompare(b.patientName)||
+  a.kind.localeCompare(b.kind));
+}
+function previewCommunication(db,item){
+ if(!item)throw new Error('Mensagem não encontrada.');
+ const tpl=templateBy(db,item.kind);
+ if(!tpl)throw new Error('Modelo não encontrado.');
+ const data={
+  paciente:item.patientName.split(/\s+/)[0],
+  nome_completo:item.patientName,
+  clinica:db.clinicSettings?.clinicName||'Essenza',
+  data:item.sourceDate?commPrettyDate(item.sourceDate):'data a confirmar',
+  horario:item.time||'horário a confirmar',
+  procedimento:item.service||'atendimento'
+ };
+ // Substituição apenas de campos conhecidos; nenhuma informação clínica sensível é incluída.
+ return tpl.body.replace(/\{\{([a-z_]+)\}\}/gi,(full,key)=>Object.hasOwn(data,key)?String(data[key]):full);
+}
+function updateCommunicationTemplate(db,{templateId,name,body}){
+ const tpl=(db.communicationTemplates||[]).find(x=>x.id===templateId);
+ if(!tpl)throw new Error('Modelo de comunicação não encontrado.');
+ name=String(name||'').trim();body=String(body||'').trim();
+ if(name.length<4||name.length>100)throw new Error('Informe um nome de 4 a 100 caracteres.');
+ if(body.length<20||body.length>700)throw new Error('Texto deve ter entre 20 e 700 caracteres.');
+ tpl.name=name;tpl.body=body;return tpl;
+}
+function markCommunication(db,{messageId,status},today=todayISO()){
+ if(!['copied','sent_manual','dismissed','pending'].includes(status))throw new Error('Estado de comunicação inválido.');
+ const entry=communicationsOutbox(db,{today}).find(x=>x.id===messageId);
+ if(!entry)throw new Error('Mensagem fictícia não encontrada.');
+ const item={id:messageId,status,at:new Date().toISOString(),kind:entry.kind,referenceId:entry.referenceId};
+ const index=db.communicationLog.findIndex(x=>x.id===messageId);
+ if(index>=0)db.communicationLog[index]=item;
+ else db.communicationLog.push(item);
+ return item;
+}
+function communicationStats(db,today=todayISO()){
+ const messages=communicationsOutbox(db,{today});
+ const due=messages.filter(m=>m.scheduledFor<=today&&m.status==='pending');
+ return {total:messages.length,due:due.length,upcoming:messages.filter(m=>m.scheduledFor>today&&m.status==='pending').length,
+  copied:messages.filter(m=>m.status==='copied').length,sent:messages.filter(m=>m.status==='sent_manual').length};
+}
+
+
+const commDate=d=>{if(!d)return '—';const x=new Date(d+'T12:00:00');return Number.isNaN(x.getTime())?'—':x.toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'});};
+const commStatus=status=>({pending:'Pendente',copied:'Copiada',sent_manual:'Enviada manualmente',dismissed:'Dispensada'}[status]||status);
+function communicationsPageMarkup(db,ui,{esc,icon,btn,badge}){
+ const today=todayISO(),list=communicationsOutbox(db,{today}),stats=communicationStats(db,today);
+ const tab=ui.commTab||'queue',filter=ui.commFilter||'pending';
+ const visible=list.filter(item=>filter==='all'||filter==='pending'&&item.status==='pending'||
+  filter==='sent'&&item.status==='sent_manual'||filter==='archived'&&item.status==='dismissed');
+ const top='<div class="comm-header"><div><span class="eyebrow">RELACIONAMENTO · MENSAGENS FICTÍCIAS</span>'+
+ '<h1>Comunicação da clínica</h1><p>Prepare lembretes, confirmações e retornos. O envio é sempre manual e externo ao protótipo.</p></div>'+
+ btn('Abrir agenda '+icon('arrow',16),'comm-open-agenda','btn btn-outline')+'</div>';
+ const statsHtml='<div class="comm-stats">'+[
+ [icon('bell',19),'Prontas para contato',stats.due], [icon('calendar',19),'Programadas',stats.upcoming],
+ [icon('file',19),'Mensagens copiadas',stats.copied],[icon('circleCheck',19),'Marcadas como enviadas',stats.sent]
+ ].map(([symbol,name,count])=>'<div><span>'+symbol+'</span><strong>'+count+'</strong><small>'+name+'</small></div>').join('')+'</div>';
+ const menu='<nav class="comm-main-tabs">'+[
+ ['queue','Fila de mensagens'],['templates','Modelos editáveis']
+ ].map(([key,name])=>'<button class="'+(key===tab?'active':'')+'" data-action="comm-tab" data-tab="'+key+'">'+name+'</button>').join('')+'</nav>';
+ const channelNotice='<div class="comm-notice">'+icon('shield',18)+
+ '<p><strong>Nenhum WhatsApp, SMS ou e-mail será enviado automaticamente.</strong> Copiar mensagem não significa enviá-la. Use a confirmação manual apenas depois de realizar o contato fora do sistema.</p></div>';
+ if(tab==='templates'){
+  const rows=db.communicationTemplates.map(t=>'<div class="comm-template-row"><div class="comm-template-icon">'+icon('file',19)+'</div>'+
+   '<div><strong>'+esc(t.name)+'</strong><p>'+esc(t.body)+'</p></div>'+
+   btn('Editar modelo','comm-edit-template','btn btn-outline','data-id="'+esc(t.id)+'"')+'</div>').join('');
+  return '<div class="comm-root">'+top+statsHtml+menu+'<section class="panel comm-panel"><div class="comm-panel-head">'+
+   '<span class="comm-overline">PERSONALIZAÇÃO</span><h2>Modelos de comunicação</h2>'+
+   '<p>Use campos automáticos como {{paciente}}, {{data}}, {{horario}} e {{clinica}}. As mensagens não são enviadas pela plataforma.</p></div>'+
+   '<div class="comm-template-list">'+rows+'</div></section>'+channelNotice+'</div>';
+ }
+ const statusTabs='<div class="comm-filters">'+[
+ ['pending','Pendentes'],['all','Todas'],['sent','Enviadas manualmente'],['archived','Dispensadas']
+ ].map(([key,name])=>'<button class="'+(filter===key?'active':'')+'" data-action="comm-filter" data-filter="'+key+'">'+name+'</button>').join('')+'</div>';
+ const listHtml=visible.map(msg=>{
+  const body=previewCommunication(db,msg),due=msg.scheduledFor<=today,applies=msg.status==='pending';
+  const status=msg.status==='pending'?(due?'Pronta para contato':'Programada'):commStatus(msg.status);
+  return '<article class="comm-message"><div class="comm-message-head"><div class="comm-message-icon">'+
+   icon(msg.kind==='reminder'?'bell':msg.kind==='return'?'repeat':'calendar',20)+'</div><div><span class="comm-kind">'+esc(msg.kindLabel)+' · '+esc(msg.patientName)+'</span>'+
+   '<h3>'+esc(msg.patientName)+'</h3><small>'+commDate(msg.sourceDate)+(msg.time?' às '+esc(msg.time):'')+' · Preparo previsto '+commDate(msg.scheduledFor)+'</small></div>'+
+   badge(status,msg.status==='sent_manual'?'green':applies&&due?'amber':'neutral')+'</div>'+
+   '<div class="comm-preview">'+esc(body)+'</div>'+
+   '<div class="comm-message-bottom"><span>'+icon('phone',15)+' '+esc(msg.contact||'Telefone não cadastrado')+'</span>'+
+   '<div>'+btn('Copiar texto','comm-copy','btn btn-outline','data-id="'+esc(msg.id)+'"')+
+   (msg.status!=='sent_manual'&&msg.status!=='dismissed'?btn('Marcar enviado','comm-mark-sent','btn btn-primary','data-id="'+esc(msg.id)+'"'):'')+
+   (msg.status!=='dismissed'&&msg.status!=='sent_manual'?btn('Dispensar','comm-dismiss','btn btn-quiet','data-id="'+esc(msg.id)+'"'):'')+'</div></div></article>';
+ }).join('');
+ return '<div class="comm-root">'+top+statsHtml+menu+'<section class="panel comm-panel">'+
+ '<div class="comm-panel-head"><span class="comm-overline">FILA DE CONTATOS</span><h2>Mensagens sugeridas</h2>'+
+ '<p>Geradas a partir de agendamentos e datas de retorno. A equipe decide se e quando fará contato.</p></div>'+
+ statusTabs+'<div class="comm-list">'+(listHtml||'<div class="comm-empty">'+icon('circleCheck',29)+
+ '<h3>Nenhuma mensagem neste filtro</h3><p>As sugestões aparecem quando há agendamentos futuros ou retornos registrados.</p></div>')+'</div></section>'+
+ channelNotice+'</div>';
+}
+function communicationsTemplateModal(db,templateId,{esc,icon}){
+ const tpl=db.communicationTemplates.find(t=>t.id===templateId);
+ if(!tpl)return '<p>Modelo não encontrado.</p>';
+ return '<form id="comm-template-form" class="modal-form">'+
+ '<input type="hidden" name="templateId" value="'+esc(tpl.id)+'"/>'+
+ '<div class="comm-hint">Edite somente modelos fictícios. Campos automáticos disponíveis: {{paciente}}, {{nome_completo}}, {{clinica}}, {{data}}, {{horario}}, {{procedimento}}.</div>'+
+ '<label class="form-field"><span>Nome do modelo *</span><input name="name" minlength="4" maxlength="100" required value="'+esc(tpl.name)+'"/></label>'+
+ '<label class="form-field"><span>Texto da mensagem *</span><textarea name="body" minlength="20" maxlength="700" rows="7" required>'+esc(tpl.body)+'</textarea></label>'+
+ '<div class="modal-actions"><button type="button" class="btn btn-outline" data-action="close-modal">Cancelar</button>'+
+ '<button type="submit" class="btn btn-primary">'+icon('check',16)+' Salvar modelo</button></div></form>';
+}
+
+
+ submitPortalProductRequest,submitPortalAppointmentRequest,changePortalRequestStatus} from './portal-demo.js';
+ addRoom,updateRoom,addStaffMember,updateClinicSettings} from './admin-demo.js';
+ addFinanceExpense,payFinanceExpense,sessionBilling,missingProcedureCharges,financeSummary,
+ createInstallmentPlan,replaceInstallmentPlan,recordExpensePayment,createSupplierStockPurchase} from './finance-demo.js';
+ financePaymentModal,financeExpenseModal} from './finance-view.js';
+ updateCommunicationTemplate,markCommunication,communicationStats} from './communications-demo.js';
+
 const STORAGE_KEY='essenza-demo-prototipo-v1';
 const app=document.querySelector('#app');
 const svgPaths={
@@ -3953,8 +4207,8 @@ const svgPaths={
 function icon(name,size=18){return `<svg class="ic" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${svgPaths[name]||svgPaths.grid}</svg>`;}
 function esc(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function load(){try{const d=JSON.parse(localStorage.getItem(STORAGE_KEY));if(d&&d.version===1&&Array.isArray(d.patients)&&Array.isArray(d.sessions)){d.sessions=d.sessions.map(migrateSession);return d;}}catch{}return seedDemo();}
-let db=ensureDemoFinance(ensureDemoAdministration(ensureDemoPortal(ensureDemoStock(ensureAgendaPro(ensureDemoDocuments(ensureDemoPhotos(ensureDemoAnamnesis(ensureDemoCare(load())))))))));
-let ui={page:'dashboard',modal:null,currentSessionId:null,patientId:null,patientTab:'overview',photoPatientId:null,photoSelectedId:null,photoMode:'compare',photoReveal:50,photoReturnSession:null,docPatientId:null,docSelectedId:null,docTemplateId:null,docReturnSession:null,search:'',agendaDate:db.selectedDate||todayISO(),agendaView:'week',agendaProf:'all',agendaPrefill:null,stockChannel:'internal',stockQuery:'',stockCart:[],stockSalePatientId:null,stockSelectedProduct:null,stockSessionId:null,stockReturnSession:null,portalPatientId:'P-1001',portalMode:'team',portalTab:'home',portalProductId:null,opsFilter:'all',opsRequestId:null,adminTab:'team',adminSelectedPro:'PRO-01',adminEditId:null,financeMonth:todayISO().slice(0,7),financeTab:'overview',finRefKind:null,finRefId:null,finPriceId:null,finPlanId:null,stockPurchaseMode:false,mobileMenu:false,notice:'',focusTarget:null};
+let db=ensureDemoCommunications(ensureDemoFinance(ensureDemoAdministration(ensureDemoPortal(ensureDemoStock(ensureAgendaPro(ensureDemoDocuments(ensureDemoPhotos(ensureDemoAnamnesis(ensureDemoCare(load()))))))))));
+let ui={page:'dashboard',modal:null,currentSessionId:null,patientId:null,patientTab:'overview',photoPatientId:null,photoSelectedId:null,photoMode:'compare',photoReveal:50,photoReturnSession:null,docPatientId:null,docSelectedId:null,docTemplateId:null,docReturnSession:null,search:'',agendaDate:db.selectedDate||todayISO(),agendaView:'week',agendaProf:'all',agendaPrefill:null,stockChannel:'internal',stockQuery:'',stockCart:[],stockSalePatientId:null,stockSelectedProduct:null,stockSessionId:null,stockReturnSession:null,portalPatientId:'P-1001',portalMode:'team',portalTab:'home',portalProductId:null,opsFilter:'all',opsRequestId:null,adminTab:'team',adminSelectedPro:'PRO-01',adminEditId:null,financeMonth:todayISO().slice(0,7),financeTab:'overview',finRefKind:null,finRefId:null,finPriceId:null,finPlanId:null,stockPurchaseMode:false,commTab:'queue',commFilter:'pending',commTemplateId:null,mobileMenu:false,notice:'',focusTarget:null};
 let noticeTimer=null;
 function persist(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(db));}catch(e){showNotice('Não foi possível salvar os dados deste navegador.','danger');}}
 function showNotice(msg,type='success'){ui.notice=msg;clearTimeout(noticeTimer);const el=document.querySelector('#toast');if(el){el.className='toast '+type;el.innerHTML=`${icon(type==='danger'?'warning':'circleCheck',17)} ${esc(msg)}`;el.hidden=false;}noticeTimer=setTimeout(()=>{const t=document.querySelector('#toast');if(t)t.hidden=true;ui.notice='';},3500);}
@@ -3969,15 +4223,15 @@ function btn(label,action,cls='btn btn-primary',extra=''){return `<button type="
 function serviceOptions(selected=''){const names=db?.procedures?.filter(p=>p.active).map(p=>p.name)||SERVICES;return [...new Set([...names,selected].filter(Boolean))].map(x=>`<option value="${esc(x)}" ${x===selected?'selected':''}>${esc(x)}</option>`).join('');}
 function money(n){return new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(n);}
 const navItems=[['dashboard','grid','Visão geral'],['agenda','calendar','Agenda'],['patients','users','Pacientes'],['attendance','clipboard','Atendimentos']];
-const nextItems=[['catalog','bag','Procedimentos'],['gallery','image','Fotos e evolução'],['documents','file','Documentos'],['products','bag','Produtos e estoque'],['portal','heart','Portal do cliente'],['operations','activity','Central de operações'],['finance','activity','Financeiro'],['admin','sliders','Administração']];
+const nextItems=[['catalog','bag','Procedimentos'],['gallery','image','Fotos e evolução'],['documents','file','Documentos'],['products','bag','Produtos e estoque'],['portal','heart','Portal do cliente'],['operations','activity','Central de operações'],['finance','activity','Financeiro'],['communications','bell','Comunicação'],['admin','sliders','Administração']];
 function navItem([page,ico,label],disabled=false){return `<button class="nav-link ${ui.page===page?'active':''} ${disabled?'dim':''}" data-action="${disabled?'roadmap':'navigate'}" data-page="${page}" aria-label="${esc(label)}${disabled?' (próxima etapa)':''}">${icon(ico,19)}<span>${label}</span>${disabled?'<span class="nav-soon">Breve</span>':''}</button>`;}
 function sidebar(){return `<aside class="sidebar ${ui.mobileMenu?'open':''}" aria-label="Menu principal">
   <div class="brand"><div class="brand-mark"><span>e</span><i></i></div><div><div class="brand-name">essenza<span class="brand-dot">.</span></div><div class="brand-caption">GESTÃO CLÍNICA</div></div></div>
   <div class="side-overline">ESPAÇO DE TRABALHO</div><nav class="side-nav">${navItems.map(a=>navItem(a)).join('')}</nav>
-  <div class="side-overline" style="margin-top:26px">PRÓXIMOS MÓDULOS</div><nav class="side-nav">${nextItems.map(a=>navItem(a,!['catalog','gallery','documents','products','portal','operations','finance','admin'].includes(a[0]))).join('')}</nav>
+  <div class="side-overline" style="margin-top:26px">PRÓXIMOS MÓDULOS</div><nav class="side-nav">${nextItems.map(a=>navItem(a,!['catalog','gallery','documents','products','portal','operations','finance','communications','admin'].includes(a[0]))).join('')}</nav>
   <div class="sidebar-bottom"><div class="side-card">${icon('spark',19)}<div><strong>Um cuidado de cada vez.</strong><p>Da chegada ao acompanhamento, tudo em uma jornada.</p></div></div><button data-action="reset-demo" class="reset-demo">${icon('refresh',15)} Restaurar demonstração</button><div class="account">${avatar({name:'Equipe da clínica',color:'mint'},'small')}<div><strong>Equipe da clínica</strong><span>Ambiente demonstrativo</span></div>${icon('dots',19)}</div></div>
 </aside>`;}
-function topbar(){const titles={dashboard:'Visão geral',agenda:'Agenda clínica',patients:'Pacientes',attendance:'Atendimentos',catalog:'Procedimentos',gallery:'Fotos e evolução',documents:'Documentos e termos',products:'Produtos e estoque',portal:'Portal do paciente',operations:'Central de operações',finance:'Financeiro',admin:'Administração','patient-detail':'Ficha da paciente'};return `<header class="topbar"><div class="topbar-left"><button type="button" class="menu-toggle" data-action="toggle-menu" aria-label="Abrir menu">${icon('menu',21)}</button><div class="crumb">Área de trabalho <span class="slash">/</span> <strong>${titles[ui.page]||'Atendimento'}</strong></div></div><div class="topbar-right"><span class="today-label">${icon('calendar',16)} ${esc(formatDate(todayISO(),{day:'2-digit',month:'long',year:'numeric'}))}</span><div class="demo-indicator"><span></span> Dados fictícios</div><button class="top-icon" data-action="help" aria-label="Informações sobre o protótipo">${icon('info',18)}</button></div></header>`;}
+function topbar(){const titles={dashboard:'Visão geral',agenda:'Agenda clínica',patients:'Pacientes',attendance:'Atendimentos',catalog:'Procedimentos',gallery:'Fotos e evolução',documents:'Documentos e termos',products:'Produtos e estoque',portal:'Portal do paciente',operations:'Central de operações',finance:'Financeiro',communications:'Comunicação',admin:'Administração','patient-detail':'Ficha da paciente'};return `<header class="topbar"><div class="topbar-left"><button type="button" class="menu-toggle" data-action="toggle-menu" aria-label="Abrir menu">${icon('menu',21)}</button><div class="crumb">Área de trabalho <span class="slash">/</span> <strong>${titles[ui.page]||'Atendimento'}</strong></div></div><div class="topbar-right"><span class="today-label">${icon('calendar',16)} ${esc(formatDate(todayISO(),{day:'2-digit',month:'long',year:'numeric'}))}</span><div class="demo-indicator"><span></span> Dados fictícios</div><button class="top-icon" data-action="help" aria-label="Informações sobre o protótipo">${icon('info',18)}</button></div></header>`;}
 function heading(eyebrow,title,subtitle,action=''){return `<div class="heading"><div><div class="eyebrow">${eyebrow}</div><h1>${title}</h1><p>${subtitle}</p></div>${action}</div>`;}
 function stats(){let today=todayISO();let a=db.appointments.filter(a=>a.date===today&&a.status!=='cancelled');let complete=db.sessions.filter(s=>s.date===today&&s.status==='completed');let ongoing=db.sessions.filter(s=>['in_progress','paused'].includes(s.status));return [
   {label:'Atendimentos hoje',value:a.length,trend:'Na agenda de hoje',icon:'calendar',cls:'sage'},
@@ -4082,6 +4336,7 @@ function portal(){return portalTeamMarkup(db,ui,{esc,icon,btn,badge});}
 function operations(){return operationsMarkup(db,ui,{esc,icon,btn,badge});}
 function admin(){return adminPanelMarkup(db,ui,{esc,icon,btn,badge});}
 function finance(){return financePageMarkup(db,ui,{esc,icon,btn,badge});}
+function communications(){return communicationsPageMarkup(db,ui,{esc,icon,btn,badge});}
 function catalog(){
  const list=db.procedures.filter(p=>p.active);
  return heading('PROTOCOLOS FICTÍCIOS','Procedimentos','Cadastre os serviços para usá-los em agendamentos e planos de tratamento.',btn(icon('plus',18)+' Novo procedimento','new-procedure'))+
@@ -4123,7 +4378,7 @@ function encounter(){
 ${finished?`<div class="finished-screen"><div class="finish-symbol">${icon('circleCheck',38)}</div><h2>Atendimento concluído</h2><p>As quatro etapas foram revisadas neste ambiente de demonstração.</p><div class="finish-summary"><strong>${esc(s.service)}</strong><span>${prettyDate(s.date)} · ${esc(p?.name||'Paciente')}</span><p><b>Resultado:</b> ${esc(s.data.outcome)}</p><p><b>Orientações:</b> ${esc(s.data.instructions)}</p>${s.data.followup?`<p><b>Retorno sugerido:</b> ${esc(prettyDate(s.data.followup))} (não agendado)</p>`:''}<p><b>Valor cobrado:</b> ${sessionBilling(db,s.id).hasPricing?esc(brl(sessionBilling(db,s.id).charged)):'Não registrado (sessão antiga)'}</p><p><b>Valor a receber:</b> ${esc(brl(sessionBilling(db,s.id).open))}</p></div>${btn(`${icon('back',16)} Voltar à paciente`,'open-patient','btn btn-outline',`data-id="${esc(s.patientId)}"`)}</div>`:paused?`<div class="paused-screen"><div class="paused-icon">${icon('clock',30)}</div><h2>Atendimento pausado</h2><p>Os dados permanecem salvos neste navegador. Retome para continuar.</p><div class="pause-reason"><strong>Justificativa da pausa</strong><span>${esc(s.pausedReason||'Não informada')}</span></div>${btn(`${icon('repeat',17)} Retomar atendimento`,'resume-session','btn btn-primary')}</div>`:`${stageFields(s)}<div class="step-bottom"><div class="save-label">${icon('save',16)} <span id="save-indicator">Rascunho salvo neste navegador</span></div><div class="step-actions">${s.step>0?btn(`${icon('back',16)} Anterior`,'prev-step','btn btn-outline'):''}${s.step===STAGES.length-1?btn(`${icon('circleCheck',18)} Finalizar atendimento`,'finish-session','btn btn-primary'):btn(`Continuar ${icon('arrow',17)}`,'next-step','btn btn-primary')}</div></div>`}</div></main>
 <aside class="encounter-aside"><section class="panel context-card"><div class="context-heading"><span>CONTEXTO DA PACIENTE</span>${icon('users',17)}</div><div class="context-patient">${avatar(p)}<div><strong>${esc(p?.name||'Paciente')}</strong><small>${esc(p?.id||'')}</small></div></div><div class="context-divider"></div><div class="context-info"><span>Procedimento</span><strong>${esc(s.service)}</strong></div><div class="context-info"><span>Início</span><strong>${esc(prettyDate(s.date))}</strong></div><div class="context-info"><span>Estado</span><strong>${statusLabel(s.status)}</strong></div><div class="context-info"><span>Pendências</span><strong id="pending-count">${missingRequirements(s).length+missingProcedureCharges(db,s).length} itens</strong></div><div class="context-info"><span>Cobrado</span><strong>${sessionBilling(db,s.id).hasPricing?esc(brl(sessionBilling(db,s.id).charged)):'Não informado'}</strong></div>${s.data.followup?`<div class="context-info"><span>Retorno sugerido</span><strong>${esc(formatDate(s.data.followup))}</strong></div>`:''}<div class="context-divider"></div>${btn(`Abrir ficha completa ${icon('arrow',16)}`,'open-patient','btn btn-quiet',`data-id="${esc(s.patientId)}"`)}</section><section class="help-card">${icon('spark',23)}<h3>Um passo de cada vez.</h3><p>O sistema mostra o que falta para avançar. A avaliação e a conduta permanecem responsabilidade da profissional.</p></section><section class="panel journey-log"><div class="context-heading"><span>LINHA DO TEMPO LOCAL</span>${icon('clock',17)}</div><div id="event-list">${eventList(s)}</div></section></aside></div>`;
 }
-function modal(){if(!ui.modal)return '';const title={patient:'Nova paciente',appointment:'Novo agendamento',choose:'Escolher paciente',help:'Sobre esta demonstração',roadmap:'Módulo planejado',pause:'Pausar atendimento',procedure:'Novo procedimento',plan:'Novo plano de tratamento','anamnesis-question':'Personalizar anamnese','photo-pair':'Novo comparativo ilustrativo','doc-create':'Gerar termo personalizado','doc-template':'Editor de modelo','agenda-block':'Bloquear horário','stock-product':'Cadastrar produto','stock-receive':'Entrada de estoque','stock-consume':'Registrar consumo interno','stock-transfer':'Transferir produtos','portal-product':'Solicitar produto','portal-appointment':'Solicitar agendamento','ops-appointment':'Confirmar solicitação de horário','ops-product':'Registrar entrega presencial','admin-professional':'Cadastro de profissional','admin-schedule':'Horários da profissional','admin-room':'Sala de atendimento','admin-staff':'Cadastro da equipe','admin-settings':'Configurações gerais','fin-charge':'Valor cobrado no atendimento','fin-price':'Preço padrão do procedimento','fin-payment':'Registrar pagamento recebido','fin-expense':'Nova conta a pagar','fin-plan':'Acordo de parcelamento','fin-expense-payment':'Pagar ou abater dívida com fornecedor'}[ui.modal]||'Ação';let contents='';
+function modal(){if(!ui.modal)return '';const title={patient:'Nova paciente',appointment:'Novo agendamento',choose:'Escolher paciente',help:'Sobre esta demonstração',roadmap:'Módulo planejado',pause:'Pausar atendimento',procedure:'Novo procedimento',plan:'Novo plano de tratamento','anamnesis-question':'Personalizar anamnese','photo-pair':'Novo comparativo ilustrativo','doc-create':'Gerar termo personalizado','doc-template':'Editor de modelo','agenda-block':'Bloquear horário','stock-product':'Cadastrar produto','stock-receive':'Entrada de estoque','stock-consume':'Registrar consumo interno','stock-transfer':'Transferir produtos','portal-product':'Solicitar produto','portal-appointment':'Solicitar agendamento','ops-appointment':'Confirmar solicitação de horário','ops-product':'Registrar entrega presencial','admin-professional':'Cadastro de profissional','admin-schedule':'Horários da profissional','admin-room':'Sala de atendimento','admin-staff':'Cadastro da equipe','admin-settings':'Configurações gerais','fin-charge':'Valor cobrado no atendimento','fin-price':'Preço padrão do procedimento','fin-payment':'Registrar pagamento recebido','fin-expense':'Nova conta a pagar','fin-plan':'Acordo de parcelamento','fin-expense-payment':'Pagar ou abater dívida com fornecedor','comm-template':'Editar modelo de mensagem'}[ui.modal]||'Ação';let contents='';
   if(ui.modal==='patient')contents=`<form id="new-patient-form" class="modal-form"><label class="form-field"><span>Nome completo <em>*</em></span><input name="name" maxlength="100" required autofocus placeholder="Nome da paciente" /></label><label class="form-field"><span>Telefone</span><input name="phone" type="tel" maxlength="25" placeholder="(00) 00000-0000"/></label><label class="form-field"><span>E-mail</span><input name="email" type="email" maxlength="150" placeholder="nome@exemplo.com"/></label><div class="modal-actions"><button type="button" data-action="close-modal" class="btn btn-outline">Cancelar</button><button type="submit" class="btn btn-primary">${icon('check',17)} Cadastrar paciente</button></div></form>`;
   if(ui.modal==='anamnesis-question')contents=anamnesisQuestionModal();
   if(ui.modal==='photo-pair')contents=photoPairModal(db,ui.page==='patient-detail'?ui.patientId:(ui.photoPatientId||ui.patientId||db.patients[0]?.id),{esc,icon});
@@ -4139,6 +4394,7 @@ function modal(){if(!ui.modal)return '';const title={patient:'Nova paciente',app
   if(ui.modal==='fin-price')contents=financePriceModal(db,ui.finPriceId,{esc,icon});
   if(ui.modal==='fin-payment')contents=financePaymentModal(db,{kind:ui.finRefKind,id:ui.finRefId},{esc,icon});
   if(ui.modal==='fin-expense')contents=financeExpenseModal(db,{esc,icon});
+  if(ui.modal==='comm-template')contents=communicationsTemplateModal(db,ui.commTemplateId,{esc,icon});
   if(ui.modal==='fin-plan')contents=financeAgreementModal(db,{kind:ui.finRefKind,referenceId:ui.finRefId,planId:ui.finPlanId},{esc,icon});
   if(ui.modal==='fin-expense-payment')contents=financeExpensePaymentModal(db,ui.finRefId,{esc,icon});
   if(['admin-professional','admin-schedule','admin-room','admin-staff','admin-settings'].includes(ui.modal))
@@ -4158,11 +4414,36 @@ function render(){
   app.innerHTML=portalPatientMarkup(db,ui,{esc,icon,btn})+modal()+'<div class="toast" id="toast" hidden role="status"></div>';
   return;
  }
- let content=ui.page==='dashboard'?dashboard():ui.page==='agenda'?agenda():ui.page==='patients'?patients():ui.page==='patient-detail'?patientDetail():ui.page==='attendance'?attendance():ui.page==='encounter'?encounter():ui.page==='catalog'?catalog():ui.page==='gallery'?gallery():ui.page==='documents'?documents():ui.page==='products'?products():ui.page==='portal'?portal():ui.page==='operations'?operations():ui.page==='admin'?admin():ui.page==='finance'?finance():dashboard();app.innerHTML=`<div class="app-shell">${sidebar()}<div class="main-shell">${topbar()}<main class="content" id="main-content">${content}</main></div></div>${mobileNav()}${modal()}<div class="toast" id="toast" hidden role="status"></div>`;if(ui.mobileMenu){const scrim=document.createElement('div');scrim.className='menu-scrim';scrim.dataset.action='toggle-menu';app.append(scrim);}if(ui.focusTarget){const q=app.querySelector(ui.focusTarget);if(q){q.focus();try{q.setSelectionRange(q.value.length,q.value.length)}catch{}}ui.focusTarget=null;}}
+ let content=ui.page==='dashboard'?dashboard():ui.page==='agenda'?agenda():ui.page==='patients'?patients():ui.page==='patient-detail'?patientDetail():ui.page==='attendance'?attendance():ui.page==='encounter'?encounter():ui.page==='catalog'?catalog():ui.page==='gallery'?gallery():ui.page==='documents'?documents():ui.page==='products'?products():ui.page==='portal'?portal():ui.page==='operations'?operations():ui.page==='admin'?admin():ui.page==='finance'?finance():ui.page==='communications'?communications():dashboard();app.innerHTML=`<div class="app-shell">${sidebar()}<div class="main-shell">${topbar()}<main class="content" id="main-content">${content}</main></div></div>${mobileNav()}${modal()}<div class="toast" id="toast" hidden role="status"></div>`;if(ui.mobileMenu){const scrim=document.createElement('div');scrim.className='menu-scrim';scrim.dataset.action='toggle-menu';app.append(scrim);}if(ui.focusTarget){const q=app.querySelector(ui.focusTarget);if(q){q.focus();try{q.setSelectionRange(q.value.length,q.value.length)}catch{}}ui.focusTarget=null;}}
 function route(page){ui.page=page;ui.modal=null;ui.mobileMenu=false;ui.search='';window.scrollTo(0,0);render();}
 function openSession(id){let s=session(id);if(!s)return;ui.currentSessionId=id;ui.page='encounter';ui.modal=null;ui.mobileMenu=false;render();window.scrollTo(0,0);}
 function startSession(patientId,service,appointmentId=null,planId=null){const existing=activeSessionForPatient(patientId);if(existing){openSession(existing.id);showNotice('Rascunho existente retomado.');return;}const newSession=createSession(patientId,service||'Avaliação estética');newSession.appointmentId=appointmentId;newSession.planId=planId;newSession.events.push({type:'started',details:'Sessão demonstrativa iniciada',at:new Date().toISOString()});db.sessions.unshift(newSession);persist();openSession(newSession.id);showNotice('Atendimento iniciado.');}
 function handleAction(el){const action=el.dataset.action,id=el.dataset.id;switch(action){case 'navigate':route(el.dataset.page);break;case 'toggle-menu':ui.mobileMenu=!ui.mobileMenu;render();break;case 'open-agenda':route('agenda');break;case 'portal-team':ui.portalMode='team';route('portal');break;
+case 'comm-tab':ui.commTab=el.dataset.tab||'queue';render();break;
+case 'comm-filter':ui.commFilter=el.dataset.filter||'pending';render();break;
+case 'comm-edit-template':ui.commTemplateId=id;ui.modal='comm-template';render();break;
+case 'comm-open-agenda':route('agenda');break;
+case 'comm-copy':{
+ const msg=communicationsOutbox(db,{today:todayISO()}).find(x=>x.id===id);
+ if(!msg)return;
+ const content=previewCommunication(db,msg);
+ if(!navigator.clipboard?.writeText){showNotice('Selecione e copie manualmente o texto da mensagem.','danger');break;}
+ navigator.clipboard.writeText(content).then(()=>{
+  if(msg.status!=='sent_manual'){markCommunication(db,{messageId:id,status:'copied'},todayISO());persist();}
+  render();showNotice('Texto copiado. Nenhuma mensagem foi enviada automaticamente.');
+ }).catch(()=>showNotice('Não foi possível copiar; selecione o texto no cartão.','danger'));
+ break;
+}
+case 'comm-mark-sent':{
+ if(!confirm('Confirma que esta mensagem foi enviada MANUALMENTE fora do Essenza?'))return;
+ try{markCommunication(db,{messageId:id,status:'sent_manual'},todayISO());persist();render();showNotice('Contato sinalizado como enviado manualmente.');}
+ catch(err){showNotice(err.message,'danger');}break;
+}
+case 'comm-dismiss':{
+ if(!confirm('Dispensar esta sugestão de mensagem?'))return;
+ try{markCommunication(db,{messageId:id,status:'dismissed'},todayISO());persist();render();showNotice('Sugestão dispensada.');}
+ catch(err){showNotice(err.message,'danger');}break;
+}
 case 'fin-tab':ui.financeTab=el.dataset.tab||'overview';render();break;
 case 'fin-new-charge':{const current=session(ui.currentSessionId);if(!current||current.status!=='in_progress'){showNotice('Atendimento não está em andamento.','danger');return;}ui.modal='fin-charge';render();break;}
 case 'fin-remove-charge':{try{if(!confirm('Excluir este lançamento de valor cobrado da sessão fictícia?'))return;removeProcedureCharge(db,id);persist();render();showNotice('Valor cobrado excluído.');}catch(err){showNotice(err.message,'danger');}break;}
@@ -4287,7 +4568,7 @@ case 'finish-session':{const s=session(ui.currentSessionId);if(!s||s.status!=='i
 const docs=pendingMandatoryDocuments(db,s.id);if(docs.length){showNotice('Documento físico obrigatório não arquivado: '+docs[0],'danger');return;}
 const unpriced=missingProcedureCharges(db,s);if(unpriced.length){showNotice(unpriced[0],'danger');return;}const problems=missingRequirements(s);if(problems.length){showNotice(`Faltam ${problems.length} registro(s) obrigatório(s).`,'danger');render();return;}if(!confirm('Finalizar este atendimento? O registro será encerrado nesta demonstração.'))return;s.status='completed';s.completedAt=new Date().toISOString();s.step=3;s.events.push({type:'completed',details:'Todas as etapas revisadas',at:s.completedAt});persist();render();showNotice('Atendimento finalizado com sucesso.');break;}
 case 'date-prev':ui.agendaDate=dateOffset(-1,new Date(`${ui.agendaDate}T12:00:00`));render();break;case 'date-next':ui.agendaDate=dateOffset(1,new Date(`${ui.agendaDate}T12:00:00`));render();break;case 'date-today':ui.agendaDate=todayISO();render();break;
-case 'reset-demo':if(confirm('Restaurar os dados demonstrativos? Esta ação apaga todos os seus testes locais.')){db=ensureDemoFinance(ensureDemoAdministration(ensureDemoPortal(ensureDemoStock(ensureAgendaPro(ensureDemoDocuments(ensureDemoPhotos(ensureDemoAnamnesis(ensureDemoCare(seedDemo())))))))));persist();ui={...ui,page:'dashboard',currentSessionId:null,modal:null,mobileMenu:false,search:'',patientId:null};render();showNotice('Demonstração restaurada.');}break;}}
+case 'reset-demo':if(confirm('Restaurar os dados demonstrativos? Esta ação apaga todos os seus testes locais.')){db=ensureDemoCommunications(ensureDemoFinance(ensureDemoAdministration(ensureDemoPortal(ensureDemoStock(ensureAgendaPro(ensureDemoDocuments(ensureDemoPhotos(ensureDemoAnamnesis(ensureDemoCare(seedDemo()))))))))));persist();ui={...ui,page:'dashboard',currentSessionId:null,modal:null,mobileMenu:false,search:'',patientId:null};render();showNotice('Demonstração restaurada.');}break;}}
 function refreshEncounterIndicators(s){
   const done=completedStages(s),pending=missingRequirements(s).length+missingProcedureCharges(db,s).length;
   const count=document.querySelector('#progress-count');if(count)count.textContent=String(done);
@@ -4372,6 +4653,10 @@ if(form.id==='new-procedure-form'){try{const proc=createDemoProcedure(db,d);proc
 if(form.id==='new-plan-form'){try{const plan=createDemoPlan(db,{...d,patientId:ui.patientId});db.treatmentPlans.push(plan);persist();ui.patientTab='plans';route('patient-detail');showNotice('Plano de tratamento criado.');}catch(err){showNotice(err.message,'danger');}return;}
 if(form.id==='pause-form'){const s=session(ui.currentSessionId);if(!s||s.status!=='in_progress')return;const reason=String(d.reason||'').trim();if(reason.length<4){showNotice('Informe um motivo para a pausa.','danger');return;}s.status='paused';s.pausedAt=new Date().toISOString();s.pausedReason=reason;s.events.push({type:'paused',details:reason,at:s.pausedAt});persist();ui.modal=null;render();showNotice('Atendimento pausado.');return;}
 if(form.id==='new-patient-form'){const name=String(d.name||'').trim();if(name.length<3){showNotice('Informe o nome completo da paciente.','danger');return;}const patientNew={id:`P-${Date.now()}`,name,phone:String(d.phone||'').trim(),email:String(d.email||'').trim(),createdAt:todayISO(),tag:'Novo cadastro',color:['sand','rose','mint','lilac'][db.patients.length%4]};db.patients.push(patientNew);persist();ui.patientId=patientNew.id;route('patient-detail');showNotice('Paciente cadastrada na demonstração.');}
+if(form.id==='comm-template-form'){
+ try{updateCommunicationTemplate(db,d);ui.modal=null;persist();render();showNotice('Modelo de mensagem atualizado.');}
+ catch(err){showNotice(err.message,'danger');}return;
+}
 if(form.id==='fin-charge-form'){
  try{const charge=addProcedureCharge(db,{...d,quantity:Number(d.quantity)});ui.modal=null;persist();render();showNotice('Valor efetivamente cobrado registrado: '+brl(charge.totalCents));}
  catch(err){showNotice(err.message,'danger');}return;

@@ -1,13 +1,13 @@
 {
   "name": "essenza-clinica-prototipo",
   "private": true,
-  "version": "0.14.1",
-  "description": "Essenza V14.1: parcelamentos de pacientes e fornecedores, pagamentos parciais e compras de estoque a prazo — demo",
+  "version": "0.15.0",
+  "description": "Essenza V15: parcelamentos fictícios e comunicação manual com agenda, lembretes e retornos",
   "type": "module",
   "scripts": {
     "dev": "python3 -m http.server 4173",
     "test": "node --test tests/*.test.js",
-    "check": "node --check src/domain.js && node --check src/demo-care.js && node --check src/anamnesis-demo.js && node --check src/anamnesis-view.js && node --check src/demo-photos.js && node --check src/photo-view.js && node --check src/demo-documents.js && node --check src/documents-view.js && node --check src/document-files.js && node --check src/agenda-pro.js && node --check src/agenda-view.js && node --check src/stock-demo.js && node --check src/stock-view.js && node --check src/portal-demo.js && node --check src/portal-view.js && node --check src/operations-demo.js && node --check src/operations-view.js && node --check src/admin-demo.js && node --check src/admin-view.js && node --check src/finance-demo.js && node --check src/finance-view.js && node --check src/finance-installments-view.js && node --check src/clinical-core.js && node --check src/app.js && npm test"
+    "check": "node --check src/domain.js && node --check src/demo-care.js && node --check src/anamnesis-demo.js && node --check src/anamnesis-view.js && node --check src/demo-photos.js && node --check src/photo-view.js && node --check src/demo-documents.js && node --check src/documents-view.js && node --check src/document-files.js && node --check src/agenda-pro.js && node --check src/agenda-view.js && node --check src/stock-demo.js && node --check src/stock-view.js && node --check src/portal-demo.js && node --check src/portal-view.js && node --check src/operations-demo.js && node --check src/operations-view.js && node --check src/admin-demo.js && node --check src/admin-view.js && node --check src/finance-demo.js && node --check src/finance-view.js && node --check src/finance-installments-view.js && node --check src/communications-demo.js && node --check src/communications-view.js && node --check src/clinical-core.js && node --check src/app.js && npm test"
   },
   "engines": {
     "node": ">=20"
