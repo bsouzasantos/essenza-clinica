@@ -34,7 +34,7 @@ function assertPatient(db,patientId){
 export function portalProjection(db,patientId,{today='2026-12-30'}={}){
  const patient=assertPatient(db,patientId);
  const appointments=(db.appointments||[]).filter(a=>a.patientId===patientId&&
-  !['cancelled','no_show'].includes(a.status)&&a.date>=today)
+  !['cancelled','no_show','completed'].includes(a.status)&&a.date>=today)
   .sort((a,b)=>a.date.localeCompare(b.date)||a.time.localeCompare(b.time))
   .map(a=>({id:a.id,date:a.date,time:a.time,service:a.service,status:a.status}));
  // Planos não compartilhados nunca aparecem, nem seus objetivos/anamnese.

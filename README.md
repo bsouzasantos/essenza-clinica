@@ -238,3 +238,15 @@ O HTML completo para avaliação está em `preview.html`. Para rodar de modo mod
 - Arquivar o termo com assinaturas físicas continua exigindo a verificação de páginas e assinatura. Documentos históricos já arquivados, sessões antigas e pagamentos registrados são preservados.
 - Todas as ações são locais e fictícias; sem Supabase, autenticação ou mensageria real. O banco segue reservado para a última etapa.
 
+
+## V17 — Revisão de fluxos e testes de integração (30/12/2026)
+
+- Integração **Agenda → Atendimento → Finalização**, sincronizando presença e conclusão do agendamento; impedir que um agendamento iniciado seja cancelado pela agenda.
+- Preservação dos **Complementos administrativos** pós-atendimento: termos físicos escaneados e recebimentos parciais permanecem pendentes sem impedir a conclusão clínica.
+- Portal e Central de Operações testados com criação de agendamento somente após validação e venda com baixa de estoque somente após confirmação de entrega.
+- Consumo de materiais impedido em sessões concluídas; múltiplos procedimentos cobrados na mesma sessão podem ter consumo vinculado.
+- Custos de materiais passam a utilizar o custo real do lote consumido, quando registrado na compra, mantendo o catálogo padrão separado do custo histórico.
+- Novo diagnóstico manual **Verificar vínculos** na Central de Operações (somente leitura), para encontrar associações inconsistentes entre agenda, sessões, documentos, recebimentos e estoque.
+- Testes de integração de ponta a ponta em tests/workflow-integration-v17.test.js, junto aos testes unitários anteriores.
+- Dados continuam fictícios e locais; **não** usar pacientes reais nem migrar o banco antes da autorização final. Infraestrutura Supabase mantida para a última fase.
+

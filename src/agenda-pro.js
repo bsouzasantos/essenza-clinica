@@ -101,6 +101,8 @@ export function changeAppointmentStatus(db,id,status){
  const ap=db.appointments.find(a=>a.id===id);
  if(!ap)throw new Error('Agendamento não encontrado.');
  if(!AGENDA_STATUSES.includes(status))throw new Error('Status inválido.');
+ const linked=(db.sessions||[]).find(s=>s.appointmentId===id&&s.status!=='cancelled');
+ if(linked&&status!==ap.status)throw new Error('Agendamento vinculado a um atendimento. Altere o status pelo fluxo clínico.');
  if(ap.status==='completed'&&status!=='completed')throw new Error('Agendamento concluído não pode ser reaberto.');
  if(['cancelled','no_show'].includes(ap.status)&&!['cancelled','no_show'].includes(status))throw new Error('Agendamento encerrado não pode ser reaberto.');
  if(status==='completed')throw new Error('Conclua o atendimento pelo fluxo clínico, não pela agenda.');

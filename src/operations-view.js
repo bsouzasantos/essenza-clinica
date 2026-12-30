@@ -43,6 +43,7 @@ export function operationsMarkup(db,ui,{esc,icon,btn,badge}){
  return '<div class="ops-root"><div class="ops-heading"><div><span class="eyebrow">INTEGRAÇÃO DE MÓDULOS · DEMONSTRAÇÃO</span>'+
  '<h1>Central de operações</h1><p>Transforme solicitações em ações e acompanhe as pendências de toda a jornada.</p></div>'+
  '<div class="ops-heading-actions">'+btn(icon('plus',16)+' Gerar cenário fictício','ops-seed','btn btn-outline')+
+ btn(icon('clipboard',15)+' Verificar vínculos','ops-audit','btn btn-outline')+
  btn('Abrir portal '+icon('arrow',15),'ops-open-portal','btn btn-primary')+'</div></div>'+
  '<div class="ops-hero"><div><div class="ops-hero-overline">'+icon('spark',16)+' ROTINA INTEGRADA</div>'+
  '<h2>Da solicitação ao cuidado, <em>tudo conectado.</em></h2>'+

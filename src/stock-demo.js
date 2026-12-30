@@ -100,7 +100,13 @@ function allocation(db,productId,channel,requested,today){
  const list=db.stockLots.filter(l=>l.productId===productId&&l.channel===channel&&l.quantity>0&&usable(l,today))
   .sort((a,b)=>(a.expiresAt||'9999-12-31').localeCompare(b.expiresAt||'9999-12-31')||a.code.localeCompare(b.code));
  let needed=requested;const result=[];
- for(const lot of list){if(needed<=0)break;const take=Math.min(needed,lot.quantity);needed-=take;result.push({lotId:lot.id,code:lot.code,quantity:take});}
+ for(const lot of list){
+  if(needed<=0)break;
+  const take=Math.min(needed,lot.quantity);needed-=take;
+  const unitCostCents=Number.isInteger(lot.purchaseUnitCostCents)&&lot.purchaseUnitCostCents>=0?
+    lot.purchaseUnitCostCents:(db.products.find(p=>p.id===lot.productId)?.costCents||0);
+  result.push({lotId:lot.id,code:lot.code,quantity:take,unitCostCents});
+ }
  if(needed>0)throw new Error('Saldo insuficiente ou lote vencido no setor selecionado.');
  return result;
 }
@@ -112,7 +118,7 @@ function applyAllocation(db,alloc,ctx){
   const entry={id:id('MOV'),productId:lot.productId,channel:lot.channel,lotId:lot.id,
    quantity:-take.quantity,reason:ctx.reason,at:ctx.at,referenceId:ctx.refId,
    patientId:ctx.patientId||null,sessionId:ctx.sessionId||null,
-   unitCostCents:ctx.costCents,unitPriceCents:ctx.priceCents||0};
+   unitCostCents:take.unitCostCents??ctx.costCents,unitPriceCents:ctx.priceCents||0};
   db.stockMovements.push(entry);movements.push(entry);
  }
  return movements;
@@ -126,13 +132,17 @@ export function recordConsumption(db,form,today='2026-12-30'){
  if(form.sessionId){
   const session=db.sessions.find(s=>s.id===form.sessionId&&s.status!=='cancelled');
   if(!session)throw new Error('Atendimento não localizado.');
+  if(session.status!=='in_progress')throw new Error('Só é possível lançar consumo em atendimento em andamento.');
   if(form.patientId&&form.patientId!==session.patientId)throw new Error('Paciente diferente da sessão.');
   patientId=session.patientId;
-  if(session.service!==procedure.name)throw new Error('Procedimento diferente do atendimento.');
+  const billed=(db.procedureCharges||[]).some(x=>x.sessionId===session.id&&x.procedureId===procedure.id);
+  if(session.service!==procedure.name&&session.data?.procedure!==procedure.name&&!billed)
+    throw new Error('Procedimento diferente do atendimento. Registre antes seu valor na sessão.');
  }
  const alloc=allocation(db,product.id,'internal',n,today),at=new Date().toISOString(),refId=id('CON');
  const out={id:refId,productId:product.id,procedureId:procedure.id,sessionId:form.sessionId||null,
-   patientId:patientId||form.patientId||null,quantity:n,unitCostCents:product.costCents,totalCostCents:n*product.costCents,at,
+   patientId:patientId||form.patientId||null,quantity:n,unitCostCents:product.costCents,
+   totalCostCents:alloc.reduce((total,x)=>total+x.quantity*x.unitCostCents,0),at,
    notes:txt(form.notes).slice(0,180),allocations:alloc};
  db.internalConsumptions.push(out);
  applyAllocation(db,alloc,{reason:'consumption',at,refId,costCents:product.costCents,patientId:out.patientId,sessionId:out.sessionId});
@@ -170,10 +180,11 @@ export function transferStock(db,form,today='2026-12-30'){
   part.origin.quantity-=part.quantity;
   let destination=part.destination;
   if(!destination){destination={id:id('LOT'),productId:product.id,channel:to,code:part.origin.code,
-   expiresAt:part.origin.expiresAt,quantity:0,receivedAt:at};db.stockLots.push(destination);}
+   expiresAt:part.origin.expiresAt,quantity:0,receivedAt:at,
+   purchaseUnitCostCents:part.origin.purchaseUnitCostCents};db.stockLots.push(destination);}
   destination.quantity+=part.quantity;
-  db.stockMovements.push({id:id('MOV'),productId:product.id,channel:from,lotId:part.origin.id,quantity:-part.quantity,reason:'transfer_out',at,referenceId:refId});
-  db.stockMovements.push({id:id('MOV'),productId:product.id,channel:to,lotId:destination.id,quantity:part.quantity,reason:'transfer_in',at,referenceId:refId});
+  db.stockMovements.push({id:id('MOV'),productId:product.id,channel:from,lotId:part.origin.id,quantity:-part.quantity,reason:'transfer_out',at,referenceId:refId,unitCostCents:part.unitCostCents});
+  db.stockMovements.push({id:id('MOV'),productId:product.id,channel:to,lotId:destination.id,quantity:part.quantity,reason:'transfer_in',at,referenceId:refId,unitCostCents:part.unitCostCents});
  }
  return {id:refId,productId:product.id,from,to,quantity:n,at};
 }
