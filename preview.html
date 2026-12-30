@@ -3134,9 +3134,6 @@ function portalRequestModal(db,ui,{esc}){
 }
 
 
- submitPortalProductRequest,submitPortalAppointmentRequest,changePortalRequestStatus} from './portal-demo.js';
-
-
 
 // Essenza V12 — integração demonstrativa de módulos, sem banco de dados e sem integrações externas.
 
@@ -3621,9 +3618,6 @@ function adminModalMarkup(db,ui,{esc,icon}){
 }
 
 
- submitPortalProductRequest,submitPortalAppointmentRequest,changePortalRequestStatus} from './portal-demo.js';
- addRoom,updateRoom,addStaffMember,updateClinicSettings} from './admin-demo.js';
-
 
 
 // Essenza V14 — Financeiro exclusivamente demonstrativo. Sem transações reais.
@@ -3917,7 +3911,7 @@ function createSupplierStockPurchase(db,{productId,channel,quantity,code,expires
 
 
 // Essenza V14.1 — Visualização de acordos e amortizações fictícias, sem bancos.
- FINANCE_METHODS} from './finance-demo.js';
+
 const instDate=value=>{const d=new Date(value+'T12:00:00');return Number.isNaN(d.getTime())?'—':d.toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'});};
 const instMoney=v=>(v/100).toFixed(2).replace('.',',');
 const instReference=(db,p)=>{
@@ -4014,7 +4008,7 @@ function financeExpensePaymentModal(db,expenseId,{esc,icon}){
 
 
 // V14 — Financeiro visual da demonstração. Sem cobrança, emissão fiscal ou dados reais.
- chargesForSession,missingProcedureCharges,retailBilling,expenseBilling,planForDebt,installmentProgress} from './finance-demo.js';
+
 const finDate=day=>{if(!day)return '—';const d=new Date(day+'T12:00:00');return Number.isNaN(d.getTime())?'—':d.toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'});};
 const finMoney=cents=>(Number(cents)/100).toFixed(2).replace('.',',');
 const statBadge=(status)=>status==='paid'?'Quitado':status==='open'?'Em aberto':status;
@@ -4168,11 +4162,6 @@ function financeExpenseModal(db,{esc,icon}){
 }
 
 
- submitPortalProductRequest,submitPortalAppointmentRequest,changePortalRequestStatus} from './portal-demo.js';
- addRoom,updateRoom,addStaffMember,updateClinicSettings} from './admin-demo.js';
- addFinanceExpense,payFinanceExpense,sessionBilling,missingProcedureCharges,financeSummary,
- createInstallmentPlan,replaceInstallmentPlan,recordExpensePayment,createSupplierStockPurchase} from './finance-demo.js';
- financePaymentModal,financeExpenseModal} from './finance-view.js';
 
 
 
@@ -4340,12 +4329,6 @@ function communicationsTemplateModal(db,templateId,{esc,icon}){
 }
 
 
- submitPortalProductRequest,submitPortalAppointmentRequest,changePortalRequestStatus} from './portal-demo.js';
- addRoom,updateRoom,addStaffMember,updateClinicSettings} from './admin-demo.js';
- addFinanceExpense,payFinanceExpense,sessionBilling,missingProcedureCharges,financeSummary,
- createInstallmentPlan,replaceInstallmentPlan,recordExpensePayment,createSupplierStockPurchase} from './finance-demo.js';
- financePaymentModal,financeExpenseModal} from './finance-view.js';
- updateCommunicationTemplate,markCommunication,communicationStats} from './communications-demo.js';
 
 
 
@@ -4649,12 +4632,8 @@ function complementsDashboardNudge(db,{esc,icon,btn}){
 }
 
 
- submitPortalProductRequest,submitPortalAppointmentRequest,changePortalRequestStatus} from './portal-demo.js';
- addRoom,updateRoom,addStaffMember,updateClinicSettings} from './admin-demo.js';
- addFinanceExpense,payFinanceExpense,sessionBilling,missingProcedureCharges,financeSummary,
- createInstallmentPlan,replaceInstallmentPlan,recordExpensePayment,createSupplierStockPurchase} from './finance-demo.js';
- financePaymentModal,financeExpenseModal} from './finance-view.js';
- updateCommunicationTemplate,markCommunication,communicationStats} from './communications-demo.js';
+
+
 
 const STORAGE_KEY='essenza-demo-prototipo-v1';
 const app=document.querySelector('#app');

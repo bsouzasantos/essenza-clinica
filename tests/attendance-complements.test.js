@@ -16,7 +16,7 @@ const setup=()=>{
   procedure:'Hidratação facial',notes:'Procedimento fictício realizado',incidentStatus:'no',
   outcome:'Resultado fictício',instructions:'Orientações fictícias'});
  s.step=3;db.sessions.push(s);
- saveAnamnesis(db,s.patientId,{chiefConcern:'Exemplo fictício'});reviewAnamnesis(db,s.patientId);
+ saveAnamnesis(db,s.patientId,{chiefConcern:'Objetivo fictício',allergies:'no',medication:'no',recentProcedure:'no'});reviewAnamnesis(db,s.patientId);
  addProcedureCharge(db,{sessionId:s.id,procedureId:'PROC-3',unitPrice:'200,00'});
  return {db,s};
 };
