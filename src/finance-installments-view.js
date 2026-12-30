@@ -31,6 +31,16 @@ export function financeAgreementsMarkup(db,{esc,icon,btn,badge}){
    '</small></div><div class="fin-plan-values"><strong>'+esc(brl(part.amountCents))+'</strong>'+
    '<small>'+esc(brl(part.openCents))+' em aberto</small></div></div>'
   ).join('');
+  const historicalPayments=(plan.kind==='expense'?(db.financeExpensePayments||[]):(db.financePayments||[]))
+   .filter(x=>plan.kind==='expense'?x.expenseId===plan.referenceId:
+    x.kind===plan.kind&&x.referenceId===plan.referenceId)
+   .filter(x=>!x.createdAt||x.createdAt>=plan.createdAt)
+   .filter(x=>!plan.replacedAt||!x.createdAt||x.createdAt<=plan.replacedAt)
+   .sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+  const ledger='<div class="fin-plan-ledger"><strong>Histórico de abatimentos</strong>'+
+   (historicalPayments.length?historicalPayments.map(item=>
+    '<div><span>'+instDate(item.date)+' · '+esc(item.method||'Outro')+'</span><strong>'+esc(brl(item.amountCents))+'</strong></div>'
+   ).join(''):'<p>Nenhum pagamento registrado neste acordo.</p>')+'</div>';
   const action=plan.status==='active'&&p.open>0?(
    btn(plan.kind==='expense'?'Pagar / abater':'Receber / abater','fin-pay-agreement','btn btn-primary',
     'data-kind="'+plan.kind+'" data-id="'+esc(plan.referenceId)+'"')+
@@ -44,7 +54,7 @@ export function financeAgreementsMarkup(db,{esc,icon,btn,badge}){
    '<div class="fin-plan-progress"><span style="width:'+(p.charged?Math.round(p.paid/p.charged*100):0)+'%"></span></div>'+
    '<div class="fin-plan-meta"><span>'+plan.installments.length+' parcela(s)</span><span>'+
    (p.nextDue?'Próximo vencimento: '+instDate(p.nextDue.dueDate):'Acordo quitado')+'</span></div>'+
-   '<details class="fin-plan-details"><summary>Ver todas as parcelas</summary><div>'+rows+'</div></details>'+
+   '<details class="fin-plan-details"><summary>Ver parcelas e pagamentos</summary><div>'+rows+ledger+'</div></details>'+
    (action?'<div class="fin-plan-actions">'+action+'</div>':'')+'</article>';
  }).join('');
  return '<section class="fin-agreements"><div class="fin-agreements-heading"><div><span class="fin-eyebrow">ACORDOS FINANCEIROS</span><h2>Parcelamentos e abatimentos</h2>'+

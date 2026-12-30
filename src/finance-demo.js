@@ -256,6 +256,7 @@ export function replaceInstallmentPlan(db,planId,{installments,firstDueDate,note
  const next=createInstallmentPlan(clone,{kind:old.kind,referenceId:old.referenceId,installments,firstDueDate,notes});
  old.frozenPaidCents=bill.paid;
  old.status='renegotiated';
+ old.replacedAt=new Date().toISOString();
  old.replacedBy=next.id;
  db.financePlans.push(next);
  return next;

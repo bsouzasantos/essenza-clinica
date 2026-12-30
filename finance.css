@@ -196,3 +196,9 @@
 .fin-encounter-pay .btn{width:100%;justify-content:center}
 .fin-tabs button{font-size:9px}
 }
+
+.fin-plan-ledger{padding:11px 3px;border-top:1px solid #e5ede4}
+.fin-plan-ledger>strong{font-size:10px;color:#567962;display:block;margin:3px 0 9px}
+.fin-plan-ledger>div{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;font-size:10px;color:#849d87}
+.fin-plan-ledger>div strong{color:#527a5b;font-size:10px}
+.fin-plan-ledger>p{font-size:10px;color:#9dac9e}
