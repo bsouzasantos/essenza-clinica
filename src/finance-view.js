@@ -79,7 +79,7 @@ export function financePageMarkup(db,ui,{esc,icon,btn,badge}){
  '<p>Receitas, despesas e valores cobrados em cada atendimento, sem confundir faturamento com recebimento.</p></div>'+
  '<label class="fin-period">Competência<input type="month" id="fin-month" value="'+esc(month)+'"/></label></div>'+cards+tabs+content+notes+'</div>';
 }
-export function financeEncounterMarkup(db,s,{esc,icon,btn}){
+export function financeEncounterMarkup(db,s,{esc,icon,btn},{showPaymentAction=true}={}){
  const bill=sessionBilling(db,s.id),editable=s.status==='in_progress',missing=missingProcedureCharges(db,s),cost=(db.internalConsumptions||[])
  .filter(x=>x.sessionId===s.id).reduce((sum,x)=>sum+x.totalCostCents,0);
  const lines=bill.charges.map(x=>'<div class="fin-procedure-row"><div><strong>'+esc(x.procedureName)+'</strong><small>'+
@@ -94,7 +94,7 @@ export function financeEncounterMarkup(db,s,{esc,icon,btn}){
  '<div><span>Já recebido</span><strong>'+esc(brl(bill.paid))+'</strong></div>'+
  '<div class="open"><span>Pendente de recebimento</span><strong>'+esc(brl(bill.open))+'</strong></div></div>'+
  '<div class="fin-encounter-cost">'+icon('package',16)+' Materiais consumidos nesta sessão: <strong>'+esc(brl(cost))+'</strong></div>'+
- (bill.open>0?'<div class="fin-encounter-pay">'+
+ (showPaymentAction&&bill.open>0?'<div class="fin-encounter-pay">'+
  btn('Registrar pagamento '+icon('arrow',15),'fin-pay-session','btn btn-outline','data-id="'+esc(s.id)+'"')+
  (planForDebt(db,'session',s.id)?btn('Ver parcelas','fin-go-plans','btn btn-quiet'):
  btn('Criar parcelamento','fin-create-plan','btn btn-outline','data-kind="session" data-id="'+esc(s.id)+'"'))+

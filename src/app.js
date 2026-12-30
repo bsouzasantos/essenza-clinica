@@ -240,10 +240,10 @@ function stageFields(s){
       'Pendente de revisão profissional — confira antes de finalizar.')+'</p></div>'+
       btn('Abrir anamnese '+icon('arrow',15),'open-encounter-anamnesis','btn btn-outline')+'</div>'+forms;
   }
-  if(s.step===1)forms=`<div class="docs-encounter-tip">${icon('file',20)}<div><strong>Termos da sessão</strong><p>${pendingMandatoryDocuments(db,s.id).length} termo(s) para complementar — não impede avançar ou finalizar.</p></div>${btn('Abrir termos '+icon('arrow',15),'open-encounter-docs','btn btn-outline')}</div>`+forms;
+  if(s.step===1)forms=`<div class="docs-encounter-tip">${icon('file',20)}<div><strong>Termos assinados</strong><p>${pendingMandatoryDocuments(db,s.id).length} digitalização(ões) pendente(s). O anexo ficará em Complementos, na parte final, e não impede o procedimento.</p></div></div>`+forms;
   if(s.step===2)forms='<div class="v10-encounter-tip">'+icon('bag',20)+'<div><strong>Consumo de produtos</strong><p>Registre a quantidade utilizada no procedimento e acompanhe os custos.</p></div>'+btn('Registrar consumo '+icon('arrow',15),'open-encounter-stock','btn btn-outline')+'</div>'+forms;
-  if(s.step===2)forms=financeEncounterMarkup(db,s,{esc,icon,btn})+forms;
-  if(s.step===3)forms=financeEncounterMarkup(db,s,{esc,icon,btn})+forms;
+  if(s.step===2)forms=financeEncounterMarkup(db,s,{esc,icon,btn},{showPaymentAction:false})+forms;
+  if(s.step===3)forms=financeEncounterMarkup(db,s,{esc,icon,btn},{showPaymentAction:false})+forms;
   if(s.step===3)forms+=clinicalReviewMarkup(db,s.id,{esc,icon,btn,badge})+sessionComplementsMarkup(db,s.id,{esc,icon,btn,badge});
   if(s.step===2)forms='<div class="photo-encounter-notice">'+icon('image',22)+'<div><strong>Fotos e evolução</strong><p>Comparativos demonstrativos vinculados a esta paciente.</p></div>'+btn('Abrir fotos '+icon('arrow',15),'open-encounter-photos','btn btn-outline')+'</div>'+forms;
   return `<div class="step-intro"><div class="section-number">0${s.step+1}</div><div><h2>${head[0]}</h2><p>${head[1]}</p></div></div><div class="step-form">${forms}</div>`;
