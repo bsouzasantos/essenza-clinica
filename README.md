@@ -128,3 +128,16 @@ O vínculo com Lovable Cloud é uma etapa separada, que requer aprovação espec
 
 HTML completo para demonstração: preview.html na raiz do repositório. Para executar o app modularmente: npm run dev.
 
+
+## V11 — Portal do Paciente (30/12/2026)
+
+- Prévia mobile-first da experiência da paciente, com navegação Início, Meu cuidado, Produtos e Solicitações.
+- Tela da equipe para publicar **orientações explicitamente liberadas**, compartilhar ou retirar acesso a planos e gerenciar pedidos.
+- A projeção enviada à experiência fictícia da paciente usa somente dados permitidos: próximos horários, resumos de planos compartilhados, orientações aprovadas, catálogo de varejo e solicitações próprias.
+- Anamnese, evoluções clínicas, intercorrências, fotos, arquivos assinados, preços de custo, saldos internos e informações de contato não são publicados no portal.
+- Solicitações de produtos **não** baixam estoque ou cobram pagamento. Solicitações de horário **não** criam agendamentos automaticamente.
+- Seletor de paciente e troca de interface são apenas para testar o protótipo: **não existe autenticação nem controle real de acesso**.
+- Nenhuma alteração em banco de dados ou projeto Lovable. Somente informações fictícias no navegador.
+
+Abra preview.html para o HTML completo. Para testar a versão modular: npm run dev.
+

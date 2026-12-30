@@ -1,0 +1,209 @@
+/* Essenza V11 — Portal visual fictício, mobile-first, independente do layout da equipe. */
+.v11-patient-frame{min-height:100vh;background:#f8f8f5;color:#294b39;font-family:inherit}
+.v11-patient-frame *{box-sizing:border-box}
+.v11-patient-top{display:flex;align-items:center;justify-content:space-between;padding:19px max(5%,calc((100% - 1170px)/2));background:#fff;gap:16px;border-bottom:1px solid #edf0e9}
+.v11-patient-brand{display:flex;align-items:center;gap:11px}
+.v11-brand-flower{width:39px;height:39px;background:#dceadd;border-radius:13px;display:grid;place-items:center;color:#547c5d;font-size:27px}
+.v11-patient-brand strong{font-size:24px;letter-spacing:-1px;font-family:Georgia,serif;font-weight:500}
+.v11-patient-brand strong span{color:#d3a684}
+.v11-patient-brand small{display:block;font-size:8px;letter-spacing:2px;font-weight:750;color:#9daea0;margin-top:2px}
+.v11-patient-topright{display:flex;align-items:center;gap:14px}
+.v11-demo-pill{font-size:9px;font-weight:850;letter-spacing:.1em;color:#729273;background:#eaf3e9;padding:8px 12px;border-radius:999px}
+.v11-patient-avatar{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#e7d8cd;font-family:Georgia,serif;color:#886e64}
+.v11-patient-selector{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px max(5%,calc((100% - 1170px)/2));background:#f0f5ee;min-height:62px}
+.v11-patient-selector>div{display:flex;align-items:center;gap:12px;min-width:0}
+.v11-patient-selector>div span{font-size:11px;color:#67806b;font-weight:750}
+.v11-patient-selector select{min-width:0;border:1px solid #d7e6d6;background:#fff;border-radius:8px;padding:8px 10px;font-size:11px;color:#486951;max-width:270px}
+.v11-patient-selector .btn{min-height:33px;font-size:10px;padding:7px 11px;white-space:nowrap}
+.v11-patient-nav{display:flex;justify-content:center;gap:8px;background:#fff;border-bottom:1px solid #edf1eb}
+.v11-patient-nav button{display:flex;gap:8px;align-items:center;justify-content:center;font-size:12px;font-weight:700;padding:19px 23px 16px;border:0;border-bottom:2px solid transparent;color:#829689;background:#fff}
+.v11-patient-nav button.active{color:#3c7650;border-color:#5d9968}
+.v11-patient-nav button:hover{color:#3b7951}
+.v11-portal-main{max-width:1170px;margin:auto;padding:29px 26px 55px}
+.v11-welcome{display:grid;grid-template-columns:minmax(0,1fr) 330px;background:#e5eee2;min-height:325px;overflow:hidden;border-radius:23px;position:relative;gap:10px}
+.v11-welcome>div:first-child{position:relative;z-index:2;padding:45px 45px}
+.v11-overline,.v11-section-heading span,.v11-single-title>span{font-size:10px;letter-spacing:.15em;font-weight:850;color:#729778}
+.v11-welcome h1{font-size:clamp(35px,4vw,56px);font-family:Georgia,serif;font-weight:400;letter-spacing:-.045em;color:#284d39;line-height:1.12;margin:16px 0}
+.v11-welcome h1 span{color:#91b091}
+.v11-welcome p{color:#6c8976;font-size:14px;line-height:1.75;max-width:430px;margin:0}
+.v11-welcome-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.v11-pill-primary,.v11-pill-light{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:999px;padding:12px 18px;font-size:12px;font-weight:760;border:0;min-height:43px}
+.v11-pill-primary{background:#3a694e;color:#fff}
+.v11-pill-light{background:#ffffffbd;color:#497158}
+.v11-welcome-illustration{position:relative;min-height:320px;display:grid;place-items:center;overflow:hidden}
+.v11-illus-outer{position:absolute;left:10%;top:7%;width:320px;height:320px;border-radius:50%;border:1px solid #cbdcc9;box-shadow:0 0 0 28px #d9e7d530,0 0 0 55px #eef6e83f}
+.v11-illus-inner{position:absolute;left:25%;top:23%;width:220px;height:220px;border-radius:48% 52% 60% 40%;background:radial-gradient(circle at 30% 30%,#f9f3e8,#e8d7c1 55%,#d7c7ac);transform:rotate(-27deg);box-shadow:16px 24px 55px #73987925}
+.v11-welcome-illustration>span{position:relative;font-size:180px;color:#668e7388;text-shadow:0 0 35px #fff9;transform:rotate(20deg)}
+.v11-overview-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:19px;margin:23px 0}
+.v11-card{background:#fff;border:1px solid #e6ebe4;border-radius:19px;padding:24px;min-width:0;box-shadow:0 5px 20px #25472c04}
+.v11-card-heading{display:flex;justify-content:space-between;align-items:center;gap:9px;color:#719076;padding-bottom:19px;border-bottom:1px solid #eff2eb}
+.v11-card-heading span{font-size:10px;letter-spacing:.13em;font-weight:850}
+.v11-appointment-card .v11-appt-date{font-family:Georgia,serif;font-size:26px;letter-spacing:-.03em;margin-top:20px;color:#315b44}
+.v11-appointment-card h3{font-size:17px;color:#335b43;margin:12px 0 8px}
+.v11-appointment-card p{display:flex;align-items:center;gap:8px;font-size:12px;color:#819988}
+.v11-appt-info{background:#f1f7ef;border-radius:10px;padding:11px;font-size:10px;color:#77907e;margin-top:20px}
+.v11-plan{padding:17px 0 4px}
+.v11-plan-row{display:flex;justify-content:space-between;gap:14px;align-items:center}
+.v11-plan-row strong{font-size:14px;line-height:1.35;color:#375f46}
+.v11-plan-row span{font-size:12px;color:#689071;font-weight:800}
+.v11-progress{height:8px;background:#edf2ea;border-radius:999px;overflow:hidden;margin:15px 0 10px}
+.v11-progress span{display:block;height:100%;background:#75a77e;border-radius:999px}
+.v11-plan small{font-size:11px;color:#8e9e90}
+.v11-guidance-card{margin-bottom:25px}
+.v11-guidance{display:flex;align-items:start;gap:14px;padding:19px 0 13px;border-bottom:1px solid #eff2eb}
+.v11-guidance:last-child{border-bottom:0}
+.v11-guide-icon{width:41px;height:41px;display:grid;place-items:center;border-radius:13px;background:#f1f4ed;color:#628a69;flex:0 0 41px}
+.v11-guide-date{font-size:10px;color:#9ea99f}
+.v11-guidance h3{font-size:14px;color:#345b43;margin:6px 0}
+.v11-guidance p{color:#819286;font-size:12px;line-height:1.65;margin:0;white-space:pre-wrap}
+.v11-muted{font-size:12px;line-height:1.65;color:#8d9d91;margin:18px 0 2px}
+.v11-section-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+.v11-section-heading h2{font-family:Georgia,serif;font-weight:400;font-size:29px;letter-spacing:-.035em;color:#355944;margin:6px 0}
+.v11-text-link{background:transparent;border:0;color:#467d58;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:760;padding:10px 0}
+.v11-product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.v11-product{border:1px solid #e7ece5;border-radius:17px;background:#fff;overflow:hidden;min-width:0}
+.v11-product-image{height:170px;display:grid;place-items:center;position:relative}
+.v11-product-image.shade-0{background:#edf3e9}.v11-product-image.shade-1{background:#f5e9e6}.v11-product-image.shade-2{background:#f3f0e1}.v11-product-image.shade-3{background:#eceef6}
+.v11-product-bottle{display:grid;place-items:center;width:82px;height:101px;border-radius:17px 17px 12px 12px;background:linear-gradient(125deg,#fffefb,#e5e5dc);box-shadow:12px 18px 24px #79977c29;color:#a2b3a0;border-top:10px solid #d5cab8}
+.v11-product-image>span{position:absolute;left:12px;top:12px;font-size:8px;letter-spacing:.1em;color:#7c9b85;font-weight:850;background:#fff9;border-radius:30px;padding:6px 9px}
+.v11-product-copy{padding:16px}
+.v11-product-copy>small{color:#96a697;font-size:10px;letter-spacing:.05em}
+.v11-product-copy h3{font-size:14px;line-height:1.35;color:#335c42;margin:7px 0}
+.v11-product-copy p{font-size:11px;line-height:1.55;color:#8a9d8d;min-height:33px;margin:0}
+.v11-product-footer{display:flex;justify-content:space-between;align-items:center;gap:9px;border-top:1px solid #edf1eb;margin-top:14px;padding-top:13px}
+.v11-product-footer strong{font-size:15px;color:#325c43;letter-spacing:-.03em}
+.v11-add-product{background:#e5f1e5;border:0;border-radius:999px;color:#4a8059;display:flex;align-items:center;gap:5px;font-size:10px;font-weight:850;min-height:35px;padding:7px 10px}
+.v11-single-title{padding:16px 0 23px}
+.v11-single-title h1{font-family:Georgia,serif;font-size:38px;color:#2e523d;font-weight:400;letter-spacing:-.035em;margin:12px 0 9px}
+.v11-single-title p{color:#91a094;font-size:13px;margin:0;line-height:1.7}
+.v11-care-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:18px}
+.v11-request-card{padding-bottom:14px}
+.v11-request{border-top:1px solid #edf2eb;padding:18px 0;display:flex;align-items:center;gap:12px;min-width:0}
+.v11-request-icon{height:42px;width:42px;border-radius:12px;background:#e9f3e8;color:#6a9470;display:grid;place-items:center;flex:0 0 42px}
+.v11-request>div{min-width:0;flex:1}
+.v11-request strong,.v11-request small{display:block;overflow-wrap:anywhere}
+.v11-request strong{font-size:13px;color:#386046}
+.v11-request small{font-size:10px;color:#97a597;margin-top:5px;line-height:1.5}
+.v11-request-status{background:#fbf0e4;color:#ae8b57;font-size:10px;border-radius:8px;padding:7px 10px;font-weight:800;white-space:nowrap}
+.v11-request-status.resolved{background:#e9f4e7;color:#61906a}
+.v11-request-status.contacted{background:#eef0fa;color:#7785b1}
+.v11-request-status.declined{background:#f7e9e7;color:#af7b72}
+.v11-empty-request{text-align:center;padding:35px 15px;color:#9caf9e}
+.v11-empty-request h3{font-size:16px;margin:9px 0;color:#5d8063}
+.v11-empty-request p{font-size:12px;line-height:1.6}
+.v11-patient-footer{display:flex;justify-content:space-between;gap:10px;color:#9cad9c;font-size:10px;padding:37px 0 0;margin-top:18px;border-top:1px solid #e2e9e1}
+.v11-team-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin:0 0 21px}
+.v11-team-head h1{font-size:31px;margin:7px 0}
+.v11-team-head p{font-size:12px;color:#7f9687;margin:0;line-height:1.6}
+.v11-team-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:20px}
+.v11-team-summary>div{background:#fff;border:1px solid #e8eee6;border-radius:15px;padding:15px 18px;display:grid;grid-template-columns:35px 1fr;gap:2px 8px}
+.v11-team-summary svg{grid-row:span 2;color:#7d9f83}
+.v11-team-summary strong{font-size:22px;color:#385d45}
+.v11-team-summary small{font-size:10px;color:#879b8a;line-height:1.5}
+.v11-team-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:17px;align-items:start}
+.v11-team-card{min-width:0;overflow:hidden}
+.v11-team-card-head{padding:20px 22px;border-bottom:1px solid #edf2eb}
+.v11-team-card-head h2{font-size:17px;margin:0 0 6px}
+.v11-team-card-head p{font-size:11px;color:#8f9f92;line-height:1.6;margin:0}
+.v11-team-card-body{padding:18px 21px 22px}
+.v11-team-patient-label{font-size:11px;color:#617b67;font-weight:760;display:flex;flex-direction:column;gap:9px}
+.v11-team-patient-label select{min-width:0;border:1px solid #e2ebe0;border-radius:9px;padding:11px;color:#355946;background:#fbfcfa}
+.v11-team-card-body h3{font-size:13px;margin:22px 0 13px}
+.v11-team-card-body form{display:flex;flex-direction:column;gap:12px}
+.v11-team-card-body form label{display:flex;flex-direction:column;gap:7px;font-size:11px;color:#67816a;font-weight:720}
+.v11-team-card-body form input,.v11-team-card-body form textarea{border:1px solid #dde8da;border-radius:10px;padding:11px 12px;font:inherit;font-size:12px;line-height:1.6;min-width:0;color:#345944;background:#fff}
+.v11-team-card-body form .btn{justify-content:center}
+.v11-team-divider{border-top:1px solid #eaf0e9;margin-top:24px}
+.v11-plan-manage,.v11-guide-manage{display:flex;align-items:center;gap:9px;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eff3ed}
+.v11-plan-manage>div,.v11-guide-manage>div{min-width:0;flex:1}
+.v11-plan-manage strong,.v11-plan-manage small,.v11-guide-manage strong,.v11-guide-manage small{display:block;line-height:1.4}
+.v11-plan-manage strong,.v11-guide-manage strong{font-size:11px;color:#476751}
+.v11-plan-manage small,.v11-guide-manage small{font-size:9px;color:#9dae9c;margin-top:5px}
+.v11-plan-manage .btn{font-size:10px;min-height:32px;white-space:nowrap}
+.v11-queue{padding:6px 16px}
+.v11-queue-row{display:flex;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid #edf1e9;min-width:0}
+.v11-queue-icon{background:#edf5ea;width:39px;height:39px;display:grid;place-items:center;color:#6d9271;border-radius:11px;flex:0 0 39px}
+.v11-queue-main{flex:1;min-width:0}
+.v11-queue-main strong,.v11-queue-main small{display:block;overflow-wrap:anywhere}
+.v11-queue-main strong{font-size:11px;color:#4c6b51}
+.v11-queue-main small{font-size:10px;color:#9dab9d;line-height:1.6;margin-top:4px}
+.v11-queue-actions{display:flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:flex-end;max-width:180px}
+.v11-queue-actions .btn{font-size:10px;min-height:32px;padding:6px 8px}
+.v11-empty-queue{text-align:center;padding:36px 15px;color:#8da88f}
+.v11-empty-queue h3{font-size:14px;color:#4e7658;margin:10px 0}
+.v11-empty-queue p{font-size:11px;line-height:1.6}
+.v11-team-warning{display:flex;align-items:start;gap:8px;color:#809786;font-size:11px;background:#edf6eb;padding:12px 16px;border-radius:11px;margin:18px 0}
+.v11-modal-notice{padding:12px;background:#eef5ec;border-radius:11px;color:#628365;font-size:11px;line-height:1.55}
+.v11-modal-product{display:flex;justify-content:space-between;gap:14px;border-bottom:1px solid #eaf0e9;padding:14px 0}
+.v11-modal-product strong{font-size:14px;color:#385b45}
+.v11-modal-product span{color:#3c7450;font-weight:800}
+@media(max-width:900px){
+ .v11-welcome{grid-template-columns:minmax(0,1fr) 220px}
+ .v11-welcome>div:first-child{padding:38px 29px}
+ .v11-overview-grid,.v11-care-grid{grid-template-columns:1fr 1fr}
+ .v11-product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .v11-team-grid{grid-template-columns:1fr}
+}
+@media(max-width:720px){
+ .v11-patient-top{padding:13px 17px}
+ .v11-patient-brand strong{font-size:20px}
+ .v11-patient-topright{gap:7px}
+ .v11-demo-pill{font-size:8px;padding:7px}
+ .v11-patient-selector{padding:10px 15px;gap:8px;flex-wrap:wrap}
+ .v11-patient-selector>div{flex:1 1 100%;justify-content:space-between}
+ .v11-patient-selector>div span{font-size:10px}
+ .v11-patient-selector select{width:54%;font-size:10px}
+ .v11-patient-selector>.btn{width:100%;justify-content:center}
+ .v11-patient-nav{position:sticky;bottom:0;z-index:25;box-shadow:0 -8px 35px #36574314;justify-content:space-around;order:10}
+ .v11-patient-frame{display:flex;flex-direction:column}
+ .v11-portal-main{order:5;width:100%;padding:13px 13px 32px}
+ .v11-patient-nav{order:9;margin-top:auto;border-top:1px solid #e5eee6;border-bottom:0}
+ .v11-patient-nav button{flex:1;padding:10px 4px 11px;display:flex;flex-direction:column;gap:5px;font-size:9px;min-width:0;border-bottom:0;border-top:2px solid transparent}
+ .v11-patient-nav button.active{border-top-color:#5a9865}
+ .v11-patient-nav svg{width:19px;height:19px}
+ .v11-welcome{grid-template-columns:1fr;min-height:0;gap:0;border-radius:17px}
+ .v11-welcome>div:first-child{padding:27px 24px 26px}
+ .v11-welcome h1{font-size:39px;margin:11px 0}
+ .v11-welcome p{font-size:12px}
+ .v11-welcome-actions{margin-top:20px;gap:7px}
+ .v11-pill-primary,.v11-pill-light{font-size:10px;min-height:39px;padding:10px 13px}
+ .v11-welcome-illustration{display:none}
+ .v11-overview-grid,.v11-care-grid{display:grid;grid-template-columns:1fr;gap:12px;margin:12px 0}
+ .v11-card{padding:18px;border-radius:14px}
+ .v11-appointment-card .v11-appt-date{font-size:24px}
+ .v11-card-heading{padding-bottom:14px}
+ .v11-guidance{padding:14px 0 7px}
+ .v11-guidance-card{margin-bottom:19px}
+ .v11-product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .v11-product-image{height:119px}
+ .v11-product-bottle{height:70px;width:59px;border-radius:12px}
+ .v11-product-copy{padding:11px}
+ .v11-product-copy h3{font-size:12px}
+ .v11-product-copy p{font-size:10px;min-height:0}
+ .v11-product-footer{flex-wrap:wrap;gap:7px}
+ .v11-product-footer strong{font-size:14px}
+ .v11-add-product{font-size:10px;width:100%;justify-content:center}
+ .v11-section-heading h2{font-size:25px}
+ .v11-single-title{padding:15px 0 21px}
+ .v11-single-title h1{font-size:30px}
+ .v11-single-title p{font-size:11px}
+ .v11-request{align-items:flex-start;flex-wrap:wrap}
+ .v11-request>div{flex:1 1 calc(100% - 54px)}
+ .v11-request-status{margin-left:54px}
+ .v11-patient-footer{padding:20px 0;flex-direction:column;font-size:9px}
+ .v11-team-head h1{font-size:26px}
+ .v11-team-head .btn{width:100%;justify-content:center}
+ .v11-team-summary{gap:7px}
+ .v11-team-summary>div{padding:11px 8px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px}
+ .v11-team-summary strong{font-size:20px}
+ .v11-team-summary small{font-size:9px}
+ .v11-team-card-head{padding:17px}
+ .v11-team-card-body{padding:15px}
+ .v11-queue-row{flex-wrap:wrap}
+ .v11-queue-actions{flex:1 1 100%;justify-content:flex-start;padding-left:49px;max-width:none}
+}
+@media(max-width:360px){
+ .v11-patient-selector>div span{font-size:9px}
+ .v11-product-grid{grid-template-columns:1fr 1fr}
+ .v11-patient-nav button{font-size:8px}
+}
