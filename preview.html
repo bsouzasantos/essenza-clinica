@@ -1,10 +1,10 @@
 <!doctype html>
 <!-- Prévia gerada por scripts/build-preview.mjs; não editar manualmente. -->
-<html lang="pt-BR">
+<html lang="pt-BR" data-preview="true">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#f8f7f4" />
+  <meta name="theme-color" content="#27483e" />
   <meta name="description" content="Protótipo da gestão de clínica de estética, com jornada de atendimento guiada." />
   <title>Essenza | Gestão da clínica — Demonstração</title>
   <style>
@@ -2039,11 +2039,148 @@
 @media(max-width:480px){.access-screen{padding:16px;align-items:center}.access-card{padding:22px;border-radius:18px}.access-brand{margin-bottom:20px}.access-account-row{flex-wrap:wrap}.access-permissions{grid-template-columns:1fr}.access-tabs button{min-height:44px}}
 
 </style>
+  <style>
+/* pwa.css */
+/* Sem sobrepor navegação ou formulário; barra de estado no fluxo existente. */
+.pwa-boot{min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:#f6f7f4;padding:20px;color:#27483e;text-align:center}
+.pwa-boot-inner{display:grid;justify-items:center;gap:12px}.pwa-boot .brand-mark{width:65px;height:65px;border-radius:19px}.pwa-boot .brand-mark span{font-size:48px}.pwa-boot strong{font-size:26px;letter-spacing:-.055em;font-weight:750}.pwa-boot p{margin:0;color:#65766c;font-size:13px}
+.pwa-slot[hidden],.pwa-slot:empty{display:none}
+.pwa-slot{display:grid;gap:8px;min-width:0;color:#486357;font-size:13px;}
+.main-shell>.pwa-slot{padding:8px clamp(12px,2.5vw,28px) 0;max-width:100%}
+.v11-patient-frame>.pwa-slot{padding:8px 14px 0;max-width:100%}.access-card>.pwa-slot{margin-top:14px}
+.pwa-message{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;line-height:1.5;padding:10px 12px;border-radius:10px;background:#edf4ee;border:1px solid #d8e6da;margin:0;overflow-wrap:anywhere}
+.pwa-message>span{flex:1 1 185px;min-width:0}.pwa-offline{background:#fff7e9;color:#704c25;border-color:#f2e1bc}.pwa-update{background:#ecf3ee;color:#27483e}
+.pwa-button{min-height:40px;max-width:100%;border:1px solid #cddbd2;border-radius:10px;background:white;color:#27483e;padding:9px 12px;font-size:13px;font-weight:650;cursor:pointer;white-space:normal}
+.pwa-primary{background:#27483e;color:white;border-color:#27483e}.pwa-install{justify-self:start}.access-card .pwa-install{width:100%}.pwa-instructions{padding:12px;border:1px solid #e0e7e0;border-radius:10px;background:#f9faf8;line-height:1.5;overflow-wrap:anywhere}.pwa-instructions ul{padding-left:18px;margin:8px 0}.pwa-instructions li{margin:5px 0}.pwa-instructions p,.pwa-local-note{margin:0;color:#65766c;font-size:12px;line-height:1.5}
+@media(max-width:480px){.pwa-message{padding:9px 10px;gap:7px}.pwa-button{min-height:44px}.pwa-update .pwa-button{width:100%}}
+@media(display-mode:standalone){body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}.access-screen{padding-top:max(16px,env(safe-area-inset-top,0px));padding-bottom:max(16px,env(safe-area-inset-bottom,0px))}.topbar,.v11-patient-top{padding-top:max(12px,env(safe-area-inset-top,0px))}}
+@media print{.pwa-slot{display:none!important}}
+
+</style>
 </head>
 <body>
-  <div id="app" aria-live="polite"></div>
-  <noscript>Ative o JavaScript para abrir esta demonstração.</noscript>
+  <div id="app" aria-live="polite" aria-busy="true"><main class="pwa-boot" aria-label="Inicializando Essenza"><div class="pwa-boot-inner"><div class="brand-mark" aria-hidden="true"><span>e</span><i></i></div><strong>essenza.</strong><p>Carregando aplicativo…</p></div></main></div>
+  <noscript><style>.pwa-boot{display:none}#app{min-height:0}</style><p style="padding:24px">Ative o JavaScript para abrir esta demonstração.</p></noscript>
   <script>
+// Fonte: src/pwa-runtime.js
+// Instalação e atualização da aplicação web. A demonstração em HTML não instala SW.
+function pwaEligible(loc,secure,preview=false){
+ return !preview&&secure!==false&&(loc.protocol==='https:'||(loc.protocol==='http:'&&['localhost','127.0.0.1','[::1]'].includes(loc.hostname)));
+}
+function installInstructions(){
+ return '<div class="pwa-instructions"><strong>Instalar o Essenza</strong><ul><li>Android: no menu do navegador, procure Instalar aplicativo ou Adicionar à tela inicial.</li><li>iPhone/iPad: no Safari, use Compartilhar e Adicionar à Tela de Início; ative Abrir como App se aparecer.</li><li>Computador: use a opção de instalação na barra de endereço ou no menu, quando disponível.</li></ul><p>Utilize o endereço publicado do Essenza. A disponibilidade depende do navegador.</p></div>';
+}
+function createPwaRuntime({win,nav,doc,loc}){
+ const preview=doc.documentElement?.dataset?.preview==='true';
+ const eligible=pwaEligible(loc,win.isSecureContext,preview);
+ const sw=eligible?nav.serviceWorker:null;
+ let registration=null,registering=false,waitingWorker=null,installEvent=null,slot=null,loginScreen=false;
+ let online=nav.onLine!==false,installed=Boolean(win.matchMedia?.('(display-mode: standalone)')?.matches||nav.standalone===true);
+ let helpOpen=false,requestedUpdate=false,applyingWorker=null,updateTimer=null,otherUpdate=false,lastController=Boolean(sw?.controller),notice='',registrationError=false,lastCheck=0;
+ const state=()=>({preview,eligible,supported:Boolean(sw),online,installed,ready:Boolean(sw?.controller),waiting:Boolean(waitingWorker),canPrompt:Boolean(installEvent),otherUpdate,registrationError,notice});
+ function draw(){
+  if(!slot)return;
+  const st=state();
+  if(!eligible){
+   slot.innerHTML=loginScreen?'<p class="pwa-local-note">Prévia HTML de teste. Para instalar o aplicativo, utilize o site publicado em HTTPS.</p>':'';
+   slot.hidden=!loginScreen;return;
+  }
+  const messages=[];
+  if(!online)messages.push('<p class="pwa-message pwa-offline"><strong>Sem conexão detectada.</strong> '+(st.ready?'Use os dados fictícios deste navegador. Não há sincronização.':'A primeira abertura completa precisa de conexão.')+'</p>');
+  if(registrationError)messages.push('<p class="pwa-message pwa-offline">Não foi possível preparar o cache. O aplicativo continua disponível enquanto houver conexão.</p>');
+  if(waitingWorker)messages.push('<div class="pwa-message pwa-update"><span><strong>Nova versão pronta.</strong> Salve e conclua os formulários antes de atualizar.</span><button type="button" class="pwa-button pwa-primary" data-pwa-command="update">Atualizar</button></div>');
+  else if(otherUpdate)messages.push('<div class="pwa-message pwa-update"><span>Uma versão foi ativada em outra aba. Recarregue quando terminar.</span><button type="button" class="pwa-button pwa-primary" data-pwa-command="reload">Recarregar</button></div>');
+  if(notice)messages.push('<p class="pwa-message">'+notice+'</p>');
+  const installButton=!installed&&(loginScreen||installEvent)?'<button type="button" class="pwa-button pwa-install" data-pwa-command="install">'+(installEvent?'Instalar Essenza':'Como instalar o aplicativo')+'</button>':'';
+  slot.innerHTML=messages.join('')+installButton+(helpOpen&&!installed?installInstructions():'');
+  slot.hidden=!slot.innerHTML;
+  for(const button of slot.querySelectorAll?.('[data-pwa-command]')||[])button.addEventListener('click',()=>{
+   const cmd=button.dataset.pwaCommand;
+   if(cmd==='install')install();
+   if(cmd==='update')applyUpdate();
+   if(cmd==='reload')reload();
+  });
+ }
+ function mount(nextSlot,{login=false}={}){slot=nextSlot;loginScreen=login;draw();}
+ function watchRegistration(reg){
+  if(reg.waiting&&sw.controller){waitingWorker=reg.waiting;draw();}
+  const watched=new Set();
+  function watchWorker(){
+   const worker=reg.installing;if(!worker||watched.has(worker))return;
+   watched.add(worker);
+   const changed=()=>{
+    if(worker.state==='installed'&&sw.controller){waitingWorker=reg.waiting||worker;draw();}
+    if(worker.state==='redundant'&&(waitingWorker===worker||applyingWorker===worker)){
+     if(updateTimer!=null)win.clearTimeout?.(updateTimer);
+     waitingWorker=null;applyingWorker=null;requestedUpdate=false;notice='A atualização não foi concluída. Tente novamente mais tarde.';draw();
+    }
+   };
+   worker.addEventListener?.('statechange',changed);changed();
+  }
+  reg.addEventListener?.('updatefound',watchWorker);watchWorker();
+ }
+ async function start(){
+  if(!eligible)return false;
+  win.addEventListener?.('beforeinstallprompt',event=>{event.preventDefault();installEvent=event;helpOpen=false;draw();});
+  win.addEventListener?.('appinstalled',()=>{installed=true;installEvent=null;helpOpen=false;notice='';draw();});
+  win.addEventListener?.('offline',()=>{online=false;draw();});
+  win.addEventListener?.('online',()=>{online=true;draw();if(registration)checkUpdate();else prepareRegistration();});
+  doc.addEventListener?.('visibilitychange',()=>{if(doc.visibilityState==='visible'&&online)checkUpdate();});
+  if(!sw){draw();return false;}
+  sw.addEventListener?.('controllerchange',()=>{
+   if(requestedUpdate){requestedUpdate=false;applyingWorker=null;if(updateTimer!=null)win.clearTimeout?.(updateTimer);win.location?.reload?.();return;}
+   if(lastController){waitingWorker=null;otherUpdate=true;notice='';}
+   else if(registration?.waiting&&sw.controller){waitingWorker=registration.waiting;}
+   lastController=Boolean(sw.controller);draw();
+  });
+  return prepareRegistration();
+ }
+ async function prepareRegistration(){
+  if(!sw||registering||registration)return Boolean(registration);
+  registering=true;
+  try{
+   // Uma recarga offline já controlada deve reutilizar o worker instalado.
+   if(!online&&sw.controller&&sw.getRegistration)registration=await sw.getRegistration('./');
+   if(!registration)registration=await sw.register('./sw.js',{scope:'./',updateViaCache:'none'});
+   registrationError=false;watchRegistration(registration);draw();return true;
+  }catch{registrationError=!sw.controller;draw();return false;}
+  finally{registering=false;}
+ }
+ function checkUpdate(){
+  if(!registration||!online||waitingWorker||Date.now()-lastCheck<300000)return;
+  lastCheck=Date.now();registration.update?.().catch(()=>{});
+ }
+ async function install(){
+  if(installed)return;
+  const ev=installEvent;
+  if(!ev){helpOpen=!helpOpen;draw();return;}
+  installEvent=null;helpOpen=false;
+  try{
+   await ev.prompt();const choice=await ev.userChoice;
+   if(choice?.outcome==='accepted'){notice='Solicitação de instalação aceita pelo navegador.';}
+   else{helpOpen=true;}
+  }catch{helpOpen=true;}
+  draw();
+ }
+ function confirmReload(){return Boolean(win.confirm?.('Salve os rascunhos e conclua os formulários abertos. A atualização voltará ao login; os dados fictícios já salvos ficam neste navegador. Continuar?'));}
+ function applyUpdate(){
+  if(!waitingWorker||requestedUpdate||!confirmReload())return false;
+  const worker=waitingWorker;
+  requestedUpdate=true;applyingWorker=worker;waitingWorker=null;notice='Aplicando atualização…';draw();
+  try{
+   worker.postMessage({type:'ESSENZA_ACTIVATE_UPDATE'});
+   if(requestedUpdate)updateTimer=win.setTimeout?.(()=>{
+    requestedUpdate=false;applyingWorker=null;waitingWorker=registration?.waiting||null;
+    notice='A atualização está demorando. Continue usando o aplicativo e recarregue quando estiver pronto.';draw();
+   },20000);
+   return true;
+  }
+  catch{requestedUpdate=false;applyingWorker=null;waitingWorker=worker;notice='Não foi possível aplicar a atualização. Tente novamente.';draw();return false;}
+ }
+ function reload(){if(!confirmReload())return false;win.location?.reload?.();return true;}
+ return {start,mount,state,install,applyUpdate,reload};
+}
+
 // Fonte: src/domain.js
 // Modelo de demonstração: sem dados reais, autenticação ou validade de prontuário.
 const STAGES = Object.freeze([
@@ -2268,7 +2405,7 @@ function loginMarkup(db,ui,{esc,icon}){
  '<details class="access-demo" '+(ui.loginDemoOpen?'open':'')+'><summary>'+icon('info',16)+' Experimentar com dados fictícios</summary><p>Escolha um exemplo para preencher os campos do login.</p>'+
  '<label class="form-field"><span>Conta de demonstração</span><select id="demo-login-select"><option value="">Selecionar exemplo</option>'+demoOptions+'</select></label>'+
  (patientMode?'':'<p>Senha de todos os exemplos: <strong>'+DEMO_LOGIN_PASSWORD+'</strong></p>')+'</details>'+
- '<p class="access-safety">'+icon('shield',15)+' Protótipo local. Não utilize dados ou senhas reais.</p></section></main>';
+ '<div class="pwa-slot" data-pwa-slot hidden aria-live="polite"></div><p class="access-safety">'+icon('shield',15)+' Protótipo local. Não utilize dados ou senhas reais.</p></section></main>';
 }
 function professionalAccessPanel(db,{esc,icon,btn}){
  const rows=db.professionals.map(p=>{
@@ -5121,7 +5258,7 @@ function portalPatientMarkup(db,ui,{esc,icon,btn}){
  const nav=tabs.map(([key,name])=>'<button type="button" data-action="portal-tab" data-tab="'+key+'" class="'+(active===key?'active':'')+'" aria-current="'+(active===key?'page':'false')+'">'+(key==='home'?icon('home',17):key==='care'?icon('heart',17):key==='shop'?icon('bag',17):icon('clipboard',17))+'<span>'+name+'</span></button>').join('');
  const top='<div class="v11-patient-frame"><header class="v11-patient-top"><div class="v11-patient-brand"><span class="v11-brand-flower">✦</span><div><strong>essenza<span>.</span></strong><small>MINHA JORNADA</small></div></div><div class="v11-patient-topright"><span class="v11-demo-pill">DEMONSTRAÇÃO</span><div class="v11-patient-avatar">'+esc(data.patient.firstName.slice(0,1))+'</div></div></header>'+
  '<div class="v11-patient-selector">'+(ui.access?.role==='patient'?'<div class="access-patient-identity">'+esc(data.patient.firstName)+' · Meu portal</div>'+btn('Sair '+icon('logout',14),'logout','btn btn-outline'):'<div><span>Visualizar como paciente fictícia</span><select id="portal-patient-selector">'+patientNames+'</select></div>'+btn('Área da clínica '+icon('arrow',14),'portal-team','btn btn-outline'))+'</div>'+
- '<nav class="v11-patient-nav" aria-label="Navegação do portal">'+nav+'</nav><main class="v11-portal-main">';
+ '<div class="pwa-slot" data-pwa-slot hidden aria-live="polite"></div><nav class="v11-patient-nav" aria-label="Navegação do portal">'+nav+'</nav><main class="v11-portal-main">';
  const welcome='<section class="v11-welcome"><div><div class="v11-overline">SEU ESPAÇO DE CUIDADO</div><h1>Olá, '+esc(data.patient.firstName)+' <span>✳</span></h1><p>Um lugar especial para acompanhar sua jornada e conversar com a clínica.</p>'+
   '<div class="v11-welcome-actions">'+btn('Solicitar horário '+icon('arrow',17),'portal-appointment','v11-pill-primary')+btn('Explorar produtos','portal-shop','v11-pill-light')+'</div></div>'+
   '<div class="v11-welcome-illustration" aria-hidden="true"><div class="v11-illus-outer"></div><div class="v11-illus-inner"></div><span>✳</span></div></section>';
@@ -6258,6 +6395,8 @@ function printableManagementReport(report,esc){
 const app=document.querySelector('#app');
 let db=loadDemoData(localStorage);
 let ui=createDemoUiState(db);
+let pwaRuntime=null;
+function mountPwa(){app.removeAttribute?.('aria-busy');pwaRuntime?.mount(app.querySelector?.('[data-pwa-slot]'),{login:!ui.access});}
 function enterDemoAccess(values){
  const actor=resolveDemoLogin(db,values);
  ui=createDemoUiState(db);ui.access=actor;
@@ -6543,18 +6682,18 @@ function mobileNav(){
 }
 const clinicPages={dashboard,agenda,patients,'patient-detail':patientDetail,attendance,encounter,catalog,gallery,documents,products,portal,operations,admin,finance,reports:()=>managementReportsPage(db,ui,{esc,icon,btn}),communications};
 function render(){
- if(!ui.access){app.innerHTML=loginMarkup(db,ui,{esc,icon});return;}
+ if(!ui.access){app.innerHTML=loginMarkup(db,ui,{esc,icon});mountPwa();return;}
  if(ui.access.role==='patient'){ui.page='portal';ui.portalMode='patient';ui.portalPatientId=ui.access.patientId;}
  if(isPatientEnvironment(ui)){
   app.innerHTML=portalPatientMarkup(db,ui,{esc,icon,btn})+(patientModalAllowed(ui)?modal():'')+'<div class="toast" id="toast" hidden role="status"></div>';
-  restrictInterfaceControls();return;
+  restrictInterfaceControls();mountPwa();return;
  }
  if(!canAccessPage(ui.access,ui.page))ui.page='dashboard';
  if(ui.page==='admin'&&!canAccessAdminTab(ui.access,ui.adminTab))ui.adminTab=firstAdminTab(ui.access);
  const pageModules={products:'stock',finance:'finance',operations:'operations',communications:'communications',reports:'reports'};
  const mod=ui.page==='admin'?(ui.adminTab==='settings'?'settings':'team'):pageModules[ui.page];
  const limited=mod&&canAccessModule(ui.access,mod)&&!canAccessModule(ui.access,mod,'edit');
- const content=(limited?'<div class="access-readonly">'+icon('shield',15)+' Acesso de consulta a este módulo.</div>':'')+(Object.hasOwn(clinicPages,ui.page)?clinicPages[ui.page]:dashboard)();app.innerHTML=`<div class="app-shell">${sidebar()}<div class="main-shell">${topbar()}<main class="content" id="main-content">${content}</main></div></div>${mobileNav()}${modal()}<div class="toast" id="toast" hidden role="status"></div>`;if(ui.mobileMenu){const scrim=document.createElement('div');scrim.className='menu-scrim';scrim.dataset.action='toggle-menu';app.append(scrim);}if(ui.focusTarget){const q=app.querySelector(ui.focusTarget);if(q){q.focus();try{q.setSelectionRange(q.value.length,q.value.length)}catch{}}ui.focusTarget=null;}restrictInterfaceControls();}
+ const content=(limited?'<div class="access-readonly">'+icon('shield',15)+' Acesso de consulta a este módulo.</div>':'')+(Object.hasOwn(clinicPages,ui.page)?clinicPages[ui.page]:dashboard)();app.innerHTML=`<div class="app-shell">${sidebar()}<div class="main-shell">${topbar()}<div class="pwa-slot" data-pwa-slot hidden aria-live="polite"></div><main class="content" id="main-content">${content}</main></div></div>${mobileNav()}${modal()}<div class="toast" id="toast" hidden role="status"></div>`;if(ui.mobileMenu){const scrim=document.createElement('div');scrim.className='menu-scrim';scrim.dataset.action='toggle-menu';app.append(scrim);}if(ui.focusTarget){const q=app.querySelector(ui.focusTarget);if(q){q.focus();try{q.setSelectionRange(q.value.length,q.value.length)}catch{}}ui.focusTarget=null;}restrictInterfaceControls();mountPwa();}
 // Session context is deliberately scoped to the patient detail or stock excursion, not the last visited session.
 function patientContextSession(){
  const linked=session(ui.patientReturnSession);
@@ -7092,8 +7231,9 @@ if(form.id==='new-appointment-form'){try{const a=createAppointment(db,{...d,dura
 });
 
 window.addEventListener('keydown',event=>{if(event.key!=='Escape')return;if(ui.modal){closeCurrentModal();}else if(ui.mobileMenu){ui.mobileMenu=false;ui.focusTarget='.menu-toggle';render();}});
+pwaRuntime=createPwaRuntime({win:window,nav:navigator,doc:document,loc:location});
 render();
-// A prévia independente não instala service worker.
+pwaRuntime.start();
 </script>
 </body>
 </html>

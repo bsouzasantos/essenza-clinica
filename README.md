@@ -306,3 +306,11 @@ O HTML completo para avaliação está em `preview.html`. Para rodar de modo mod
 - Em Administração > Funções e equipe, o responsável configura acessos profissionais e permissões por módulo, com níveis consulta/edição/controle. Registro de pacientes e acesso ao portal integrados.
 - O login é apenas uma simulação local; não fornece autenticação, segurança de dados ou controle real de autorização. Nenhuma senha real deve ser informada.
 - Consulte [fluxo, exemplos e limites da V19.2](docs/V19-2-ACESSOS-E-PERFIS.md).
+
+## V19.3 — Preparação do aplicativo (PWA)
+- Identidade visual do ícone unificada, arquivos PNG de 192/512 px, ícone adaptável e ícone Apple. Tela de abertura leve, manifesto único e suporte a HTTPS/localhost.
+- Instruções de instalação; prompt nativo quando oferecido pelo navegador. Nada de instalação automática.
+- Cache versionado apenas de arquivos estáticos dentro do escopo. Atualizações preparadas em segundo plano e aplicadas mediante confirmação; estado local demonstrativo mantido.
+- Estado de conexão e recarga offline demonstrativa; sem sincronização real, sem cache de API ou documentos clínicos.
+- Testes automatizados do worker, manifesto e interface de instalação. Teste E2E opcional: `npm run test:browser` (Playwright/Chromium necessários apenas para testes, não para usar o Essenza).
+- [V19.3 — instalação, validação e estratégia proposta para V20](docs/V19-3-PWA-E-PUBLICACAO.md). A prévia HTML independente não instala o PWA.

@@ -12,13 +12,12 @@ const modules=discoverModules(root);
 function inlineModule(name){
  let src=read(name).replace(localImportPattern(),'').replace(/^export\s+(?=(?:async\s+)?function\b|const\b|class\b)/gm,'').trim();
  if(/^\s*(?:import|export)\s/m.test(src))throw new Error('Importação/exportação não tratada: '+name);
- if(name==='src/app.js')src=src.replace(/if\('serviceWorker' in navigator[^\n]+/,'// A prévia independente não instala service worker.');
  return '// Fonte: '+name+'\n'+src;
 }
 const script=modules.map(inlineModule).join('\n\n');
 new Script(script,{filename:'preview.html:script'});
-let html=read('index.html');
-html=html.replace(/\s*<link\s+rel="manifest"[^>]*>/g,'').replace(/\s*<link\s+rel="icon"[^>]*>/g,'');
+let html=read('index.html').replace('<html lang="pt-BR">','<html lang="pt-BR" data-preview="true">');
+html=html.replace(/\s*<link\s+rel="manifest"[^>]*>/g,'').replace(/\s*<link\s+rel="(?:icon|apple-touch-icon)"[^>]*>/g,'').replace(/\s*<meta\s+name="apple-mobile-web-app-capable"[^>]*>/g,'');
 html=html.replace(/<link\s+rel="stylesheet"\s+href="\.\/([^"]+)"([^>]*)\/>/g,(_,name,extra)=>{
  const media=extra.match(/media="([^"]+)"/)?.[1];
  return '<style'+(media?' media="'+media+'"':'')+'>\n/* '+basename(name)+' */\n'+read(name)+'\n</style>';

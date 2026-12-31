@@ -13,3 +13,18 @@ jobs:
           node-version: '22'
       - name: Verificar sintaxe e regras
         run: npm run check
+  browser-check:
+    runs-on: ubuntu-latest
+    needs: check
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Instalar ferramenta exclusiva de testes
+        run: npm install --no-save --package-lock=false playwright@1.51.1
+      - name: Preparar Chromium para teste
+        run: npx playwright install --with-deps chromium
+      - name: Validar quatro perfis e funcionamento offline em duas telas
+        run: npm run test:browser

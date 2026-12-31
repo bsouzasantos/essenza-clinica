@@ -1,3 +1,4 @@
+import {createPwaRuntime} from './pwa-runtime.js';
 import {ACCESS_ROLES,DEMO_LOGIN_PASSWORD,demoCredentials,resolveDemoLogin,saveProfessionalDemoAccess,patientAccessFields,canAccessPage,canAccessModule,canAccessAdminTab,firstAdminTab,ownAgendaProfessional,canEditAgendaProfessional} from './access-demo.js';
 import {loginMarkup,professionalAccessForm,patientAccessInputs,patientAccessForm} from './access-view.js';
 import {interfaceActionAllowed,interfaceFormAllowed,interfaceChangeAllowed} from './access-policy.js';
@@ -47,6 +48,8 @@ import {managementReportsPage,printableManagementReport} from './reports-view.js
 const app=document.querySelector('#app');
 let db=loadDemoData(localStorage);
 let ui=createDemoUiState(db);
+let pwaRuntime=null;
+function mountPwa(){app.removeAttribute?.('aria-busy');pwaRuntime?.mount(app.querySelector?.('[data-pwa-slot]'),{login:!ui.access});}
 function enterDemoAccess(values){
  const actor=resolveDemoLogin(db,values);
  ui=createDemoUiState(db);ui.access=actor;
@@ -332,18 +335,18 @@ function mobileNav(){
 }
 const clinicPages={dashboard,agenda,patients,'patient-detail':patientDetail,attendance,encounter,catalog,gallery,documents,products,portal,operations,admin,finance,reports:()=>managementReportsPage(db,ui,{esc,icon,btn}),communications};
 function render(){
- if(!ui.access){app.innerHTML=loginMarkup(db,ui,{esc,icon});return;}
+ if(!ui.access){app.innerHTML=loginMarkup(db,ui,{esc,icon});mountPwa();return;}
  if(ui.access.role==='patient'){ui.page='portal';ui.portalMode='patient';ui.portalPatientId=ui.access.patientId;}
  if(isPatientEnvironment(ui)){
   app.innerHTML=portalPatientMarkup(db,ui,{esc,icon,btn})+(patientModalAllowed(ui)?modal():'')+'<div class="toast" id="toast" hidden role="status"></div>';
-  restrictInterfaceControls();return;
+  restrictInterfaceControls();mountPwa();return;
  }
  if(!canAccessPage(ui.access,ui.page))ui.page='dashboard';
  if(ui.page==='admin'&&!canAccessAdminTab(ui.access,ui.adminTab))ui.adminTab=firstAdminTab(ui.access);
  const pageModules={products:'stock',finance:'finance',operations:'operations',communications:'communications',reports:'reports'};
  const mod=ui.page==='admin'?(ui.adminTab==='settings'?'settings':'team'):pageModules[ui.page];
  const limited=mod&&canAccessModule(ui.access,mod)&&!canAccessModule(ui.access,mod,'edit');
- const content=(limited?'<div class="access-readonly">'+icon('shield',15)+' Acesso de consulta a este módulo.</div>':'')+(Object.hasOwn(clinicPages,ui.page)?clinicPages[ui.page]:dashboard)();app.innerHTML=`<div class="app-shell">${sidebar()}<div class="main-shell">${topbar()}<main class="content" id="main-content">${content}</main></div></div>${mobileNav()}${modal()}<div class="toast" id="toast" hidden role="status"></div>`;if(ui.mobileMenu){const scrim=document.createElement('div');scrim.className='menu-scrim';scrim.dataset.action='toggle-menu';app.append(scrim);}if(ui.focusTarget){const q=app.querySelector(ui.focusTarget);if(q){q.focus();try{q.setSelectionRange(q.value.length,q.value.length)}catch{}}ui.focusTarget=null;}restrictInterfaceControls();}
+ const content=(limited?'<div class="access-readonly">'+icon('shield',15)+' Acesso de consulta a este módulo.</div>':'')+(Object.hasOwn(clinicPages,ui.page)?clinicPages[ui.page]:dashboard)();app.innerHTML=`<div class="app-shell">${sidebar()}<div class="main-shell">${topbar()}<div class="pwa-slot" data-pwa-slot hidden aria-live="polite"></div><main class="content" id="main-content">${content}</main></div></div>${mobileNav()}${modal()}<div class="toast" id="toast" hidden role="status"></div>`;if(ui.mobileMenu){const scrim=document.createElement('div');scrim.className='menu-scrim';scrim.dataset.action='toggle-menu';app.append(scrim);}if(ui.focusTarget){const q=app.querySelector(ui.focusTarget);if(q){q.focus();try{q.setSelectionRange(q.value.length,q.value.length)}catch{}}ui.focusTarget=null;}restrictInterfaceControls();mountPwa();}
 // Session context is deliberately scoped to the patient detail or stock excursion, not the last visited session.
 function patientContextSession(){
  const linked=session(ui.patientReturnSession);
@@ -881,5 +884,6 @@ if(form.id==='new-appointment-form'){try{const a=createAppointment(db,{...d,dura
 });
 
 window.addEventListener('keydown',event=>{if(event.key!=='Escape')return;if(ui.modal){closeCurrentModal();}else if(ui.mobileMenu){ui.mobileMenu=false;ui.focusTarget='.menu-toggle';render();}});
+pwaRuntime=createPwaRuntime({win:window,nav:navigator,doc:document,loc:location});
 render();
-if('serviceWorker' in navigator&&['localhost','127.0.0.1'].includes(location.hostname))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+pwaRuntime.start();

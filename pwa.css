@@ -1,0 +1,14 @@
+/* Sem sobrepor navegação ou formulário; barra de estado no fluxo existente. */
+.pwa-boot{min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:#f6f7f4;padding:20px;color:#27483e;text-align:center}
+.pwa-boot-inner{display:grid;justify-items:center;gap:12px}.pwa-boot .brand-mark{width:65px;height:65px;border-radius:19px}.pwa-boot .brand-mark span{font-size:48px}.pwa-boot strong{font-size:26px;letter-spacing:-.055em;font-weight:750}.pwa-boot p{margin:0;color:#65766c;font-size:13px}
+.pwa-slot[hidden],.pwa-slot:empty{display:none}
+.pwa-slot{display:grid;gap:8px;min-width:0;color:#486357;font-size:13px;}
+.main-shell>.pwa-slot{padding:8px clamp(12px,2.5vw,28px) 0;max-width:100%}
+.v11-patient-frame>.pwa-slot{padding:8px 14px 0;max-width:100%}.access-card>.pwa-slot{margin-top:14px}
+.pwa-message{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;line-height:1.5;padding:10px 12px;border-radius:10px;background:#edf4ee;border:1px solid #d8e6da;margin:0;overflow-wrap:anywhere}
+.pwa-message>span{flex:1 1 185px;min-width:0}.pwa-offline{background:#fff7e9;color:#704c25;border-color:#f2e1bc}.pwa-update{background:#ecf3ee;color:#27483e}
+.pwa-button{min-height:40px;max-width:100%;border:1px solid #cddbd2;border-radius:10px;background:white;color:#27483e;padding:9px 12px;font-size:13px;font-weight:650;cursor:pointer;white-space:normal}
+.pwa-primary{background:#27483e;color:white;border-color:#27483e}.pwa-install{justify-self:start}.access-card .pwa-install{width:100%}.pwa-instructions{padding:12px;border:1px solid #e0e7e0;border-radius:10px;background:#f9faf8;line-height:1.5;overflow-wrap:anywhere}.pwa-instructions ul{padding-left:18px;margin:8px 0}.pwa-instructions li{margin:5px 0}.pwa-instructions p,.pwa-local-note{margin:0;color:#65766c;font-size:12px;line-height:1.5}
+@media(max-width:480px){.pwa-message{padding:9px 10px;gap:7px}.pwa-button{min-height:44px}.pwa-update .pwa-button{width:100%}}
+@media(display-mode:standalone){body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}.access-screen{padding-top:max(16px,env(safe-area-inset-top,0px));padding-bottom:max(16px,env(safe-area-inset-bottom,0px))}.topbar,.v11-patient-top{padding-top:max(12px,env(safe-area-inset-top,0px))}}
+@media print{.pwa-slot{display:none!important}}

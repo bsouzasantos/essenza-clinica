@@ -16,7 +16,7 @@ export function loginMarkup(db,ui,{esc,icon}){
  '<details class="access-demo" '+(ui.loginDemoOpen?'open':'')+'><summary>'+icon('info',16)+' Experimentar com dados fictícios</summary><p>Escolha um exemplo para preencher os campos do login.</p>'+
  '<label class="form-field"><span>Conta de demonstração</span><select id="demo-login-select"><option value="">Selecionar exemplo</option>'+demoOptions+'</select></label>'+
  (patientMode?'':'<p>Senha de todos os exemplos: <strong>'+DEMO_LOGIN_PASSWORD+'</strong></p>')+'</details>'+
- '<p class="access-safety">'+icon('shield',15)+' Protótipo local. Não utilize dados ou senhas reais.</p></section></main>';
+ '<div class="pwa-slot" data-pwa-slot hidden aria-live="polite"></div><p class="access-safety">'+icon('shield',15)+' Protótipo local. Não utilize dados ou senhas reais.</p></section></main>';
 }
 export function professionalAccessPanel(db,{esc,icon,btn}){
  const rows=db.professionals.map(p=>{
