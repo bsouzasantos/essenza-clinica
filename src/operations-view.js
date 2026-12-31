@@ -64,8 +64,8 @@ export function operationsMarkup(db,ui,{esc,icon,btn,badge}){
  '<div class="ops-result-count" aria-live="polite">'+rows.reduce((sum,x)=>sum+x.count,0)+' item(ns) em '+rows.length+' ação(ões)</div>'+
  '<div class="ops-alert-list">'+(list||'<div class="ops-empty">'+icon('circleCheck',28)+'<h3>Nenhum item para esses filtros</h3><p>Altere os filtros para consultar outras pendências.</p></div>')+'</div></section></div>';
 }
-export function operationsAppointmentModal(db,request,{esc,icon}){
- const professional=db.professionals.filter(x=>x.active&&professionalOffers(db,x.id,request.requestedService));
+export function operationsAppointmentModal(db,request,{esc,icon},onlyProfessional=null){
+ const professional=db.professionals.filter(x=>x.active&&(!onlyProfessional||x.id===onlyProfessional)&&professionalOffers(db,x.id,request.requestedService));
  const professionalId=professional[0]?.id||'';
  const day=request.requestedDate||todayISO();
  const duration=agendaDuration(db.procedures.find(p=>p.active&&p.name===request.requestedService));

@@ -117,6 +117,7 @@ function load(){
  const app={innerHTML:'',querySelector(q){return nodes[q]||null},addEventListener(k,fn){events[k]=fn},append(){}};
  const ctx=vm.createContext({console,crypto:webcrypto,FormData:class{constructor(form){this.entries=Object.entries(form.values||{})}*[Symbol.iterator](){yield* this.entries}},document:{querySelector(q){return q==='#app'?app:null},createElement(){return {dataset:{}}}},localStorage:{getItem(k){return stored.get(k)||null},setItem(k,v){stored.set(k,v)}},window:{scrollTo(){},addEventListener(){}},navigator:{},location:{hostname:''},setTimeout(){return 0},clearTimeout(){},confirm(){return true}});
  vm.runInContext(program,ctx,{timeout:3000});
+ vm.runInContext("enterDemoAccess({profile:'professional',identifier:db.demoAccess.owner.cpf,password:DEMO_LOGIN_PASSWORD})",ctx);
  const run=code=>vm.runInContext(code,ctx,{timeout:3000}),act=(action,fields={})=>run('handleAction({dataset:'+JSON.stringify({action,...fields})+'})');
  const submit=(id,values,value)=>events.submit({target:{id,values,dataset:{}},submitter:{value},preventDefault(){}});
  return {app,run,act,submit,nodes,stored,events};

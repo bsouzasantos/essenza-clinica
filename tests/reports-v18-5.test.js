@@ -102,6 +102,7 @@ function load(){
  const document={querySelector(q){return q==='#app'?app:null},createElement(tag){return {dataset:{},tag,click(){outputs.download=this.download},remove(){}}},body:{append(el){if(el.id==='essenza-print-root')outputs.root=el;}}};
  const ctx=vm.createContext({console,crypto:webcrypto,Blob,URL:{createObjectURL(blob){outputs.csv=blob;return 'blob:test'},revokeObjectURL(){}},document,localStorage:{getItem(k){return stored.get(k)||null},setItem(k,v){stored.set(k,v)}},window:{scrollTo(){},addEventListener(){},print(){outputs.print++}},navigator:{},location:{hostname:''},setTimeout(){return 0},clearTimeout(){},confirm(){return true}});
  vm.runInContext(program,ctx,{timeout:3000});
+ vm.runInContext("enterDemoAccess({profile:'professional',identifier:db.demoAccess.owner.cpf,password:DEMO_LOGIN_PASSWORD})",ctx);
  const run=code=>vm.runInContext(code,ctx,{timeout:3000}),act=(action,fields={})=>run('handleAction({dataset:'+JSON.stringify({action,...fields})+'})');
  return {app,events,outputs,run,act};
 }

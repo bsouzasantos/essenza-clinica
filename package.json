@@ -1,8 +1,8 @@
 {
   "name": "essenza-clinica-prototipo",
   "private": true,
-  "version": "0.19.1",
-  "description": "Essenza V19.1: estrutura técnica e preparação dos ambientes",
+  "version": "0.19.2",
+  "description": "Essenza V19.2: login unificado e perfis demonstrativos",
   "type": "module",
   "scripts": {
     "dev": "python3 -m http.server 4173",

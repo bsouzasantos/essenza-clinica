@@ -8,14 +8,14 @@ const dayLabel=date=>toDate(date).toLocaleDateString('pt-BR',{weekday:'long',day
 export function agendaProMarkup(db,ui,{esc,icon,btn,badge,avatar}){
  const date=ui.agendaDate;
  const view=AGENDA_VIEWS.includes(ui.agendaView)?ui.agendaView:'week';
- const pros=db.professionals.filter(x=>x.active);
- const prof=pros.some(p=>p.id===ui.agendaProf)?ui.agendaProf:'all';
- const options='<option value="all" '+(prof==='all'?'selected':'')+'>Toda a equipe</option>'+pros.map(p=>'<option value="'+esc(p.id)+'" '+(p.id===prof?'selected':'')+'>'+esc(p.name)+'</option>').join('');
+ const pros=db.professionals.filter(x=>x.active&&(!ui.agendaOwnProfessional||x.id===ui.agendaOwnProfessional));
+ const prof=ui.agendaOwnProfessional|| (pros.some(p=>p.id===ui.agendaProf)?ui.agendaProf:'all');
+ const options=(ui.agendaOwnProfessional?'':'<option value="all" '+(prof==='all'?'selected':'')+'>Toda a equipe</option>')+pros.map(p=>'<option value="'+esc(p.id)+'" '+(p.id===prof?'selected':'')+'>'+esc(p.name)+'</option>').join('');
  const range=view==='month'?monthDates(date):view==='week'?Array.from({length:7},(_,i)=>datePlus(weekStart(date),i)):[date];
  const start=range[0],end=range[range.length-1];
  const totals=db.appointments.filter(a=>a.date>=start&&a.date<=end&&(prof==='all'||a.professionalId===prof)&&!['cancelled','no_show'].includes(a.status));
  const confirmed=totals.filter(a=>['confirmed','checked_in'].includes(a.status)).length;
- const returns=suggestedReturns(db).filter(s=>s.data.followup>=datePlus(date,-30));
+ const returns=suggestedReturns(db).filter(s=>(!ui.agendaOwnProfessional||s.professionalId===ui.agendaOwnProfessional)&&s.data.followup>=datePlus(date,-30));
  const stats='<div class="agenda-v9-stats"><div><span class="stat-dot green"></span><strong>'+totals.length+'</strong><small>agendamentos</small></div><div><span class="stat-dot lavender"></span><strong>'+confirmed+'</strong><small>confirmados</small></div><div><span class="stat-dot peach"></span><strong>'+returns.length+'</strong><small>retornos sugeridos</small></div></div>';
  const head='<div class="agenda-v9-tools"><div class="agenda-v9-picker">'+
  '<button data-action="agenda-prev" aria-label="Período anterior">'+icon('back',17)+'</button>'+
@@ -104,8 +104,8 @@ export function agendaSlotCandidates(db,{date,professionalId,patientId,duration,
 export function agendaAppointmentForm(db,ui,{esc,icon}){
  const pref=ui.agendaPrefill||{},day=pref.date||ui.agendaDate;
  const pId=db.patients.some(p=>p.id===pref.patientId)?pref.patientId:'';
- const pros=db.professionals.filter(p=>p.active);
- const requested=pref.professionalId||(ui.agendaProf!=='all'?ui.agendaProf:null);
+ const pros=db.professionals.filter(p=>p.active&&(!ui.agendaEditProfessional||p.id===ui.agendaEditProfessional));
+ const requested=ui.agendaEditProfessional||pref.professionalId||(ui.agendaProf!=='all'?ui.agendaProf:null);
  const selectedPro=pros.find(p=>p.id===requested&&(!pref.service||agendaServices(db,p.id).some(s=>s.name===pref.service)))||
   (pref.service?pros.find(p=>agendaServices(db,p.id).some(s=>s.name===pref.service)):null)||pros[0];
  const proId=selectedPro?.id||'';
@@ -130,9 +130,9 @@ export function agendaAppointmentForm(db,ui,{esc,icon}){
  (pref.returnFromSessionId?'<input type="hidden" name="returnFromSessionId" value="'+esc(pref.returnFromSessionId)+'"/><div class="agenda-v9-modal-hint">Retorno vinculado ao atendimento concluído.</div>':'')+
  '<div class="modal-actions"><button type="button" data-action="close-modal" class="btn btn-outline">Cancelar</button><button type="submit" class="btn btn-primary">'+icon('check',17)+' Agendar</button></div></form>';
 }
-export function agendaBlockForm(db,date,{esc},professionalId=null){
+export function agendaBlockForm(db,date,{esc},professionalId=null,onlyProfessional=null){
  return '<form class="modal-form" id="agenda-block-form"><p class="agenda-v9-modal-hint">Exemplo de ausência, reunião ou intervalo da profissional. O bloqueio não poderá coincidir com agendamentos existentes.</p>'+
- '<label class="form-field"><span>Profissional *</span><select name="professionalId" required>'+db.professionals.filter(p=>p.active).map(p=>'<option value="'+esc(p.id)+'" '+(p.id===professionalId?'selected':'')+'>'+esc(p.name)+'</option>').join('')+'</select></label>'+
+ '<label class="form-field"><span>Profissional *</span><select name="professionalId" required>'+db.professionals.filter(p=>p.active&&(!onlyProfessional||p.id===onlyProfessional)).map(p=>'<option value="'+esc(p.id)+'" '+(p.id===professionalId?'selected':'')+'>'+esc(p.name)+'</option>').join('')+'</select></label>'+
  '<label class="form-field"><span>Data *</span><input name="date" type="date" required value="'+esc(date)+'"/></label>'+
  '<div class="field-row"><label class="form-field"><span>Início *</span><input name="start" type="time" required value="15:00"/></label><label class="form-field"><span>Fim *</span><input name="end" type="time" required value="16:00"/></label></div>'+
  '<label class="form-field"><span>Motivo *</span><input name="reason" required minlength="3" maxlength="100" placeholder="Ex.: Reunião de equipe"/></label>'+

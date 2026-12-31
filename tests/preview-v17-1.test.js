@@ -13,6 +13,7 @@ function load(){
   localStorage:{getItem(k){return stored.get(k)||null},setItem(k,v){stored.set(k,v)}},
   window:{scrollTo(){},addEventListener(){}},navigator:{},location:{hostname:''},setTimeout(){return 0},clearTimeout(){},confirm(){return true}});
  vm.runInContext(program,context,{filename:'preview.html',timeout:3000});
+ vm.runInContext("enterDemoAccess({profile:'professional',identifier:db.demoAccess.owner.cpf,password:DEMO_LOGIN_PASSWORD})",context);
  return {app,stored,run(code){return vm.runInContext(code,context,{timeout:3000});}};
 }
 test('V17.1 preview independente renderiza os módulos e não depende de arquivos CSS/JS externos',()=>{

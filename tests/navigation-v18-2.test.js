@@ -16,6 +16,7 @@ function load(){
  window:{scrollTo(){},addEventListener(type,handler){listeners[type]=handler;}},navigator:{},
  location:{hostname:''},setTimeout(){return 0},clearTimeout(){},confirm(){return true}});
  vm.runInContext(program,context,{timeout:3000});
+ vm.runInContext("enterDemoAccess({profile:'professional',identifier:db.demoAccess.owner.cpf,password:DEMO_LOGIN_PASSWORD})",context);
  const run=code=>vm.runInContext(code,context,{timeout:3000});
  const act=(action,fields={})=>run('handleAction({dataset:'+JSON.stringify({action,...fields})+'})');
  return {app,run,act,stored,listeners};

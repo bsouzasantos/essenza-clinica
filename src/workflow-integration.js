@@ -46,10 +46,11 @@ export function setIntegratedCheckin(db,sessionId,present){
  s.data.checkin=present?'yes':'';
  return s;
 }
-export function beginIntegratedAttendance(db,{patientId,service,appointmentId=null,planId=null,at=new Date().toISOString()}){
+export function beginIntegratedAttendance(db,{patientId,service,appointmentId=null,planId=null,professionalId=null,at=new Date().toISOString()}){
  if(!(db.patients||[]).some(p=>p.id===patientId))throw new Error('Paciente não encontrada.');
  const appointment=appointmentId?(db.appointments||[]).find(a=>a.id===appointmentId):null;
  if(appointmentId&&!appointment)throw new Error('Agendamento não encontrado.');
+ if(professionalId&&appointment?.professionalId&&appointment.professionalId!==professionalId)throw new Error('O agendamento pertence a outra profissional.');
  if(appointment&&(appointment.patientId!==patientId||terminalAppointments.has(appointment.status)))
   throw new Error('Agendamento encerrado ou de outra paciente. Não é possível iniciar o atendimento.');
  const prior=(db.sessions||[]).find(s=>s.patientId===patientId&&activeSessions.has(s.status));
@@ -71,7 +72,7 @@ export function beginIntegratedAttendance(db,{patientId,service,appointmentId=nu
  const s=createSession(patientId,appointment?.service||service,date);
  s.startedAt=startedAt.toISOString();
  s.appointmentId=appointment?.id||null;
- s.professionalId=appointment?.professionalId||null;
+ s.professionalId=appointment?.professionalId||professionalId||null;
  s.professionalName=(db.professionals||[]).find(p=>p.id===s.professionalId)?.name||null;
  s.roomId=appointment?.roomId||null;
  s.appointmentStatusBeforeCheckin=appointment?.status==='checked_in'?null:appointment?.status||null;

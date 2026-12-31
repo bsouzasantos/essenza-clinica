@@ -1,3 +1,5 @@
+import {canAccessAdminTab,canAccessModule} from './access-demo.js';
+import {professionalAccessPanel} from './access-view.js';
 // Essenza V13 — interface de administração. Todos os cadastros são fictícios.
 import {STAFF_ROLES,scheduleFor} from './admin-demo.js';
 const weekdays=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
@@ -17,7 +19,7 @@ export function adminPanelMarkup(db,ui,{esc,icon,btn,badge}){
  [icon('shield',20),countActive(staff),'Equipe cadastrada']
  ].map(x=>'<div><span>'+x[0]+'</span><strong>'+x[1]+'</strong><small>'+x[2]+'</small></div>').join('')+'</div>';
  const tabs=[['team','Profissionais'],['schedule','Horários'],['rooms','Salas'],['access','Funções e equipe'],['settings','Clínica']];
- const controls='<nav class="adm-tabs" aria-label="Áreas administrativas">'+tabs.map(([id,name])=>
+ const controls='<nav class="adm-tabs" aria-label="Áreas administrativas">'+tabs.filter(([id])=>canAccessAdminTab(ui.access,id)).map(([id,name])=>
  '<button data-action="admin-tab" data-tab="'+id+'" class="'+(id===tab?'active':'')+'">'+name+'</button>').join('')+'</nav>';
  const proc=(p)=>((p.procedureIds||[]).map(id=>db.procedures.find(x=>x.id===id)?.name).filter(Boolean));
  const proCards=pros.map(p=>{
@@ -65,13 +67,13 @@ export function adminPanelMarkup(db,ui,{esc,icon,btn,badge}){
  badge(s.active?'Cadastro fictício':'Inativo',s.active?'green':'neutral')+'</div>';
  }).join('');
  const roleCards=STAFF_ROLES.map(r=>'<article class="adm-role"><div class="adm-role-icon">'+icon('shield',20)+'</div><div><strong>'+esc(r.name)+'</strong><small>'+esc(r.description)+'</small></div></article>').join('');
- const access='<div class="adm-access-grid"><section class="panel adm-section"><div class="adm-section-title"><div><span class="adm-overline">CADASTROS DA EQUIPE</span>'+
+ const access=professionalAccessPanel(db,{esc,icon,btn})+'<div class="adm-access-grid"><section class="panel adm-section"><div class="adm-section-title"><div><span class="adm-overline">CADASTROS DA EQUIPE</span>'+
  '<h2>Usuários planejados</h2><p>Vínculos e funções para preparar o futuro acesso.</p></div>'+
  btn(icon('plus',16)+' Incluir pessoa','admin-new-staff','btn btn-primary')+'</div>'+
  '<div class="adm-staff-list">'+staffRows+'</div></section>'+
  '<section class="panel adm-section"><div class="adm-section-title"><div><span class="adm-overline">PERFIS DE USO</span><h2>Funções disponíveis</h2>'+
  '<p>As permissões reais serão aplicadas no backend ao final do projeto.</p></div></div><div class="adm-role-list">'+roleCards+'</div></section></div>'+
- '<div class="adm-warning">'+icon('shield',18)+' <span>Estes perfis são apenas dados demonstrativos. Não existe login, senha ou restrição real de acesso nesta versão.</span></div>';
+ '<div class="adm-warning">'+icon('shield',18)+' <span>Funções e acessos simulados neste navegador. A autenticação e as permissões reais serão implantadas na V20.</span></div>';
  const settings=db.clinicSettings;
  const configRows=[
  ['Clínica',settings.clinicName],['Retorno sugerido',settings.returnDays+' dias'],
@@ -84,7 +86,7 @@ export function adminPanelMarkup(db,ui,{esc,icon,btn,badge}){
  '<div class="adm-settings-list">'+configRows.map(([label,value])=>'<div><span>'+esc(label)+'</span><strong>'+esc(value)+'</strong></div>').join('')+'</div>'+
  '<div class="adm-note">'+icon('file',17)+'<p>Os termos físicos continuam com espaço obrigatório para assinatura da paciente e profissional em todas as páginas.</p></div></section>';
  const content=tab==='schedule'?schedule:tab==='rooms'?roomsPage:tab==='access'?access:tab==='settings'?general:team;
- return '<div class="adm-root">'+head+summary+controls+content+
+ return '<div class="adm-root">'+head+(canAccessModule(ui.access,'team')?summary:'')+controls+content+
  '<div class="adm-endnote">'+icon('shield',17)+' Administração demonstrativa: não inserir informações reais de funcionários nem pacientes; todas as configurações estão neste navegador.</div></div>';
 }
 const opts=(arr,value='')=>arr.map(([id,name])=>'<option value="'+id+'" '+(id===value?'selected':'')+'>'+name+'</option>').join('');
@@ -92,7 +94,7 @@ export function adminModalMarkup(db,ui,{esc,icon}){
  const mode=ui.modal,editId=ui.adminEditId;
  const p=db.professionals.find(x=>x.id===editId);
  const room=db.rooms.find(x=>x.id===editId);
- const head='<p class="adm-modal-hint">Configuração fictícia: disponível apenas neste navegador, sem criar contas ou conexão com servidor.</p>';
+ const head='<p class="adm-modal-hint">Configuração fictícia, disponível apenas neste navegador, sem conexão com servidor.</p>';
  const buttons='<div class="modal-actions"><button type="button" data-action="close-modal" class="btn btn-outline">Cancelar</button>'+
  '<button type="submit" class="btn btn-primary">'+icon('check',16)+' Salvar alterações</button></div>';
  if(mode==='admin-professional'){

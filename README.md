@@ -299,3 +299,10 @@ O HTML completo para avaliação está em `preview.html`. Para rodar de modo mod
 - Registro de páginas da clínica e limites de ações/formulários do portal demonstrativo. Não equivalem a autenticação ou permissões reais.
 - Prévia e cache offline derivados automaticamente do grafo de dependências; remoção de ciclo entre agenda e administração.
 - [Arquitetura, validações e limites V19.1](docs/V19-1-ESTRUTURA-TECNICA.md).
+
+## V19.2 — Acesso unificado e perfis
+- Tela inicial única, com Profissional (CPF ou CNPJ do responsável + senha fictícia) e Paciente (CPF + data de nascimento fictícios). Sem cadastro público.
+- Quatro perfis: administrador da clínica, profissional administrador, profissional e paciente. O administrador entra por Profissional.
+- Em Administração > Funções e equipe, o responsável configura acessos profissionais e permissões por módulo, com níveis consulta/edição/controle. Registro de pacientes e acesso ao portal integrados.
+- O login é apenas uma simulação local; não fornece autenticação, segurança de dados ou controle real de autorização. Nenhuma senha real deve ser informada.
+- Consulte [fluxo, exemplos e limites da V19.2](docs/V19-2-ACESSOS-E-PERFIS.md).

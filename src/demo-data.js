@@ -12,10 +12,11 @@ import {ensureDemoFinance} from './finance-demo.js';
 import {ensureDemoCommunications} from './communications-demo.js';
 import {ensureClinicalReview} from './clinical-review.js';
 import {ensureIntegratedAttendance} from './workflow-integration.js';
+import {ensureDemoAccess} from './access-demo.js';
 export const STORAGE_KEY='essenza-demo-prototipo-v1';
 const demoInitializers=[ensureDemoCare,ensureDemoAnamnesis,ensureDemoPhotos,ensureDemoDocuments,
  ensureAgendaPro,ensureDemoStock,ensureDemoPortal,ensureDemoAdministration,ensureDemoFinance,
- ensureDemoCommunications,ensureClinicalReview,ensureIntegratedAttendance];
+ ensureDemoCommunications,ensureClinicalReview,ensureIntegratedAttendance,ensureDemoAccess];
 export function initializeDemoData(data=seedDemo()){
  return demoInitializers.reduce((state,initialize)=>initialize(state),data);
 }

@@ -24,6 +24,7 @@ function launch(storage=memoryStorage()){
   document:{querySelector:q=>q==='#app'?app:null,createElement:()=>({dataset:{}})},localStorage:storage,
   window:{scrollTo(){},addEventListener(){}},navigator:{},location:{hostname:''},setTimeout(){return 0},clearTimeout(){},confirm(){return true}});
  vm.runInContext(program,context,{timeout:3000});
+ vm.runInContext("enterDemoAccess({profile:'professional',identifier:db.demoAccess.owner.cpf,password:DEMO_LOGIN_PASSWORD})",context);
  const run=code=>vm.runInContext(code,context,{timeout:3000}),act=(action,fields={})=>run('handleAction({dataset:'+JSON.stringify({action,...fields})+'})');
  const submit=(id,values={})=>events.submit({target:{id,values},preventDefault(){}});
  return {app,run,act,submit,events,storage};
@@ -73,7 +74,7 @@ test('V19.1 dependências transitivas e cache são derivados das mesmas fontes',
  }
  assert.equal(modules.at(-1),'src/app.js');
  assert.equal(new Set(modules).size,modules.length);
- assert.match(worker,/essenza-demo-v19-1/);assert.match(worker,/k.startsWith\('essenza-demo-'\)/);
+ const version=JSON.parse(readFileSync(new URL('../package.json',import.meta.url),'utf8')).version;assert.ok(worker.includes('essenza-demo-v'+version.replace(/^0\./,'').replaceAll('.','-')));assert.match(worker,/k.startsWith\('essenza-demo-'\)/);
 });
 test('V19.1 portal renderiza sem menu clínico; bloqueia ações e formulários de outro ambiente',()=>{
  const {app,run,act,submit,events}=launch();

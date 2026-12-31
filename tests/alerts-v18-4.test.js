@@ -108,6 +108,7 @@ function load(){
  localStorage:{getItem(k){return stored.get(k)||null},setItem(k,v){stored.set(k,v)}},window:{scrollTo(){},addEventListener(){}},navigator:{},location:{hostname:''},setTimeout(){return 0},clearTimeout(){},confirm(){return true}});
  const script=readFileSync(new URL('../preview.html',import.meta.url),'utf8').match(/<script>([\s\S]+)<\/script>/)[1];
  vm.runInContext(script,ctx,{timeout:3000});
+ vm.runInContext("enterDemoAccess({profile:'professional',identifier:db.demoAccess.owner.cpf,password:DEMO_LOGIN_PASSWORD})",ctx);
  const run=code=>vm.runInContext(code,ctx,{timeout:3000});
  return {app,dom,run,act:(action,fields={})=>run('handleAction({dataset:'+JSON.stringify({action,...fields})+'})'),events};
 }

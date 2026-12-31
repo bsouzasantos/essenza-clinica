@@ -2021,6 +2021,24 @@
 }
 
 </style>
+  <style>
+/* access.css */
+/* V19.2: login unificado, mesmos tokens visuais e espaçamento fluido. */
+.access-screen{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px 16px;background:radial-gradient(ellipse at 15% 10%,#e8efea 0%,transparent 54%),#f5f6f3;}
+.access-card{width:min(100%,410px);background:#fff;border:1px solid #e0e6df;border-radius:21px;padding:28px;box-shadow:0 12px 42px #253e2c0d;}
+.access-brand{display:flex;align-items:center;gap:10px;margin-bottom:24px}.access-brand .brand-mark{width:42px;height:42px;flex-shrink:0}.access-brand .brand-name{font-size:25px;color:#314d3f;}
+.access-card h1{font-size:23px;line-height:1.25;margin:0;color:#243d32;letter-spacing:-.035em}.access-intro{color:#6c7771;font-size:14px;margin:6px 0 24px;}
+.access-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#edf1ed;border-radius:11px;padding:4px;margin-bottom:22px;}
+.access-tabs button{border:0;background:transparent;color:#66776d;font:inherit;font-size:14px;font-weight:600;border-radius:8px;min-height:42px;cursor:pointer}
+.access-tabs button.selected{background:white;color:#365b48;box-shadow:0 1px 4px #24342c17;}
+.access-form{display:grid;gap:14px}.access-form .form-field{margin:0;display:grid;gap:6px}.access-form input{min-height:46px;width:100%;font-size:16px;box-sizing:border-box;max-width:100%;}.access-submit{min-height:46px;width:100%;justify-content:center;margin-top:3px}
+.access-error{padding:10px 12px;background:#fce9e6;color:#9c3830;font-size:13px;border-radius:8px;margin:0}.access-error[hidden]{display:none}
+.access-help{font-size:13px;text-align:center;color:#68766e;margin:15px 0 0}.access-demo{border-top:1px solid #e6eae5;margin-top:22px;padding-top:14px;font-size:13px;color:#69746d}.access-demo summary{display:flex;align-items:center;gap:6px;font-weight:600;cursor:pointer;color:#4c6657;list-style:none}.access-demo summary::after{content:'+';margin-left:auto;font-size:17px}.access-demo[open] summary::after{content:'−'}.access-demo p{margin:9px 0;line-height:1.5}.access-demo select{width:100%;max-width:100%;font-size:14px;}
+.access-safety{display:flex;align-items:flex-start;gap:6px;color:#6f7b71;font-size:12px;line-height:1.5;margin:16px 0 0}.access-safety .ic{flex-shrink:0}
+.access-accounts{margin-bottom:16px}.access-account-row{display:flex;gap:12px;justify-content:space-between;align-items:center;border-bottom:1px solid #e6eae5;padding:13px 0}.access-account-row:last-child{border:0}.access-account-row>div{display:grid;gap:5px;min-width:0}.access-account-row small{color:#6c7771;font-size:12px}.access-account-row button{flex-shrink:0}.access-permissions{padding:12px;border:1px solid #dfe6df;border-radius:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px;min-width:0}.access-permissions[hidden]{display:none}.access-permissions .form-field{margin:0;min-width:0}.access-permissions legend{font-size:13px;color:#436451;font-weight:600;padding:0 6px}.access-permissions p{grid-column:1/-1}.access-readonly{padding:9px 13px;border:1px solid #e6e9e5;background:#f8faf7;border-radius:8px;color:#546557;font-size:13px;margin-bottom:14px}[data-access-restricted]{opacity:.5;cursor:not-allowed}.sidebar-bottom .account strong{overflow-wrap:anywhere}.sidebar-bottom .account span{white-space:normal}.v11-patient-selector .access-patient-identity{font-size:13px;font-weight:600}
+@media(max-width:480px){.access-screen{padding:16px;align-items:center}.access-card{padding:22px;border-radius:18px}.access-brand{margin-bottom:20px}.access-account-row{flex-wrap:wrap}.access-permissions{grid-template-columns:1fr}.access-tabs button{min-height:44px}}
+
+</style>
 </head>
 <body>
   <div id="app" aria-live="polite"></div>
@@ -2122,6 +2140,276 @@ function matchesSearch(query,...values){
  if(q.split(/\s+/).every(word=>text.includes(word)))return true;
  // Uma busca composta apenas por números e separadores também encontra telefones formatados.
  return /^[\d\s()+.\-]+$/.test(q)&&/\d/.test(q)&&values.some(value=>String(value??'').replace(/\D/g,'').includes(q.replace(/\D/g,'')));
+}
+
+// Fonte: src/access-demo.js
+// Simulação local de identidade e navegação. NÃO é autenticação nem autorização de dados.
+
+const DEMO_LOGIN_PASSWORD='essenza-demo';
+const ACCESS_ROLES=Object.freeze({owner:'Administrador da clínica',professional_admin:'Profissional administrador',professional:'Profissional',patient:'Paciente'});
+const ACCESS_MODULES=Object.freeze([
+ ['agenda','Agenda geral'],['stock','Produtos e estoque'],['finance','Financeiro e contas a pagar'],
+ ['reports','Relatórios gerenciais'],['operations','Central de operações'],['communications','Comunicação'],
+ ['team','Gestão da equipe, horários e salas'],['settings','Configurações da clínica']
+]);
+const ACCESS_LEVELS=Object.freeze([['none','Sem acesso'],['view','Visualizar'],['edit','Visualizar e editar'],['full','Controle do módulo']]);
+const levelRank={none:0,view:1,edit:2,full:3};
+const ownerDemo={cpf:'00000000001',cnpj:'00000000000100'};
+const seededProfessionals={
+ 'PRO-01':{cpf:'00000000002',role:'professional_admin',permissions:{agenda:'edit',stock:'edit',finance:'view'}},
+ 'PRO-02':{cpf:'00000000003',role:'professional',permissions:{}},
+ 'PRO-03':{cpf:'00000000004',role:'professional',permissions:{}}
+};
+const seededPatientAccess={
+ 'P-1001':{cpf:'00000000101',birthDate:'1992-04-15'},'P-1002':{cpf:'00000000102',birthDate:'1998-08-20'},
+ 'P-1003':{cpf:'00000000103',birthDate:'1987-02-10'},'P-1004':{cpf:'00000000104',birthDate:'1995-11-25'}
+};
+function accessDigits(value){return String(value??'').replace(/[.\-/\s]/g,'');}
+function normalizeAccessPermissions(values={}){
+ return Object.fromEntries(ACCESS_MODULES.map(([key])=>[key,Object.hasOwn(levelRank,values[key])?values[key]:'none']));
+}
+function ensureDemoAccess(data){
+ // Só inicializa os exemplos na primeira migração; não recria acessos desativados.
+ if(data.demoAccess?.version===1)return data;
+ const professionals=(data.professionals||[]).filter(p=>seededProfessionals[p.id]).map(p=>({
+  professionalId:p.id,...seededProfessionals[p.id],permissions:normalizeAccessPermissions(seededProfessionals[p.id].permissions),enabled:true
+ }));
+ return {...data,demoAccess:{version:1,owner:{...ownerDemo},professionals},patients:(data.patients||[]).map(p=>{
+  const example=seededPatientAccess[p.id];return example&&!p.cpf&&!p.birthDate?{...p,...example}:p;
+ })};
+}
+function demoCredentials(db){
+ const owner=db.demoAccess.owner;
+ return [
+  {label:'Administrador da clínica',profile:'professional',identifier:owner.cnpj,password:DEMO_LOGIN_PASSWORD},
+  ...db.demoAccess.professionals.filter(a=>a.enabled&&db.professionals.some(p=>p.id===a.professionalId&&p.active)).map(a=>({label:ACCESS_ROLES[a.role]+' · '+db.professionals.find(p=>p.id===a.professionalId).name,profile:'professional',identifier:a.cpf,password:DEMO_LOGIN_PASSWORD})),
+  ...db.patients.filter(p=>p.cpf&&p.birthDate).slice(0,4).map(p=>({label:'Paciente · '+p.name,profile:'patient',identifier:p.cpf,birthDate:p.birthDate}))
+ ];
+}
+function resolveDemoLogin(db,{profile,identifier,password,birthDate}){
+ const id=accessDigits(identifier);
+ if(profile==='patient'){
+  if(!/^\d{11}$/.test(id)||!isCalendarDate(birthDate))throw Error('Informe CPF e data de nascimento.');
+  const matches=db.patients.filter(p=>p.cpf===id&&p.birthDate===birthDate);
+  if(matches.length!==1)throw Error('Dados de acesso fictício não conferem. Consulte a clínica.');
+  return {role:'patient',patientId:matches[0].id,name:matches[0].name,permissions:{}};
+ }
+ if(profile!=='professional'||!/^\d{11}(?:\d{3})?$/.test(id)||password!==DEMO_LOGIN_PASSWORD)
+  throw Error('Identificação ou senha demonstrativa incorreta.');
+ const owner=db.demoAccess.owner;
+ if(id===owner.cpf||id===owner.cnpj)return {role:'owner',name:'Administração da clínica',permissions:{}};
+ const matches=db.demoAccess.professionals.filter(a=>a.cpf===id&&a.enabled);
+ if(matches.length!==1)throw Error('Identificação ou senha demonstrativa incorreta.');
+ const account=matches[0],p=db.professionals.find(p=>p.id===account.professionalId&&p.active);
+ if(!p)throw Error('Acesso fictício inativo.');
+ return {role:account.role,professionalId:p.id,name:p.name,permissions:normalizeAccessPermissions(account.permissions)};
+}
+function saveProfessionalDemoAccess(db,actor,professionalId,values){
+ if(actor?.role!=='owner')throw Error('Somente a administração da clínica pode configurar acessos.');
+ if(!db.professionals.some(p=>p.id===professionalId))throw Error('Profissional não encontrada.');
+ const cpf=accessDigits(values.cpf);
+ if(!/^\d{11}$/.test(cpf))throw Error('Informe um CPF fictício com 11 dígitos.');
+ if(cpf===db.demoAccess.owner.cpf||db.demoAccess.professionals.some(a=>a.professionalId!==professionalId&&a.cpf===cpf))throw Error('CPF já utilizado em um acesso profissional.');
+ if(!['professional','professional_admin'].includes(values.role))throw Error('Perfil profissional inválido.');
+ const item={professionalId,cpf,role:values.role,enabled:values.enabled==='yes'||values.enabled===true,
+  permissions:normalizeAccessPermissions(values.role==='professional_admin'?values.permissions:{})};
+ db.demoAccess.professionals=[...db.demoAccess.professionals.filter(a=>a.professionalId!==professionalId),item];
+ return item;
+}
+function patientAccessFields(db,{cpf,birthDate},patientId=null){
+ cpf=accessDigits(cpf);
+ if(!/^\d{11}$/.test(cpf))throw Error('Informe um CPF fictício com 11 dígitos.');
+ if(!isCalendarDate(birthDate)||birthDate>todayISO())throw Error('Informe uma data de nascimento válida.');
+ if(db.patients.some(p=>p.id!==patientId&&p.cpf===cpf))throw Error('CPF já cadastrado para outra paciente.');
+ return {cpf,birthDate};
+}
+const pageModules={products:'stock',finance:'finance',reports:'reports',communications:'communications',operations:'operations'};
+const clinicalPagesAllowed=new Set(['dashboard','agenda','patients','patient-detail','attendance','encounter','catalog','gallery','documents','portal']);
+function accessLevel(actor,module){
+ if(actor?.role==='owner')return 'full';
+ if(actor?.role==='professional_admin')return actor.permissions?.[module]||'none';
+ return 'none';
+}
+function canAccessModule(actor,module,required='view'){
+ return (levelRank[accessLevel(actor,module)]||0)>=(levelRank[required]||1);
+}
+function canAccessPage(actor,page){
+ if(!actor||actor.role==='patient')return actor?.role==='patient'&&page==='portal';
+ if(clinicalPagesAllowed.has(page))return true;
+ if(page==='admin')return actor.role==='owner'||canAccessModule(actor,'team')||canAccessModule(actor,'settings');
+ return Object.hasOwn(pageModules,page)&&canAccessModule(actor,pageModules[page]);
+}
+function canAccessAdminTab(actor,tab,level='view'){
+ if(tab==='access')return actor?.role==='owner';
+ if(tab==='settings')return canAccessModule(actor,'settings',level);
+ return ['team','schedule','rooms'].includes(tab)&&canAccessModule(actor,'team',level);
+}
+function ownAgendaProfessional(actor){return actor?.professionalId&&!canAccessModule(actor,'agenda')?actor.professionalId:null;}
+function canEditAgendaProfessional(actor,professionalId){
+ return actor?.role==='owner'||Boolean(professionalId&&actor?.professionalId===professionalId)||canAccessModule(actor,'agenda','edit');
+}
+function firstAdminTab(actor){return ['team','schedule','rooms','access','settings'].find(k=>canAccessAdminTab(actor,k))||'team';}
+
+// Fonte: src/access-view.js
+function loginMarkup(db,ui,{esc,icon}){
+ const profile=ui.loginProfile==='patient'?'patient':'professional',patientMode=profile==='patient';
+ const credentials=demoCredentials(db).filter(c=>c.profile===profile);
+ const demoOptions=credentials.map((c,i)=>'<option value="'+i+'">'+esc(c.label)+'</option>').join('');
+ return '<main class="access-screen"><section class="access-card" aria-labelledby="access-title">'+
+ '<div class="access-brand"><div class="brand-mark"><span>e</span><i></i></div><span class="brand-name">essenza<span class="brand-dot">.</span></span></div>'+
+ '<h1 id="access-title">Acesse sua conta</h1><p class="access-intro">Seu espaço de gestão e cuidado.</p>'+
+ '<div class="access-tabs" role="group" aria-label="Tipo de acesso">'+
+ [['professional','Profissional'],['patient','Paciente']].map(([key,label])=>'<button type="button" data-action="login-profile" data-profile="'+key+'" aria-pressed="'+(profile===key)+'" class="'+(profile===key?'selected':'')+'">'+label+'</button>').join('')+'</div>'+
+ '<form id="login-form" class="access-form"><label class="form-field"><span>'+(patientMode?'CPF':'CPF ou CNPJ')+'</span><input name="identifier" inputmode="numeric" autocomplete="username" maxlength="18" required placeholder="'+(patientMode?'000.000.000-00':'CPF ou CNPJ')+'" value="'+esc(ui.loginIdentifier||'')+'"/></label>'+
+ (patientMode?'<label class="form-field"><span>Data de nascimento</span><input type="date" name="birthDate" required value="'+esc(ui.loginBirthDate||'')+'"/></label>':
+ '<label class="form-field"><span>Senha</span><input name="password" type="password" autocomplete="current-password" required placeholder="Informe a senha" value="'+esc(ui.loginPassword||'')+'"/></label>')+
+ '<p class="access-error" role="alert" '+(ui.loginError?'':'hidden')+'>'+esc(ui.loginError||'')+'</p><button type="submit" class="btn btn-primary access-submit">Entrar '+icon('arrow',17)+'</button></form>'+
+ (patientMode?'<p class="access-help">Seu cadastro é realizado pela clínica.</p>':'')+
+ '<details class="access-demo" '+(ui.loginDemoOpen?'open':'')+'><summary>'+icon('info',16)+' Experimentar com dados fictícios</summary><p>Escolha um exemplo para preencher os campos do login.</p>'+
+ '<label class="form-field"><span>Conta de demonstração</span><select id="demo-login-select"><option value="">Selecionar exemplo</option>'+demoOptions+'</select></label>'+
+ (patientMode?'':'<p>Senha de todos os exemplos: <strong>'+DEMO_LOGIN_PASSWORD+'</strong></p>')+'</details>'+
+ '<p class="access-safety">'+icon('shield',15)+' Protótipo local. Não utilize dados ou senhas reais.</p></section></main>';
+}
+function professionalAccessPanel(db,{esc,icon,btn}){
+ const rows=db.professionals.map(p=>{
+  const a=db.demoAccess.professionals.find(x=>x.professionalId===p.id);
+  const status=a&&a.enabled&&p.active?'Ativo':'Sem acesso ativo';
+  return '<div class="access-account-row"><div><strong>'+esc(p.name)+'</strong><small>'+esc(a?ACCESS_ROLES[a.role]+' · '+status:status)+'</small></div>'+
+   btn(icon('pencil',15)+' Configurar acesso','access-edit-professional','btn btn-outline','data-id="'+esc(p.id)+'"')+'</div>';
+ }).join('');
+ return '<section class="panel adm-section access-accounts"><div class="adm-section-title"><div><h2>Acessos profissionais</h2><p>Defina o perfil e os módulos administrativos liberados para cada profissional.</p></div></div>'+
+ '<div class="access-account-list">'+rows+'</div><p class="access-safety">A senha da demonstração é '+DEMO_LOGIN_PASSWORD+'. As permissões reais e senhas individuais serão configuradas na V20.</p></section>';
+}
+function professionalAccessForm(db,id,{esc,icon}){
+ const p=db.professionals.find(x=>x.id===id);
+ if(!p)return '';
+ const a=db.demoAccess.professionals.find(x=>x.professionalId===id)||{cpf:'',role:'professional',enabled:true,permissions:{}};
+ const selection=(a.role==='professional_admin');
+ return '<form id="professional-access-form" class="modal-form"><p class="modal-copy">'+esc(p.name)+' · somente dados fictícios.</p>'+
+ '<label class="form-field"><span>CPF fictício</span><input name="cpf" inputmode="numeric" required maxlength="14" value="'+esc(a.cpf)+'"/></label>'+
+ '<label class="form-field"><span>Perfil</span><select name="role" id="access-role-select"><option value="professional" '+(!selection?'selected':'')+'>Profissional</option><option value="professional_admin" '+(selection?'selected':'')+'>Profissional administrador</option></select></label>'+
+ '<label class="form-field"><span>Acesso ativo</span><select name="enabled"><option value="yes" '+(a.enabled?'selected':'')+'>Sim</option><option value="no" '+(!a.enabled?'selected':'')+'>Não</option></select></label>'+
+ '<fieldset class="access-permissions" id="access-permissions" '+(!selection?'hidden disabled':'')+'><legend>Permissões administrativas</legend>'+ACCESS_MODULES.map(([key,label])=>
+ '<label class="form-field"><span>'+label+'</span><select name="permission:'+key+'">'+ACCESS_LEVELS.map(([level,name])=>'<option value="'+level+'" '+((a.permissions?.[key]||'none')===level?'selected':'')+'>'+name+'</option>').join('')+'</select></label>').join('')+
+ '<p class="modal-copy">Controle do módulo não permite gerenciar contas ou conceder permissões. Acesso clínico permanece disponível.</p></fieldset>'+
+ '<div class="modal-actions"><button type="button" data-action="close-modal" class="btn btn-outline">Cancelar</button><button type="submit" class="btn btn-primary">'+icon('check',16)+' Salvar acesso</button></div></form>';
+}
+function patientAccessInputs(p={},esc){
+ return '<label class="form-field"><span>CPF fictício <em>*</em></span><input required name="cpf" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" value="'+esc(p.cpf||'')+'"/></label>'+
+ '<label class="form-field"><span>Data de nascimento <em>*</em></span><input required type="date" name="birthDate" value="'+esc(p.birthDate||'')+'"/></label>';
+}
+function patientAccessForm(p,{esc,icon}){
+ return '<form id="patient-access-form" class="modal-form"><p class="modal-copy">Defina os dados fictícios utilizados pela paciente no login. Não insira CPF real.</p>'+patientAccessInputs(p,esc)+
+ '<div class="modal-actions"><button type="button" data-action="close-modal" class="btn btn-outline">Cancelar</button><button type="submit" class="btn btn-primary">'+icon('check',16)+' Salvar acesso</button></div></form>';
+}
+
+// Fonte: src/patient-environment.js
+// Limites de navegação do protótipo, NÃO autenticação ou autorização real.
+const patientActions=new Set(['portal-team','portal-tab','portal-shop','portal-appointment','portal-product-request','close-modal']);
+const patientForms=new Set(['portal-anamnesis-form','portal-product-form','portal-appointment-form']);
+const patientModals=new Set(['portal-product','portal-appointment']);
+const patientTabsAllowed=new Set(['home','care','anamnesis','shop','requests']);
+function isPatientEnvironment(ui){return ui.page==='portal'&&ui.portalMode==='patient';}
+function patientActionAllowed(ui,action){return !isPatientEnvironment(ui)||patientActions.has(action);}
+function patientFormAllowed(ui,id){return isPatientEnvironment(ui)===patientForms.has(id);}
+function patientModalAllowed(ui){return !isPatientEnvironment(ui)||patientModals.has(ui.modal);}
+function patientTabAllowed(tab){return patientTabsAllowed.has(tab);}
+function patientRequestData(ui,values){
+ if(!isPatientEnvironment(ui)||!ui.portalPatientId||values.patientId!==ui.portalPatientId)
+  throw Error('A solicitação deve pertencer à paciente selecionada.');
+ return {...values,patientId:ui.portalPatientId};
+}
+
+// Fonte: src/access-policy.js
+// Guardas da interface demonstrativa. A V20 deverá reaplicar as regras no servidor.
+
+
+const readStock=new Set(['stock-tab','stock-clear-focus','return-stock-session']);
+const readFinance=new Set(['fin-tab','fin-all-plans','fin-back-plan','fin-go-plans']);
+const readOps=new Set(['ops-filter','ops-clear-filters','ops-open','ops-audit','ops-open-agenda','ops-open-anamnesis','ops-open-docs','ops-open-portal','ops-open-communication','ops-open-stock']);
+const readComm=new Set(['comm-tab','comm-filter','comm-copy','comm-open-agenda']);
+const clinicPaymentContext=ui=>['encounter','patient-detail'].includes(ui.page);
+const clinicStockContext=ui=>Boolean(ui.stockSessionId)&&(['encounter','products'].includes(ui.page));
+function interfaceActionAllowed(db,ui,d){
+ const a=ui.access,action=d.action;
+ if(!a)return ['login-profile'].includes(action);
+ if(action==='logout')return true;
+ if(!patientActionAllowed(ui,action))return false;
+ if(a.role==='patient')return isPatientEnvironment(ui)&&action!=='portal-team';
+ if(a.role==='owner')return true;
+ if(action==='start-appointment'){const ap=db.appointments.find(x=>x.id===d.id);return ap?.professionalId===a.professionalId;}
+ if(action==='reset-demo'||action==='ops-seed'||action==='access-edit-professional')return false;
+ if(action==='navigate')return canAccessPage(a,d.page);
+ if(action==='portal-ops')return canAccessModule(a,'operations');
+ if(action==='admin-tab')return canAccessAdminTab(a,d.tab);
+ if(action.startsWith('admin-')){
+  if(action==='admin-open-agenda')return true;
+  if(action==='admin-edit-settings')return canAccessModule(a,'settings','edit');
+  if(action==='admin-new-staff')return false;
+  return canAccessModule(a,'team','edit');
+ }
+ if(action.startsWith('report-'))return canAccessModule(a,'reports');
+ if(action.startsWith('comm-'))return canAccessModule(a,'communications',readComm.has(action)?'view':action==='comm-dismiss'?'full':'edit');
+ if(action.startsWith('ops-')){
+  // Atalhos clínicos também existem na ficha/portal sem acesso à central geral.
+  if(['ops-open-anamnesis','ops-open-docs'].includes(action)&&ui.page!=='operations')return true;
+  if(action==='ops-open-stock'&&!canAccessModule(a,'stock'))return false;
+  if(action==='ops-open-communication'&&!canAccessModule(a,'communications'))return false;
+  if(action==='ops-fulfill'){
+   const req=db.portalRequests.find(x=>x.id===d.id);
+   return canAccessModule(a,'operations','edit')&&Boolean(req)&&(req.kind==='product'?canAccessModule(a,'stock','edit'):Boolean(a.professionalId)||canAccessModule(a,'agenda','edit'));
+  }
+  if(action==='ops-open-pay')return canAccessModule(a,'finance','edit')&&canAccessModule(a,'operations');
+  const level=readOps.has(action)?'view':action==='ops-decline'?'full':'edit';
+  return canAccessModule(a,'operations',level);
+ }
+ if(action.startsWith('stock-')){
+  if(['stock-consume','stock-consume-product'].includes(action)&&clinicStockContext(ui))return true;
+  return canAccessModule(a,'stock',readStock.has(action)?'view':'edit');
+ }
+ if(action.startsWith('fin-')||action==='compl-payment'){
+  if(['fin-new-charge','fin-remove-charge','fin-pay-session','compl-payment'].includes(action)&&clinicPaymentContext(ui))return true;
+  if(action==='fin-stock-purchase')return canAccessModule(a,'stock','edit')&&canAccessModule(a,'finance','edit');
+  return canAccessModule(a,'finance',readFinance.has(action)?'view':['fin-remove-charge','fin-renegotiate'].includes(action)?'full':'edit');
+ }
+ if(['agenda-cancel','agenda-confirm'].includes(action)){
+  const ap=db.appointments.find(x=>x.id===d.id);
+  return canEditAgendaProfessional(a,ap?.professionalId)&&(action!=='agenda-cancel'||ap?.professionalId===a.professionalId||canAccessModule(a,'agenda','full'));
+ }
+ if(action==='agenda-book-slot')return canEditAgendaProfessional(a,d.professional);
+ return true;
+}
+function interfaceFormAllowed(db,ui,id,values={}){
+ const a=ui.access;
+ if(!a)return id==='login-form';
+ if(id==='login-form'||!patientFormAllowed(ui,id))return false;
+ if(a.role==='patient')return isPatientEnvironment(ui);
+ if(a.role==='owner')return true;
+ if(id==='professional-access-form'||id==='admin-staff-form')return false;
+ if(id==='admin-settings-form')return canAccessModule(a,'settings','edit');
+ if(id.startsWith('admin-'))return canAccessModule(a,'team',values.active==='no'?'full':'edit');
+ if(id==='new-appointment-form'||id==='agenda-block-form')return canEditAgendaProfessional(a,values.professionalId);
+ if(id==='comm-template-form')return canAccessModule(a,'communications','edit');
+ if(id==='ops-appointment-form')return canAccessModule(a,'operations','edit')&&canEditAgendaProfessional(a,values.professionalId);
+ if(id==='ops-product-form')return canAccessModule(a,'operations','edit')&&canAccessModule(a,'stock','edit');
+ if(id.startsWith('stock-')){
+  if(id==='stock-consume-form'&&clinicStockContext(ui)&&values.sessionId===ui.stockSessionId)return true;
+  if(id==='stock-receive-form'&&values.purchaseOnCredit==='yes')return canAccessModule(a,'stock','edit')&&canAccessModule(a,'finance','edit');
+  return canAccessModule(a,'stock','edit');
+ }
+ if(id.startsWith('fin-')){
+  if(id==='fin-charge-form'&&ui.page==='encounter'&&values.sessionId===ui.currentSessionId)return true;
+  if(id==='fin-payment-form'&&clinicPaymentContext(ui)&&values.kind==='session'&&values.referenceId===ui.finRefId&&ui.finRefKind==='session')return true;
+  return canAccessModule(a,'finance',values.planId?'full':'edit');
+ }
+ return true;
+}
+function interfaceChangeAllowed(ui,id){
+ if(!ui.access)return id==='demo-login-select';
+ if(ui.access.role==='patient')return false;
+ if(isPatientEnvironment(ui))return id==='portal-patient-selector';
+ if(id==='agenda-pro-filter'&&ownAgendaProfessional(ui.access))return false;
+ return true;
 }
 
 // Fonte: src/demo-care.js
@@ -3868,10 +4156,11 @@ function setIntegratedCheckin(db,sessionId,present){
  s.data.checkin=present?'yes':'';
  return s;
 }
-function beginIntegratedAttendance(db,{patientId,service,appointmentId=null,planId=null,at=new Date().toISOString()}){
+function beginIntegratedAttendance(db,{patientId,service,appointmentId=null,planId=null,professionalId=null,at=new Date().toISOString()}){
  if(!(db.patients||[]).some(p=>p.id===patientId))throw new Error('Paciente não encontrada.');
  const appointment=appointmentId?(db.appointments||[]).find(a=>a.id===appointmentId):null;
  if(appointmentId&&!appointment)throw new Error('Agendamento não encontrado.');
+ if(professionalId&&appointment?.professionalId&&appointment.professionalId!==professionalId)throw new Error('O agendamento pertence a outra profissional.');
  if(appointment&&(appointment.patientId!==patientId||terminalAppointments.has(appointment.status)))
   throw new Error('Agendamento encerrado ou de outra paciente. Não é possível iniciar o atendimento.');
  const prior=(db.sessions||[]).find(s=>s.patientId===patientId&&activeSessions.has(s.status));
@@ -3893,7 +4182,7 @@ function beginIntegratedAttendance(db,{patientId,service,appointmentId=null,plan
  const s=createSession(patientId,appointment?.service||service,date);
  s.startedAt=startedAt.toISOString();
  s.appointmentId=appointment?.id||null;
- s.professionalId=appointment?.professionalId||null;
+ s.professionalId=appointment?.professionalId||professionalId||null;
  s.professionalName=(db.professionals||[]).find(p=>p.id===s.professionalId)?.name||null;
  s.roomId=appointment?.roomId||null;
  s.appointmentStatusBeforeCheckin=appointment?.status==='checked_in'?null:appointment?.status||null;
@@ -4105,10 +4394,11 @@ function integratedConsistencyReport(db){
 
 
 
+
 const STORAGE_KEY='essenza-demo-prototipo-v1';
 const demoInitializers=[ensureDemoCare,ensureDemoAnamnesis,ensureDemoPhotos,ensureDemoDocuments,
  ensureAgendaPro,ensureDemoStock,ensureDemoPortal,ensureDemoAdministration,ensureDemoFinance,
- ensureDemoCommunications,ensureClinicalReview,ensureIntegratedAttendance];
+ ensureDemoCommunications,ensureClinicalReview,ensureIntegratedAttendance,ensureDemoAccess];
 function initializeDemoData(data=seedDemo()){
  return demoInitializers.reduce((state,initialize)=>initialize(state),data);
 }
@@ -4286,30 +4576,13 @@ function managementReportCsv(report){
 }
 
 // Fonte: src/app-state.js
-function createDemoUiState(db){const range=reportMonthRange();return {page:'dashboard',modal:null,currentSessionId:null,patientId:null,patientTab:'overview',photoPatientId:null,photoSelectedId:null,photoMode:'compare',photoReveal:50,patientReturnSession:null,docPatientId:null,docSelectedId:null,docTemplateId:null,search:'',chooseQuery:'',agendaQuery:'',agendaStatus:'all',attendanceQuery:'',attendanceStatus:'all',catalogQuery:'',catalogCategory:'all',stockFilter:'all',financeQuery:'',financeStatus:'all',financeScope:'month',financePlanFocus:null,financePlanBack:null,agendaDate:db.selectedDate||todayISO(),agendaView:'week',agendaProf:'all',agendaPrefill:null,stockChannel:'internal',stockQuery:'',stockFocusId:null,stockCart:[],stockSalePatientId:null,stockSelectedProduct:null,stockSessionId:null,stockReturnSession:null,portalPatientId:db.patients.find(p=>p.id==='P-1001')?.id||db.patients[0]?.id||null,portalMode:'team',portalAnamReturn:null,portalTab:'home',portalProductId:null,opsFilter:'all',opsPriority:'all',opsDeadline:'all',opsQuery:'',opsRequestId:null,adminTab:'team',adminSelectedPro:'PRO-01',adminEditId:null,reportTab:'clinical',reportFrom:range.from,reportTo:range.to,reportProfessional:'all',financeMonth:todayISO().slice(0,7),financeTab:'overview',finRefKind:null,finRefId:null,finPriceId:null,finPlanId:null,stockPurchaseMode:false,commTab:'queue',commFilter:'pending',commFocusId:null,commTemplateId:null,mobileMenu:false,notice:'',focusTarget:null};}
+function createDemoUiState(db){const range=reportMonthRange();return {access:null,loginProfile:'professional',loginIdentifier:'',loginPassword:'',loginBirthDate:'',loginError:'',loginDemoOpen:false,accessEditId:null,page:'dashboard',modal:null,currentSessionId:null,patientId:null,patientTab:'overview',photoPatientId:null,photoSelectedId:null,photoMode:'compare',photoReveal:50,patientReturnSession:null,docPatientId:null,docSelectedId:null,docTemplateId:null,search:'',chooseQuery:'',agendaQuery:'',agendaStatus:'all',attendanceQuery:'',attendanceStatus:'all',catalogQuery:'',catalogCategory:'all',stockFilter:'all',financeQuery:'',financeStatus:'all',financeScope:'month',financePlanFocus:null,financePlanBack:null,agendaDate:db.selectedDate||todayISO(),agendaView:'week',agendaProf:'all',agendaPrefill:null,stockChannel:'internal',stockQuery:'',stockFocusId:null,stockCart:[],stockSalePatientId:null,stockSelectedProduct:null,stockSessionId:null,stockReturnSession:null,portalPatientId:db.patients.find(p=>p.id==='P-1001')?.id||db.patients[0]?.id||null,portalMode:'team',portalAnamReturn:null,portalTab:'home',portalProductId:null,opsFilter:'all',opsPriority:'all',opsDeadline:'all',opsQuery:'',opsRequestId:null,adminTab:'team',adminSelectedPro:'PRO-01',adminEditId:null,reportTab:'clinical',reportFrom:range.from,reportTo:range.to,reportProfessional:'all',financeMonth:todayISO().slice(0,7),financeTab:'overview',finRefKind:null,finRefId:null,finPriceId:null,finPlanId:null,stockPurchaseMode:false,commTab:'queue',commFilter:'pending',commFocusId:null,commTemplateId:null,mobileMenu:false,notice:'',focusTarget:null};}
 // Uma projeção por renderização: listas e indicadores reutilizam o mesmo resultado.
 function dashboardSnapshot(db,today){
  const upcoming=db.appointments.filter(a=>a.date===today&&a.status!=='cancelled').sort((a,b)=>a.time.localeCompare(b.time));
  const inprog=[];let completeToday=0;
  for(const s of db.sessions){if(s.status==='in_progress'||s.status==='paused')inprog.push(s);else if(s.date===today&&s.status==='completed')completeToday++;}
  return {upcoming,inprog,completeToday};
-}
-
-// Fonte: src/patient-environment.js
-// Limites de navegação do protótipo, NÃO autenticação ou autorização real.
-const patientActions=new Set(['portal-team','portal-tab','portal-shop','portal-appointment','portal-product-request','close-modal']);
-const patientForms=new Set(['portal-anamnesis-form','portal-product-form','portal-appointment-form']);
-const patientModals=new Set(['portal-product','portal-appointment']);
-const patientTabsAllowed=new Set(['home','care','anamnesis','shop','requests']);
-function isPatientEnvironment(ui){return ui.page==='portal'&&ui.portalMode==='patient';}
-function patientActionAllowed(ui,action){return !isPatientEnvironment(ui)||patientActions.has(action);}
-function patientFormAllowed(ui,id){return isPatientEnvironment(ui)===patientForms.has(id);}
-function patientModalAllowed(ui){return !isPatientEnvironment(ui)||patientModals.has(ui.modal);}
-function patientTabAllowed(tab){return patientTabsAllowed.has(tab);}
-function patientRequestData(ui,values){
- if(!isPatientEnvironment(ui)||!ui.portalPatientId||values.patientId!==ui.portalPatientId)
-  throw Error('A solicitação deve pertencer à paciente selecionada.');
- return {...values,patientId:ui.portalPatientId};
 }
 
 // Fonte: src/anamnesis-view.js
@@ -4583,14 +4856,14 @@ const dayLabel=date=>toDate(date).toLocaleDateString('pt-BR',{weekday:'long',day
 function agendaProMarkup(db,ui,{esc,icon,btn,badge,avatar}){
  const date=ui.agendaDate;
  const view=AGENDA_VIEWS.includes(ui.agendaView)?ui.agendaView:'week';
- const pros=db.professionals.filter(x=>x.active);
- const prof=pros.some(p=>p.id===ui.agendaProf)?ui.agendaProf:'all';
- const options='<option value="all" '+(prof==='all'?'selected':'')+'>Toda a equipe</option>'+pros.map(p=>'<option value="'+esc(p.id)+'" '+(p.id===prof?'selected':'')+'>'+esc(p.name)+'</option>').join('');
+ const pros=db.professionals.filter(x=>x.active&&(!ui.agendaOwnProfessional||x.id===ui.agendaOwnProfessional));
+ const prof=ui.agendaOwnProfessional|| (pros.some(p=>p.id===ui.agendaProf)?ui.agendaProf:'all');
+ const options=(ui.agendaOwnProfessional?'':'<option value="all" '+(prof==='all'?'selected':'')+'>Toda a equipe</option>')+pros.map(p=>'<option value="'+esc(p.id)+'" '+(p.id===prof?'selected':'')+'>'+esc(p.name)+'</option>').join('');
  const range=view==='month'?monthDates(date):view==='week'?Array.from({length:7},(_,i)=>datePlus(weekStart(date),i)):[date];
  const start=range[0],end=range[range.length-1];
  const totals=db.appointments.filter(a=>a.date>=start&&a.date<=end&&(prof==='all'||a.professionalId===prof)&&!['cancelled','no_show'].includes(a.status));
  const confirmed=totals.filter(a=>['confirmed','checked_in'].includes(a.status)).length;
- const returns=suggestedReturns(db).filter(s=>s.data.followup>=datePlus(date,-30));
+ const returns=suggestedReturns(db).filter(s=>(!ui.agendaOwnProfessional||s.professionalId===ui.agendaOwnProfessional)&&s.data.followup>=datePlus(date,-30));
  const stats='<div class="agenda-v9-stats"><div><span class="stat-dot green"></span><strong>'+totals.length+'</strong><small>agendamentos</small></div><div><span class="stat-dot lavender"></span><strong>'+confirmed+'</strong><small>confirmados</small></div><div><span class="stat-dot peach"></span><strong>'+returns.length+'</strong><small>retornos sugeridos</small></div></div>';
  const head='<div class="agenda-v9-tools"><div class="agenda-v9-picker">'+
  '<button data-action="agenda-prev" aria-label="Período anterior">'+icon('back',17)+'</button>'+
@@ -4679,8 +4952,8 @@ function agendaSlotCandidates(db,{date,professionalId,patientId,duration,service
 function agendaAppointmentForm(db,ui,{esc,icon}){
  const pref=ui.agendaPrefill||{},day=pref.date||ui.agendaDate;
  const pId=db.patients.some(p=>p.id===pref.patientId)?pref.patientId:'';
- const pros=db.professionals.filter(p=>p.active);
- const requested=pref.professionalId||(ui.agendaProf!=='all'?ui.agendaProf:null);
+ const pros=db.professionals.filter(p=>p.active&&(!ui.agendaEditProfessional||p.id===ui.agendaEditProfessional));
+ const requested=ui.agendaEditProfessional||pref.professionalId||(ui.agendaProf!=='all'?ui.agendaProf:null);
  const selectedPro=pros.find(p=>p.id===requested&&(!pref.service||agendaServices(db,p.id).some(s=>s.name===pref.service)))||
   (pref.service?pros.find(p=>agendaServices(db,p.id).some(s=>s.name===pref.service)):null)||pros[0];
  const proId=selectedPro?.id||'';
@@ -4705,9 +4978,9 @@ function agendaAppointmentForm(db,ui,{esc,icon}){
  (pref.returnFromSessionId?'<input type="hidden" name="returnFromSessionId" value="'+esc(pref.returnFromSessionId)+'"/><div class="agenda-v9-modal-hint">Retorno vinculado ao atendimento concluído.</div>':'')+
  '<div class="modal-actions"><button type="button" data-action="close-modal" class="btn btn-outline">Cancelar</button><button type="submit" class="btn btn-primary">'+icon('check',17)+' Agendar</button></div></form>';
 }
-function agendaBlockForm(db,date,{esc},professionalId=null){
+function agendaBlockForm(db,date,{esc},professionalId=null,onlyProfessional=null){
  return '<form class="modal-form" id="agenda-block-form"><p class="agenda-v9-modal-hint">Exemplo de ausência, reunião ou intervalo da profissional. O bloqueio não poderá coincidir com agendamentos existentes.</p>'+
- '<label class="form-field"><span>Profissional *</span><select name="professionalId" required>'+db.professionals.filter(p=>p.active).map(p=>'<option value="'+esc(p.id)+'" '+(p.id===professionalId?'selected':'')+'>'+esc(p.name)+'</option>').join('')+'</select></label>'+
+ '<label class="form-field"><span>Profissional *</span><select name="professionalId" required>'+db.professionals.filter(p=>p.active&&(!onlyProfessional||p.id===onlyProfessional)).map(p=>'<option value="'+esc(p.id)+'" '+(p.id===professionalId?'selected':'')+'>'+esc(p.name)+'</option>').join('')+'</select></label>'+
  '<label class="form-field"><span>Data *</span><input name="date" type="date" required value="'+esc(date)+'"/></label>'+
  '<div class="field-row"><label class="form-field"><span>Início *</span><input name="start" type="time" required value="15:00"/></label><label class="form-field"><span>Fim *</span><input name="end" type="time" required value="16:00"/></label></div>'+
  '<label class="form-field"><span>Motivo *</span><input name="reason" required minlength="3" maxlength="100" placeholder="Ex.: Reunião de equipe"/></label>'+
@@ -4847,7 +5120,7 @@ function portalPatientMarkup(db,ui,{esc,icon,btn}){
  const active=ui.portalTab||'home';
  const nav=tabs.map(([key,name])=>'<button type="button" data-action="portal-tab" data-tab="'+key+'" class="'+(active===key?'active':'')+'" aria-current="'+(active===key?'page':'false')+'">'+(key==='home'?icon('home',17):key==='care'?icon('heart',17):key==='shop'?icon('bag',17):icon('clipboard',17))+'<span>'+name+'</span></button>').join('');
  const top='<div class="v11-patient-frame"><header class="v11-patient-top"><div class="v11-patient-brand"><span class="v11-brand-flower">✦</span><div><strong>essenza<span>.</span></strong><small>MINHA JORNADA</small></div></div><div class="v11-patient-topright"><span class="v11-demo-pill">DEMONSTRAÇÃO</span><div class="v11-patient-avatar">'+esc(data.patient.firstName.slice(0,1))+'</div></div></header>'+
- '<div class="v11-patient-selector"><div><span>Visualizar como paciente fictícia</span><select id="portal-patient-selector">'+patientNames+'</select></div>'+btn('Área da clínica '+icon('arrow',14),'portal-team','btn btn-outline')+'</div>'+
+ '<div class="v11-patient-selector">'+(ui.access?.role==='patient'?'<div class="access-patient-identity">'+esc(data.patient.firstName)+' · Meu portal</div>'+btn('Sair '+icon('logout',14),'logout','btn btn-outline'):'<div><span>Visualizar como paciente fictícia</span><select id="portal-patient-selector">'+patientNames+'</select></div>'+btn('Área da clínica '+icon('arrow',14),'portal-team','btn btn-outline'))+'</div>'+
  '<nav class="v11-patient-nav" aria-label="Navegação do portal">'+nav+'</nav><main class="v11-portal-main">';
  const welcome='<section class="v11-welcome"><div><div class="v11-overline">SEU ESPAÇO DE CUIDADO</div><h1>Olá, '+esc(data.patient.firstName)+' <span>✳</span></h1><p>Um lugar especial para acompanhar sua jornada e conversar com a clínica.</p>'+
   '<div class="v11-welcome-actions">'+btn('Solicitar horário '+icon('arrow',17),'portal-appointment','v11-pill-primary')+btn('Explorar produtos','portal-shop','v11-pill-light')+'</div></div>'+
@@ -4918,7 +5191,7 @@ function portalTeamMarkup(db,ui,{esc,icon,btn,badge}){
  '<div class="v11-team-divider"></div><h3>Orientações já liberadas</h3>'+(guideRows||'<p class="v11-muted">Nenhuma orientação publicada.</p>')+
  '</div></section><section class="panel v11-team-card"><div class="v11-team-card-head"><h2>Solicitações recebidas</h2><p>Pedidos de contato e produtos. Não há cobrança nem reserva automática.</p></div>'+
  '<div class="v11-queue">'+(entries||'<div class="v11-empty-queue">'+icon('clipboard',28)+'<h3>Caixa de solicitações vazia</h3><p>Use a prévia da paciente para simular pedidos.</p></div>')+'</div>'+
- '</section></div><p class="v11-team-warning">'+icon('info',16)+' A troca de perfis é apenas um controle de demonstração. Não existe login real nem proteção de dados no servidor nesta versão.</p></div>';
+ '</section></div><p class="v11-team-warning">'+icon('info',16)+' A prévia da paciente é exclusiva da equipe demonstrativa. O login simulado não protege os dados no servidor.</p></div>';
 }
 function portalRequestModal(db,ui,{esc}){
  const pid=ui.portalPatientId||db.patients[0]?.id;
@@ -5245,8 +5518,8 @@ function operationsMarkup(db,ui,{esc,icon,btn,badge}){
  '<div class="ops-result-count" aria-live="polite">'+rows.reduce((sum,x)=>sum+x.count,0)+' item(ns) em '+rows.length+' ação(ões)</div>'+
  '<div class="ops-alert-list">'+(list||'<div class="ops-empty">'+icon('circleCheck',28)+'<h3>Nenhum item para esses filtros</h3><p>Altere os filtros para consultar outras pendências.</p></div>')+'</div></section></div>';
 }
-function operationsAppointmentModal(db,request,{esc,icon}){
- const professional=db.professionals.filter(x=>x.active&&professionalOffers(db,x.id,request.requestedService));
+function operationsAppointmentModal(db,request,{esc,icon},onlyProfessional=null){
+ const professional=db.professionals.filter(x=>x.active&&(!onlyProfessional||x.id===onlyProfessional)&&professionalOffers(db,x.id,request.requestedService));
  const professionalId=professional[0]?.id||'';
  const day=request.requestedDate||todayISO();
  const duration=agendaDuration(db.procedures.find(p=>p.active&&p.name===request.requestedService));
@@ -5296,7 +5569,7 @@ function adminPanelMarkup(db,ui,{esc,icon,btn,badge}){
  [icon('shield',20),countActive(staff),'Equipe cadastrada']
  ].map(x=>'<div><span>'+x[0]+'</span><strong>'+x[1]+'</strong><small>'+x[2]+'</small></div>').join('')+'</div>';
  const tabs=[['team','Profissionais'],['schedule','Horários'],['rooms','Salas'],['access','Funções e equipe'],['settings','Clínica']];
- const controls='<nav class="adm-tabs" aria-label="Áreas administrativas">'+tabs.map(([id,name])=>
+ const controls='<nav class="adm-tabs" aria-label="Áreas administrativas">'+tabs.filter(([id])=>canAccessAdminTab(ui.access,id)).map(([id,name])=>
  '<button data-action="admin-tab" data-tab="'+id+'" class="'+(id===tab?'active':'')+'">'+name+'</button>').join('')+'</nav>';
  const proc=(p)=>((p.procedureIds||[]).map(id=>db.procedures.find(x=>x.id===id)?.name).filter(Boolean));
  const proCards=pros.map(p=>{
@@ -5344,13 +5617,13 @@ function adminPanelMarkup(db,ui,{esc,icon,btn,badge}){
  badge(s.active?'Cadastro fictício':'Inativo',s.active?'green':'neutral')+'</div>';
  }).join('');
  const roleCards=STAFF_ROLES.map(r=>'<article class="adm-role"><div class="adm-role-icon">'+icon('shield',20)+'</div><div><strong>'+esc(r.name)+'</strong><small>'+esc(r.description)+'</small></div></article>').join('');
- const access='<div class="adm-access-grid"><section class="panel adm-section"><div class="adm-section-title"><div><span class="adm-overline">CADASTROS DA EQUIPE</span>'+
+ const access=professionalAccessPanel(db,{esc,icon,btn})+'<div class="adm-access-grid"><section class="panel adm-section"><div class="adm-section-title"><div><span class="adm-overline">CADASTROS DA EQUIPE</span>'+
  '<h2>Usuários planejados</h2><p>Vínculos e funções para preparar o futuro acesso.</p></div>'+
  btn(icon('plus',16)+' Incluir pessoa','admin-new-staff','btn btn-primary')+'</div>'+
  '<div class="adm-staff-list">'+staffRows+'</div></section>'+
  '<section class="panel adm-section"><div class="adm-section-title"><div><span class="adm-overline">PERFIS DE USO</span><h2>Funções disponíveis</h2>'+
  '<p>As permissões reais serão aplicadas no backend ao final do projeto.</p></div></div><div class="adm-role-list">'+roleCards+'</div></section></div>'+
- '<div class="adm-warning">'+icon('shield',18)+' <span>Estes perfis são apenas dados demonstrativos. Não existe login, senha ou restrição real de acesso nesta versão.</span></div>';
+ '<div class="adm-warning">'+icon('shield',18)+' <span>Funções e acessos simulados neste navegador. A autenticação e as permissões reais serão implantadas na V20.</span></div>';
  const settings=db.clinicSettings;
  const configRows=[
  ['Clínica',settings.clinicName],['Retorno sugerido',settings.returnDays+' dias'],
@@ -5363,7 +5636,7 @@ function adminPanelMarkup(db,ui,{esc,icon,btn,badge}){
  '<div class="adm-settings-list">'+configRows.map(([label,value])=>'<div><span>'+esc(label)+'</span><strong>'+esc(value)+'</strong></div>').join('')+'</div>'+
  '<div class="adm-note">'+icon('file',17)+'<p>Os termos físicos continuam com espaço obrigatório para assinatura da paciente e profissional em todas as páginas.</p></div></section>';
  const content=tab==='schedule'?schedule:tab==='rooms'?roomsPage:tab==='access'?access:tab==='settings'?general:team;
- return '<div class="adm-root">'+head+summary+controls+content+
+ return '<div class="adm-root">'+head+(canAccessModule(ui.access,'team')?summary:'')+controls+content+
  '<div class="adm-endnote">'+icon('shield',17)+' Administração demonstrativa: não inserir informações reais de funcionários nem pacientes; todas as configurações estão neste navegador.</div></div>';
 }
 const opts=(arr,value='')=>arr.map(([id,name])=>'<option value="'+id+'" '+(id===value?'selected':'')+'>'+name+'</option>').join('');
@@ -5371,7 +5644,7 @@ function adminModalMarkup(db,ui,{esc,icon}){
  const mode=ui.modal,editId=ui.adminEditId;
  const p=db.professionals.find(x=>x.id===editId);
  const room=db.rooms.find(x=>x.id===editId);
- const head='<p class="adm-modal-hint">Configuração fictícia: disponível apenas neste navegador, sem criar contas ou conexão com servidor.</p>';
+ const head='<p class="adm-modal-hint">Configuração fictícia, disponível apenas neste navegador, sem conexão com servidor.</p>';
  const buttons='<div class="modal-actions"><button type="button" data-action="close-modal" class="btn btn-outline">Cancelar</button>'+
  '<button type="submit" class="btn btn-primary">'+icon('check',16)+' Salvar alterações</button></div>';
  if(mode==='admin-professional'){
@@ -5985,6 +6258,22 @@ function printableManagementReport(report,esc){
 const app=document.querySelector('#app');
 let db=loadDemoData(localStorage);
 let ui=createDemoUiState(db);
+function enterDemoAccess(values){
+ const actor=resolveDemoLogin(db,values);
+ ui=createDemoUiState(db);ui.access=actor;
+ if(actor.role==='patient'){ui.page='portal';ui.portalMode='patient';ui.portalPatientId=actor.patientId;}
+ else if(actor.professionalId){ui.agendaProf=actor.professionalId;ui.adminTab=firstAdminTab(actor);}
+ window.scrollTo(0,0);render();
+}
+function exitDemoAccess(){clearTimeout(noticeTimer);ui=createDemoUiState(db);window.scrollTo(0,0);render();}
+function restrictInterfaceControls(){
+ // O mesmo predicado é aplicado aos controles visíveis e aos eventos.
+ for(const control of app.querySelectorAll?.('[data-action]')||[]){
+  if(!interfaceActionAllowed(db,ui,control.dataset)){
+   control.disabled=true;control.setAttribute('aria-disabled','true');control.setAttribute('data-access-restricted','');control.title='Ação não liberada para este perfil';
+  }
+ }
+}
 let noticeTimer=null;
 function persist(){try{saveDemoData(localStorage,db);}catch(e){showNotice('Não foi possível salvar os dados deste navegador.','danger');}}
 function showNotice(msg,type='success'){const feedback=document.querySelector('#form-feedback');if(type==='danger'&&ui.modal&&feedback){feedback.textContent=msg;feedback.hidden=false;feedback.scrollIntoView?.({block:'nearest'});return;}ui.notice=msg;clearTimeout(noticeTimer);const el=document.querySelector('#toast');if(el){el.className='toast '+type;el.innerHTML=`${icon(type==='danger'?'warning':'circleCheck',17)} ${esc(msg)}`;el.hidden=false;}noticeTimer=setTimeout(()=>{const t=document.querySelector('#toast');if(t)t.hidden=true;ui.notice='';},3500);}
@@ -6009,8 +6298,8 @@ function navItem([page,ico,label]){
 }
 function sidebar(){return `<aside id="main-navigation" class="sidebar ${ui.mobileMenu?'open':''}" aria-label="Menu principal">
   <div class="brand"><div class="brand-mark"><span>e</span><i></i></div><div><div class="brand-name">essenza<span class="brand-dot">.</span></div><div class="brand-caption">GESTÃO CLÍNICA</div></div><button type="button" class="nav-close" data-action="toggle-menu" aria-label="Fechar menu">${icon('close',20)}</button></div>
-  <nav class="nav-groups" aria-label="Módulos da clínica">${navGroups.map(([label,items])=>`<section class="nav-group" aria-label="${label}"><div class="side-overline">${label}</div><div class="side-nav">${items.map(navItem).join('')}</div></section>`).join('')}</nav>
-  <div class="sidebar-bottom"><div class="account">${avatar({name:'Equipe da clínica',color:'mint'},'small')}<div><strong>Equipe da clínica</strong><span>Ambiente demonstrativo</span></div></div><button data-action="reset-demo" class="reset-demo">${icon('refresh',15)} Restaurar demonstração</button></div>
+  <nav class="nav-groups" aria-label="Módulos da clínica">${navGroups.map(([label,items])=>[label,items.filter(([page])=>canAccessPage(ui.access,page))]).filter(([,items])=>items.length).map(([label,items])=>`<section class="nav-group" aria-label="${label}"><div class="side-overline">${label}</div><div class="side-nav">${items.map(navItem).join('')}</div></section>`).join('')}</nav>
+  <div class="sidebar-bottom"><div class="account">${avatar({name:ui.access?.name||'Equipe da clínica',color:'mint'},'small')}<div><strong>${esc(ui.access?.name||'Equipe da clínica')}</strong><span>${esc(ACCESS_ROLES[ui.access?.role]||'Demonstração')}</span></div></div><button data-action="logout" class="reset-demo">${icon('logout',15)} Sair</button>${ui.access?.role==='owner'?'<button data-action="reset-demo" class="reset-demo">'+icon('refresh',15)+' Restaurar demonstração</button>':''}</div>
 </aside>`;}
 function topbar(){const titles={dashboard:'Visão geral',agenda:'Agenda clínica',patients:'Pacientes',attendance:'Atendimentos',catalog:'Procedimentos',gallery:'Fotos e evolução',documents:'Documentos e termos',products:'Produtos e estoque',portal:'Portal da paciente',operations:'Central de operações',finance:'Financeiro',reports:'Relatórios',communications:'Comunicação',admin:'Administração','patient-detail':'Ficha da paciente'};return `<header class="topbar"><div class="topbar-left"><button type="button" class="menu-toggle" data-action="toggle-menu" aria-label="${ui.mobileMenu?'Fechar menu':'Abrir menu'}" aria-controls="main-navigation" aria-expanded="${ui.mobileMenu}">${icon('menu',21)}</button><div class="crumb">Área de trabalho <span class="slash">/</span> <strong>${titles[ui.page]||'Atendimento'}</strong></div></div><div class="topbar-right"><span class="today-label">${icon('calendar',16)} ${esc(formatDate(todayISO(),{day:'2-digit',month:'long',year:'numeric'}))}</span><div class="demo-indicator"><span></span> Dados fictícios</div><button class="top-icon" data-action="help" aria-label="Informações sobre o protótipo">${icon('info',18)}</button></div></header>`;}
 function stats({upcoming,inprog,completeToday}=dashboardSnapshot(db,todayISO())){return [
@@ -6019,15 +6308,15 @@ function stats({upcoming,inprog,completeToday}=dashboardSnapshot(db,todayISO()))
   {label:'Concluídos hoje',value:completeToday,trend:'Finalizados no sistema',icon:'circleCheck',cls:'lilac'},
   {label:'Pacientes cadastrados',value:db.patients.length,trend:'Base demonstrativa',icon:'users',cls:'blue'},
 ];}
-function dashboard(){const snapshot=dashboardSnapshot(db,todayISO()),{upcoming,inprog}=snapshot;return `${heading('','Bom dia, equipe <span class="sun">✳</span>','Agenda e atendimentos de hoje.',btn(`${icon('plus',18)} Novo agendamento`,'new-appointment'))}
-  ${operationsDashboardNudge(db,{esc,icon,btn})}
+function dashboard(){const own=ownAgendaProfessional(ui.access),snapshot=dashboardSnapshot(own?{...db,appointments:db.appointments.filter(a=>a.professionalId===own),sessions:db.sessions.filter(a=>a.professionalId===own)}:db,todayISO()),{upcoming,inprog}=snapshot;return `${heading('','Bom dia, equipe <span class="sun">✳</span>','Agenda e atendimentos de hoje.',btn(`${icon('plus',18)} Novo agendamento`,'new-appointment'))}
+  ${canAccessModule(ui.access,'operations')?operationsDashboardNudge(db,{esc,icon,btn}):''}
   <div class="stat-grid">${stats(snapshot).map(s=>`<div class="stat-card"><div class="stat-icon ${s.cls}">${icon(s.icon,21)}</div><div class="stat-label">${s.label}</div><div class="stat-number">${s.value.toString().padStart(2,'0')}</div><div class="stat-caption">${s.trend}</div></div>`).join('')}</div>
   <div class="dashboard-grid"><section class="panel schedule-panel"><div class="panel-head"><div><h2>Agenda de hoje</h2><p>${esc(formatDate(todayISO(),{weekday:'long',day:'2-digit',month:'long'}))} · ${upcoming.length} agendamento(s)</p></div>${btn(`Ver agenda ${icon('arrow',15)}`,'open-agenda','btn btn-quiet')}</div><div class="appointments-list">${upcoming.length?upcoming.map(a=>appointmentRow(a,true)).join(''):empty('calendar','Sua agenda está livre','Adicione um agendamento para começar o dia.')}</div></section>
   <aside class="right-column"><div class="focus-card"><h3>Novo atendimento</h3>${btn(`Escolher paciente ${icon('arrow',16)}`,'choose-patient','btn btn-light')}</div>
   <section class="panel compact-panel"><div class="panel-head"><div><h2>Em andamento</h2><p>Continue de onde parou</p></div></div>${inprog.length?inprog.map(s=>`<button class="ongoing-row" data-action="open-session" data-id="${esc(s.id)}">${avatar(patient(s.patientId),'small')}<span><strong>${esc(patient(s.patientId)?.name||'Paciente')}</strong><small>${s.status==='paused'?'Pausado':'Etapa '+(s.step+1)+': '+STAGES[s.step].label}</small></span>${icon('chevron',18)}</button>`).join(''):'<div class="tiny-empty">Nenhum atendimento em aberto.</div>'}</section></aside></div>
   <div class="subtle-footnote">${icon('shield',15)} Protótipo para avaliar experiência de uso. Não registrar dados reais de pacientes.</div>`;}
 function appointmentRow(a,mini=false){const p=patient(a.patientId);const s=sessionForAppointment(a);const ongoing=s&&['in_progress','paused'].includes(s.status);let state=s?.status==='completed'?'Finalizado':ongoing?statusLabel(s.status):statusLabel(a.status);return `<div class="appointment-row"><div class="time-block"><span>${esc(a.time)}</span><small>${a.duration||60} min</small></div><div class="line-dot"></div>${avatar(p,'small')}<div class="appointment-body"><strong>${esc(p?.name||'Paciente')}</strong><span>${esc(a.service)}</span></div><div class="appt-state">${badge(state,s?.status==='completed'?'green':ongoing?'amber':'neutral')}</div>${btn(`${ongoing?'Retomar':s?.status==='completed'?'Consultar':'Atender'} ${icon('chevron',16)}`,'start-appointment','btn btn-outline',`data-id="${esc(a.id)}"`)}</div>`;}
-function agenda(){return agendaProMarkup(db,ui,{esc,icon,btn,badge,avatar});}
+function agenda(){return agendaProMarkup(db,{...ui,agendaOwnProfessional:ownAgendaProfessional(ui.access)},{esc,icon,btn,badge,avatar});}
 function patients(){
  const found=db.patients.filter(p=>matchesSearch(ui.search,p.name,p.phone,p.email,p.id));
  return `${heading('','Pacientes','',btn(`${icon('plus',18)} Nova paciente`,'new-patient'))}
@@ -6072,7 +6361,7 @@ function patientDetail(){
    (entries.length?entries.map(e=>'<div class="timeline-item"><div class="timeline-mark"></div><div><time>'+esc(new Date(e.at).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}))+'</time><strong>'+esc(e.title)+'</strong><p>'+esc(e.detail)+'</p></div></div>').join(''):empty('clock','Sem eventos','Inicie um atendimento ou registre um plano.'))+'</div></section>';
  }
  const linkedSession=patientContextSession();
- return '<div class="detail-back">'+(linkedSession?btn(icon('back',18)+' Voltar ao atendimento','return-patient-session','btn btn-outline'):btn(icon('back',18)+' Pacientes','back-patients','btn btn-quiet'))+'</div><div class="patient-hero"><div class="patient-hero-main">'+avatar(p,'large')+'<div><div class="eyebrow">Ficha da paciente</div><h1>'+esc(p.name)+'</h1><p>'+icon('phone',15)+' '+esc(p.phone||'Não informado')+' · '+esc(p.email||'E-mail não informado')+'</p></div></div>'+btn(icon('plus',18)+' Iniciar atendimento','start-patient','btn btn-primary','data-id="'+esc(p.id)+'"')+'</div>'+tabsHtml+body;
+ return '<div class="detail-back">'+(linkedSession?btn(icon('back',18)+' Voltar ao atendimento','return-patient-session','btn btn-outline'):btn(icon('back',18)+' Pacientes','back-patients','btn btn-quiet'))+btn(icon('shield',15)+' Acesso ao portal','edit-patient-access','btn btn-outline','data-id="'+esc(p.id)+'"')+'</div><div class="patient-hero"><div class="patient-hero-main">'+avatar(p,'large')+'<div><div class="eyebrow">Ficha da paciente</div><h1>'+esc(p.name)+'</h1><p>'+icon('phone',15)+' '+esc(p.phone||'Não informado')+' · '+esc(p.email||'E-mail não informado')+'</p></div></div>'+btn(icon('plus',18)+' Iniciar atendimento','start-patient','btn btn-primary','data-id="'+esc(p.id)+'"')+'</div>'+tabsHtml+body;
 }
 function gallery(){
  const pid=ui.photoPatientId||ui.patientId||db.patients[0]?.id;
@@ -6211,8 +6500,10 @@ function encounter(){
 ${finished?`<div class="finished-screen"><div class="finish-symbol">${icon('circleCheck',38)}</div><h2>Atendimento concluído</h2><p>As etapas clínicas foram concluídas. Termos assinados e pagamentos podem ser complementados depois, sem reabrir a sessão.</p><div class="finish-summary"><strong>${esc(s.service)}</strong><span>${prettyDate(s.date)} · ${esc(p?.name||'Paciente')}</span><p><b>Resultado:</b> ${esc(s.data.outcome)}</p><p><b>Orientações:</b> ${esc(s.data.instructions)}</p>${s.data.followup?`<p><b>Retorno sugerido:</b> ${esc(prettyDate(s.data.followup))} (não agendado)</p>`:''}<p><b>Valor cobrado:</b> ${sessionBilling(db,s.id).hasPricing?esc(brl(sessionBilling(db,s.id).charged)):'Não registrado (sessão antiga)'}</p><p><b>Valor a receber:</b> ${esc(brl(sessionBilling(db,s.id).open))}</p></div>${sessionComplementsMarkup(db,s.id,{esc,icon,btn,badge})}${clinicalReviewMarkup(db,s.id,{esc,icon,btn,badge},true)}${btn(`${icon('back',16)} Voltar à paciente`,'open-patient','btn btn-outline',`data-id="${esc(s.patientId)}"`)}</div>`:paused?`<div class="paused-screen"><div class="paused-icon">${icon('clock',30)}</div><h2>Atendimento pausado</h2><p>Os dados permanecem salvos neste navegador. Retome para continuar.</p><div class="pause-reason"><strong>Justificativa da pausa</strong><span>${esc(s.pausedReason||'Não informada')}</span></div>${btn(`${icon('repeat',17)} Retomar atendimento`,'resume-session','btn btn-primary')}</div>`:`${stageFields(s)}<div class="step-bottom"><div class="save-label">${icon('save',16)} <span id="save-indicator">Rascunho salvo neste navegador</span></div><div class="step-actions">${s.step>0?btn(`${icon('back',16)} Anterior`,'prev-step','btn btn-outline'):''}${s.step===STAGES.length-1?btn(`${icon('circleCheck',18)} Finalizar atendimento`,'finish-session','btn btn-primary'):btn(`Continuar ${icon('arrow',17)}`,'next-step','btn btn-primary')}</div></div>`}</div></div>
 <aside class="encounter-aside"><section class="panel context-card"><div class="context-heading"><span>CONTEXTO DA PACIENTE</span>${icon('users',17)}</div><div class="context-patient">${avatar(p)}<div><strong>${esc(p?.name||'Paciente')}</strong><small>${esc(p?.id||'')}</small></div></div><div class="context-divider"></div><div class="context-info"><span>Procedimento</span><strong>${esc(s.service)}</strong></div><div class="context-info"><span>Início</span><strong>${esc(prettyDate(s.date))}</strong></div><div class="context-info"><span>Profissional</span><strong>${esc(s.professionalName||db.professionals.find(p=>p.id===s.professionalId)?.name||'Não vinculada')}</strong></div><div class="context-info"><span>Estado</span><strong>${statusLabel(s.status)}</strong></div><div class="context-info"><span>Pendências clínicas</span><strong id="pending-count">${pending.clinicalCount} itens</strong></div><div class="context-info"><span>Complementos administrativos</span><strong id="admin-pending-count">${pending.administrativeCount} itens</strong></div><div class="context-info"><span>Cobrado</span><strong>${sessionBilling(db,s.id).hasPricing?esc(brl(sessionBilling(db,s.id).charged)):'Não informado'}</strong></div>${s.data.followup?`<div class="context-info"><span>Retorno sugerido</span><strong>${esc(formatDate(s.data.followup))}</strong></div>`:''}<div class="context-divider"></div>${btn(`Abrir ficha completa ${icon('arrow',16)}`,'open-patient','btn btn-quiet',`data-id="${esc(s.patientId)}"`)}</section><section class="help-card">${icon('spark',23)}<h3>Um passo de cada vez.</h3><p>O sistema mostra o que falta para avançar. A avaliação e a conduta permanecem responsabilidade da profissional.</p></section><section class="panel journey-log"><div class="context-heading"><span>LINHA DO TEMPO LOCAL</span>${icon('clock',17)}</div><div id="event-list">${eventList(s)}</div></section></aside></div>`;
 }
-function modal(){if(!ui.modal)return '';const title={patient:'Nova paciente',appointment:'Novo agendamento',choose:'Escolher paciente',help:'Sobre esta demonstração',roadmap:'Módulo planejado',pause:'Pausar atendimento',procedure:'Novo procedimento',plan:'Novo plano de tratamento','anamnesis-question':'Personalizar anamnese','anamnesis-document':'Gerar anamnese para assinatura','photo-pair':'Novo comparativo ilustrativo','doc-create':'Gerar termo personalizado','doc-template':'Editor de modelo','agenda-block':'Bloquear horário','stock-product':'Cadastrar produto','stock-receive':'Entrada de estoque','stock-consume':'Registrar consumo interno','stock-transfer':'Transferir produtos','portal-product':'Solicitar produto','portal-appointment':'Solicitar agendamento','ops-appointment':'Confirmar solicitação de horário','ops-product':'Registrar entrega presencial','admin-professional':'Cadastro de profissional','admin-schedule':'Horários da profissional','admin-room':'Sala de atendimento','admin-staff':'Cadastro da equipe','admin-settings':'Configurações gerais','fin-charge':'Valor cobrado no atendimento','fin-price':'Preço padrão do procedimento','fin-payment':'Registrar pagamento recebido','fin-expense':'Nova conta a pagar','fin-plan':'Acordo de parcelamento','fin-expense-payment':'Pagar ou abater dívida com fornecedor','comm-template':'Editar modelo de mensagem','ops-audit':'Conferência de integrações · V17'}[ui.modal]||'Ação';let contents='';
-  if(ui.modal==='patient')contents=`<form id="new-patient-form" class="modal-form"><label class="form-field"><span>Nome completo <em>*</em></span><input name="name" maxlength="100" required autofocus placeholder="Nome da paciente" /></label><label class="form-field"><span>Telefone</span><input name="phone" type="tel" maxlength="25" placeholder="(00) 00000-0000"/></label><label class="form-field"><span>E-mail</span><input name="email" type="email" maxlength="150" placeholder="nome@exemplo.com"/></label><div class="modal-actions"><button type="button" data-action="close-modal" class="btn btn-outline">Cancelar</button><button type="submit" class="btn btn-primary">${icon('check',17)} Cadastrar paciente</button></div></form>`;
+function modal(){if(!ui.modal)return '';const title={'professional-access':'Configurar acesso profissional','patient-access':'Acesso da paciente',patient:'Nova paciente',appointment:'Novo agendamento',choose:'Escolher paciente',help:'Sobre esta demonstração',roadmap:'Módulo planejado',pause:'Pausar atendimento',procedure:'Novo procedimento',plan:'Novo plano de tratamento','anamnesis-question':'Personalizar anamnese','anamnesis-document':'Gerar anamnese para assinatura','photo-pair':'Novo comparativo ilustrativo','doc-create':'Gerar termo personalizado','doc-template':'Editor de modelo','agenda-block':'Bloquear horário','stock-product':'Cadastrar produto','stock-receive':'Entrada de estoque','stock-consume':'Registrar consumo interno','stock-transfer':'Transferir produtos','portal-product':'Solicitar produto','portal-appointment':'Solicitar agendamento','ops-appointment':'Confirmar solicitação de horário','ops-product':'Registrar entrega presencial','admin-professional':'Cadastro de profissional','admin-schedule':'Horários da profissional','admin-room':'Sala de atendimento','admin-staff':'Cadastro da equipe','admin-settings':'Configurações gerais','fin-charge':'Valor cobrado no atendimento','fin-price':'Preço padrão do procedimento','fin-payment':'Registrar pagamento recebido','fin-expense':'Nova conta a pagar','fin-plan':'Acordo de parcelamento','fin-expense-payment':'Pagar ou abater dívida com fornecedor','comm-template':'Editar modelo de mensagem','ops-audit':'Conferência de integrações · V17'}[ui.modal]||'Ação';let contents='';
+  if(ui.modal==='patient')contents=`<form id="new-patient-form" class="modal-form"><label class="form-field"><span>Nome completo <em>*</em></span><input name="name" maxlength="100" required autofocus placeholder="Nome da paciente" /></label>${patientAccessInputs({},esc)}<label class="form-field"><span>Telefone</span><input name="phone" type="tel" maxlength="25" placeholder="(00) 00000-0000"/></label><label class="form-field"><span>E-mail</span><input name="email" type="email" maxlength="150" placeholder="nome@exemplo.com"/></label><div class="modal-actions"><button type="button" data-action="close-modal" class="btn btn-outline">Cancelar</button><button type="submit" class="btn btn-primary">${icon('check',17)} Cadastrar paciente</button></div></form>`;
+  if(ui.modal==='professional-access')contents=professionalAccessForm(db,ui.accessEditId,{esc,icon});
+  if(ui.modal==='patient-access')contents=patientAccessForm(patient(ui.patientId)||{},{esc,icon});
   if(ui.modal==='anamnesis-question')contents=anamnesisQuestionModal();
   if(ui.modal==='anamnesis-document')contents=anamnesisDocumentModal(db,patientContextSession()?.professionalId||null,{esc});
   if(ui.modal==='photo-pair')contents=photoPairModal(db,ui.page==='patient-detail'?ui.patientId:(ui.photoPatientId||ui.patientId||db.patients[0]?.id),{esc,icon,sessionId:patientContextSession()?.id||null});
@@ -6220,8 +6511,8 @@ function modal(){if(!ui.modal)return '';const title={patient:'Nova paciente',app
   if(ui.modal==='doc-template')contents=templateModal(db,ui.docTemplateId,{esc});
   if(ui.modal==='procedure')contents='<form id="new-procedure-form" class="modal-form"><label class="form-field"><span>Nome do procedimento <em>*</em></span><input name="name" minlength="3" maxlength="100" required placeholder="Ex.: Procedimento demonstrativo" /></label><label class="form-field"><span>Preço padrão (R$)</span><input name="price" required inputmode="decimal" value="0,00" placeholder="120,00"/></label><div class="field-row"><label class="form-field"><span>Categoria</span><select name="category"><option>Facial</option><option>Corporal</option><option>Avaliação</option><option>Outros</option></select></label><label class="form-field"><span>Duração (minutos) <em>*</em></span><input name="duration" type="number" min="15" max="480" value="60" required /></label></div><label class="form-field"><span>Descrição opcional</span><textarea name="description" maxlength="300" rows="3" placeholder="Descrição fictícia do serviço"></textarea></label><div class="modal-actions"><button type="button" data-action="close-modal" class="btn btn-outline">Cancelar</button><button type="submit" class="btn btn-primary">Salvar procedimento</button></div></form>';
   if(ui.modal==='plan')contents='<form id="new-plan-form" class="modal-form"><label class="form-field"><span>Nome do plano <em>*</em></span><input name="title" minlength="3" maxlength="120" required placeholder="Ex.: Programa demonstrativo de cuidado" /></label><label class="form-field"><span>Procedimento <em>*</em></span><select name="procedureId" required>'+db.procedures.filter(p=>p.active).map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join('')+'</select></label><label class="form-field"><span>Quantidade de sessões <em>*</em></span><input name="totalSessions" type="number" min="1" max="24" required value="4"/></label><label class="form-field"><span>Objetivo do plano</span><textarea name="goal" maxlength="500" rows="3" placeholder="Descreva o objetivo demonstrativo"></textarea></label><div class="modal-actions"><button type="button" class="btn btn-outline" data-action="close-modal">Cancelar</button><button type="submit" class="btn btn-primary">Criar plano</button></div></form>';
-  if(ui.modal==='appointment')contents=agendaAppointmentForm(db,ui,{esc,icon});
-  if(ui.modal==='agenda-block')contents=agendaBlockForm(db,ui.agendaDate,{esc},ui.agendaProf);
+  if(ui.modal==='appointment')contents=agendaAppointmentForm(db,{...ui,agendaEditProfessional:ui.access?.professionalId&&!canAccessModule(ui.access,'agenda','edit')?ui.access.professionalId:null},{esc,icon});
+  if(ui.modal==='agenda-block')contents=agendaBlockForm(db,ui.agendaDate,{esc},ui.agendaProf,ui.access?.professionalId&&!canAccessModule(ui.access,'agenda','edit')?ui.access.professionalId:null);
   if(['stock-product','stock-receive','stock-consume','stock-transfer'].includes(ui.modal))contents=stockFormMarkup(db,ui.modal.slice(6),ui,{esc,icon});
   if(ui.modal==='portal-product'||ui.modal==='portal-appointment')contents=portalRequestModal(db,ui,{esc,icon});
   if(ui.modal==='fin-charge'){const s=session(ui.currentSessionId);if(s)contents=financeChargeModal(db,s,{esc,icon});}
@@ -6236,14 +6527,14 @@ function modal(){if(!ui.modal)return '';const title={patient:'Nova paciente',app
    contents=adminModalMarkup(db,ui,{esc,icon});
   if(ui.modal==='ops-appointment'||ui.modal==='ops-product'){
    const req=db.portalRequests.find(x=>x.id===ui.opsRequestId);
-   if(req)contents=ui.modal==='ops-appointment'?operationsAppointmentModal(db,req,{esc,icon}):operationsProductModal(db,req,{esc,icon});
+   if(req)contents=ui.modal==='ops-appointment'?operationsAppointmentModal(db,req,{esc,icon},ui.access?.professionalId&&!canAccessModule(ui.access,'agenda','edit')?ui.access.professionalId:null):operationsProductModal(db,req,{esc,icon});
   }
   if(ui.modal==='choose'){
    const found=db.patients.filter(p=>matchesSearch(ui.chooseQuery,p.name,p.phone,p.email,p.id));
    contents=`<div class="filter-strip choose-search"><label class="filter-search"><span>Buscar paciente</span><input id="choose-query" type="search" value="${esc(ui.chooseQuery)}" aria-label="Buscar paciente" placeholder="Nome ou telefone" autocomplete="off"/></label></div><div class="choose-list">${found.map(p=>`<button class="choose-row" data-action="start-patient" data-id="${esc(p.id)}">${avatar(p,'small')}<span>${esc(p.name)}</span>${icon('arrow',17)}</button>`).join('')||empty('search','Nenhuma paciente encontrada','Tente outro termo.')}</div><div class="modal-actions">${btn(`${icon('plus',16)} Cadastrar nova paciente`,'new-patient','btn btn-outline')}</div>`;
   }
   if(ui.modal==='pause')contents=`<form id="pause-form" class="modal-form"><p class="modal-copy">Você poderá retomar a sessão exatamente de onde parou.</p><label class="form-field"><span>Motivo da pausa <em>*</em></span><textarea name="reason" maxlength="400" rows="3" required placeholder="Ex.: atendimento interrompido para aguardar avaliação"></textarea></label><div class="modal-actions"><button type="button" data-action="close-modal" class="btn btn-outline">Voltar</button><button type="submit" class="btn btn-primary">${icon('clock',16)} Confirmar pausa</button></div></form>`;
-  if(ui.modal==='help')contents=`<div class="modal-copy"><p>Esta versão permite validar a navegação e o fluxo do atendimento. Os dados são fictícios e ficam apenas neste navegador.</p><p><strong>Não use com pacientes reais.</strong> Ainda não há autenticação, banco de dados, compartilhamento, backup clínico ou assinatura eletrônica.</p><p>GitHub e Lovable Cloud serão conectados somente quando a estratégia de publicação for aprovada.</p></div><div class="modal-actions">${btn('Entendi','close-modal','btn btn-primary')}</div>`;
+  if(ui.modal==='help')contents=`<div class="modal-copy"><p>Esta versão permite validar a navegação e o fluxo do atendimento. Os dados são fictícios e ficam apenas neste navegador.</p><p><strong>Não use com pacientes reais.</strong> Ainda não há autenticação, banco de dados, compartilhamento, backup clínico ou assinatura eletrônica.</p><p>O login e as permissões desta versão são simulações de interface. Autenticação real, proteção de arquivos e banco de dados ficam para a V20.</p></div><div class="modal-actions">${btn('Entendi','close-modal','btn btn-primary')}</div>`;
   if(ui.modal==='roadmap')contents=`<div class="modal-copy"><p><strong>Este módulo está no plano de evolução.</strong></p><p>A primeira entrega prioriza o fluxo do atendimento: dashboard, agenda, pacientes e registro em quatro etapas. Fotos, termos, estoque, portal e financeiro serão implementados nas próximas fases, mediante autorização.</p></div><div class="modal-actions">${btn('Fechar','close-modal','btn btn-primary')}</div>`;
  return `<div class="modal-backdrop" data-action="close-modal" role="presentation"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" data-stop-modal="true"><div class="modal-head"><div><div class="eyebrow">ESSENZA · DEMONSTRAÇÃO</div><h2 id="modal-title">${title}</h2></div><button class="modal-close" type="button" data-action="close-modal" aria-label="Fechar">${icon('close',20)}</button></div><div id="form-feedback" class="form-feedback" role="alert" hidden></div>${contents}</section></div>`;}
 function mobileNav(){
@@ -6252,18 +6543,25 @@ function mobileNav(){
 }
 const clinicPages={dashboard,agenda,patients,'patient-detail':patientDetail,attendance,encounter,catalog,gallery,documents,products,portal,operations,admin,finance,reports:()=>managementReportsPage(db,ui,{esc,icon,btn}),communications};
 function render(){
+ if(!ui.access){app.innerHTML=loginMarkup(db,ui,{esc,icon});return;}
+ if(ui.access.role==='patient'){ui.page='portal';ui.portalMode='patient';ui.portalPatientId=ui.access.patientId;}
  if(isPatientEnvironment(ui)){
   app.innerHTML=portalPatientMarkup(db,ui,{esc,icon,btn})+(patientModalAllowed(ui)?modal():'')+'<div class="toast" id="toast" hidden role="status"></div>';
-  return;
+  restrictInterfaceControls();return;
  }
- const content=(Object.hasOwn(clinicPages,ui.page)?clinicPages[ui.page]:dashboard)();app.innerHTML=`<div class="app-shell">${sidebar()}<div class="main-shell">${topbar()}<main class="content" id="main-content">${content}</main></div></div>${mobileNav()}${modal()}<div class="toast" id="toast" hidden role="status"></div>`;if(ui.mobileMenu){const scrim=document.createElement('div');scrim.className='menu-scrim';scrim.dataset.action='toggle-menu';app.append(scrim);}if(ui.focusTarget){const q=app.querySelector(ui.focusTarget);if(q){q.focus();try{q.setSelectionRange(q.value.length,q.value.length)}catch{}}ui.focusTarget=null;}}
+ if(!canAccessPage(ui.access,ui.page))ui.page='dashboard';
+ if(ui.page==='admin'&&!canAccessAdminTab(ui.access,ui.adminTab))ui.adminTab=firstAdminTab(ui.access);
+ const pageModules={products:'stock',finance:'finance',operations:'operations',communications:'communications',reports:'reports'};
+ const mod=ui.page==='admin'?(ui.adminTab==='settings'?'settings':'team'):pageModules[ui.page];
+ const limited=mod&&canAccessModule(ui.access,mod)&&!canAccessModule(ui.access,mod,'edit');
+ const content=(limited?'<div class="access-readonly">'+icon('shield',15)+' Acesso de consulta a este módulo.</div>':'')+(Object.hasOwn(clinicPages,ui.page)?clinicPages[ui.page]:dashboard)();app.innerHTML=`<div class="app-shell">${sidebar()}<div class="main-shell">${topbar()}<main class="content" id="main-content">${content}</main></div></div>${mobileNav()}${modal()}<div class="toast" id="toast" hidden role="status"></div>`;if(ui.mobileMenu){const scrim=document.createElement('div');scrim.className='menu-scrim';scrim.dataset.action='toggle-menu';app.append(scrim);}if(ui.focusTarget){const q=app.querySelector(ui.focusTarget);if(q){q.focus();try{q.setSelectionRange(q.value.length,q.value.length)}catch{}}ui.focusTarget=null;}restrictInterfaceControls();}
 // Session context is deliberately scoped to the patient detail or stock excursion, not the last visited session.
 function patientContextSession(){
  const linked=session(ui.patientReturnSession);
  return ui.page==='patient-detail'&&linked?.patientId===ui.patientId?linked:null;
 }
 function route(page,{keepPatientContext=false,keepStockContext=false}={}){
- if(!Object.hasOwn(clinicPages,page)||(isPatientEnvironment(ui)&&page!=='portal'))return;
+ if(!Object.hasOwn(clinicPages,page)||!canAccessPage(ui.access,page)||(isPatientEnvironment(ui)&&page!=='portal'))return;
  if(page!=='finance'){ui.financePlanFocus=null;ui.financePlanBack=null;}
  ui.stockPurchaseMode=false;
  if(page!=='patient-detail'||!keepPatientContext)ui.patientReturnSession=null;
@@ -6286,13 +6584,19 @@ function openPatientDetail(patientId,tab='overview',returnSessionId=null){
 function openSession(id){const s=session(id);if(!s)return;ui.currentSessionId=id;route('encounter');}
 function startSession(patientId,service,appointmentId=null,planId=null){
  try{
-  const {session:linked,reused}=beginIntegratedAttendance(db,{patientId,service,appointmentId,planId});
+  const {session:linked,reused}=beginIntegratedAttendance(db,{patientId,service,appointmentId,planId,professionalId:ui.access?.professionalId||null});
   if(!reused)persist();
   openSession(linked.id);
   showNotice(reused?'Rascunho existente retomado.':'Atendimento iniciado.');
  }catch(err){showNotice(err.message,'danger');}
 }
-function handleAction(el){const action=el.dataset.action,id=el.dataset.id;if(!patientActionAllowed(ui,action))return;switch(action){case 'navigate':if(el.dataset.page==='finance'){ui.financePlanFocus=null;ui.financePlanBack=null;}route(el.dataset.page);break;case 'toggle-menu':ui.mobileMenu=!ui.mobileMenu;ui.focusTarget=ui.mobileMenu?'.nav-close':'.menu-toggle';render();break;case 'open-agenda':route('agenda');break;case 'portal-team':{ui.portalMode='team';const back=ui.portalAnamReturn;ui.portalAnamReturn=null;if(back)openPatientDetail(back.patientId,'anamnesis',back.sessionId);else route('portal');break;}
+function handleAction(el){const action=el.dataset.action,id=el.dataset.id;
+ if(!interfaceActionAllowed(db,ui,el.dataset))return;
+ if(action==='login-profile'){ui.loginProfile=el.dataset.profile==='patient'?'patient':'professional';ui.loginIdentifier='';ui.loginBirthDate='';ui.loginPassword='';ui.loginError='';render();return;}
+ if(action==='logout'){exitDemoAccess();return;}
+ if(action==='access-edit-professional'){ui.accessEditId=id;ui.modal='professional-access';render();return;}
+ if(action==='edit-patient-access'){if(ui.page==='patient-detail'&&patient(id)&&id===ui.patientId){ui.modal='patient-access';render();}return;}
+ switch(action){case 'navigate':if(el.dataset.page==='finance'){ui.financePlanFocus=null;ui.financePlanBack=null;}route(el.dataset.page);break;case 'toggle-menu':ui.mobileMenu=!ui.mobileMenu;ui.focusTarget=ui.mobileMenu?'.nav-close':'.menu-toggle';render();break;case 'open-agenda':route('agenda');break;case 'portal-team':{ui.portalMode='team';const back=ui.portalAnamReturn;ui.portalAnamReturn=null;if(back)openPatientDetail(back.patientId,'anamnesis',back.sessionId);else route('portal');break;}
 case 'report-tab':if(['clinical','finance','stock'].includes(el.dataset.tab)){ui.reportTab=el.dataset.tab;render();}break;
 case 'report-month':{const range=reportMonthRange(todayISO(),el.dataset.offset==='-1'?-1:0);ui.reportFrom=range.from;ui.reportTo=range.to;render();break;}
 case 'report-reset':{const range=reportMonthRange();ui.reportFrom=range.from;ui.reportTo=range.to;ui.reportProfessional='all';render();break;}
@@ -6325,7 +6629,7 @@ case 'comm-dismiss':{
 }
 case 'fin-tab':ui.financeTab=el.dataset.tab||'overview';ui.financePlanFocus=null;ui.financePlanBack=null;render();break;
 case 'fin-new-charge':{const current=session(ui.currentSessionId);if(!current||current.status!=='in_progress'){showNotice('Atendimento não está em andamento.','danger');return;}ui.modal='fin-charge';render();break;}
-case 'fin-remove-charge':{try{if(!confirm('Excluir este lançamento de valor cobrado da sessão fictícia?'))return;removeProcedureCharge(db,id);persist();render();showNotice('Valor cobrado excluído.');}catch(err){showNotice(err.message,'danger');}break;}
+case 'fin-remove-charge':{try{if(ui.access.role!=='owner'&&!canAccessModule(ui.access,'finance','full')&&!db.procedureCharges.some(c=>c.id===id&&c.sessionId===ui.currentSessionId&&ui.page==='encounter'))throw Error('Lançamento fora do atendimento atual.');if(!confirm('Excluir este lançamento de valor cobrado da sessão fictícia?'))return;removeProcedureCharge(db,id);persist();render();showNotice('Valor cobrado excluído.');}catch(err){showNotice(err.message,'danger');}break;}
 case 'fin-pay-session':ui.finRefKind='session';ui.finRefId=id;ui.modal='fin-payment';render();break;
 case 'fin-open-payment':ui.finRefKind=el.dataset.kind;ui.finRefId=id;ui.modal='fin-payment';render();break;
 case 'fin-new-expense':ui.modal='fin-expense';render();break;
@@ -6413,7 +6717,7 @@ case 'stock-complete-sale':{
  break;
 }
 case 'open-encounter-stock':{const active=session(ui.currentSessionId);if(!active||ui.page!=='encounter')return;
- ui.stockSelectedProduct=null;ui.stockSessionId=active.id;ui.stockReturnSession=active.id;ui.stockChannel='internal';route('products',{keepStockContext:true});ui.modal='stock-consume';render();break;}
+ ui.stockSelectedProduct=null;ui.stockSessionId=active.id;ui.stockReturnSession=active.id;ui.stockChannel='internal';if(canAccessModule(ui.access,'stock','edit'))route('products',{keepStockContext:true});ui.modal='stock-consume';render();break;}
 case 'return-stock-session':{const active=ui.stockReturnSession;ui.stockReturnSession=null;ui.stockSessionId=null;if(active)openSession(active);else route('attendance');break;}
 case 'new-appointment':case 'patient-agenda':{
  const fromPatient=action==='patient-agenda'&&patient(id);
@@ -6503,7 +6807,7 @@ try{
 }catch(err){showNotice(err.message,'danger');}
 break;}
 case 'date-prev':ui.agendaDate=dateOffset(-1,new Date(`${ui.agendaDate}T12:00:00`));render();break;case 'date-next':ui.agendaDate=dateOffset(1,new Date(`${ui.agendaDate}T12:00:00`));render();break;case 'date-today':ui.agendaDate=todayISO();render();break;
-case 'reset-demo':if(confirm('Restaurar os dados demonstrativos? Esta ação apaga todos os seus testes locais.')){db=initializeDemoData();ui=createDemoUiState(db);persist();render();showNotice('Demonstração restaurada.');}break;}}
+case 'reset-demo':if(confirm('Restaurar os dados demonstrativos? Esta ação apaga todos os seus testes locais.')){db=initializeDemoData();ui=createDemoUiState(db);ui.access=resolveDemoLogin(db,{profile:'professional',identifier:db.demoAccess.owner.cpf,password:DEMO_LOGIN_PASSWORD});persist();render();showNotice('Demonstração restaurada.');}break;}}
 function refreshEncounterIndicators(s){
   const done=completedStages(s),pending=sessionPendingStatus(db,s.id);
   const count=document.querySelector('#progress-count');if(count)count.textContent=String(done);
@@ -6530,12 +6834,15 @@ function applyEncounterField(s,el){
 app.addEventListener('click',event=>{const target=event.target.closest('[data-action]');if(!target)return;if(target.dataset.action==='close-modal'&&event.target.closest('[data-stop-modal]')&&event.target!==target)return;handleAction(target);});
 const searchFields={'patient-search':'search','stock-search':'stockQuery','choose-query':'chooseQuery','agenda-query':'agendaQuery','attendance-query':'attendanceQuery','catalog-query':'catalogQuery','finance-query':'financeQuery','ops-query':'opsQuery'};
 const selectFilters={'agenda-status':'agendaStatus','attendance-status':'attendanceStatus','catalog-category':'catalogCategory','stock-filter':'stockFilter','finance-status':'financeStatus','finance-scope':'financeScope','ops-category':'opsFilter','ops-priority':'opsPriority','ops-deadline':'opsDeadline','report-from':'reportFrom','report-to':'reportTo','report-professional':'reportProfessional'};
-app.addEventListener('input',event=>{const el=event.target;if(isPatientEnvironment(ui))return;
+app.addEventListener('input',event=>{const el=event.target;if(!ui.access||isPatientEnvironment(ui))return;
  if(el.closest?.('form')){const feedback=document.querySelector('#form-feedback');if(feedback)feedback.hidden=true;}
  if(el.matches('[data-photo-range]')){ui.photoReveal=Math.max(0,Math.min(100,Number(el.value)||0));document.querySelector('#photo-compare')?.style.setProperty('--reveal',ui.photoReveal+'%');return;}
  if(searchFields[el.id]){if(el.id==='stock-search')ui.stockFocusId=null;ui[searchFields[el.id]]=el.value;ui.focusTarget='#'+el.id;render();return;}
  if(el.matches('[data-session-field]')){const s=session(ui.currentSessionId);if(!applyEncounterField(s,el))return;const indicator=document.querySelector('#save-indicator');if(indicator)indicator.textContent='Salvo agora neste navegador';if(el.name==='checkin'){el.parentElement.querySelector('span:last-child').textContent=el.checked?'Confirmado':'Confirmar';}}});
-app.addEventListener('change',event=>{const el=event.target;if(isPatientEnvironment(ui)&&el.id!=='portal-patient-selector')return;
+app.addEventListener('change',event=>{const el=event.target;
+ if(!interfaceChangeAllowed(ui,el.id))return;
+ if(!ui.access){const choice=demoCredentials(db).filter(x=>x.profile===ui.loginProfile)[Number(el.value)];if(el.value!==''&&choice){ui.loginIdentifier=choice.identifier;ui.loginPassword=choice.password||'';ui.loginBirthDate=choice.birthDate||'';ui.loginDemoOpen=true;ui.loginError='';render();}return;}
+ if(el.id==='access-role-select'){const fields=el.closest('form')?.querySelector('#access-permissions');if(fields){fields.hidden=el.value!=='professional_admin';fields.disabled=fields.hidden;}return;}
 if(selectFilters[el.id]){if(el.id==='stock-filter')ui.stockFocusId=null;ui[selectFilters[el.id]]=el.value;render();return;}
 if(el.id==='fin-month'){ui.financeMonth=/^\d{4}-(0[1-9]|1[0-2])$/.test(el.value)?el.value:todayISO().slice(0,7);render();return;}
 if(el.id==='stock-purchase-credit'){
@@ -6616,7 +6923,14 @@ if(['agenda-form-date','agenda-form-professional','agenda-form-duration','agenda
  const hint=form.querySelector('#agenda-time-hint');if(hint)hint.textContent=slots.length?(previous&&!slots.includes(previous)?'Horário anterior indisponível. Escolha outro.':slots.length+' horário(s) disponível(is).'):'Ajuste os campos para encontrar horários.';
  return;
 }if(el.id==='photo-patient-select'){ui.photoPatientId=el.value;ui.photoSelectedId=null;ui.photoReveal=50;render();return;}if(el.matches('[data-session-field]')){const s=session(ui.currentSessionId);applyEncounterField(s,el);}});
-app.addEventListener('submit',event=>{const form=event.target;event.preventDefault();if(!patientFormAllowed(ui,form.id))return;const d=Object.fromEntries(new FormData(form));
+app.addEventListener('submit',event=>{const form=event.target;event.preventDefault();
+ if(!ui.access&&form.id!=='login-form')return;
+ if(ui.access&&!patientFormAllowed(ui,form.id))return;
+ const d=Object.fromEntries(new FormData(form));
+ if(!interfaceFormAllowed(db,ui,form.id,d)){showNotice('Ação não liberada para este perfil.','danger');return;}
+ if(form.id==='login-form'){try{enterDemoAccess({...d,profile:ui.loginProfile});}catch(err){ui.loginError=err.message;ui.loginIdentifier=d.identifier||'';ui.loginPassword='';ui.loginBirthDate=d.birthDate||'';render();}return;}
+ if(form.id==='professional-access-form'){try{const permissions=Object.fromEntries(Object.entries(d).filter(([key])=>key.startsWith('permission:')).map(([key,val])=>[key.slice(11),val]));saveProfessionalDemoAccess(db,ui.access,ui.accessEditId,{...d,permissions});persist();ui.modal=null;ui.accessEditId=null;render();showNotice('Acesso profissional fictício configurado.');}catch(err){showNotice(err.message,'danger');}return;}
+ if(form.id==='patient-access-form'){try{const p=patient(ui.patientId);if(!p||ui.page!=='patient-detail')throw Error('Abra a ficha da paciente.');Object.assign(p,patientAccessFields(db,d,p.id));persist();ui.modal=null;render();showNotice('Acesso fictício da paciente atualizado.');}catch(err){showNotice(err.message,'danger');}return;}
 if(form.id==='doc-generate-form'){
  try{
   const doc=generateDemoDocument(db,{...d,sessionId:d.sessionId||null});
@@ -6654,7 +6968,7 @@ if(form.id==='anamnesis-question-form'){try{db.anamnesisTemplate.push(makeAnamne
 if(form.id==='new-procedure-form'){try{const proc=createDemoProcedure(db,d);proc.priceCents=centsOf(d.price);db.procedures.push(proc);persist();route('catalog');showNotice('Procedimento salvo na demonstração.');}catch(err){showNotice(err.message,'danger');}return;}
 if(form.id==='new-plan-form'){try{const plan=createDemoPlan(db,{...d,patientId:ui.patientId});db.treatmentPlans.push(plan);persist();ui.patientTab='plans';route('patient-detail',{keepPatientContext:true});showNotice('Plano de tratamento criado.');}catch(err){showNotice(err.message,'danger');}return;}
 if(form.id==='pause-form'){const s=session(ui.currentSessionId);if(!s||s.status!=='in_progress')return;const reason=String(d.reason||'').trim();if(reason.length<4){showNotice('Informe um motivo para a pausa.','danger');return;}s.status='paused';s.pausedAt=new Date().toISOString();s.pausedReason=reason;s.events.push({type:'paused',details:reason,at:s.pausedAt});persist();ui.modal=null;render();showNotice('Atendimento pausado.');return;}
-if(form.id==='new-patient-form'){const name=String(d.name||'').trim();if(name.length<3){showNotice('Informe o nome completo da paciente.','danger');return;}const patientNew={id:`P-${Date.now()}`,name,phone:String(d.phone||'').trim(),email:String(d.email||'').trim(),createdAt:todayISO(),tag:'Novo cadastro',color:['sand','rose','mint','lilac'][db.patients.length%4]};db.patients.push(patientNew);persist();ui.search='';openPatientDetail(patientNew.id);showNotice('Paciente cadastrada na demonstração.');}
+if(form.id==='new-patient-form'){try{const name=String(d.name||'').trim();if(name.length<3)throw Error('Informe o nome completo da paciente.');const accessFields=patientAccessFields(db,d);const patientNew={id:'P-'+(globalThis.crypto?.randomUUID?.()||Date.now()),name,...accessFields,phone:String(d.phone||'').trim(),email:String(d.email||'').trim(),createdAt:todayISO(),tag:'Novo cadastro',color:['sand','rose','mint','lilac'][db.patients.length%4]};db.patients.push(patientNew);persist();ui.search='';openPatientDetail(patientNew.id);showNotice('Paciente e acesso fictício cadastrados.');}catch(err){showNotice(err.message,'danger');}return;}
 if(form.id==='comm-template-form'){
  try{updateCommunicationTemplate(db,d);ui.modal=null;persist();render();showNotice('Modelo de mensagem atualizado.');}
  catch(err){showNotice(err.message,'danger');}return;

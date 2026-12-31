@@ -13,7 +13,7 @@ export function portalPatientMarkup(db,ui,{esc,icon,btn}){
  const active=ui.portalTab||'home';
  const nav=tabs.map(([key,name])=>'<button type="button" data-action="portal-tab" data-tab="'+key+'" class="'+(active===key?'active':'')+'" aria-current="'+(active===key?'page':'false')+'">'+(key==='home'?icon('home',17):key==='care'?icon('heart',17):key==='shop'?icon('bag',17):icon('clipboard',17))+'<span>'+name+'</span></button>').join('');
  const top='<div class="v11-patient-frame"><header class="v11-patient-top"><div class="v11-patient-brand"><span class="v11-brand-flower">✦</span><div><strong>essenza<span>.</span></strong><small>MINHA JORNADA</small></div></div><div class="v11-patient-topright"><span class="v11-demo-pill">DEMONSTRAÇÃO</span><div class="v11-patient-avatar">'+esc(data.patient.firstName.slice(0,1))+'</div></div></header>'+
- '<div class="v11-patient-selector"><div><span>Visualizar como paciente fictícia</span><select id="portal-patient-selector">'+patientNames+'</select></div>'+btn('Área da clínica '+icon('arrow',14),'portal-team','btn btn-outline')+'</div>'+
+ '<div class="v11-patient-selector">'+(ui.access?.role==='patient'?'<div class="access-patient-identity">'+esc(data.patient.firstName)+' · Meu portal</div>'+btn('Sair '+icon('logout',14),'logout','btn btn-outline'):'<div><span>Visualizar como paciente fictícia</span><select id="portal-patient-selector">'+patientNames+'</select></div>'+btn('Área da clínica '+icon('arrow',14),'portal-team','btn btn-outline'))+'</div>'+
  '<nav class="v11-patient-nav" aria-label="Navegação do portal">'+nav+'</nav><main class="v11-portal-main">';
  const welcome='<section class="v11-welcome"><div><div class="v11-overline">SEU ESPAÇO DE CUIDADO</div><h1>Olá, '+esc(data.patient.firstName)+' <span>✳</span></h1><p>Um lugar especial para acompanhar sua jornada e conversar com a clínica.</p>'+
   '<div class="v11-welcome-actions">'+btn('Solicitar horário '+icon('arrow',17),'portal-appointment','v11-pill-primary')+btn('Explorar produtos','portal-shop','v11-pill-light')+'</div></div>'+
@@ -84,7 +84,7 @@ export function portalTeamMarkup(db,ui,{esc,icon,btn,badge}){
  '<div class="v11-team-divider"></div><h3>Orientações já liberadas</h3>'+(guideRows||'<p class="v11-muted">Nenhuma orientação publicada.</p>')+
  '</div></section><section class="panel v11-team-card"><div class="v11-team-card-head"><h2>Solicitações recebidas</h2><p>Pedidos de contato e produtos. Não há cobrança nem reserva automática.</p></div>'+
  '<div class="v11-queue">'+(entries||'<div class="v11-empty-queue">'+icon('clipboard',28)+'<h3>Caixa de solicitações vazia</h3><p>Use a prévia da paciente para simular pedidos.</p></div>')+'</div>'+
- '</section></div><p class="v11-team-warning">'+icon('info',16)+' A troca de perfis é apenas um controle de demonstração. Não existe login real nem proteção de dados no servidor nesta versão.</p></div>';
+ '</section></div><p class="v11-team-warning">'+icon('info',16)+' A prévia da paciente é exclusiva da equipe demonstrativa. O login simulado não protege os dados no servidor.</p></div>';
 }
 export function portalRequestModal(db,ui,{esc}){
  const pid=ui.portalPatientId||db.patients[0]?.id;

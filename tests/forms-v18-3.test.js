@@ -13,6 +13,7 @@ function load(){
  const ctx=vm.createContext({console,crypto:webcrypto,document:{querySelector(q){return q==='#app'?app:q==='#form-feedback'?feedback:null;},createElement(){return {dataset:{}}}},
  localStorage:{getItem(k){return stored.get(k)||null;},setItem(k,v){stored.set(k,v);}},window:{scrollTo(){},addEventListener(k,fn){win[k]=fn;}},navigator:{},location:{hostname:''},setTimeout(){return 0},clearTimeout(){},confirm(){return true;}});
  vm.runInContext(script,ctx,{timeout:3000});
+ vm.runInContext("enterDemoAccess({profile:'professional',identifier:db.demoAccess.owner.cpf,password:DEMO_LOGIN_PASSWORD})",ctx);
  const run=code=>vm.runInContext(code,ctx,{timeout:3000});
  const act=(action,fields={})=>run('handleAction({dataset:'+JSON.stringify({action,...fields})+'})');
  const input=(id,value)=>events.input({target:{id,value,matches(){return false;}}});
