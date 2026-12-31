@@ -259,3 +259,11 @@ O HTML completo para avaliação está em `preview.html`. Para rodar de modo mod
 - Transferências preservam validade, custo e origem, a margem estimada deduz o custo de mercadorias vendidas e parcelas zeradas são rejeitadas.
 - Diagnóstico de vínculos ampliado; nenhuma regularização histórica silenciosa. Ver [regras e validação](docs/V17-1-CORRECOES.md).
 - Prévia sincronizada com as fontes por `npm run build:preview`, com verificação em `npm run check`. Seguem dados fictícios; Supabase e autenticação real somente na última fase.
+
+## V18.2 — Navegação mobile e desktop
+
+- Menu organizado pelos módulos em uso, com acesso por “Mais” no celular.
+- Lista responsiva de pacientes, nove seções da ficha visíveis sem rolagem horizontal e acesso à ficha durante o atendimento.
+- Contexto de retorno validado pela sessão e paciente, inclusive nas visitas a documentos, fotos, anamnese e estoque. Busca da lista preservada.
+- Validação automatizada da navegação e HTML independente atualizado. Ver [escopo, testes e limitações](docs/V18-2-NAVEGACAO.md).
+- Ambiente exclusivamente fictício; formulários, alertas, relatórios e infraestrutura real continuam nas respectivas fases planejadas.

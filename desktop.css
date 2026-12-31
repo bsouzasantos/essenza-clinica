@@ -91,12 +91,6 @@
   .agenda-panel .agenda-overview { padding-left: 25px; padding-right: 25px; }
   .patient-controls { gap: 16px; }
   .search-field { min-width: 0; }
-  .table-scroll { overflow-x: auto; }
-  .patients-table { width: 100%; }
-  .patients-table td, .patients-table th { vertical-align: middle; }
-  .patients-table td { overflow-wrap: anywhere; }
-  .name-with-avatar { min-width: 0; }
-  .name-with-avatar > div:last-child { min-width: 0; }
   .detail-grid { grid-template-columns: minmax(0,1.4fr) minmax(280px,.85fr); gap: 18px; }
   .detail-grid > * { min-width: 0; }
 
@@ -165,4 +159,22 @@
   .tiny-empty,.context-info span,.save-label,.subtle-footnote { color: #788d7f; }
   .stat-label { color: #60776a; }
   .compact-panel .tiny-empty { color: #849488; }
+}
+
+/* V18.2 — distribuição compacta do menu e dos cabeçalhos. */
+@media screen and (min-width:721px) {
+ .sidebar .brand{margin-bottom:24px}
+ .sidebar .nav-group .nav-link{min-height:39px;padding:8px 10px}
+ .nav-groups{gap:16px}
+ .sidebar-bottom{padding-top:18px}
+ .patient-list-head,.patient-list-row{padding-left:23px;padding-right:23px}
+ .focus-card{min-height:160px}
+ .focus-card h3{margin-top:0}
+ .heading{margin-bottom:22px}
+}
+@media screen and (min-width:721px) and (max-width:990px) {
+ .sidebar .brand{margin:3px 2px 20px}
+ .sidebar .nav-group .nav-link{min-height:44px}
+ .sidebar .nav-groups{gap:14px}
+ .sidebar{width:min(308px,calc(100vw - 36px))}
 }

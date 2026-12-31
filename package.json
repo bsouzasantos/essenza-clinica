@@ -1,8 +1,8 @@
 {
   "name": "essenza-clinica-prototipo",
   "private": true,
-  "version": "0.17.1",
-  "description": "Essenza V17.1: correções de integração, histórico clínico, documentos, estoque, financeiro e prévia sincronizada",
+  "version": "0.18.2",
+  "description": "Essenza V18.2: navegação mobile e desktop e prontuário contextual",
   "type": "module",
   "scripts": {
     "dev": "python3 -m http.server 4173",
