@@ -62,7 +62,7 @@ try{
   await page.waitForFunction(()=>Boolean(navigator.serviceWorker.controller),{},{timeout:20000});
   const cached=await page.evaluate(async()=>await caches.keys());
   assert.ok(cached.some(k=>k.startsWith(cachePrefix)&&k.endsWith('/essenza/')),JSON.stringify(cached));
-  await loginProfessional('00000000001');assert.match(await page.locator('#main-navigation .account').innerText(),/Administrador da clínica/);await noOverflow('administrador');
+  await loginProfessional('00000000001');assert.match(await page.locator('#main-navigation .account').textContent(),/Administrador da clínica/);await noOverflow('administrador');
   await navigate('admin');await page.locator('[data-action="admin-tab"][data-tab="access"]').click();await wait('.access-accounts');await noOverflow('acessos profissionais');
   await navigate('patients');await page.locator('[data-action="new-patient"]').first().click();await wait('#new-patient-form');
   await page.locator('#new-patient-form [name="name"]').fill('Teste PWA');
@@ -70,18 +70,18 @@ try{
   await page.locator('#new-patient-form [name="birthDate"]').fill('2000-01-01');
   await page.locator('#new-patient-form button[type="submit"]').click();await wait('.patient-hero');await noOverflow('ficha');
   await logout();
-  await loginProfessional('00000000002');assert.match(await page.locator('#main-navigation .account').innerText(),/Profissional administrador/);await noOverflow('profissional administrador');
+  await loginProfessional('00000000002');assert.match(await page.locator('#main-navigation .account').textContent(),/Profissional administrador/);await noOverflow('profissional administrador');
   assert.equal(await page.locator('#main-navigation [data-page="reports"]').count(),0);
   await navigate('finance');await wait('.access-readonly');
   await page.locator('[data-action="fin-tab"][data-tab="expenses"]').click();await wait('[data-action="fin-new-expense"]');
   assert.equal(await page.locator('[data-action="fin-new-expense"]').isDisabled(),true);await noOverflow('financeiro consulta');
   await logout();
-  await loginProfessional('00000000003');assert.match(await page.locator('#main-navigation .account').innerText(),/Profissional/);
+  await loginProfessional('00000000003');assert.match(await page.locator('#main-navigation .account').textContent(),/Profissional/);
   assert.equal(await page.locator('#main-navigation [data-page="finance"]').count(),0);await noOverflow('profissional');
   await navigate('agenda');await wait('#agenda-pro-filter');assert.equal(await page.locator('#agenda-pro-filter option').count(),1);await noOverflow('agenda própria');
   await logout();
   await loginPatient('00000000101','1992-04-15');assert.equal(await page.locator('#main-navigation').count(),0);assert.equal(await page.locator('#portal-patient-selector').count(),0);await noOverflow('paciente');
-  await page.locator('[data-action="portal-tab"][data-tab="anamnesis"]').click();await noOverflow('anamnese no portal');
+  await page.locator('.v11-patient-nav [data-action="portal-tab"][data-tab="anamnesis"]').click();await noOverflow('anamnese no portal');
   await logout();
   // Teste offline real da primeira versão em cache e do acesso fictício persistido.
   await context.setOffline(true);await page.reload({waitUntil:'load'});await wait('#login-form');

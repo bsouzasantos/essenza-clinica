@@ -25,6 +25,11 @@ jobs:
       - name: Instalar ferramenta exclusiva de testes
         run: npm install --no-save --package-lock=false playwright@1.51.1
       - name: Preparar Chromium para teste
-        run: npx playwright install --with-deps chromium
+        run: |
+          if command -v google-chrome >/dev/null; then
+            echo "ESSENZA_CHROME_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          else
+            npx playwright install --with-deps chromium
+          fi
       - name: Validar quatro perfis e funcionamento offline em duas telas
         run: npm run test:browser
