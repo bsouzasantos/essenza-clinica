@@ -1,8 +1,8 @@
 {
   "name": "essenza-clinica-prototipo",
   "private": true,
-  "version": "0.18.3",
-  "description": "Essenza V18.3: formulários, filtros e ações contextualizadas",
+  "version": "0.18.4",
+  "description": "Essenza V18.4: central de pendências e alertas",
   "type": "module",
   "scripts": {
     "dev": "python3 -m http.server 4173",

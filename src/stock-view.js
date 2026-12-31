@@ -1,9 +1,9 @@
 import {STOCK_CHANNELS,stockCounts,lowStock,expiringLots,brl,latestStockEvents} from './stock-demo.js';
-import {matchesSearch} from './domain.js';
+import {matchesSearch,todayISO} from './domain.js';
 export function stockPanelMarkup(db,ui,{esc,icon,btn,badge,avatar}){
  const channel=ui.stockChannel==='retail'?'retail':'internal',retail=channel==='retail';
- const today=new Date().toLocaleDateString('en-CA');
- const products=db.products.filter(x=>x.active&&matchesSearch(ui.stockQuery,x.name,x.category)&&((!ui.stockFilter||ui.stockFilter==='all')||(ui.stockFilter==='available'?stockCounts(db,x.id,channel,today).available>0:stockCounts(db,x.id,channel,today).available<(retail?x.minRetail:x.minInternal))));
+ const today=todayISO();
+ const products=db.products.filter(x=>ui.stockFocusId?x.id===ui.stockFocusId:x.active&&matchesSearch(ui.stockQuery,x.name,x.category)&&((!ui.stockFilter||ui.stockFilter==='all')||(ui.stockFilter==='available'?stockCounts(db,x.id,channel,today).available>0:stockCounts(db,x.id,channel,today).available<(retail?x.minRetail:x.minInternal))));
  const unitCounts=db.products.filter(p=>p.active).reduce((total,p)=>total+stockCounts(db,p.id,channel,today).available,0);
  const alerts=lowStock(db,channel,today),expiring=expiringLots(db,channel,today);
  const stats='<div class="v10-stats"><div><span class="v10-stat-icon">'+icon('package',20)+'</span><strong>'+db.products.filter(p=>p.active).length+'</strong><small>Produtos cadastrados</small></div><div><span class="v10-stat-icon">'+icon('layers',20)+'</span><strong>'+unitCounts+'</strong><small>Unidades disponíveis</small></div><div><span class="v10-stat-icon warning">'+icon('warning',20)+'</span><strong>'+alerts.length+'</strong><small>Estoque abaixo do mínimo</small></div><div><span class="v10-stat-icon warning">'+icon('clock',20)+'</span><strong>'+expiring.length+'</strong><small>Lotes vencidos ou a vencer</small></div></div>';
@@ -15,14 +15,14 @@ export function stockPanelMarkup(db,ui,{esc,icon,btn,badge,avatar}){
  const cards=products.map(p=>{
   const stock=stockCounts(db,p.id,channel,today),min=retail?p.minRetail:p.minInternal;
   const shortage=stock.available<min,category=esc(p.category);
-  const action=retail?btn(icon('plus',15)+' Adicionar à venda','stock-cart-add','btn btn-primary','data-id="'+esc(p.id)+'" '+(!stock.available?'disabled':'')):
+  const action=!p.active?'':retail?btn(icon('plus',15)+' Adicionar à venda','stock-cart-add','btn btn-primary','data-id="'+esc(p.id)+'" '+(!stock.available?'disabled':'')):
    btn(icon('minus',15)+' Registrar consumo','stock-consume-product','btn btn-outline','data-id="'+esc(p.id)+'" '+(!stock.available?'disabled':''));
   return '<article class="v10-product"><div class="v10-product-visual"><div class="v10-product-art">'+icon(p.category==='Descartável'?'layers':'spark',28)+'</div><div class="v10-product-flags">'+(shortage?'<span class="v10-flag warn">Reposição</span>':'<span class="v10-flag">Disponível</span>')+'</div></div>'+
    '<div class="v10-product-body"><div class="v10-category">'+category+'</div><h3>'+esc(p.name)+'</h3><p>'+esc(p.description||'Produto fictício cadastrado para o protótipo.')+'</p>'+
    '<div class="v10-product-price"><span>'+(retail?'Preço de venda':'Custo unitário')+'</span><strong>'+money(retail?p.priceCents:p.costCents)+'</strong></div>'+
    '<div class="v10-qty"><div><strong>'+stock.available+' '+esc(p.unit)+'</strong><span>Disponíveis</span></div><div><strong>'+min+' '+esc(p.unit)+'</strong><span>Mínimo</span></div></div>'+
    (stock.expired?'<div class="v10-expired">'+icon('warning',14)+' '+stock.expired+' un. vencida(s) fora do saldo disponível</div>':'')+
-   '<div class="v10-product-actions">'+action+btn(icon('plus',15)+' Entrada','stock-receive-product','btn btn-quiet','data-id="'+esc(p.id)+'"')+'</div></div></article>';
+   '<div class="v10-product-actions">'+action+(p.active?btn(icon('plus',15)+' Entrada','stock-receive-product','btn btn-quiet','data-id="'+esc(p.id)+'"'):'Produto inativo · somente consulta')+'</div></div></article>';
  }).join('');
  const cart=ui.stockCart||[];
  const cartLines=cart.map(line=>{
@@ -53,7 +53,7 @@ export function stockPanelMarkup(db,ui,{esc,icon,btn,badge,avatar}){
  tabs+stats+
  '<div class="v10-toolbar"><div><h2>'+(retail?'Catálogo para pacientes':'Materiais para procedimentos')+'</h2><p>'+(retail?'Produtos disponíveis para venda presencial fictícia.':'Controle de consumo, custo e reposição.')+'</p></div><div class="v10-search">'+icon('search',18)+'<input type="search" id="stock-search" placeholder="Buscar produto..." value="'+esc(ui.stockQuery||'')+'" aria-label="Buscar produtos"/></div></div>'+
  '<div class="filter-strip stock-filters"><label><span>Disponibilidade</span><select id="stock-filter">'+[['all','Todos os produtos'],['available','Com saldo'],['low','Reposição necessária']].map(([key,label])=>'<option value="'+key+'" '+((ui.stockFilter||'all')===key?'selected':'')+'>'+label+'</option>').join('')+'</select></label><span class="filter-count">'+products.length+' produto(s)</span></div>'+
- '<div class="v10-workspace"><div class="v10-primary"><div class="v10-grid">'+(cards||'<div class="panel v10-empty">'+icon('search',25)+'<h3>Nenhum produto encontrado</h3><p>Cadastre um novo produto ou limpe a busca.</p></div>')+'</div>'+
+ '<div class="v10-workspace"><div class="v10-primary">'+(ui.stockFocusId?'<div class="v10-return">'+btn('Ver todos os produtos','stock-clear-focus','btn btn-outline')+'</div>':'')+'<div class="v10-grid">'+(cards||'<div class="panel v10-empty">'+icon('search',25)+'<h3>Nenhum produto encontrado</h3><p>Cadastre um novo produto ou limpe a busca.</p></div>')+'</div>'+
  '<section class="panel v10-movement-panel"><div class="v10-aside-header"><div><h3>Movimentações recentes</h3><p>Apenas deste setor: '+(retail?'venda':'consumo interno')+'</p></div>'+icon('clipboard',18)+'</div>'+
  (logItems||'<p class="v10-nodata">Novas entradas e baixas aparecerão aqui.</p>')+'</section></div>'+
  '<aside class="v10-aside">'+(retail?cartPanel:internalPanel)+recentSales+

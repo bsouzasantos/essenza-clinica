@@ -5,8 +5,8 @@ const commStatus=status=>({pending:'Pendente',copied:'Copiada',sent_manual:'Envi
 export function communicationsPageMarkup(db,ui,{esc,icon,btn,badge}){
  const today=todayISO(),list=communicationsOutbox(db,{today}),stats=communicationStats(db,today);
  const tab=ui.commTab||'queue',filter=ui.commFilter||'pending';
- const visible=list.filter(item=>filter==='all'||filter==='pending'&&item.status==='pending'||
-  filter==='sent'&&item.status==='sent_manual'||filter==='archived'&&item.status==='dismissed');
+ const visible=list.filter(item=>(!ui.commFocusId||item.id===ui.commFocusId)&&(filter==='all'||filter==='pending'&&['pending','copied'].includes(item.status)||
+  filter==='sent'&&item.status==='sent_manual'||filter==='archived'&&item.status==='dismissed'));
  const top='<div class="comm-header"><div><span class="eyebrow">RELACIONAMENTO · MENSAGENS FICTÍCIAS</span>'+
  '<h1>Comunicação da clínica</h1><p>Prepare lembretes, confirmações e retornos. O envio é sempre manual e externo ao protótipo.</p></div>'+
  btn('Abrir agenda '+icon('arrow',16),'comm-open-agenda','btn btn-outline')+'</div>';
@@ -47,7 +47,7 @@ export function communicationsPageMarkup(db,ui,{esc,icon,btn,badge}){
  return '<div class="comm-root">'+top+statsHtml+menu+'<section class="panel comm-panel">'+
  '<div class="comm-panel-head"><span class="comm-overline">FILA DE CONTATOS</span><h2>Mensagens sugeridas</h2>'+
  '<p>Geradas a partir de agendamentos e datas de retorno. A equipe decide se e quando fará contato.</p></div>'+
- statusTabs+'<div class="comm-list">'+(listHtml||'<div class="comm-empty">'+icon('circleCheck',29)+
+ statusTabs+(ui.commFocusId?'<div class="comm-notice">'+btn('Ver todas as mensagens','comm-filter','btn btn-outline','data-filter="all"')+'</div>':'')+'<div class="comm-list">'+(listHtml||'<div class="comm-empty">'+icon('circleCheck',29)+
  '<h3>Nenhuma mensagem neste filtro</h3><p>As sugestões aparecem quando há agendamentos futuros ou retornos registrados.</p></div>')+'</div></section>'+
  channelNotice+'</div>';
 }

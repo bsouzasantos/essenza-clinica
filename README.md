@@ -274,3 +274,9 @@ O HTML completo para avaliação está em `preview.html`. Para rodar de modo mod
 - Horários livres ligados à profissional ativa correta, agendamento direto da ficha e escolha explícita de um horário disponível.
 - Parcelamentos abertos no acordo exato, campos de compra a prazo condicionais, seleção de paciente da venda e comparativos vinculados ao contexto.
 - Testes e detalhes: [V18.3 — escopo, validação e limitações](docs/V18-3-FORMULARIOS-FILTROS.md). Sem banco, dados reais ou alteração nas regras de encerramento clínico.
+
+## V18.4 — Central de pendências e alertas
+- Uma fila calculada a partir dos registros existentes, sem criar armazenamento de alertas nem duplicar cobranças.
+- Indicadores clínicos separados de complementos administrativos; termos assinados e pagamentos continuam complementáveis após finalizar.
+- Filtros por categoria, prioridade e prazo, busca textual e ações contextualizadas. Painel inicial usa o mesmo resumo.
+- Testes e critérios: [V18.4 — Pendências e alertas](docs/V18-4-PENDENCIAS-ALERTAS.md).

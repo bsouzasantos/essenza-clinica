@@ -1,6 +1,7 @@
 // Essenza V16.1 — complementos administrativos. Nunca bloqueiam o encerramento clínico.
 // Somente estado fictício do navegador. Termos físicos devem ser assinados e conferidos antes de arquivar.
 import {pendingMandatoryDocuments} from './demo-documents.js';
+import {clinicalReviewReport} from './clinical-review.js';
 import {sessionBilling} from './finance-demo.js';
 export function sessionComplements(db,sessionId){
  const s=(db.sessions||[]).find(x=>x.id===sessionId);
@@ -22,7 +23,7 @@ export function sessionComplements(db,sessionId){
 }
 export function pendingSessionComplements(db,{patientId=null,completedOnly=false}={}){
  const sessions=(db.sessions||[]).filter(s=>(!patientId||s.patientId===patientId)&&
-  (!completedOnly||s.status==='completed'));
+  ['in_progress','paused','completed'].includes(s.status)&&(!completedOnly||s.status==='completed'));
  return sessions.map(s=>sessionComplements(db,s.id)).filter(x=>!x.complete)
   .sort((a,b)=>String(db.sessions.find(s=>s.id===b.sessionId)?.completedAt||'')
    .localeCompare(String(db.sessions.find(s=>s.id===a.sessionId)?.completedAt||'')));
@@ -35,4 +36,16 @@ export function complementsOverview(db){
   totalItems:rows.reduce((sum,r)=>sum+r.missingCount,0),
   completedSessions:rows.filter(r=>r.status==='completed').length,
   amountCents:payment.reduce((sum,r)=>sum+r.amountCents,0)};
+}
+
+// Fonte única dos indicadores do atendimento. A conferência final é um bloqueio
+// distinto somente quando os registros clínicos necessários já estiverem completos.
+export function sessionPendingStatus(db,sessionId){
+ const complements=sessionComplements(db,sessionId);
+ const active=['in_progress','paused'].includes(complements.status);
+ const report=active?clinicalReviewReport(db,sessionId):null;
+ const clinical=report?[...report.blockers]:[];
+ if(report&&!clinical.length&&!report.validReview)clinical.push(report.staleReview?
+  'Reconfirmar a conferência clínica final.':'Confirmar a conferência clínica final.');
+ return {clinical,clinicalCount:clinical.length,administrativeCount:complements.missingCount,complements};
 }
