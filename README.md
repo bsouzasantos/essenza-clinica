@@ -314,3 +314,7 @@ O HTML completo para avaliação está em `preview.html`. Para rodar de modo mod
 - Estado de conexão e recarga offline demonstrativa; sem sincronização real, sem cache de API ou documentos clínicos.
 - Testes automatizados do worker, manifesto e interface de instalação. Teste E2E opcional: `npm run test:browser` (Playwright/Chromium necessários apenas para testes, não para usar o Essenza).
 - [V19.3 — instalação, validação e estratégia proposta para V20](docs/V19-3-PWA-E-PUBLICACAO.md). A prévia HTML independente não instala o PWA.
+
+## V20.2 — Preparação da hospedagem e sincronização
+
+O código permanece independente de bibliotecas de runtime. `npm run build` gera o pacote estático `dist/`, `npm run preview` serve essa distribuição e `npm run dev` abre a versão modular em desenvolvimento (porta padrão 4173, configurável). O build conserva o PWA e a interface V19.3; o arquivo de preview autocontido continua disponível para conferência fora do build. Consulte [V20.2: importação e sincronização](docs/V20-2-IMPORTACAO-E-SYNC.md). Banco de dados ainda não conectado. Desenvolvimento pela main do GitHub, Lovable sem prompts de geração e SQL futuro manual pelo responsável.

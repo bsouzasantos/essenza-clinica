@@ -31,5 +31,9 @@ jobs:
           else
             npx playwright install --with-deps chromium
           fi
-      - name: Validar quatro perfis e funcionamento offline em duas telas
+      - name: Gerar pacote estático de hospedagem
+        run: npm run build
+      - name: Validar quatro perfis e funcionamento offline no pacote de hospedagem
         run: npm run test:browser
+        env:
+          ESSENZA_DIST: "1"
