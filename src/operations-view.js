@@ -25,8 +25,9 @@ export function operationsMarkup(db,ui,{esc,icon,btn,badge}){
  const attrs=item=>'data-id="'+esc(item.referenceId)+'"';
  const action=item=>{
   const attr=attrs(item),primary='btn btn-outline';
+  if(item.kind==='anamnesis')return btn(item.documentId?'Abrir documento':'Abrir anamnese','ops-open-anamnesis',primary,attr+(item.documentId?' data-document="'+esc(item.documentId)+'"':''));
   switch(item.category){
-   case 'clinical':return btn('Abrir atendimento','open-session',primary,attr);
+   case 'clinical':return btn('Abrir atendimento','open-session',primary,attr)+(item.anamnesisPending?btn('Revisar anamnese','ops-open-anamnesis','btn btn-quiet','data-id="'+esc(item.patientId)+'"'):'');
    case 'documents':return btn('Anexar termos','ops-open-docs',primary,attr);
    case 'payment':return btn('Receber / abater','fin-open-payment',primary,attr+' data-kind="'+item.kind+'"');
    case 'requests':return btn(item.kind==='appointment'?'Agendar':'Registrar entrega','ops-fulfill','btn btn-primary',attr)+btn('Não atender','ops-decline','btn btn-quiet',attr);
@@ -56,7 +57,7 @@ export function operationsMarkup(db,ui,{esc,icon,btn,badge}){
  '<section class="panel ops-alert-panel"><div class="ops-panel-head"><div><h2>Pendências e alertas</h2><p>Termos assinados e recebimentos não impedem a conclusão clínica. A prioridade operacional não representa urgência médica.</p></div>'+
  badge(v.high+' item(ns) de prioridade alta',v.high?'amber':'green')+'</div>'+
  '<div class="filter-strip ops-alert-filters"><label><span>Buscar</span><input id="ops-query" type="search" value="'+esc(ui.opsQuery||'')+'" placeholder="Paciente, produto, procedimento..." /></label>'+
- select('ops-category','Categoria',[['all','Todas'],['clinical','Clínicas'],['administrative','Complementos e recebimentos'],['other','Outros alertas'],...ALERT_CATEGORIES.filter(x=>x[0]!=='clinical'),['appointment','Portal: agendamentos'],['product','Portal: produtos']],filter)+
+ select('ops-category','Categoria',[['all','Todas'],['clinical','Clínicas'],['administrative','Complementos e recebimentos'],['other','Outros alertas'],...ALERT_CATEGORIES.filter(x=>x[0]!=='clinical'),['appointment','Portal: agendamentos'],['product','Portal: produtos'],['anamnesis','Anamneses']],filter)+
  select('ops-priority','Prioridade',[['all','Todas'],['high','Alta'],['normal','Normal'],['info','Consulta']],priority)+
  select('ops-deadline','Prazo',[['all','Todos'],['overdue','Vencidos'],['today','Hoje'],['future','Futuros'],['none','Sem prazo']],deadline)+
  btn('Limpar filtros','ops-clear-filters','btn btn-quiet')+'</div>'+

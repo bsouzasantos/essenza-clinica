@@ -142,6 +142,12 @@ export function integratedConsistencyReport(db){
  }
  for(const d of db.generatedDocuments||[]){
   if(!patients.has(d.patientId))add('document',d.id,'Documento sem paciente cadastrada.');
+  if(d.anamnesisRecordId){
+   const record=(db.anamnesisRecords||[]).find(r=>r.id===d.anamnesisRecordId&&r.patientId===d.patientId);
+   if(!record||!(record.version===d.anamnesisVersion||(record.history||[]).some(h=>h.version===d.anamnesisVersion)))
+    add('document',d.id,'Documento de anamnese sem versão da mesma paciente.');
+   if(d.sessionId||d.procedureId)add('document',d.id,'Anamnese não deve ser vinculada a um procedimento.');
+  }
   if(d.sessionId){
    const linked=sessions.get(d.sessionId);
    if(!linked||linked.patientId!==d.patientId)
@@ -149,6 +155,15 @@ export function integratedConsistencyReport(db){
    else if(!sessionDocumentProcedures(db,linked).some(p=>p.id===d.procedureId))
     add('document',d.id,'Documento associado a procedimento diferente do atendimento.');
   }
+ }
+ const anamActive=new Set();
+ for(const r of db.anamnesisRequests||[]){
+  if(!patients.has(r.patientId))add('anamnesis',r.id,'Formulário sem paciente cadastrada.');
+  if(['sent','draft'].includes(r.status)||r.status==='received'&&!r.resolvedAt){
+   if(anamActive.has(r.patientId))add('anamnesis',r.id,'Mais de um formulário pendente para a paciente.');
+   anamActive.add(r.patientId);
+  }
+  if(r.status==='received'&&(!r.submittedAt||!r.submittedAnswers))add('anamnesis',r.id,'Recebimento sem respostas originais.');
  }
  for(const c of db.procedureCharges||[]){
   const s=sessions.get(c.sessionId);

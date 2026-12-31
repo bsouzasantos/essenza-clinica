@@ -84,9 +84,10 @@ export function confirmClinicalReview(db,sessionId){
  if(r.blockers.length)throw new Error('Pendência para conferir: '+r.blockers[0]);
  const now=new Date().toISOString();
  // Copiar a versão e as respostas conferidas, sem depender de alterações futuras da ficha.
+ const {history:anamHistory,...currentAnamnesis}=getAnamnesisRecord(db,s.patientId);
  const snapshot=JSON.parse(JSON.stringify({
   evidence:relevantEvidence(db,s),
-  anamnesis:{record:getAnamnesisRecord(db,s.patientId),questions:db.anamnesisTemplate||[],
+  anamnesis:{record:currentAnamnesis,questions:db.anamnesisTemplate||[],
    status:getAnamnesisStatus(db,s.patientId)}
  }));
  s.clinicalReview={checkedAt:now,fingerprint:r.fingerprint,kind:'manual-demo',snapshot};

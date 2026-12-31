@@ -1,8 +1,8 @@
 {
   "name": "essenza-clinica-prototipo",
   "private": true,
-  "version": "0.18.5",
-  "description": "Essenza V18.5: relatórios e indicadores gerenciais",
+  "version": "0.18.6",
+  "description": "Essenza V18.6: anamnese compartilhada e assinatura física",
   "type": "module",
   "scripts": {
     "dev": "python3 -m http.server 4173",

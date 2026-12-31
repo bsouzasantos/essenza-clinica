@@ -1,9 +1,9 @@
-import {DOC_FIELDS,documentStatus,documentRowsForPatient,paginateDocument,sessionDocumentProcedures} from './demo-documents.js';
+import {DOC_FIELDS,documentStatus,documentRowsForPatient,documentPages,sessionDocumentProcedures} from './demo-documents.js';
 
 // Visualizadores de papel e imagens fictícias, nunca documentos assinados digitalmente.
 const escDefault=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function printableDocumentMarkup(doc,esc=escDefault){
- const pages=paginateDocument(doc.body);
+ const pages=documentPages(doc);
  const body=pages.map((page,i)=>'<section class="doc-print-page" aria-label="Página '+(i+1)+' de '+pages.length+'">'+
  '<header class="doc-print-header"><div class="doc-paper-logo">essenza<span>.</span><small>GESTÃO CLÍNICA · DEMONSTRAÇÃO</small></div><div class="doc-paper-meta">DOC Nº '+esc(doc.id)+'<br/>Data '+esc(new Date(doc.date+'T12:00:00').toLocaleDateString('pt-BR'))+'</div></header>'+
  '<div class="doc-print-body"><h2>'+esc(doc.templateName)+'</h2>'+page.split(/\n+/).filter(Boolean).map(p=>'<p>'+esc(p)+'</p>').join('')+'</div>'+
@@ -44,7 +44,7 @@ export function documentPageMarkup(db,ui,{esc,icon,btn,badge}){
  '<div class="docs-paper-scroll">'+paper+'</div></section>'+
  '<aside class="docs-inspector"><div class="panel docs-attach-panel"><div class="docs-panel-header"><span class="eyebrow">DOCUMENTO ASSINADO</span><h3>Digitalização</h3><p>Após assinar presencialmente, fotografe ou anexe o documento digitalizado.</p></div>'+
  (doc?'<div class="doc-signature-note">'+icon('file-check',18)+' Espaço para paciente e profissional assinarem em TODAS as '+doc.pageCount+' página(s).</div>':'<p class="docs-empty">Gere um termo para habilitar a digitalização.</p>')+
- (canEdit?'<div class="docs-upload-actions">'+btn(icon('camera',16)+' Fotografar páginas','doc-camera','btn btn-outline')+btn(icon('upload',16)+' Anexar escaneado','doc-upload','btn btn-outline')+btn(icon('spark',16)+' Inserir digitalização fictícia','doc-sample-scan','btn btn-quiet')+'</div>':'')+
+ (canEdit?'<div class="docs-upload-actions">'+btn(icon('camera',16)+' Fotografar páginas','doc-camera','btn btn-outline')+btn(icon('upload',16)+' Anexar escaneado','doc-upload','btn btn-outline')+(doc.pageCount<=12?btn(icon('spark',16)+' Inserir digitalização fictícia','doc-sample-scan','btn btn-quiet'):'')+'</div>':'')+
  (attachments.length?'<div class="docs-file-list">'+files+'</div>':'<p class="docs-empty">Nenhum arquivo anexado.</p>')+
  reviewInfo+'</div>'+
  '<div class="docs-info"><span>'+icon('shield',18)+'</span><div><strong>Ambiente demonstrativo</strong><p>Não use documentos reais. As digitalizações de teste ficam somente no navegador, sem envio para servidores ou validade jurídica.</p></div></div></aside></div>'+

@@ -1,6 +1,7 @@
 // Essenza V8: documentos exclusivamente DEMONSTRATIVOS. Sem assinatura digital ou dados reais.
 // Arquivos de scanner/foto usam IndexedDB do próprio navegador via document-files.js.
-import {isCalendarDate} from './domain.js';
+import {getAnamnesisRecord,getAnamnesisStatus,anamnesisDocumentForVersion} from './anamnesis-demo.js';
+import {isCalendarDate,todayISO} from './domain.js';
 export const DOC_FIELDS=Object.freeze([
   ['paciente','Paciente'],['procedimento','Procedimento'],['profissional','Profissional'],
   ['data','Data'],['clinica','Clínica'],['numero','Nº do documento']
@@ -95,12 +96,13 @@ export function generateDemoDocument(db,{patientId,templateId,procedureId,profes
    createdAt:new Date().toISOString(),date:d,status:'generated',modelSnapshot:body,body:rendered,pageCount:pages.length,
    attachments:[],review:{allPages:false,signatures:false,confirmedAt:null}};
 }
+export const documentAttachmentLimit=doc=>doc?.anamnesisRecordId?Math.max(12,doc.pageCount):12;
 export function addDemoAttachments(db,documentId,attachments){
  const item=(db.generatedDocuments||[]).find(x=>x.id===documentId);
  if(!item)throw new Error('Documento não encontrado.');
  if(item.status==='archived')throw new Error('Documento arquivado não pode receber novas páginas.');
  if(!Array.isArray(attachments)||!attachments.length)throw new Error('Nenhum arquivo de teste informado.');
- if(item.attachments.length+attachments.length>12)throw new Error('Limite de 12 arquivos por documento.');
+ if(item.attachments.length+attachments.length>documentAttachmentLimit(item))throw new Error('Limite de '+documentAttachmentLimit(item)+' arquivos por documento.');
  const allowed=new Set(['application/pdf','image/jpeg','image/png','image/webp']);
  for(const a of attachments){
    if(!allowed.has(a.mimeType))throw new Error('Somente PDF, JPG, PNG ou WEBP.');
@@ -141,4 +143,30 @@ export function pendingMandatoryDocuments(db,sessionId){
  return required.flatMap(t=>expected.filter(p=>!p.id||!(db.generatedDocuments||[]).some(d=>
   d.sessionId===sessionId&&d.patientId===session.patientId&&d.templateId===t.id&&d.procedureId===p.id&&d.status==='archived'))
   .map(p=>procedures.length>1?t.name+' · '+p.name:t.name));
+}
+
+// Anamnese é documento da paciente e da versão conferida, não termo de um procedimento.
+export function documentPages(doc){
+ if(!doc.anamnesisRecordId)return paginateDocument(doc.body);
+ // Além dos caracteres, limitar parágrafos: várias perguntas curtas não
+ // podem ocupar o espaço reservado para as duas assinaturas.
+ const paragraphs=String(doc.body||'').split(/\n+/).filter(x=>x.trim()),pages=[];
+ for(let i=0;i<paragraphs.length;i+=12)pages.push(...paginateDocument(paragraphs.slice(i,i+12).join('\n\n'),650));
+ return pages.length?pages:paginateDocument(doc.body,650);
+}
+export function generateAnamnesisDocument(db,{patientId,professionalId,date=todayISO()}){
+ const patient=(db.patients||[]).find(p=>p.id===patientId),record=getAnamnesisRecord(db,patientId);
+ if(!patient||!record||!getAnamnesisStatus(db,patientId).reviewed)throw new Error('Confira e revise a versão atual da anamnese antes de gerar o documento.');
+ const existing=anamnesisDocumentForVersion(db,patientId,record.id,record.version);if(existing)return existing;
+ const prof=(db.professionals||[]).find(p=>p.id===professionalId&&p.active);
+ if(!prof)throw new Error('Selecione a profissional responsável.');
+ if(!isCalendarDate(date))throw new Error('Data inválida.');
+ const questions=JSON.parse(JSON.stringify(record.reviewedQuestions||db.anamnesisTemplate||[])),answers={...record.answers};
+ const values=questions.map(q=>q.section+' — '+q.label+'\n'+(q.type==='yesno'?(answers[q.id]==='yes'?'Sim':answers[q.id]==='no'?'Não':'Não informado'):answers[q.id]||'Não informado')).join('\n\n');
+ const body='ANAMNESE — VERSÃO '+record.version+'\nPaciente: '+patient.name+' ('+patient.id+')\nProfissional responsável: '+prof.name+'\nData de geração: '+dateLabel(date)+'\nConferida em: '+new Date(record.reviewedAt).toLocaleString('pt-BR')+'\n\n'+values+'\n\nRegistro demonstrativo das informações conferidas; assinar fisicamente todas as páginas. Não constitui consentimento para procedimento.';
+ const doc={id:'DOC-'+docUuid(),patientId,procedureId:null,sessionId:null,templateId:'anamnesis-record',templateName:'Anamnese · versão '+record.version,
+  professional:prof.name,professionalId:prof.id,clinic:'Essenza · Demonstração',date,createdAt:new Date().toISOString(),status:'generated',
+  anamnesisRecordId:record.id,anamnesisVersion:record.version,anamnesisSnapshot:{questions,answers,reviewedAt:record.reviewedAt,source:record.source||'professional',requestId:record.requestId||null},body,
+  attachments:[],review:{allPages:false,signatures:false,confirmedAt:null}};
+ doc.pageCount=documentPages(doc).length;db.generatedDocuments.unshift(doc);return doc;
 }

@@ -286,3 +286,9 @@ O HTML completo para avaliação está em `preview.html`. Para rodar de modo mod
 - Intervalo de datas inclusivo e profissional quando houver vínculo; exportação CSV e impressão/PDF do mesmo recorte.
 - Critérios de faturamento, caixa, saldos atuais, custos históricos e posição atual de estoque são explicitados; sem estimar dados faltantes ou duplicar parcelas.
 - [Critérios e validações V18.5](docs/V18-5-RELATORIOS.md). Dados fictícios locais, sem novas dependências.
+
+## V18.6 — Anamnese compartilhada
+- Convite individual para preencher a anamnese no portal fictício, salvar rascunho e enviar à clínica.
+- Respostas originais preservadas; preenchimento profissional continua disponível. Conflitos com edição simultânea exigem escolha explícita.
+- Revisão profissional, documento da versão conferida, impressão com assinaturas físicas por página, anexos e conferência do arquivo.
+- [Fluxo, critérios e validação V18.6](docs/V18-6-ANAMNESE-COMPARTILHADA.md).

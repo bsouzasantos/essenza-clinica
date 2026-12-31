@@ -1,5 +1,6 @@
 // V11: Portal da paciente e painel da equipe. Visualização demonstrativa sem autenticação.
 import {portalProjection,clinicPortalQueue,PORTAL_REQUEST_STATUS} from './portal-demo.js';
+import {portalAnamnesisMarkup} from './anamnesis-view.js';
 import {brl} from './stock-demo.js';
 const fmtDate=iso=>{if(!iso)return '—';const d=new Date(iso+'T12:00:00');return Number.isNaN(d.getTime())?'—':d.toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'});};
 const requestLabel=kind=>kind==='product'?'Produto':'Agendamento';
@@ -8,7 +9,7 @@ export function portalPatientMarkup(db,ui,{esc,icon,btn}){
  const data=portalProjection(db,id,{today:new Date().toLocaleDateString('sv-SE')});
  const patientNames=db.patients.map(p=>'<option value="'+esc(p.id)+'" '+(p.id===id?'selected':'')+'>'+esc(p.name)+'</option>').join('');
  const next=data.appointments[0];
- const tabs=[['home','Início'],['care','Meu cuidado'],['shop','Produtos'],['requests','Solicitações']];
+ const tabs=[['home','Início'],['care','Meu cuidado'],['anamnesis','Anamnese'],['shop','Produtos'],['requests','Solicitações']];
  const active=ui.portalTab||'home';
  const nav=tabs.map(([key,name])=>'<button type="button" data-action="portal-tab" data-tab="'+key+'" class="'+(active===key?'active':'')+'" aria-current="'+(active===key?'page':'false')+'">'+(key==='home'?icon('home',17):key==='care'?icon('heart',17):key==='shop'?icon('bag',17):icon('clipboard',17))+'<span>'+name+'</span></button>').join('');
  const top='<div class="v11-patient-frame"><header class="v11-patient-top"><div class="v11-patient-brand"><span class="v11-brand-flower">✦</span><div><strong>essenza<span>.</span></strong><small>MINHA JORNADA</small></div></div><div class="v11-patient-topright"><span class="v11-demo-pill">DEMONSTRAÇÃO</span><div class="v11-patient-avatar">'+esc(data.patient.firstName.slice(0,1))+'</div></div></header>'+
@@ -41,11 +42,13 @@ export function portalPatientMarkup(db,ui,{esc,icon,btn}){
  }).join('');
  const requestCard='<section class="v11-card v11-request-card"><div class="v11-section-heading"><div><span>CONTATO COM A CLÍNICA</span><h2>Minhas solicitações</h2></div>'+btn(icon('plus',16)+' Nova solicitação','portal-appointment','v11-text-link')+'</div>'+
  (requests||'<div class="v11-empty-request">'+icon('clipboard',28)+'<h3>Você ainda não solicitou nada</h3><p>Que tal pedir um novo horário ou conhecer nossos produtos demonstrativos?</p></div>')+'</section>';
+ const anamCard=data.anamnesisForm?'<section class="v11-card anam-portal-inbox"><div><h2>Anamnese</h2><p>'+ (data.anamnesisForm.status==='received'?'Formulário enviado à clínica.':'A clínica disponibilizou um formulário para você preencher.')+'</p></div>'+btn(data.anamnesisForm.status==='received'?'Ver status':'Preencher formulário','portal-tab','btn btn-primary','data-tab="anamnesis"')+'</section>':'';
  let body;
  if(active==='care')body='<div class="v11-single-title"><span>UM CUIDADO DE CADA VEZ</span><h1>Meu acompanhamento</h1><p>Somente o que a clínica compartilhou especialmente com você.</p></div><div class="v11-care-grid">'+planCard+guidanceCard+'</div>';
+ else if(active==='anamnesis')body=portalAnamnesisMarkup(data.anamnesisForm,{esc,icon,btn});
  else if(active==='shop')body='<div class="v11-single-title"><span>CATÁLOGO DA CLÍNICA</span><h1>Escolhas para o seu cuidado</h1><p>Solicite produtos para a clínica analisar. Não há compra ou pagamento online.</p></div>'+productsCard;
  else if(active==='requests')body='<div class="v11-single-title"><span>FICAMOS PERTO DE VOCÊ</span><h1>Minhas solicitações</h1><p>Confira suas solicitações de produtos e agendamento.</p></div>'+requestCard;
- else body=welcome+'<div class="v11-overview-grid">'+appointment+planCard+'</div>'+guidanceCard+productsCard;
+ else body=welcome+anamCard+'<div class="v11-overview-grid">'+appointment+planCard+'</div>'+guidanceCard+productsCard;
  const footer='<footer class="v11-patient-footer"><span>essenza. · Exemplo visual de portal</span><span>Nenhum dado real ou pagamento online</span></footer>';
  return top+body+footer+'</main></div>';
 }
@@ -73,7 +76,7 @@ export function portalTeamMarkup(db,ui,{esc,icon,btn,badge}){
  btn(icon('heart',17)+' Prévia do paciente','portal-patient','btn btn-primary')+'</div>'+
  '<div class="v11-team-summary"><div>'+icon('users',21)+'<strong>'+db.patients.length+'</strong><small>Pacientes fictícias</small></div><div>'+icon('file',21)+'<strong>'+db.portalGuidance.length+'</strong><small>Orientações publicadas</small></div><div>'+icon('clipboard',21)+'<strong>'+queue.filter(x=>x.status==='pending').length+'</strong><small>Solicitações pendentes</small></div></div>'+
  '<div class="v11-team-grid"><section class="panel v11-team-card"><div class="v11-team-card-head"><h2>Compartilhamento</h2><p>Selecione uma paciente e libere apenas o conteúdo aprovado.</p></div>'+
- '<div class="v11-team-card-body"><label class="v11-team-patient-label">Paciente<select id="portal-team-patient">'+options+'</select></label><h3>Nova orientação para '+esc(patient?.name.split(' ')[0]||'paciente')+'</h3>'+
+ '<div class="v11-team-card-body"><label class="v11-team-patient-label">Paciente<select id="portal-team-patient">'+options+'</select></label><div class="anam-team-link">'+btn('Anamnese desta paciente','ops-open-anamnesis','btn btn-outline','data-id="'+esc(pid)+'"')+'</div><h3>Nova orientação para '+esc(patient?.name.split(' ')[0]||'paciente')+'</h3>'+
  '<form id="portal-guidance-form"><input type="hidden" name="patientId" value="'+esc(pid)+'"/><label>Título<input name="title" required minlength="4" maxlength="100" placeholder="Ex.: Cuidados após a consulta"/></label>'+
  '<label>Conteúdo compartilhado<textarea rows="4" name="body" required minlength="15" maxlength="1000" placeholder="Somente orientações fictícias aprovadas para esta paciente"></textarea></label>'+
  '<button class="btn btn-primary" type="submit">'+icon('check',16)+' Publicar orientação</button></form>'+

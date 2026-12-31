@@ -1,3 +1,4 @@
+import {portalAnamnesisProjection} from './anamnesis-demo.js';
 // Essenza V11 — Portal de demonstração. NUNCA utilizar com dados reais.
 // A "visão da paciente" é uma projeção de campos explicitamente liberados, sem login ou isolamento de backend.
 // Uma aplicação real PRECISA de autenticação, permissões no servidor e armazenamento seguro.
@@ -58,10 +59,10 @@ export function portalProjection(db,patientId,{today='2026-12-30'}={}){
   .sort((a,b)=>b.createdAt.localeCompare(a.createdAt))
   .map(r=>({id:r.id,kind:r.kind,title:r.title,quantity:r.quantity||null,createdAt:r.createdAt,status:r.status,
    requestedDate:r.requestedDate||null,requestedService:r.requestedService||null}));
- // Não retornar CPF, email, telefone, anamnese, avaliação, intercorrências, fotos,
+ // Não retornar CPF, email, telefone, ficha clínica de anamnese, avaliação, intercorrências, fotos,
  // arquivos clínicos, informações de custo, estoque interno ou documentos assinados.
  return {patient:{id:patient.id,firstName:patient.name.split(/\s+/)[0],name:patient.name},
-  appointments,plans,guidance,products,requests};
+  appointments,plans,guidance,products,requests,anamnesisForm:portalAnamnesisProjection(db,patientId)};
 }
 export function publishPortalGuidance(db,{patientId,title,body}){
  assertPatient(db,patientId);

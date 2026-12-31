@@ -5,6 +5,7 @@ import {pendingSessionComplements,sessionPendingStatus} from './attendance-compl
 import {submitPortalAppointmentRequest,submitPortalProductRequest} from './portal-demo.js';
 import {financeItems,expenseBilling,planForDebt,installmentProgress} from './finance-demo.js';
 import {communicationsOutbox} from './communications-demo.js';
+import {latestAnamnesisRequest,getAnamnesisStatus,pendingAnamnesisSignatures} from './anamnesis-demo.js';
 import {todayISO,matchesSearch} from './domain.js';
 
 const opsId=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
@@ -101,7 +102,7 @@ export function operationsAlerts(db,today=todayISO()){
  for(const s of overview.activeSessions){
   const pending=sessionPendingStatus(db,s.id);
   if(pending.clinicalCount)add({id:'clinical:'+s.id,category:'clinical',referenceId:s.id,
-   title:patientName(s.patientId),subtitle:s.service,details:pending.clinical,status:clinicalState(s.status),
+   patientId:s.patientId,anamnesisPending:!!latestAnamnesisRequest(db,s.patientId)&&!getAnamnesisStatus(db,s.patientId).reviewed,title:patientName(s.patientId),subtitle:s.service,details:pending.clinical,status:clinicalState(s.status),
    count:pending.clinicalCount,priority:'normal'});
  }
  for(const s of overview.complements){
@@ -114,6 +115,15 @@ export function operationsAlerts(db,today=todayISO()){
   if(s.items.some(x=>x.kind==='history'))add({...common,id:'history:'+s.sessionId,category:'history',
    details:['Valor não registrado em atendimento histórico.'],priority:'info'});
  }
+ // O convite é da paciente; não criar uma segunda pendência clínica
+ // quando uma sessão ativa já contém a conferência da anamnese.
+ for(const p of db.patients||[]){
+  const r=latestAnamnesisRequest(db,p.id);if(!r)continue;
+  if(['sent','draft'].includes(r.status))add({id:'anamnesis-request:'+r.id,category:'requests',kind:'anamnesis',referenceId:p.id,title:p.name,subtitle:'Anamnese no portal',details:['Aguardando preenchimento da paciente.'],status:r.status==='draft'?'Em preenchimento':'Enviada',priority:'normal'});
+  else if(r.status==='received'&&!getAnamnesisStatus(db,p.id).reviewed&&!overview.activeSessions.some(s=>s.patientId===p.id))
+   add({id:'anamnesis-review:'+r.id,category:'clinical',kind:'anamnesis',referenceId:p.id,title:p.name,subtitle:'Anamnese recebida',details:['Conferir respostas e confirmar revisão profissional.'],status:'Recebida',priority:'normal'});
+ }
+ for(const item of pendingAnamnesisSignatures(db))add({id:'anamnesis-signature:'+item.id,category:'documents',kind:'anamnesis',referenceId:item.patientId,documentId:item.documentId,title:patientName(item.patientId),subtitle:'Anamnese · versão '+item.version,details:['Assinatura física e arquivamento · complemento administrativo.'],status:item.status,priority:'normal'});
  for(const r of overview.pendingRequests){
   const product=db.products.find(x=>x.id===r.productId);
   add({id:'requests:'+r.id,category:'requests',kind:r.kind,referenceId:r.id,title:patientName(r.patientId),
@@ -173,7 +183,8 @@ export function filterOperationsAlerts(items,{opsFilter='all',opsPriority='all',
  return items.filter(item=>(opsFilter==='all'||item.category===opsFilter||
   opsFilter==='administrative'&&['documents','payment','history'].includes(item.category)||
   opsFilter==='other'&&['requests','stock','expenses','communication'].includes(item.category)||
-  ['appointment','product'].includes(opsFilter)&&item.category==='requests'&&item.kind===opsFilter)&&
+  ['appointment','product'].includes(opsFilter)&&item.category==='requests'&&item.kind===opsFilter||
+  opsFilter==='anamnesis'&&(item.kind==='anamnesis'||item.anamnesisPending))&&
   (opsPriority==='all'||item.priority===opsPriority)&&(opsDeadline==='all'||item.deadline===opsDeadline)&&
   matchesSearch(opsQuery,item.title,item.subtitle,item.status,...item.details));
 }
