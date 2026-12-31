@@ -1,13 +1,13 @@
 {
   "name": "essenza-clinica-prototipo",
   "private": true,
-  "version": "0.18.4",
-  "description": "Essenza V18.4: central de pendências e alertas",
+  "version": "0.18.5",
+  "description": "Essenza V18.5: relatórios e indicadores gerenciais",
   "type": "module",
   "scripts": {
     "dev": "python3 -m http.server 4173",
     "test": "node --test tests/*.test.js",
-    "check": "node --check src/domain.js && node --check src/demo-care.js && node --check src/anamnesis-demo.js && node --check src/anamnesis-view.js && node --check src/demo-photos.js && node --check src/photo-view.js && node --check src/demo-documents.js && node --check src/documents-view.js && node --check src/document-files.js && node --check src/agenda-pro.js && node --check src/agenda-view.js && node --check src/stock-demo.js && node --check src/stock-view.js && node --check src/portal-demo.js && node --check src/portal-view.js && node --check src/operations-demo.js && node --check src/operations-view.js && node --check src/admin-demo.js && node --check src/admin-view.js && node --check src/finance-demo.js && node --check src/finance-view.js && node --check src/finance-installments-view.js && node --check src/communications-demo.js && node --check src/communications-view.js && node --check src/clinical-review.js && node --check src/clinical-review-view.js && node --check src/attendance-complements.js && node --check src/attendance-complements-view.js && node --check src/workflow-integration.js && node --check src/workflow-integration-view.js && node --check src/clinical-core.js && node --check src/app.js && node scripts/build-preview.mjs --check && npm test",
+    "check": "node --check src/domain.js && node --check src/demo-care.js && node --check src/anamnesis-demo.js && node --check src/anamnesis-view.js && node --check src/demo-photos.js && node --check src/photo-view.js && node --check src/demo-documents.js && node --check src/documents-view.js && node --check src/document-files.js && node --check src/agenda-pro.js && node --check src/agenda-view.js && node --check src/stock-demo.js && node --check src/stock-view.js && node --check src/portal-demo.js && node --check src/portal-view.js && node --check src/operations-demo.js && node --check src/operations-view.js && node --check src/admin-demo.js && node --check src/admin-view.js && node --check src/finance-demo.js && node --check src/finance-view.js && node --check src/finance-installments-view.js && node --check src/communications-demo.js && node --check src/communications-view.js && node --check src/clinical-review.js && node --check src/clinical-review-view.js && node --check src/attendance-complements.js && node --check src/attendance-complements-view.js && node --check src/workflow-integration.js && node --check src/workflow-integration-view.js && node --check src/clinical-core.js && node --check src/reports-demo.js && node --check src/reports-view.js && node --check src/app.js && node scripts/build-preview.mjs --check && npm test",
     "build:preview": "node scripts/build-preview.mjs"
   },
   "engines": {

@@ -1960,6 +1960,62 @@
 @media(max-width:520px){.v17-audit{padding:13px}.v17-audit-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 </style>
+  <style>
+/* reports.css */
+/* V18.5 — relatórios responsivos e versão de impressão independente. */
+.reports-root{min-width:0}.report-heading{align-items:center;flex-wrap:wrap}
+.report-actions,.report-presets{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.report-controls{padding:16px;margin:0 0 16px}.report-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,1.4fr);gap:12px}
+.report-filters label{display:flex;min-width:0;flex-direction:column;gap:6px;font-size:12px;font-weight:650;color:#526e5c}
+.report-filters input,.report-filters select{width:100%;min-width:0;padding:10px 11px;min-height:42px;border:1px solid #dce7db;border-radius:10px;background:#fff;color:#294e37}
+.report-presets{margin-top:9px}.report-presets .btn{min-height:36px;font-size:12px}
+.report-tabs{display:flex;gap:5px;padding:5px;background:#eaf2e8;border-radius:13px;margin-bottom:16px;max-width:650px}
+.report-tabs button{flex:1;min-width:0;min-height:44px;padding:9px 7px;border:0;border-radius:9px;background:transparent;color:#496b53;font-size:12px;font-weight:700}
+.report-tabs button.active{background:white;box-shadow:0 3px 12px #345e4620;color:#315d40}
+.report-context{margin:0 0 14px}.report-context h2{font-size:21px;color:#365c43;margin:0 0 6px}.report-context p{font-size:12px;line-height:1.6;margin:3px 0;color:#596c5e}
+.report-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 16px}
+.report-metric{display:flex;flex-direction:column;gap:7px;padding:16px;min-width:0}.report-metric span{font-size:12px;font-weight:650;color:#58705e;line-height:1.4}
+.report-metric strong{font-size:clamp(18px,2.1vw,26px);color:#315e41;overflow-wrap:anywhere;line-height:1.2}
+.report-metric small{font-size:11px;color:#69776b;line-height:1.45}
+.report-table-card{min-width:0;margin-bottom:15px;overflow:hidden}.report-table-card>header{padding:17px 18px;border-bottom:1px solid #e8eee7}
+.report-table-card h2{font-size:16px;color:#315b40;margin:0 0 5px}.report-table-card header p{font-size:12px;line-height:1.6;color:#59705f;margin:0}
+.report-table-scroll{overflow-x:auto;max-width:100%;overscroll-behavior-x:contain}.report-table-scroll table{width:100%;border-collapse:collapse;font-size:12px;color:#3b5244}
+.report-table-scroll th,.report-table-scroll td{padding:11px 12px;text-align:left;border-bottom:1px solid #edf0ec;vertical-align:top;min-width:76px;overflow-wrap:anywhere}
+.report-table-scroll thead th{background:#f3f7f1;font-size:11px;color:#496c53;line-height:1.45}
+.report-table-scroll tbody th{font-weight:600;min-width:135px}.report-table-scroll tr:last-child>*{border-bottom:0}
+.report-table-scroll .report-number{text-align:right;font-variant-numeric:tabular-nums}
+.report-table-scroll td.report-number{white-space:nowrap}.report-empty,.report-error{padding:18px;font-size:13px;color:#65776a}
+.report-error{color:#a24442}.report-print-header{display:none}
+@media(max-width:900px){.report-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){
+ .report-actions{width:100%}.report-actions .btn{flex:1;min-height:44px;justify-content:center}
+ .report-controls{padding:12px}.report-filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.report-filters label:last-child{grid-column:1/-1}
+ .report-presets{gap:4px}.report-presets .btn{flex:1 1 auto;padding-inline:6px}
+ .report-metric{padding:12px}.report-metrics{gap:8px}.report-tabs button{font-size:11px}
+ .report-table-card>header{padding:13px}.report-table-scroll th,.report-table-scroll td{padding:10px 9px}
+}
+@page essenzaReport{size:A4 landscape;margin:12mm}
+@media print{
+ #essenza-print-root.report-print-root{page:essenzaReport}
+ .report-printable{font-family:Arial,sans-serif;color:#20352a;font-size:10pt;padding:0;max-width:100%}
+ .report-print-header{display:block;border-bottom:1px solid #bac8bb;padding-bottom:4mm;margin-bottom:4mm}
+ .report-print-header strong{display:block;font-size:23pt;color:#315c41}.report-print-header span{font-size:10pt}.report-print-header p{font-size:9pt;margin:2mm 0 0}
+ .report-printable .report-context h2{font-size:15pt;break-after:avoid}.report-printable .report-context p{font-size:9pt;color:#334638}
+ .report-printable .report-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2mm}
+ .report-printable .report-metric{border:1px solid #cbd4cb;box-shadow:none;padding:2.5mm;break-inside:avoid;min-height:0;border-radius:2mm}
+ .report-printable .report-metric span,.report-printable .report-metric small{font-size:8.5pt;color:#384e3e}
+ .report-printable .report-metric strong{font-size:14pt;color:#213d2a}
+ .report-printable .report-table-card{overflow:visible;border:0;box-shadow:none;border-radius:0;margin:0 0 4mm}
+ .report-printable .report-table-card>header{padding:0 0 2mm;break-after:avoid;border:0}
+ .report-printable .report-table-card h2{font-size:11pt;margin:0}.report-printable .report-table-card header p{font-size:8.5pt}
+ .report-printable .report-table-scroll{overflow:visible;width:100%}
+ .report-printable table{table-layout:auto;width:100%;font-size:9pt}
+ .report-printable thead{display:table-header-group}.report-printable tr{break-inside:avoid}
+ .report-printable .report-table-scroll th,.report-printable .report-table-scroll td{min-width:0!important;padding:1.6mm 1mm;white-space:normal!important;overflow-wrap:anywhere;border:1px solid #d6ded6}
+ .report-printable .report-table-scroll thead th{font-size:9pt;background:#edf3ec;print-color-adjust:exact}
+}
+
+</style>
 </head>
 <body>
   <div id="app" aria-live="polite"></div>
@@ -5428,6 +5484,192 @@ function integrationAuditMarkup(db,{esc,icon,btn}){
   '<div class="modal-actions">'+btn('Fechar','close-modal','btn btn-primary')+'</div></div>';
 }
 
+// Fonte: reports-demo.js
+// Essenza V18.5 — relatórios gerenciais de leitura, sem armazenar cópias ou dados reais.
+
+
+
+const REPORT_TABS=Object.freeze([['clinical','Atendimentos'],['finance','Financeiro'],['stock','Produtos e estoque']]);
+function reportMonthRange(today=todayISO(),offset=0){
+ const [y,m]=today.split('-').map(Number),first=new Date(Date.UTC(y,m-1+offset,1));
+ const last=new Date(Date.UTC(first.getUTCFullYear(),first.getUTCMonth()+1,0));
+ return {from:first.toISOString().slice(0,10),to:last.toISOString().slice(0,10)};
+}
+// Todas as datas são inclusivas; datas de lançamento usam o mesmo dia registrado
+// nos módulos existentes (prefixo ISO, sem inventar uma data de competência).
+const reportDay=value=>String(value||'').slice(0,10);
+const reportSum=(rows,field)=>rows.reduce((sum,x)=>sum+Number(x[field]||0),0);
+const reportKnownCost=value=>Number.isInteger(value)&&value>=0;
+const reportMetric=(label,value,format='number',note='')=>({label,value,format,note});
+const reportColumn=(label,format='text')=>({label,format});
+const reportTable=(title,note,columns,rows)=>({title,note,columns,rows});
+const reportSort=(a,b)=>String(a[0]).localeCompare(String(b[0]),'pt-BR');
+function reportContext(db,{from,to,professional='all',today=todayISO()}={}){
+ if(!isCalendarDate(from)||!isCalendarDate(to)||from>to)throw new Error('Informe um período válido: data inicial e final em ordem.');
+ if(professional!=='all'&&professional!=='unassigned'&&!(db.professionals||[]).some(p=>p.id===professional)&&!(db.sessions||[]).some(s=>s.professionalId===professional)&&!(db.appointments||[]).some(a=>a.professionalId===professional))
+  throw new Error('Profissional não encontrada.');
+ const appointments=new Map((db.appointments||[]).map(a=>[a.id,a]));
+ const sessions=new Map((db.sessions||[]).map(s=>[s.id,s]));
+ const people=new Map((db.professionals||[]).map(p=>[p.id,p.name]));
+ const professionalOf=s=>s?.professionalId||(appointments.get(s?.appointmentId)?.patientId===s?.patientId?appointments.get(s?.appointmentId)?.professionalId:null)||'unassigned';
+ const proName=id=>id==='unassigned'?'Sem profissional vinculada':people.get(id)||(db.sessions||[]).find(s=>s.professionalId===id)?.professionalName||id;
+ const matches=id=>professional==='all'||id===professional;
+ const inRange=value=>{const date=reportDay(value);return isCalendarDate(date)&&date>=from&&date<=to;};
+ return {from,to,professional,today,scope:professional==='all'?'Toda a clínica':proName(professional),appointments,sessions,professionalOf,proName,matches,inRange};
+}
+function reportProfessionals(db){
+ const result=new Map((db.professionals||[]).map(p=>[p.id,p.name+(p.active?'':' (inativa)')]));
+ for(const r of [...(db.sessions||[]),...(db.appointments||[])])if(r.professionalId&&!result.has(r.professionalId))result.set(r.professionalId,r.professionalName||r.professionalId);
+ return [['all','Todas as profissionais'],['unassigned','Sem profissional vinculada'],...[...result].sort((a,b)=>a[1].localeCompare(b[1],'pt-BR'))];
+}
+function clinicalReport(db,c){
+ const appointments=[...c.appointments.values()].filter(a=>c.inRange(a.date)&&c.matches(a.professionalId||'unassigned'));
+ const sessions=[...c.sessions.values()].filter(s=>c.inRange(s.date)&&c.matches(c.professionalOf(s)));
+ const complete=sessions.filter(s=>s.status==='completed'),open=sessions.filter(s=>['in_progress','paused'].includes(s.status));
+ const unique=new Set(sessions.filter(s=>s.status!=='cancelled').map(s=>s.patientId).filter(Boolean)).size;
+ const count=(arr,status)=>arr.filter(x=>x.status===status).length;
+ const keys=new Set([...appointments.map(a=>a.professionalId||'unassigned'),...sessions.map(c.professionalOf)]);
+ const professionalRows=[...keys].map(id=>{
+  const a=appointments.filter(x=>(x.professionalId||'unassigned')===id),s=sessions.filter(x=>c.professionalOf(x)===id);
+  return [c.proName(id),a.length,count(a,'completed'),count(a,'no_show'),count(a,'cancelled'),s.length,count(s,'completed'),count(s,'in_progress')+count(s,'paused')];
+ }).sort(reportSort);
+ const procedures=new Map();
+ for(const s of complete){const name=s.data?.procedure||s.service||'Não identificado';procedures.set(name,(procedures.get(name)||0)+1);}
+ return {title:'Atendimentos e produtividade',basis:'Agendamentos pela data marcada; atendimentos pela data da sessão. Situação atual desses registros, não um retrato histórico.',
+  metrics:[reportMetric('Agendamentos',appointments.length),reportMetric('Atendimentos concluídos',complete.length),reportMetric('Atendimentos em andamento ou pausados',open.length),reportMetric('Pacientes com atendimento',unique,'number','Pessoas distintas; exclui sessões canceladas.')],
+  tables:[
+   reportTable('Situação da agenda','Inclui horários cancelados e faltas; cada reserva é contada uma vez.',[reportColumn('Situação'),reportColumn('Quantidade','number')],
+    [['Agendado',count(appointments,'scheduled')],['Confirmado',count(appointments,'confirmed')],['Paciente presente',count(appointments,'checked_in')],['Concluído',count(appointments,'completed')],['Cancelado',count(appointments,'cancelled')],['Não compareceu',count(appointments,'no_show')]].concat(appointments.some(a=>!['scheduled','confirmed','checked_in','completed','cancelled','no_show'].includes(a.status))?[['Outros',appointments.filter(a=>!['scheduled','confirmed','checked_in','completed','cancelled','no_show'].includes(a.status)).length]]:[])),
+   reportTable('Por profissional','Agenda e sessões são contagens distintas: uma sessão vinculada não representa um segundo agendamento.',[reportColumn('Profissional'),...['Agenda total','Agenda concluída','Faltas','Cancelamentos','Sessões totais','Sessões concluídas','Sessões abertas'].map(x=>reportColumn(x,'number'))],professionalRows),
+   reportTable('Procedimento principal dos atendimentos concluídos','Uma sessão por procedimento principal registrado; não equivale ao número de itens cobrados.',[reportColumn('Procedimento'),reportColumn('Sessões concluídas','number')],[...procedures].sort((a,b)=>b[1]-a[1]||reportSort(a,b)))
+  ]};
+}
+function financeReport(db,c){
+ const clinic=c.professional==='all';
+ const eligible=x=>x.kind==='session'?c.sessions.has(x.id)&&c.matches(c.professionalOf(c.sessions.get(x.id))):clinic&&x.kind==='retail';
+ // A fonte de saldo e faturamento é a mesma do Financeiro; parcelas não geram novas cobranças.
+ const bills=financeItems(db).filter(eligible),period=bills.filter(x=>c.inRange(x.date));
+ const billKeys=new Set(bills.map(x=>x.kind+':'+x.id));
+ const receipts=(db.financePayments||[]).filter(p=>c.inRange(p.date)&&billKeys.has(p.kind+':'+p.referenceId));
+ const rows=(clinic?['session','retail']:['session']).map(kind=>{
+  const list=period.filter(x=>x.kind===kind),paid=receipts.filter(x=>x.kind===kind);
+  return [kind==='session'?'Atendimentos':'Vendas de produtos',reportSum(list,'charged'),reportSum(paid,'amountCents'),reportSum(list,'open')];
+ });
+ const billed=reportSum(period,'charged'),received=reportSum(receipts,'amountCents'),open=reportSum(period,'open');
+ const incomplete=[...c.sessions.values()].filter(s=>s.status==='completed'&&c.inRange(s.date)&&c.matches(c.professionalOf(s))&&!billKeys.has('session:'+s.id)).length;
+ const metrics=[reportMetric('Faturado no período',billed,'money'),reportMetric('Recebido no período',received,'money','Pela data do pagamento, inclusive cobranças de meses anteriores.'),reportMetric('Saldo atual a receber',open,'money','Somente cobranças originadas no período.'),reportMetric('Sessões concluídas sem preço',incomplete,'number','Não atribuímos valores históricos não registrados.')];
+ const tables=[reportTable('Receitas e recebimentos','Faturamento pela data da cobrança de origem; recebimentos pela data do pagamento; saldo atual das cobranças de origem no período.',[reportColumn('Origem'),reportColumn('Faturado (R$)','money'),reportColumn('Recebido (R$)','money'),reportColumn('Saldo atual (R$)','money')],rows)];
+ if(clinic){
+  const expenses=db.financeExpenses||[],due=expenses.filter(e=>c.inRange(e.dueDate));
+  const payments=db.financeExpensePayments||[],expenseKeys=new Set(expenses.map(e=>e.id));
+  const paid=payments.filter(p=>expenseKeys.has(p.expenseId)&&c.inRange(p.date));
+  const hasPayment=new Set(payments.map(p=>p.expenseId)),legacy=expenses.filter(e=>e.status==='paid'&&c.inRange(e.paidOn)&&!hasPayment.has(e.id));
+  const paidValue=reportSum(paid,'amountCents')+reportSum(legacy,'amountCents');
+  const openExpenses=due.reduce((sum,e)=>sum+expenseBilling(db,e.id).open,0);
+  metrics.push(reportMetric('Despesas com vencimento no período',reportSum(due,'amountCents'),'money'),reportMetric('Despesas pagas no período',paidValue,'money'),reportMetric('Saldo atual a pagar',openExpenses,'money','Contas com vencimento original no período.'),reportMetric('Movimento líquido de caixa',received-paidValue,'money','Entradas menos pagamentos registrados; não é lucro.'));
+  const expenseById=new Map(expenses.map(e=>[e.id,e]));
+  const categories=new Set([...due.map(e=>e.category||'Outros'),...paid.map(p=>expenseById.get(p.expenseId)?.category||'Outros'),...legacy.map(e=>e.category||'Outros')]);
+  const categoryRows=[...categories].map(category=>{
+   const d=due.filter(e=>(e.category||'Outros')===category),p=paid.filter(x=>(expenseById.get(x.expenseId)?.category||'Outros')===category),l=legacy.filter(e=>(e.category||'Outros')===category);
+   return [category,reportSum(d,'amountCents'),reportSum(p,'amountCents')+reportSum(l,'amountCents'),d.reduce((n,e)=>n+expenseBilling(db,e.id).open,0)];
+  }).sort(reportSort);
+  tables.push(reportTable('Despesas por categoria','Contas pelo vencimento original, pagamentos pela data efetiva (inclui abatimentos).',[reportColumn('Categoria'),reportColumn('A vencer/vencidas no período (R$)','money'),reportColumn('Pago no período (R$)','money'),reportColumn('Saldo atual (R$)','money')],categoryRows));
+ }
+ return {title:'Relatório financeiro',basis:'Faturamento, caixa e saldos têm datas de referência diferentes. '+(clinic?'Visão de toda a clínica.':'Somente receitas e recebimentos de atendimentos vinculados à seleção; vendas, despesas e caixa geral não são atribuídos a profissionais.'),metrics,tables};
+}
+function stockReport(db,c){
+ const clinic=c.professional==='all',products=new Map((db.products||[]).map(p=>[p.id,p]));
+ const productLabel=id=>products.get(id)?.name||id||'Produto não identificado',unit=id=>products.get(id)?.unit||'—';
+ const consumption=(db.internalConsumptions||[]).filter(x=>c.inRange(x.at)&&(clinic||c.sessions.has(x.sessionId)&&c.matches(c.professionalOf(c.sessions.get(x.sessionId)))));
+ const grouped=new Map();
+ for(const x of consumption){
+  const id=x.productId,g=grouped.get(id)||{quantity:0,cost:0,incomplete:false};g.quantity+=Number(x.quantity||0);if(reportKnownCost(x.totalCostCents))g.cost+=x.totalCostCents;else g.incomplete=true;grouped.set(id,g);
+ }
+ const consumedRows=[...grouped].map(([id,g])=>[productLabel(id),unit(id),g.quantity,g.incomplete?null:g.cost]).sort(reportSort);
+ const costIncomplete=consumption.some(x=>!reportKnownCost(x.totalCostCents));
+ const metrics=[reportMetric('Registros de consumo',consumption.length),reportMetric('Custo dos materiais consumidos',costIncomplete?null:reportSum(consumption,'totalCostCents'),'money',costIncomplete?'Há registros sem custo histórico.':'Custo registrado no consumo, não preço atual.')];
+ const tables=[reportTable('Consumo interno por produto','Pela data de lançamento do consumo, com unidades separadas. '+(clinic?'Inclui lançamentos sem sessão.':'Inclui somente lançamentos vinculados a sessão da seleção.'),[reportColumn('Produto'),reportColumn('Unidade'),reportColumn('Quantidade','number'),reportColumn('Custo (R$)','money')],consumedRows)];
+ if(clinic){
+  const sales=(db.retailSales||[]).filter(s=>c.inRange(s.at));
+  const retailCosts=sales.map(s=>retailSaleCost(db,s)),saleProducts=new Map();
+  for(const sale of sales)for(const line of sale.lines||[]){
+   const g=saleProducts.get(line.productId)||{quantity:0,billed:0};
+   g.quantity+=Number(line.quantity||0);g.billed+=Number(line.totalCents||0);saleProducts.set(line.productId,g);
+  }
+  metrics.push(reportMetric('Vendas registradas',sales.length),reportMetric('Vendas faturadas',reportSum(sales,'totalCents'),'money'),reportMetric('Custo histórico do varejo',retailCosts.some(x=>x===null)?null:retailCosts.reduce((n,x)=>n+x,0),'money',retailCosts.some(x=>x===null)?'Há vendas sem custo histórico completo.':'Custo dos lotes efetivamente baixados.'));
+  tables.push(reportTable('Vendas por produto','Data da venda; não equivale ao valor recebido.',[reportColumn('Produto'),reportColumn('Unidade'),reportColumn('Quantidade vendida','number'),reportColumn('Faturado (R$)','money')],[...saleProducts].map(([id,g])=>[productLabel(id),unit(id),g.quantity,g.billed]).sort(reportSort)));
+  const movements=new Map();
+  const movementTypes={receipt:'Entradas',consumption:'Consumo',sale:'Vendas',transfer_in:'Transferências recebidas',transfer_out:'Transferências enviadas'};
+  const channelName=channel=>channel==='internal'?'Consumo interno':channel==='retail'?'Venda':channel;
+  for(const m of db.stockMovements||[]){
+   if(!c.inRange(m.at))continue;
+   const key=JSON.stringify([m.productId,m.channel]),g=movements.get(key)||{id:m.productId,channel:m.channel,counts:{}};
+   g.counts[m.reason]=(g.counts[m.reason]||0)+Math.abs(Number(m.quantity||0));movements.set(key,g);
+  }
+  tables.push(reportTable('Movimentações do período','Transferências aparecem nos canais de origem e destino; não são compras nem vendas.',[reportColumn('Produto'),reportColumn('Canal'),reportColumn('Unidade'),...Object.values(movementTypes).map(x=>reportColumn(x,'number'))],[...movements.values()].map(g=>[productLabel(g.id),channelName(g.channel),unit(g.id),...Object.keys(movementTypes).map(k=>g.counts[k]||0)]).sort(reportSort)));
+  const snapshot=[];
+  for(const p of products.values())for(const channel of ['internal','retail']){
+   const n=stockCounts(db,p.id,channel,c.today),min=channel==='internal'?p.minInternal:p.minRetail;
+   if(!p.active&&!n.physical)continue;
+   snapshot.push([p.name,channelName(channel),p.unit,n.physical,n.available,n.expired,min,!p.active?'Inativo':n.available<min?'Reposição':'Adequado']);
+  }
+  const expiring=['internal','retail'].flatMap(channel=>expiringLots(db,channel,c.today).map(l=>[productLabel(l.productId),channelName(channel),l.code,l.expiresAt,unit(l.productId),l.quantity,l.expiresAt<c.today?'Vencido':'A vencer']));
+  metrics.push(reportMetric('Produtos/canais abaixo do mínimo',snapshot.filter(x=>x[7]==='Reposição').length,'number','Saldo atual, independente do período.'));
+  tables.push(reportTable('Posição atual de estoque','Consulta em '+c.today+'; não é posição histórica das datas selecionadas.',[reportColumn('Produto'),reportColumn('Canal'),reportColumn('Unidade'),...['Físico','Disponível','Vencido','Mínimo'].map(x=>reportColumn(x,'number')),reportColumn('Situação')],snapshot.sort(reportSort)));
+  tables.push(reportTable('Lotes vencidos ou a vencer em 45 dias','Posição atual, não filtrada pelo período.',[reportColumn('Produto'),reportColumn('Canal'),reportColumn('Lote'),reportColumn('Validade'),reportColumn('Unidade'),reportColumn('Quantidade','number'),reportColumn('Situação')],expiring.sort((a,b)=>a[3].localeCompare(b[3])||reportSort(a,b))));
+ }
+ return {title:'Produtos, consumo e estoque',basis:clinic?'Movimentações pela data de lançamento; estoque e validades são posição atual.':'Somente consumo vinculado a atendimentos da seleção; vendas, movimentações gerais e posição de estoque não são atribuídas a profissionais.',metrics,tables};
+}
+function buildManagementReport(db,tab,filters){
+ const c=reportContext(db,filters),builders={clinical:clinicalReport,finance:financeReport,stock:stockReport};
+ if(!Object.hasOwn(builders,tab))throw new Error('Relatório desconhecido.');
+ return {...builders[tab](db,c),tab,from:c.from,to:c.to,scope:c.scope,today:c.today};
+}
+// CSV separado por ponto e vírgula, com BOM para leitura no Excel em pt-BR.
+// Campos de texto não podem virar fórmulas de planilha. Valores monetários são
+// números decimais em reais; nulos significam informação não disponível.
+function reportCsvCell(value,format='text'){
+ if(value===null||value===undefined)return '"Não disponível"';
+ if(format==='money')return (value/100).toFixed(2).replace('.',',');
+ if(format==='number')return String(value).replace('.',',');
+ const text=String(value);const safe=/^[\s\u0000-\u001f]*[=+\-@]|^[\t\r\n]/.test(text)?"'"+text:text;
+ return '"'+safe.replace(/"/g,'""')+'"';
+}
+function managementReportCsv(report){
+ const rows=[],add=(values,formats=[])=>rows.push(values.map((v,i)=>reportCsvCell(v,formats[i])).join(';'));
+ add(['Essenza — '+report.title]);add(['Demonstração — dados fictícios']);
+ add(['Período',report.from,report.to]);add(['Escopo',report.scope]);add(['Consulta em',report.today]);add([report.basis]);
+ rows.push('');add(['Indicador','Valor','Critério']);
+ for(const m of report.metrics)add([m.label+(m.format==='money'?' (R$)':''),m.value,m.note],['text',m.format,'text']);
+ for(const t of report.tables){rows.push('');add([t.title]);add([t.note]);add(t.columns.map(x=>x.label));for(const row of t.rows)add(row,t.columns.map(x=>x.format));}
+ return '\uFEFF'+rows.join('\r\n')+'\r\n';
+}
+
+// Fonte: reports-view.js
+const reportFormat=(value,format)=>value===null||value===undefined?'Não disponível':format==='money'?brl(value):format==='number'?Number(value).toLocaleString('pt-BR'):String(value);
+function managementReportMarkup(report,{esc}){
+ const table=t=>'<section class="panel report-table-card"><header><h2>'+esc(t.title)+'</h2><p>'+esc(t.note)+'</p></header>'+
+ (t.rows.length?'<div class="report-table-scroll" tabindex="0" role="region" aria-label="'+esc(t.title)+'"><table><thead><tr>'+t.columns.map(c=>'<th scope="col" class="'+(c.format==='text'?'':'report-number')+'">'+esc(c.label)+'</th>').join('')+'</tr></thead><tbody>'+
+ t.rows.map(row=>'<tr>'+row.map((v,i)=>'<'+(i===0?'th scope="row"':'td')+' class="'+(t.columns[i].format==='text'?'':'report-number')+'">'+esc(reportFormat(v,t.columns[i].format))+'</'+(i===0?'th':'td')+'>').join('')+'</tr>').join('')+'</tbody></table></div>':'<p class="report-empty">Nenhum registro neste recorte.</p>')+'</section>';
+ return '<div class="report-content"><div class="report-context"><h2>'+esc(report.title)+'</h2><p><strong>'+esc(formatDate(report.from,{day:'2-digit',month:'2-digit',year:'numeric'}))+' a '+esc(formatDate(report.to,{day:'2-digit',month:'2-digit',year:'numeric'}))+'</strong> · '+esc(report.scope)+'</p><p>'+esc(report.basis)+'</p></div>'+
+ '<div class="report-metrics">'+report.metrics.map(m=>'<div class="panel report-metric"><span>'+esc(m.label)+'</span><strong>'+esc(reportFormat(m.value,m.format))+'</strong>'+(m.note?'<small>'+esc(m.note)+'</small>':'')+'</div>').join('')+'</div>'+report.tables.map(table).join('')+'</div>';
+}
+function managementReportsPage(db,ui,{esc,icon,btn}){
+ const tab=ui.reportTab||'clinical',range=reportMonthRange(),from=ui.reportFrom??range.from,to=ui.reportTo??range.to,professional=ui.reportProfessional||'all';
+ let report,error;
+ try{report=buildManagementReport(db,tab,{from,to,professional});}catch(e){error=e.message;}
+ const options=reportProfessionals(db).map(([id,name])=>'<option value="'+esc(id)+'" '+(professional===id?'selected':'')+'>'+esc(name)+'</option>').join('');
+ const tabs=REPORT_TABS.map(([key,label])=>'<button type="button" data-action="report-tab" data-tab="'+key+'" aria-pressed="'+(tab===key)+'" class="'+(tab===key?'active':'')+'">'+esc(label)+'</button>').join('');
+ return '<div class="reports-root"><div class="heading report-heading"><div><div class="eyebrow">GESTÃO · RELATÓRIOS</div><h1>Relatórios da clínica</h1><p>Consolidação dos registros fictícios já existentes na Essenza.</p></div><div class="report-actions">'+
+ btn(icon('save',16)+' Exportar CSV','report-export','btn btn-outline',report?'':'disabled')+btn(icon('file',16)+' Imprimir / PDF','report-print','btn btn-primary',report?'':'disabled')+'</div></div>'+
+ '<section class="panel report-controls"><div class="report-filters"><label><span>De</span><input type="date" id="report-from" value="'+esc(from)+'" required /></label><label><span>Até</span><input type="date" id="report-to" value="'+esc(to)+'" required /></label><label><span>Profissional</span><select id="report-professional">'+options+'</select></label></div><div class="report-presets">'+btn('Mês atual','report-month','btn btn-quiet','data-offset="0"')+btn('Mês anterior','report-month','btn btn-quiet','data-offset="-1"')+btn('Limpar filtros','report-reset','btn btn-quiet')+'</div></section>'+
+ '<nav class="report-tabs" aria-label="Tipo de relatório">'+tabs+'</nav>'+
+ (report?managementReportMarkup(report,{esc}):'<div class="panel report-error" role="alert">'+esc(error)+'</div>')+'</div>';
+}
+function printableManagementReport(report,esc){
+ return '<div class="report-printable"><header class="report-print-header"><strong>essenza.</strong><span>Relatório gerencial · demonstração</span><p>Dados fictícios · consulta em '+esc(formatDate(report.today,{day:'2-digit',month:'2-digit',year:'numeric'}))+'</p></header>'+managementReportMarkup(report,{esc})+'</div>';
+}
+
 // Fonte: app.js
 const STORAGE_KEY='essenza-demo-prototipo-v1';
 const app=document.querySelector('#app');
@@ -5469,7 +5711,7 @@ function esc(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
 function load(){try{const d=JSON.parse(localStorage.getItem(STORAGE_KEY));if(d&&d.version===1&&Array.isArray(d.patients)&&Array.isArray(d.sessions)){d.sessions=d.sessions.map(migrateSession);return d;}}catch{}return seedDemo();}
 let db=ensureClinicalReview(ensureDemoCommunications(ensureDemoFinance(ensureDemoAdministration(ensureDemoPortal(ensureDemoStock(ensureAgendaPro(ensureDemoDocuments(ensureDemoPhotos(ensureDemoAnamnesis(ensureDemoCare(load())))))))))));
 db=ensureIntegratedAttendance(db);
-let ui={page:'dashboard',modal:null,currentSessionId:null,patientId:null,patientTab:'overview',photoPatientId:null,photoSelectedId:null,photoMode:'compare',photoReveal:50,patientReturnSession:null,docPatientId:null,docSelectedId:null,docTemplateId:null,search:'',chooseQuery:'',agendaQuery:'',agendaStatus:'all',attendanceQuery:'',attendanceStatus:'all',catalogQuery:'',catalogCategory:'all',stockFilter:'all',financeQuery:'',financeStatus:'all',financeScope:'month',financePlanFocus:null,financePlanBack:null,agendaDate:db.selectedDate||todayISO(),agendaView:'week',agendaProf:'all',agendaPrefill:null,stockChannel:'internal',stockQuery:'',stockFocusId:null,stockCart:[],stockSalePatientId:null,stockSelectedProduct:null,stockSessionId:null,stockReturnSession:null,portalPatientId:'P-1001',portalMode:'team',portalTab:'home',portalProductId:null,opsFilter:'all',opsPriority:'all',opsDeadline:'all',opsQuery:'',opsRequestId:null,adminTab:'team',adminSelectedPro:'PRO-01',adminEditId:null,financeMonth:todayISO().slice(0,7),financeTab:'overview',finRefKind:null,finRefId:null,finPriceId:null,finPlanId:null,stockPurchaseMode:false,commTab:'queue',commFilter:'pending',commFocusId:null,commTemplateId:null,mobileMenu:false,notice:'',focusTarget:null};
+let ui={page:'dashboard',modal:null,currentSessionId:null,patientId:null,patientTab:'overview',photoPatientId:null,photoSelectedId:null,photoMode:'compare',photoReveal:50,patientReturnSession:null,docPatientId:null,docSelectedId:null,docTemplateId:null,search:'',chooseQuery:'',agendaQuery:'',agendaStatus:'all',attendanceQuery:'',attendanceStatus:'all',catalogQuery:'',catalogCategory:'all',stockFilter:'all',financeQuery:'',financeStatus:'all',financeScope:'month',financePlanFocus:null,financePlanBack:null,agendaDate:db.selectedDate||todayISO(),agendaView:'week',agendaProf:'all',agendaPrefill:null,stockChannel:'internal',stockQuery:'',stockFocusId:null,stockCart:[],stockSalePatientId:null,stockSelectedProduct:null,stockSessionId:null,stockReturnSession:null,portalPatientId:'P-1001',portalMode:'team',portalTab:'home',portalProductId:null,opsFilter:'all',opsPriority:'all',opsDeadline:'all',opsQuery:'',opsRequestId:null,adminTab:'team',adminSelectedPro:'PRO-01',adminEditId:null,reportTab:'clinical',reportFrom:reportMonthRange().from,reportTo:reportMonthRange().to,reportProfessional:'all',financeMonth:todayISO().slice(0,7),financeTab:'overview',finRefKind:null,finRefId:null,finPriceId:null,finPlanId:null,stockPurchaseMode:false,commTab:'queue',commFilter:'pending',commFocusId:null,commTemplateId:null,mobileMenu:false,notice:'',focusTarget:null};
 let noticeTimer=null;
 function persist(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(db));}catch(e){showNotice('Não foi possível salvar os dados deste navegador.','danger');}}
 function showNotice(msg,type='success'){const feedback=document.querySelector('#form-feedback');if(type==='danger'&&ui.modal&&feedback){feedback.textContent=msg;feedback.hidden=false;feedback.scrollIntoView?.({block:'nearest'});return;}ui.notice=msg;clearTimeout(noticeTimer);const el=document.querySelector('#toast');if(el){el.className='toast '+type;el.innerHTML=`${icon(type==='danger'?'warning':'circleCheck',17)} ${esc(msg)}`;el.hidden=false;}noticeTimer=setTimeout(()=>{const t=document.querySelector('#toast');if(t)t.hidden=true;ui.notice='';},3500);}
@@ -5488,7 +5730,7 @@ const navItems=[['dashboard','home','Visão geral','Início'],['agenda','calenda
 const navGroups=[
  ['Rotina',navItems],
  ['Clínica',[['catalog','layers','Procedimentos'],['gallery','image','Fotos e evolução'],['documents','file','Documentos']]],
- ['Gestão',[['products','package','Produtos e estoque'],['finance','wallet','Financeiro'],['operations','activity','Central de operações'],['communications','bell','Comunicação'],['admin','sliders','Administração']]],
+ ['Gestão',[['products','package','Produtos e estoque'],['finance','wallet','Financeiro'],['reports','file','Relatórios'],['operations','activity','Central de operações'],['communications','bell','Comunicação'],['admin','sliders','Administração']]],
  ['Relacionamento',[['portal','heart','Portal da paciente']]]
 ];
 function activeNavPage(){return ui.page==='patient-detail'?'patients':ui.page==='encounter'?'attendance':ui.page;}
@@ -5501,7 +5743,7 @@ function sidebar(){return `<aside id="main-navigation" class="sidebar ${ui.mobil
   <nav class="nav-groups" aria-label="Módulos da clínica">${navGroups.map(([label,items])=>`<section class="nav-group" aria-label="${label}"><div class="side-overline">${label}</div><div class="side-nav">${items.map(navItem).join('')}</div></section>`).join('')}</nav>
   <div class="sidebar-bottom"><div class="account">${avatar({name:'Equipe da clínica',color:'mint'},'small')}<div><strong>Equipe da clínica</strong><span>Ambiente demonstrativo</span></div></div><button data-action="reset-demo" class="reset-demo">${icon('refresh',15)} Restaurar demonstração</button></div>
 </aside>`;}
-function topbar(){const titles={dashboard:'Visão geral',agenda:'Agenda clínica',patients:'Pacientes',attendance:'Atendimentos',catalog:'Procedimentos',gallery:'Fotos e evolução',documents:'Documentos e termos',products:'Produtos e estoque',portal:'Portal da paciente',operations:'Central de operações',finance:'Financeiro',communications:'Comunicação',admin:'Administração','patient-detail':'Ficha da paciente'};return `<header class="topbar"><div class="topbar-left"><button type="button" class="menu-toggle" data-action="toggle-menu" aria-label="${ui.mobileMenu?'Fechar menu':'Abrir menu'}" aria-controls="main-navigation" aria-expanded="${ui.mobileMenu}">${icon('menu',21)}</button><div class="crumb">Área de trabalho <span class="slash">/</span> <strong>${titles[ui.page]||'Atendimento'}</strong></div></div><div class="topbar-right"><span class="today-label">${icon('calendar',16)} ${esc(formatDate(todayISO(),{day:'2-digit',month:'long',year:'numeric'}))}</span><div class="demo-indicator"><span></span> Dados fictícios</div><button class="top-icon" data-action="help" aria-label="Informações sobre o protótipo">${icon('info',18)}</button></div></header>`;}
+function topbar(){const titles={dashboard:'Visão geral',agenda:'Agenda clínica',patients:'Pacientes',attendance:'Atendimentos',catalog:'Procedimentos',gallery:'Fotos e evolução',documents:'Documentos e termos',products:'Produtos e estoque',portal:'Portal da paciente',operations:'Central de operações',finance:'Financeiro',reports:'Relatórios',communications:'Comunicação',admin:'Administração','patient-detail':'Ficha da paciente'};return `<header class="topbar"><div class="topbar-left"><button type="button" class="menu-toggle" data-action="toggle-menu" aria-label="${ui.mobileMenu?'Fechar menu':'Abrir menu'}" aria-controls="main-navigation" aria-expanded="${ui.mobileMenu}">${icon('menu',21)}</button><div class="crumb">Área de trabalho <span class="slash">/</span> <strong>${titles[ui.page]||'Atendimento'}</strong></div></div><div class="topbar-right"><span class="today-label">${icon('calendar',16)} ${esc(formatDate(todayISO(),{day:'2-digit',month:'long',year:'numeric'}))}</span><div class="demo-indicator"><span></span> Dados fictícios</div><button class="top-icon" data-action="help" aria-label="Informações sobre o protótipo">${icon('info',18)}</button></div></header>`;}
 function heading(eyebrow,title,subtitle,action=''){return `<div class="heading"><div>${eyebrow?`<div class="eyebrow">${eyebrow}</div>`:''}<h1>${title}</h1>${subtitle?`<p>${subtitle}</p>`:''}</div>${action}</div>`;}
 function stats(){let today=todayISO();let a=db.appointments.filter(a=>a.date===today&&a.status!=='cancelled');let complete=db.sessions.filter(s=>s.date===today&&s.status==='completed');let ongoing=db.sessions.filter(s=>['in_progress','paused'].includes(s.status));return [
   {label:'Atendimentos hoje',value:a.length,trend:'Na agenda de hoje',icon:'calendar',cls:'sage'},
@@ -5581,6 +5823,24 @@ function currentDoc(){
  const list=db.generatedDocuments.filter(d=>d.patientId===pid).sort((a,b)=>b.createdAt.localeCompare(a.createdAt));
  return list.find(d=>d.id===ui.docSelectedId)||list[0]||null;
 }
+
+function currentManagementReport(){
+ return buildManagementReport(db,ui.reportTab,{from:ui.reportFrom,to:ui.reportTo,professional:ui.reportProfessional});
+}
+function exportManagementReport(){
+ const report=currentManagementReport(),blob=new Blob([managementReportCsv(report)],{type:'text/csv;charset=utf-8'});
+ const url=URL.createObjectURL(blob),link=document.createElement('a');
+ link.href=url;link.download='essenza-'+report.tab+'-'+report.from+'-a-'+report.to+'.csv';
+ try{document.body.append(link);link.click();}finally{link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+}
+function printManagementReport(){
+ const report=currentManagementReport();
+ document.querySelector('#essenza-print-root')?.remove();
+ const root=document.createElement('div');root.id='essenza-print-root';root.className='report-print-root';
+ root.innerHTML=printableManagementReport(report,esc);document.body.append(root);
+ window.addEventListener('afterprint',()=>root.remove(),{once:true});window.print();
+}
+
 function printClinical(sessionId){
  const s=session(sessionId);if(!s)return;
  document.querySelector('#essenza-print-root')?.remove();
@@ -5727,7 +5987,7 @@ function render(){
   app.innerHTML=portalPatientMarkup(db,ui,{esc,icon,btn})+modal()+'<div class="toast" id="toast" hidden role="status"></div>';
   return;
  }
- let content=ui.page==='dashboard'?dashboard():ui.page==='agenda'?agenda():ui.page==='patients'?patients():ui.page==='patient-detail'?patientDetail():ui.page==='attendance'?attendance():ui.page==='encounter'?encounter():ui.page==='catalog'?catalog():ui.page==='gallery'?gallery():ui.page==='documents'?documents():ui.page==='products'?products():ui.page==='portal'?portal():ui.page==='operations'?operations():ui.page==='admin'?admin():ui.page==='finance'?finance():ui.page==='communications'?communications():dashboard();app.innerHTML=`<div class="app-shell">${sidebar()}<div class="main-shell">${topbar()}<main class="content" id="main-content">${content}</main></div></div>${mobileNav()}${modal()}<div class="toast" id="toast" hidden role="status"></div>`;if(ui.mobileMenu){const scrim=document.createElement('div');scrim.className='menu-scrim';scrim.dataset.action='toggle-menu';app.append(scrim);}if(ui.focusTarget){const q=app.querySelector(ui.focusTarget);if(q){q.focus();try{q.setSelectionRange(q.value.length,q.value.length)}catch{}}ui.focusTarget=null;}}
+ let content=ui.page==='dashboard'?dashboard():ui.page==='agenda'?agenda():ui.page==='patients'?patients():ui.page==='patient-detail'?patientDetail():ui.page==='attendance'?attendance():ui.page==='encounter'?encounter():ui.page==='catalog'?catalog():ui.page==='gallery'?gallery():ui.page==='documents'?documents():ui.page==='products'?products():ui.page==='portal'?portal():ui.page==='operations'?operations():ui.page==='admin'?admin():ui.page==='finance'?finance():ui.page==='reports'?managementReportsPage(db,ui,{esc,icon,btn}):ui.page==='communications'?communications():dashboard();app.innerHTML=`<div class="app-shell">${sidebar()}<div class="main-shell">${topbar()}<main class="content" id="main-content">${content}</main></div></div>${mobileNav()}${modal()}<div class="toast" id="toast" hidden role="status"></div>`;if(ui.mobileMenu){const scrim=document.createElement('div');scrim.className='menu-scrim';scrim.dataset.action='toggle-menu';app.append(scrim);}if(ui.focusTarget){const q=app.querySelector(ui.focusTarget);if(q){q.focus();try{q.setSelectionRange(q.value.length,q.value.length)}catch{}}ui.focusTarget=null;}}
 // Session context is deliberately scoped to the patient detail or stock excursion, not the last visited session.
 function patientContextSession(){
  const linked=session(ui.patientReturnSession);
@@ -5763,6 +6023,11 @@ function startSession(patientId,service,appointmentId=null,planId=null){
  }catch(err){showNotice(err.message,'danger');}
 }
 function handleAction(el){const action=el.dataset.action,id=el.dataset.id;switch(action){case 'navigate':if(el.dataset.page==='finance'){ui.financePlanFocus=null;ui.financePlanBack=null;}route(el.dataset.page);break;case 'toggle-menu':ui.mobileMenu=!ui.mobileMenu;ui.focusTarget=ui.mobileMenu?'.nav-close':'.menu-toggle';render();break;case 'open-agenda':route('agenda');break;case 'portal-team':ui.portalMode='team';route('portal');break;
+case 'report-tab':if(['clinical','finance','stock'].includes(el.dataset.tab)){ui.reportTab=el.dataset.tab;render();}break;
+case 'report-month':{const range=reportMonthRange(todayISO(),el.dataset.offset==='-1'?-1:0);ui.reportFrom=range.from;ui.reportTo=range.to;render();break;}
+case 'report-reset':{const range=reportMonthRange();ui.reportFrom=range.from;ui.reportTo=range.to;ui.reportProfessional='all';render();break;}
+case 'report-export':try{exportManagementReport();}catch(err){showNotice(err.message,'danger');}break;
+case 'report-print':try{printManagementReport();}catch(err){showNotice(err.message,'danger');}break;
 case 'comm-tab':ui.commFocusId=null;ui.commTab=el.dataset.tab||'queue';render();break;
 case 'comm-filter':ui.commFocusId=null;ui.commFilter=el.dataset.filter||'pending';render();break;
 case 'comm-edit-template':ui.commTemplateId=id;ui.modal='comm-template';render();break;
@@ -5977,7 +6242,7 @@ function applyEncounterField(s,el){
 }
 app.addEventListener('click',event=>{const target=event.target.closest('[data-action]');if(!target)return;if(target.dataset.action==='close-modal'&&event.target.closest('[data-stop-modal]')&&event.target!==target)return;handleAction(target);});
 const searchFields={'patient-search':'search','stock-search':'stockQuery','choose-query':'chooseQuery','agenda-query':'agendaQuery','attendance-query':'attendanceQuery','catalog-query':'catalogQuery','finance-query':'financeQuery','ops-query':'opsQuery'};
-const selectFilters={'agenda-status':'agendaStatus','attendance-status':'attendanceStatus','catalog-category':'catalogCategory','stock-filter':'stockFilter','finance-status':'financeStatus','finance-scope':'financeScope','ops-category':'opsFilter','ops-priority':'opsPriority','ops-deadline':'opsDeadline'};
+const selectFilters={'agenda-status':'agendaStatus','attendance-status':'attendanceStatus','catalog-category':'catalogCategory','stock-filter':'stockFilter','finance-status':'financeStatus','finance-scope':'financeScope','ops-category':'opsFilter','ops-priority':'opsPriority','ops-deadline':'opsDeadline','report-from':'reportFrom','report-to':'reportTo','report-professional':'reportProfessional'};
 app.addEventListener('input',event=>{const el=event.target;
  if(el.closest?.('form')){const feedback=document.querySelector('#form-feedback');if(feedback)feedback.hidden=true;}
  if(el.matches('[data-photo-range]')){ui.photoReveal=Math.max(0,Math.min(100,Number(el.value)||0));document.querySelector('#photo-compare')?.style.setProperty('--reveal',ui.photoReveal+'%');return;}

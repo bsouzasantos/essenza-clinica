@@ -19,7 +19,7 @@ test('V17.1 preview independente renderiza os módulos e não depende de arquivo
  assert.ok(program);assert.doesNotMatch(html,/<link\s+rel="stylesheet"/);
  assert.doesNotMatch(html,/<script[^>]+src=/);
  const {app,run}=load();
- for(const page of ['dashboard','agenda','patients','attendance','catalog','gallery','documents','products','portal','operations','finance','communications','admin']){
+ for(const page of ['dashboard','agenda','patients','attendance','catalog','gallery','documents','products','portal','operations','finance','reports','communications','admin']){
   run('route('+JSON.stringify(page)+')');assert.match(app.innerHTML,/<(?:h1|h2)\b/,page);
  }
  run("ui.page='operations';ui.modal='ops-audit';render()");assert.match(app.innerHTML,/Nenhum vínculo inconsistente identificado/);

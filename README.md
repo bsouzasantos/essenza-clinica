@@ -280,3 +280,9 @@ O HTML completo para avaliação está em `preview.html`. Para rodar de modo mod
 - Indicadores clínicos separados de complementos administrativos; termos assinados e pagamentos continuam complementáveis após finalizar.
 - Filtros por categoria, prioridade e prazo, busca textual e ações contextualizadas. Painel inicial usa o mesmo resumo.
 - Testes e critérios: [V18.4 — Pendências e alertas](docs/V18-4-PENDENCIAS-ALERTAS.md).
+
+## V18.5 — Relatórios e indicadores gerenciais
+- Módulo Relatórios na gestão: atendimentos/produtividade, financeiro e produtos/estoque.
+- Intervalo de datas inclusivo e profissional quando houver vínculo; exportação CSV e impressão/PDF do mesmo recorte.
+- Critérios de faturamento, caixa, saldos atuais, custos históricos e posição atual de estoque são explicitados; sem estimar dados faltantes ou duplicar parcelas.
+- [Critérios e validações V18.5](docs/V18-5-RELATORIOS.md). Dados fictícios locais, sem novas dependências.

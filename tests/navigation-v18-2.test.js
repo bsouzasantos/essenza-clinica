@@ -20,8 +20,8 @@ function load(){
  const act=(action,fields={})=>run('handleAction({dataset:'+JSON.stringify({action,...fields})+'})');
  return {app,run,act,stored,listeners};
 }
-const pages=['dashboard','agenda','patients','attendance','catalog','gallery','documents','products','finance','operations','communications','admin','portal'];
-test('V18.2 menu agrupado mantém os 13 módulos disponíveis e Mais usa o mesmo menu',()=>{
+const pages=['dashboard','agenda','patients','attendance','catalog','gallery','documents','products','finance','reports','operations','communications','admin','portal'];
+test('V18.2 menu agrupado mantém os 14 módulos disponíveis e Mais usa o mesmo menu',()=>{
  const {app,run,act,listeners}=load();
  const side=run('sidebar()');
  assert.doesNotMatch(side,/PRÓXIMOS MÓDULOS/);

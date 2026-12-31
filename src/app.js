@@ -34,6 +34,8 @@ import {sessionPendingStatus,sessionComplements,complementsOverview} from './att
 import {sessionComplementsMarkup,patientComplementsMarkup} from './attendance-complements-view.js';
 import {beginIntegratedAttendance,finishIntegratedAttendance,patientAttendanceAppointment,setIntegratedCheckin,ensureIntegratedAttendance} from './workflow-integration.js';
 import {integrationAuditMarkup} from './workflow-integration-view.js';
+import {buildManagementReport,reportMonthRange,managementReportCsv} from './reports-demo.js';
+import {managementReportsPage,printableManagementReport} from './reports-view.js';
 
 const STORAGE_KEY='essenza-demo-prototipo-v1';
 const app=document.querySelector('#app');
@@ -75,7 +77,7 @@ function esc(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
 function load(){try{const d=JSON.parse(localStorage.getItem(STORAGE_KEY));if(d&&d.version===1&&Array.isArray(d.patients)&&Array.isArray(d.sessions)){d.sessions=d.sessions.map(migrateSession);return d;}}catch{}return seedDemo();}
 let db=ensureClinicalReview(ensureDemoCommunications(ensureDemoFinance(ensureDemoAdministration(ensureDemoPortal(ensureDemoStock(ensureAgendaPro(ensureDemoDocuments(ensureDemoPhotos(ensureDemoAnamnesis(ensureDemoCare(load())))))))))));
 db=ensureIntegratedAttendance(db);
-let ui={page:'dashboard',modal:null,currentSessionId:null,patientId:null,patientTab:'overview',photoPatientId:null,photoSelectedId:null,photoMode:'compare',photoReveal:50,patientReturnSession:null,docPatientId:null,docSelectedId:null,docTemplateId:null,search:'',chooseQuery:'',agendaQuery:'',agendaStatus:'all',attendanceQuery:'',attendanceStatus:'all',catalogQuery:'',catalogCategory:'all',stockFilter:'all',financeQuery:'',financeStatus:'all',financeScope:'month',financePlanFocus:null,financePlanBack:null,agendaDate:db.selectedDate||todayISO(),agendaView:'week',agendaProf:'all',agendaPrefill:null,stockChannel:'internal',stockQuery:'',stockFocusId:null,stockCart:[],stockSalePatientId:null,stockSelectedProduct:null,stockSessionId:null,stockReturnSession:null,portalPatientId:'P-1001',portalMode:'team',portalTab:'home',portalProductId:null,opsFilter:'all',opsPriority:'all',opsDeadline:'all',opsQuery:'',opsRequestId:null,adminTab:'team',adminSelectedPro:'PRO-01',adminEditId:null,financeMonth:todayISO().slice(0,7),financeTab:'overview',finRefKind:null,finRefId:null,finPriceId:null,finPlanId:null,stockPurchaseMode:false,commTab:'queue',commFilter:'pending',commFocusId:null,commTemplateId:null,mobileMenu:false,notice:'',focusTarget:null};
+let ui={page:'dashboard',modal:null,currentSessionId:null,patientId:null,patientTab:'overview',photoPatientId:null,photoSelectedId:null,photoMode:'compare',photoReveal:50,patientReturnSession:null,docPatientId:null,docSelectedId:null,docTemplateId:null,search:'',chooseQuery:'',agendaQuery:'',agendaStatus:'all',attendanceQuery:'',attendanceStatus:'all',catalogQuery:'',catalogCategory:'all',stockFilter:'all',financeQuery:'',financeStatus:'all',financeScope:'month',financePlanFocus:null,financePlanBack:null,agendaDate:db.selectedDate||todayISO(),agendaView:'week',agendaProf:'all',agendaPrefill:null,stockChannel:'internal',stockQuery:'',stockFocusId:null,stockCart:[],stockSalePatientId:null,stockSelectedProduct:null,stockSessionId:null,stockReturnSession:null,portalPatientId:'P-1001',portalMode:'team',portalTab:'home',portalProductId:null,opsFilter:'all',opsPriority:'all',opsDeadline:'all',opsQuery:'',opsRequestId:null,adminTab:'team',adminSelectedPro:'PRO-01',adminEditId:null,reportTab:'clinical',reportFrom:reportMonthRange().from,reportTo:reportMonthRange().to,reportProfessional:'all',financeMonth:todayISO().slice(0,7),financeTab:'overview',finRefKind:null,finRefId:null,finPriceId:null,finPlanId:null,stockPurchaseMode:false,commTab:'queue',commFilter:'pending',commFocusId:null,commTemplateId:null,mobileMenu:false,notice:'',focusTarget:null};
 let noticeTimer=null;
 function persist(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(db));}catch(e){showNotice('Não foi possível salvar os dados deste navegador.','danger');}}
 function showNotice(msg,type='success'){const feedback=document.querySelector('#form-feedback');if(type==='danger'&&ui.modal&&feedback){feedback.textContent=msg;feedback.hidden=false;feedback.scrollIntoView?.({block:'nearest'});return;}ui.notice=msg;clearTimeout(noticeTimer);const el=document.querySelector('#toast');if(el){el.className='toast '+type;el.innerHTML=`${icon(type==='danger'?'warning':'circleCheck',17)} ${esc(msg)}`;el.hidden=false;}noticeTimer=setTimeout(()=>{const t=document.querySelector('#toast');if(t)t.hidden=true;ui.notice='';},3500);}
@@ -94,7 +96,7 @@ const navItems=[['dashboard','home','Visão geral','Início'],['agenda','calenda
 const navGroups=[
  ['Rotina',navItems],
  ['Clínica',[['catalog','layers','Procedimentos'],['gallery','image','Fotos e evolução'],['documents','file','Documentos']]],
- ['Gestão',[['products','package','Produtos e estoque'],['finance','wallet','Financeiro'],['operations','activity','Central de operações'],['communications','bell','Comunicação'],['admin','sliders','Administração']]],
+ ['Gestão',[['products','package','Produtos e estoque'],['finance','wallet','Financeiro'],['reports','file','Relatórios'],['operations','activity','Central de operações'],['communications','bell','Comunicação'],['admin','sliders','Administração']]],
  ['Relacionamento',[['portal','heart','Portal da paciente']]]
 ];
 function activeNavPage(){return ui.page==='patient-detail'?'patients':ui.page==='encounter'?'attendance':ui.page;}
@@ -107,7 +109,7 @@ function sidebar(){return `<aside id="main-navigation" class="sidebar ${ui.mobil
   <nav class="nav-groups" aria-label="Módulos da clínica">${navGroups.map(([label,items])=>`<section class="nav-group" aria-label="${label}"><div class="side-overline">${label}</div><div class="side-nav">${items.map(navItem).join('')}</div></section>`).join('')}</nav>
   <div class="sidebar-bottom"><div class="account">${avatar({name:'Equipe da clínica',color:'mint'},'small')}<div><strong>Equipe da clínica</strong><span>Ambiente demonstrativo</span></div></div><button data-action="reset-demo" class="reset-demo">${icon('refresh',15)} Restaurar demonstração</button></div>
 </aside>`;}
-function topbar(){const titles={dashboard:'Visão geral',agenda:'Agenda clínica',patients:'Pacientes',attendance:'Atendimentos',catalog:'Procedimentos',gallery:'Fotos e evolução',documents:'Documentos e termos',products:'Produtos e estoque',portal:'Portal da paciente',operations:'Central de operações',finance:'Financeiro',communications:'Comunicação',admin:'Administração','patient-detail':'Ficha da paciente'};return `<header class="topbar"><div class="topbar-left"><button type="button" class="menu-toggle" data-action="toggle-menu" aria-label="${ui.mobileMenu?'Fechar menu':'Abrir menu'}" aria-controls="main-navigation" aria-expanded="${ui.mobileMenu}">${icon('menu',21)}</button><div class="crumb">Área de trabalho <span class="slash">/</span> <strong>${titles[ui.page]||'Atendimento'}</strong></div></div><div class="topbar-right"><span class="today-label">${icon('calendar',16)} ${esc(formatDate(todayISO(),{day:'2-digit',month:'long',year:'numeric'}))}</span><div class="demo-indicator"><span></span> Dados fictícios</div><button class="top-icon" data-action="help" aria-label="Informações sobre o protótipo">${icon('info',18)}</button></div></header>`;}
+function topbar(){const titles={dashboard:'Visão geral',agenda:'Agenda clínica',patients:'Pacientes',attendance:'Atendimentos',catalog:'Procedimentos',gallery:'Fotos e evolução',documents:'Documentos e termos',products:'Produtos e estoque',portal:'Portal da paciente',operations:'Central de operações',finance:'Financeiro',reports:'Relatórios',communications:'Comunicação',admin:'Administração','patient-detail':'Ficha da paciente'};return `<header class="topbar"><div class="topbar-left"><button type="button" class="menu-toggle" data-action="toggle-menu" aria-label="${ui.mobileMenu?'Fechar menu':'Abrir menu'}" aria-controls="main-navigation" aria-expanded="${ui.mobileMenu}">${icon('menu',21)}</button><div class="crumb">Área de trabalho <span class="slash">/</span> <strong>${titles[ui.page]||'Atendimento'}</strong></div></div><div class="topbar-right"><span class="today-label">${icon('calendar',16)} ${esc(formatDate(todayISO(),{day:'2-digit',month:'long',year:'numeric'}))}</span><div class="demo-indicator"><span></span> Dados fictícios</div><button class="top-icon" data-action="help" aria-label="Informações sobre o protótipo">${icon('info',18)}</button></div></header>`;}
 function heading(eyebrow,title,subtitle,action=''){return `<div class="heading"><div>${eyebrow?`<div class="eyebrow">${eyebrow}</div>`:''}<h1>${title}</h1>${subtitle?`<p>${subtitle}</p>`:''}</div>${action}</div>`;}
 function stats(){let today=todayISO();let a=db.appointments.filter(a=>a.date===today&&a.status!=='cancelled');let complete=db.sessions.filter(s=>s.date===today&&s.status==='completed');let ongoing=db.sessions.filter(s=>['in_progress','paused'].includes(s.status));return [
   {label:'Atendimentos hoje',value:a.length,trend:'Na agenda de hoje',icon:'calendar',cls:'sage'},
@@ -187,6 +189,24 @@ function currentDoc(){
  const list=db.generatedDocuments.filter(d=>d.patientId===pid).sort((a,b)=>b.createdAt.localeCompare(a.createdAt));
  return list.find(d=>d.id===ui.docSelectedId)||list[0]||null;
 }
+
+function currentManagementReport(){
+ return buildManagementReport(db,ui.reportTab,{from:ui.reportFrom,to:ui.reportTo,professional:ui.reportProfessional});
+}
+function exportManagementReport(){
+ const report=currentManagementReport(),blob=new Blob([managementReportCsv(report)],{type:'text/csv;charset=utf-8'});
+ const url=URL.createObjectURL(blob),link=document.createElement('a');
+ link.href=url;link.download='essenza-'+report.tab+'-'+report.from+'-a-'+report.to+'.csv';
+ try{document.body.append(link);link.click();}finally{link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+}
+function printManagementReport(){
+ const report=currentManagementReport();
+ document.querySelector('#essenza-print-root')?.remove();
+ const root=document.createElement('div');root.id='essenza-print-root';root.className='report-print-root';
+ root.innerHTML=printableManagementReport(report,esc);document.body.append(root);
+ window.addEventListener('afterprint',()=>root.remove(),{once:true});window.print();
+}
+
 function printClinical(sessionId){
  const s=session(sessionId);if(!s)return;
  document.querySelector('#essenza-print-root')?.remove();
@@ -333,7 +353,7 @@ function render(){
   app.innerHTML=portalPatientMarkup(db,ui,{esc,icon,btn})+modal()+'<div class="toast" id="toast" hidden role="status"></div>';
   return;
  }
- let content=ui.page==='dashboard'?dashboard():ui.page==='agenda'?agenda():ui.page==='patients'?patients():ui.page==='patient-detail'?patientDetail():ui.page==='attendance'?attendance():ui.page==='encounter'?encounter():ui.page==='catalog'?catalog():ui.page==='gallery'?gallery():ui.page==='documents'?documents():ui.page==='products'?products():ui.page==='portal'?portal():ui.page==='operations'?operations():ui.page==='admin'?admin():ui.page==='finance'?finance():ui.page==='communications'?communications():dashboard();app.innerHTML=`<div class="app-shell">${sidebar()}<div class="main-shell">${topbar()}<main class="content" id="main-content">${content}</main></div></div>${mobileNav()}${modal()}<div class="toast" id="toast" hidden role="status"></div>`;if(ui.mobileMenu){const scrim=document.createElement('div');scrim.className='menu-scrim';scrim.dataset.action='toggle-menu';app.append(scrim);}if(ui.focusTarget){const q=app.querySelector(ui.focusTarget);if(q){q.focus();try{q.setSelectionRange(q.value.length,q.value.length)}catch{}}ui.focusTarget=null;}}
+ let content=ui.page==='dashboard'?dashboard():ui.page==='agenda'?agenda():ui.page==='patients'?patients():ui.page==='patient-detail'?patientDetail():ui.page==='attendance'?attendance():ui.page==='encounter'?encounter():ui.page==='catalog'?catalog():ui.page==='gallery'?gallery():ui.page==='documents'?documents():ui.page==='products'?products():ui.page==='portal'?portal():ui.page==='operations'?operations():ui.page==='admin'?admin():ui.page==='finance'?finance():ui.page==='reports'?managementReportsPage(db,ui,{esc,icon,btn}):ui.page==='communications'?communications():dashboard();app.innerHTML=`<div class="app-shell">${sidebar()}<div class="main-shell">${topbar()}<main class="content" id="main-content">${content}</main></div></div>${mobileNav()}${modal()}<div class="toast" id="toast" hidden role="status"></div>`;if(ui.mobileMenu){const scrim=document.createElement('div');scrim.className='menu-scrim';scrim.dataset.action='toggle-menu';app.append(scrim);}if(ui.focusTarget){const q=app.querySelector(ui.focusTarget);if(q){q.focus();try{q.setSelectionRange(q.value.length,q.value.length)}catch{}}ui.focusTarget=null;}}
 // Session context is deliberately scoped to the patient detail or stock excursion, not the last visited session.
 function patientContextSession(){
  const linked=session(ui.patientReturnSession);
@@ -369,6 +389,11 @@ function startSession(patientId,service,appointmentId=null,planId=null){
  }catch(err){showNotice(err.message,'danger');}
 }
 function handleAction(el){const action=el.dataset.action,id=el.dataset.id;switch(action){case 'navigate':if(el.dataset.page==='finance'){ui.financePlanFocus=null;ui.financePlanBack=null;}route(el.dataset.page);break;case 'toggle-menu':ui.mobileMenu=!ui.mobileMenu;ui.focusTarget=ui.mobileMenu?'.nav-close':'.menu-toggle';render();break;case 'open-agenda':route('agenda');break;case 'portal-team':ui.portalMode='team';route('portal');break;
+case 'report-tab':if(['clinical','finance','stock'].includes(el.dataset.tab)){ui.reportTab=el.dataset.tab;render();}break;
+case 'report-month':{const range=reportMonthRange(todayISO(),el.dataset.offset==='-1'?-1:0);ui.reportFrom=range.from;ui.reportTo=range.to;render();break;}
+case 'report-reset':{const range=reportMonthRange();ui.reportFrom=range.from;ui.reportTo=range.to;ui.reportProfessional='all';render();break;}
+case 'report-export':try{exportManagementReport();}catch(err){showNotice(err.message,'danger');}break;
+case 'report-print':try{printManagementReport();}catch(err){showNotice(err.message,'danger');}break;
 case 'comm-tab':ui.commFocusId=null;ui.commTab=el.dataset.tab||'queue';render();break;
 case 'comm-filter':ui.commFocusId=null;ui.commFilter=el.dataset.filter||'pending';render();break;
 case 'comm-edit-template':ui.commTemplateId=id;ui.modal='comm-template';render();break;
@@ -583,7 +608,7 @@ function applyEncounterField(s,el){
 }
 app.addEventListener('click',event=>{const target=event.target.closest('[data-action]');if(!target)return;if(target.dataset.action==='close-modal'&&event.target.closest('[data-stop-modal]')&&event.target!==target)return;handleAction(target);});
 const searchFields={'patient-search':'search','stock-search':'stockQuery','choose-query':'chooseQuery','agenda-query':'agendaQuery','attendance-query':'attendanceQuery','catalog-query':'catalogQuery','finance-query':'financeQuery','ops-query':'opsQuery'};
-const selectFilters={'agenda-status':'agendaStatus','attendance-status':'attendanceStatus','catalog-category':'catalogCategory','stock-filter':'stockFilter','finance-status':'financeStatus','finance-scope':'financeScope','ops-category':'opsFilter','ops-priority':'opsPriority','ops-deadline':'opsDeadline'};
+const selectFilters={'agenda-status':'agendaStatus','attendance-status':'attendanceStatus','catalog-category':'catalogCategory','stock-filter':'stockFilter','finance-status':'financeStatus','finance-scope':'financeScope','ops-category':'opsFilter','ops-priority':'opsPriority','ops-deadline':'opsDeadline','report-from':'reportFrom','report-to':'reportTo','report-professional':'reportProfessional'};
 app.addEventListener('input',event=>{const el=event.target;
  if(el.closest?.('form')){const feedback=document.querySelector('#form-feedback');if(feedback)feedback.hidden=true;}
  if(el.matches('[data-photo-range]')){ui.photoReveal=Math.max(0,Math.min(100,Number(el.value)||0));document.querySelector('#photo-compare')?.style.setProperty('--reveal',ui.photoReveal+'%');return;}
