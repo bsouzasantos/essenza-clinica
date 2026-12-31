@@ -1,8 +1,8 @@
 {
   "name": "essenza-clinica-prototipo",
   "private": true,
-  "version": "0.18.2",
-  "description": "Essenza V18.2: navegação mobile e desktop e prontuário contextual",
+  "version": "0.18.3",
+  "description": "Essenza V18.3: formulários, filtros e ações contextualizadas",
   "type": "module",
   "scripts": {
     "dev": "python3 -m http.server 4173",

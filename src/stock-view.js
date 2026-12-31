@@ -1,9 +1,9 @@
 import {STOCK_CHANNELS,stockCounts,lowStock,expiringLots,brl,latestStockEvents} from './stock-demo.js';
+import {matchesSearch} from './domain.js';
 export function stockPanelMarkup(db,ui,{esc,icon,btn,badge,avatar}){
  const channel=ui.stockChannel==='retail'?'retail':'internal',retail=channel==='retail';
- const query=(ui.stockQuery||'').trim().toLocaleLowerCase('pt-BR');
  const today=new Date().toLocaleDateString('en-CA');
- const products=db.products.filter(x=>x.active&&(x.name.toLocaleLowerCase('pt-BR').includes(query)||x.category.toLocaleLowerCase('pt-BR').includes(query)));
+ const products=db.products.filter(x=>x.active&&matchesSearch(ui.stockQuery,x.name,x.category)&&((!ui.stockFilter||ui.stockFilter==='all')||(ui.stockFilter==='available'?stockCounts(db,x.id,channel,today).available>0:stockCounts(db,x.id,channel,today).available<(retail?x.minRetail:x.minInternal))));
  const unitCounts=db.products.filter(p=>p.active).reduce((total,p)=>total+stockCounts(db,p.id,channel,today).available,0);
  const alerts=lowStock(db,channel,today),expiring=expiringLots(db,channel,today);
  const stats='<div class="v10-stats"><div><span class="v10-stat-icon">'+icon('package',20)+'</span><strong>'+db.products.filter(p=>p.active).length+'</strong><small>Produtos cadastrados</small></div><div><span class="v10-stat-icon">'+icon('layers',20)+'</span><strong>'+unitCounts+'</strong><small>Unidades disponíveis</small></div><div><span class="v10-stat-icon warning">'+icon('warning',20)+'</span><strong>'+alerts.length+'</strong><small>Estoque abaixo do mínimo</small></div><div><span class="v10-stat-icon warning">'+icon('clock',20)+'</span><strong>'+expiring.length+'</strong><small>Lotes vencidos ou a vencer</small></div></div>';
@@ -30,10 +30,10 @@ export function stockPanelMarkup(db,ui,{esc,icon,btn,badge,avatar}){
   return '<div class="v10-cart-row"><div><strong>'+esc(p.name)+'</strong><small>'+line.quantity+' × '+money(p.priceCents)+'</small></div><div class="v10-qtybuttons"><button data-action="stock-cart-less" data-id="'+esc(p.id)+'" aria-label="Reduzir quantidade">−</button><span>'+line.quantity+'</span><button data-action="stock-cart-more" data-id="'+esc(p.id)+'" aria-label="Aumentar quantidade">+</button></div></div>';
  }).join('');
  const total=cart.reduce((sum,line)=>{const p=db.products.find(p=>p.id===line.productId);return sum+(p?.priceCents||0)*line.quantity;},0);
- const patients=db.patients.map(p=>'<option value="'+esc(p.id)+'" '+(ui.stockSalePatientId===p.id?'selected':'')+'>'+esc(p.name)+'</option>').join('');
+ const patients='<option value="" disabled '+(!ui.stockSalePatientId?'selected':'')+'>Selecione uma paciente</option>'+db.patients.map(p=>'<option value="'+esc(p.id)+'" '+(ui.stockSalePatientId===p.id?'selected':'')+'>'+esc(p.name)+'</option>').join('');
  const cartPanel='<section class="panel v10-aside-card"><div class="v10-aside-header"><h3>Nova venda</h3>'+badge(cart.reduce((a,b)=>a+b.quantity,0)+' itens','neutral')+'</div><div class="v10-cart-body">'+(cartLines||'<div class="v10-aside-empty">'+icon('bag',23)+'<p>Adicione produtos para registrar uma venda fictícia.</p></div>')+'</div>'+
   '<div class="v10-cart-bottom"><label>Paciente<select id="stock-sale-patient" aria-label="Paciente da venda">'+patients+'</select></label><div class="v10-cart-total"><span>Total da venda</span><strong>'+money(total)+'</strong></div>'+
-   btn('Registrar venda '+icon('arrow',15),'stock-complete-sale','btn btn-primary',''+(!cart.length?'disabled':''))+
+   btn('Registrar venda '+icon('arrow',15),'stock-complete-sale','btn btn-primary',''+(!cart.length||!ui.stockSalePatientId?'disabled':''))+
    '<small>Venda simulada, sem pagamento online ou transação financeira.</small></div></section>';
  const procedureList=db.procedures.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join('');
  const internalPanel='<section class="panel v10-aside-card"><div class="v10-aside-header"><h3>Consumo por procedimento</h3>'+icon('clipboard',18)+'</div><p class="v10-side-description">Registre os materiais usados e acompanhe o custo de cada atendimento.</p>'+
@@ -52,6 +52,7 @@ export function stockPanelMarkup(db,ui,{esc,icon,btn,badge,avatar}){
  return '<div class="v10-root"><div class="v10-top"><div><span class="eyebrow">GESTÃO DE MATERIAIS · DEMONSTRAÇÃO</span><h1>Produtos e estoque</h1><p>Controle o que a clínica utiliza e o que os pacientes podem comprar — sem misturar os saldos.</p></div><div class="v10-header-actions">'+btn(icon('plus',16)+' Novo produto','stock-new-product','btn btn-outline')+btn(icon('arrow',16)+' Transferir estoque','stock-transfer','btn btn-quiet')+'</div></div>'+
  tabs+stats+
  '<div class="v10-toolbar"><div><h2>'+(retail?'Catálogo para pacientes':'Materiais para procedimentos')+'</h2><p>'+(retail?'Produtos disponíveis para venda presencial fictícia.':'Controle de consumo, custo e reposição.')+'</p></div><div class="v10-search">'+icon('search',18)+'<input type="search" id="stock-search" placeholder="Buscar produto..." value="'+esc(ui.stockQuery||'')+'" aria-label="Buscar produtos"/></div></div>'+
+ '<div class="filter-strip stock-filters"><label><span>Disponibilidade</span><select id="stock-filter">'+[['all','Todos os produtos'],['available','Com saldo'],['low','Reposição necessária']].map(([key,label])=>'<option value="'+key+'" '+((ui.stockFilter||'all')===key?'selected':'')+'>'+label+'</option>').join('')+'</select></label><span class="filter-count">'+products.length+' produto(s)</span></div>'+
  '<div class="v10-workspace"><div class="v10-primary"><div class="v10-grid">'+(cards||'<div class="panel v10-empty">'+icon('search',25)+'<h3>Nenhum produto encontrado</h3><p>Cadastre um novo produto ou limpe a busca.</p></div>')+'</div>'+
  '<section class="panel v10-movement-panel"><div class="v10-aside-header"><div><h3>Movimentações recentes</h3><p>Apenas deste setor: '+(retail?'venda':'consumo interno')+'</p></div>'+icon('clipboard',18)+'</div>'+
  (logItems||'<p class="v10-nodata">Novas entradas e baixas aparecerão aqui.</p>')+'</section></div>'+
@@ -63,12 +64,15 @@ export function stockPanelMarkup(db,ui,{esc,icon,btn,badge,avatar}){
 }
 export function stockFormMarkup(db,type,ui,{esc,icon}){
  const channel=ui.stockChannel==='retail'?'retail':'internal';
- const selected=ui.stockSelectedProduct||db.products[0]?.id;
- const opts=db.products.filter(p=>p.active).map(p=>'<option value="'+esc(p.id)+'" '+(p.id===selected?'selected':'')+'>'+esc(p.name)+'</option>').join('');
+ const selected=db.products.some(p=>p.id===ui.stockSelectedProduct&&p.active)?ui.stockSelectedProduct:'';
+ const opts='<option value="" disabled '+(!selected?'selected':'')+'>Selecione um produto</option>'+db.products.filter(p=>p.active).map(p=>'<option value="'+esc(p.id)+'" '+(p.id===selected?'selected':'')+'>'+esc(p.name)+'</option>').join('');
  const currentSession=(db.sessions||[]).find(x=>x.id===ui.stockSessionId);
- const proc=db.procedures.map(p=>'<option value="'+esc(p.id)+'" '+(currentSession?.service===p.name?'selected':'')+'>'+esc(p.name)+'</option>').join('');
+ const procedures=currentSession?db.procedures.filter(p=>p.name===currentSession.service||p.name===currentSession.data?.procedure||(db.procedureCharges||[]).some(c=>c.sessionId===currentSession.id&&c.procedureId===p.id)):db.procedures.filter(p=>p.active);
+ const preferred=procedures.find(p=>p.name===currentSession?.data?.procedure)||procedures.find(p=>p.name===currentSession?.service);
+ const proc='<option value="" disabled '+(!preferred?'selected':'')+'>Selecione um procedimento</option>'+procedures.map(p=>'<option value="'+esc(p.id)+'" '+(p.id===preferred?.id?'selected':'')+'>'+esc(p.name)+'</option>').join('');
  const field=(name,label,body)=>'<label class="form-field"><span>'+label+'</span>'+body+'</label>';
- const actions='<div class="modal-actions"><button type="button" class="btn btn-outline" data-action="close-modal">Cancelar</button><button type="submit" class="btn btn-primary">'+icon('check',16)+' Salvar no protótipo</button></div>';
+ const actionLabel={product:'Cadastrar produto',receive:'Registrar entrada',consume:'Registrar consumo',transfer:'Transferir estoque'}[type]||'Salvar';
+ const actions='<div class="modal-actions"><button type="button" class="btn btn-outline" data-action="close-modal">Cancelar</button><button type="submit" class="btn btn-primary">'+icon('check',16)+' '+actionLabel+'</button></div>';
  if(type==='product')return '<form id="stock-product-form" class="modal-form">'+
  field('name','Nome do produto *','<input name="name" required minlength="3" maxlength="100" placeholder="Ex.: Máscara hidratante"/>')+
  field('category','Categoria','<select name="category"><option>Dermocosmético</option><option>Insumo</option><option>Descartável</option><option>Outros</option></select>')+
@@ -84,13 +88,14 @@ export function stockFormMarkup(db,type,ui,{esc,icon}){
  '<div class="field-row">'+field('quantity','Quantidade *','<input type="number" name="quantity" required min="1" max="100000" value="10"/>')+
  field('code','Lote *','<input name="code" required minlength="3" maxlength="60" placeholder="LOTE-2027-A"/>')+'</div>'+
  field('expiresAt','Validade (quando aplicável)','<input type="date" name="expiresAt"/>')+
- '<div class="fin-purchase-option"><label><input type="checkbox" name="purchaseOnCredit" value="yes" '+(ui.stockPurchaseMode?'checked':'')+'/>Registrar também como compra a prazo / parcelada</label>'+
- '<p>Ao marcar, o lote entrará no estoque e uma dívida do fornecedor será criada no Financeiro. Nenhum pagamento será feito automaticamente.</p>'+
- field('supplierName','Fornecedor fictício','<input name="supplierName" maxlength="110" placeholder="Ex.: Distribuidora Exemplo"/>')+
- '<div class="field-row">'+field('unitCost','Custo real por unidade (R$)','<input name="unitCost" id="stock-receive-unit-cost" inputmode="decimal" value="'+
+ '<div class="fin-purchase-option"><label><input id="stock-purchase-credit" type="checkbox" name="purchaseOnCredit" value="yes" '+(ui.stockPurchaseMode?'checked':'')+'/>Registrar compra a prazo / parcelada</label>'+
+ '<p>Entrada comum usa o custo cadastrado. Compra a prazo cria uma conta a pagar.</p>'+
+ '<fieldset id="stock-credit-fields" class="stock-credit-fields" '+(!ui.stockPurchaseMode?'hidden disabled':'')+'>'+
+ field('unitCost','Custo real por unidade (R$) *','<input name="unitCost" id="stock-receive-unit-cost" inputmode="decimal" required value="'+
  ((db.products.find(p=>p.id===selected)?.costCents||0)/100).toFixed(2).replace('.',',')+'"/>')+
- field('installments','Parcelas','<input name="installments" type="number" min="1" max="36" value="3"/>')+'</div>'+
- field('firstDueDate','Primeiro vencimento','<input name="firstDueDate" type="date" value="'+new Date(Date.now()+30*86400000).toLocaleDateString('sv-SE')+'"/>')+
+ field('supplierName','Fornecedor *','<input name="supplierName" required minlength="3" maxlength="110" placeholder="Fornecedor fictício"/>')+
+ '<div class="field-row">'+field('installments','Parcelas *','<input name="installments" type="number" min="1" max="36" value="3" required/>')+
+ field('firstDueDate','Primeiro vencimento *','<input name="firstDueDate" type="date" required value="'+new Date(Date.now()+30*86400000).toLocaleDateString('sv-SE')+'"/>')+'</div></fieldset>'+
  '</div>'+actions+'</form>';
  if(type==='consume')return '<form id="stock-consume-form" class="modal-form"><p class="v10-modal-note">O consumo será lançado somente no estoque interno. Os lotes válidos mais próximos do vencimento são usados primeiro.</p>'+
  field('procedureId','Procedimento *','<select name="procedureId" required>'+proc+'</select>')+

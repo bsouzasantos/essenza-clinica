@@ -318,6 +318,42 @@
 }
 @media(prefers-reduced-motion:reduce){.sidebar,.patient-list-row{transition:none}}
 
+/* V18.3 — controles operacionais e feedback consistente de formulários. */
+.filter-strip{display:flex;align-items:flex-end;flex-wrap:wrap;gap:10px;padding:12px 14px;margin:0 0 15px;border:1px solid #e4ebe2;border-radius:12px;background:#fff;min-width:0}
+.filter-strip label{display:flex;flex-direction:column;gap:5px;min-width:0;font-size:11px;font-weight:700;color:#536f5d;flex:0 1 auto}
+.filter-strip .filter-search{flex:1 1 190px}
+.filter-strip input,.filter-strip select{font:inherit;font-size:13px;color:var(--ink);border:1px solid #dce6dc;border-radius:9px;background:#fbfcfa;min-height:42px;padding:9px 11px;width:100%;max-width:100%;min-width:0}
+.filter-strip label:not(.filter-search){flex:0 1 180px}
+.filter-strip .filter-count{font-size:12px;align-self:center;color:#6a8272}
+.agenda-day-filters{margin:0 14px 10px;padding:10px}
+.agenda-slot-group{padding:10px 12px;border-top:1px solid #e5ede5}
+.agenda-slot-group>strong{display:block;font-size:12px;color:#315b43;margin-bottom:7px;overflow-wrap:anywhere}
+.agenda-slot-group .agenda-v9-freegrid{padding:0}
+.choose-search{border:0;padding:0;margin:0 0 12px}
+.choose-list{max-height:45vh;overflow-y:auto}
+.form-feedback{margin:0 0 14px;padding:12px;border-radius:9px;background:#fdf0ed;color:#a14b42;border:1px solid #f2d5ce;font-size:12px;line-height:1.45}
+.form-feedback[hidden],.stock-credit-fields[hidden]{display:none!important}
+.form-inline-hint{font-size:11px;color:#607b69;line-height:1.35}
+.modal .form-field{min-width:0}
+.modal .form-field>span{line-height:1.4}
+.modal .form-field input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),.modal .form-field select{min-height:42px;max-width:100%}
+.modal .form-field textarea{max-width:100%}
+.modal .modal-actions .btn{min-height:44px}
+.stock-credit-fields{border:0;padding:0;margin:12px 0 0;min-width:0;display:grid;gap:12px}
+.compl-payment-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.fin-context{justify-content:flex-start}
+@media(max-width:720px){
+ .filter-strip{gap:8px;padding:10px}
+ .filter-strip .filter-search{flex:1 1 100%}
+ .filter-strip label:not(.filter-search){flex:1 1 120px}
+ .filter-strip input,.filter-strip select{min-height:44px}
+ .agenda-day-filters{margin:0 10px 10px}
+ .agenda-slot-group .agenda-v9-freegrid button{min-height:40px}
+ .modal .form-field input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),.modal .form-field select{min-height:44px;font-size:16px}
+ .modal .form-field textarea{font-size:16px}
+ .compl-payment-actions{justify-content:flex-start}
+}
+
 </style>
   <style media="(min-width: 721px)">
 /* desktop.css */
@@ -1986,6 +2022,16 @@ function appointmentConflicts(appointments,date,time,duration=60,exceptId=null){
   });
 }
 
+// Busca de interface reutilizada: aceita acentos omitidos e termos em qualquer ordem.
+function matchesSearch(query,...values){
+ const normalize=value=>String(value??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR').trim();
+ const q=normalize(query);if(!q)return true;
+ const text=values.map(normalize).join(' ');
+ if(q.split(/\s+/).every(word=>text.includes(word)))return true;
+ // Uma busca composta apenas por números e separadores também encontra telefones formatados.
+ return /^[\d\s()+.\-]+$/.test(q)&&/\d/.test(q)&&values.some(value=>String(value??'').replace(/\D/g,'').includes(q.replace(/\D/g,'')));
+}
+
 // Fonte: demo-care.js
 // Essenza: catálogo, planos e linha do tempo EXCLUSIVAMENTE demonstrativos.
 const DEMO_PROCEDURES=Object.freeze([
@@ -2259,15 +2305,17 @@ function photoGalleryMarkup(db,patientId,ui,{esc,icon,badge,btn,prettyDate}){
 }
 function photoPairModal(db,patientId,{esc,icon,sessionId=null}){
  const patients=(db.patients||[]).map(p=>'<option value="'+esc(p.id)+'" '+(p.id===patientId?'selected':'')+'>'+esc(p.name)+'</option>').join('');
- const procedures=(db.procedures||[]).filter(p=>p.active).map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join('');
+ const linked=(db.sessions||[]).find(s=>s.id===sessionId&&s.patientId===patientId);
+ const preferred=(db.procedures||[]).find(p=>p.active&&p.name===linked?.data?.procedure)||(db.procedures||[]).find(p=>p.active&&p.name===linked?.service);
+ const procedures=(db.procedures||[]).filter(p=>p.active).map(p=>'<option value="'+esc(p.id)+'" '+(p.id===preferred?.id?'selected':'')+'>'+esc(p.name)+'</option>').join('');
  const sessions=(db.sessions||[]).filter(s=>s.patientId===patientId).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
  const sessionOptions='<option value="">Comparativo geral da paciente</option>'+sessions.map(s=>
  '<option value="'+esc(s.id)+'" '+(s.id===sessionId?'selected':'')+'>'+esc(s.service)+' · '+esc(s.date)+' · '+esc(s.id)+'</option>').join('');
  const d=new Date(),end=d.toISOString().slice(0,10),start=new Date(d.getTime()-30*86400000).toISOString().slice(0,10);
  return '<form id="photo-pair-form" class="modal-form"><p class="modal-copy">Os dois lados serão ilustrações fictícias. Não envie fotos reais nesta etapa.</p>'+
- '<label class="form-field"><span>Paciente fictícia *</span><select name="patientId" required>'+patients+'</select></label>'+
+ '<label class="form-field"><span>Paciente fictícia *</span><select id="photo-form-patient" name="patientId" required>'+patients+'</select></label>'+
  '<label class="form-field"><span>Procedimento *</span><select name="procedureId" required>'+procedures+'</select></label>'+
- '<label class="form-field"><span>Atendimento vinculado (opcional)</span><select name="sessionId">'+sessionOptions+'</select></label>'+
+ '<label class="form-field"><span>Atendimento vinculado (opcional)</span><select id="photo-form-session" name="sessionId">'+sessionOptions+'</select></label>'+
  '<label class="form-field"><span>Título do comparativo *</span><input name="title" required minlength="5" maxlength="120" placeholder="Ex.: Evolução ilustrativa — sessão 1"/></label>'+
  '<div class="field-row"><label class="form-field"><span>Data antes *</span><input type="date" name="dateBefore" required value="'+start+'"/></label><label class="form-field"><span>Data depois *</span><input type="date" name="dateAfter" required value="'+end+'"/></label></div>'+
  '<label class="form-field"><span>Estilo da ilustração</span><select name="palette"><option value="sage">Verde suave</option><option value="rose">Rosé</option><option value="peach">Pêssego</option></select></label>'+
@@ -2715,9 +2763,9 @@ const dayLabel=date=>toDate(date).toLocaleDateString('pt-BR',{weekday:'long',day
 function agendaProMarkup(db,ui,{esc,icon,btn,badge,avatar}){
  const date=ui.agendaDate;
  const view=AGENDA_VIEWS.includes(ui.agendaView)?ui.agendaView:'week';
- const prof=ui.agendaProf||'all';
  const pros=db.professionals.filter(x=>x.active);
- const options='<option value="all">Toda a equipe</option>'+pros.map(p=>'<option value="'+esc(p.id)+'" '+(p.id===prof?'selected':'')+'>'+esc(p.name)+'</option>').join('');
+ const prof=pros.some(p=>p.id===ui.agendaProf)?ui.agendaProf:'all';
+ const options='<option value="all" '+(prof==='all'?'selected':'')+'>Toda a equipe</option>'+pros.map(p=>'<option value="'+esc(p.id)+'" '+(p.id===prof?'selected':'')+'>'+esc(p.name)+'</option>').join('');
  const range=view==='month'?monthDates(date):view==='week'?Array.from({length:7},(_,i)=>datePlus(weekStart(date),i)):[date];
  const start=range[0],end=range[range.length-1];
  const totals=db.appointments.filter(a=>a.date>=start&&a.date<=end&&(prof==='all'||a.professionalId===prof)&&!['cancelled','no_show'].includes(a.status));
@@ -2754,9 +2802,11 @@ function agendaProMarkup(db,ui,{esc,icon,btn,badge,avatar}){
    '</div></div></article>';
  };
  const dayBookings=(day)=>{
-   const list=agendaFiltered(db,{date:day,professionalId:prof});
-   return '<div class="agenda-v9-daybook"><div class="agenda-v9-daybook-head"><strong>'+esc(toDate(day).toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'short'}))+'</strong><span>'+list.filter(x=>!['cancelled','no_show'].includes(x.status)).length+' agendamento(s)</span></div>'+
-   (list.length?list.map(booking).join(''):'<p class="agenda-v9-emptyday">Nenhum agendamento neste dia.</p>')+'</div>';
+   const all=agendaFiltered(db,{date:day,professionalId:prof});
+   const list=all.filter(a=>(!ui.agendaStatus||ui.agendaStatus==='all'||a.status===ui.agendaStatus)&&matchesSearch(ui.agendaQuery,db.patients.find(p=>p.id===a.patientId)?.name,a.service));
+
+   return '<div class="agenda-v9-daybook"><div class="agenda-v9-daybook-head"><strong>'+esc(toDate(day).toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'short'}))+'</strong><span>'+list.length+' de '+all.length+' agendamento(s)</span></div>'+
+   (list.length?list.map(booking).join(''):'<p class="agenda-v9-emptyday">Nenhum agendamento para os filtros selecionados.</p>')+'</div>';
  };
  const weekCards=range.map(d=>{
  const list=agendaFiltered(db,{date:d,professionalId:prof}).filter(x=>!['cancelled','no_show'].includes(x.status));
@@ -2765,10 +2815,17 @@ function agendaProMarkup(db,ui,{esc,icon,btn,badge,avatar}){
  const calendar=view==='month'?'<div class="agenda-v9-calendar"><div class="agenda-v9-weekheads">'+DAYS.map(x=>'<span>'+x+'</span>').join('')+'</div><div class="agenda-v9-monthgrid">'+range.map(dayItem).join('')+'</div></div>':
   view==='week'?'<div class="agenda-v9-weekstrip">'+weekCards+'</div>':'';
  const bookingList=view==='month'?dayBookings(date):view==='day'?dayBookings(date):dayBookings(date);
- const availableProf=prof==='all'?pros[0]?.id:prof;
- const slots=availableProf?availableSlots(db,{date,professionalId:availableProf,duration:60}):[];
- const slotPanel='<section class="panel agenda-v9-sidepanel"><div class="agenda-v9-panel-head"><h3>Horários livres</h3><p>'+esc(pros.find(p=>p.id===availableProf)?.name||'Profissional')+' · '+shortDate(date)+'</p></div>'+
- '<div class="agenda-v9-freegrid">'+(slots.length?slots.slice(0,14).map(x=>'<button type="button" data-action="agenda-book-slot" data-time="'+x+'">'+x+'</button>').join(''):'<p>Sem horários disponíveis nesta data.</p>')+'</div><p class="agenda-v9-sidehint">Disponibilidade conforme a escala individual cadastrada em Administração.</p></section>';
+ const slotPros=prof==='all'?pros:pros.filter(p=>p.id===prof);
+ const slotPanel='<section class="panel agenda-v9-sidepanel"><div class="agenda-v9-panel-head"><h3>Horários livres</h3><p>'+shortDate(date)+' · 60 min por horário</p></div>'+
+ (db.clinicSettings?.requireRoom?'<p class="agenda-v9-sidehint">A clínica exige sala. Selecione profissional e sala em Novo agendamento para consultar horários.</p>':
+  slotPros.map(pro=>{
+   const slots=availableSlots(db,{date,professionalId:pro.id,duration:60});
+   return '<div class="agenda-slot-group"><strong>'+esc(pro.name)+'</strong><div class="agenda-v9-freegrid">'+
+    (slots.length?slots.slice(0,14).map(x=>'<button type="button" data-action="agenda-book-slot" data-professional="'+esc(pro.id)+'" data-time="'+x+'" data-date="'+esc(date)+'" data-duration="60">'+x+'</button>').join(''):'<p>Sem horários disponíveis.</p>')+
+    '</div></div>';
+  }).join('')||'<p class="agenda-v9-sidehint">Nenhuma profissional ativa.</p>')+'</section>';
+ const dayFilters='<div class="filter-strip agenda-day-filters"><label class="filter-search"><span>Buscar</span><input id="agenda-query" type="search" aria-label="Buscar paciente ou procedimento" value="'+esc(ui.agendaQuery||'')+'" placeholder="Paciente ou procedimento"/></label>'+
+ '<label><span>Situação</span><select id="agenda-status">'+[['all','Todas'],['scheduled','Agendado'],['confirmed','Confirmado'],['checked_in','Presente'],['completed','Finalizado'],['cancelled','Cancelado'],['no_show','Não compareceu']].map(([key,label])=>'<option value="'+key+'" '+((ui.agendaStatus||'all')===key?'selected':'')+'>'+label+'</option>').join('')+'</select></label></div>';
  const returnPanel='<section class="panel agenda-v9-sidepanel"><div class="agenda-v9-panel-head"><h3>Retornos sugeridos</h3><p>Gerados pelas datas registradas ao concluir atendimentos.</p></div>'+
  (returns.length?returns.slice(0,4).map(s=>{
  const pat=db.patients.find(p=>p.id===s.patientId);
@@ -2778,36 +2835,59 @@ function agendaProMarkup(db,ui,{esc,icon,btn,badge,avatar}){
   '<div class="agenda-v9-top"><div><span class="eyebrow">PLANEJAMENTO DA EQUIPE · DEMONSTRAÇÃO</span><h1>Agenda clínica</h1><p>Um calendário completo para organizar horários, profissionais e retornos.</p></div>'+
    '<div class="agenda-v9-topbuttons">'+btn(icon('sliders',16)+' Bloquear horário','agenda-block','btn btn-outline')+btn(icon('plus',17)+' Novo agendamento','new-appointment','btn btn-primary')+'</div></div>'+
  stats+'<div class="panel agenda-v9-main">'+head+calendar+
- '<div class="agenda-v9-bottom"><section class="agenda-v9-bookings"><div class="agenda-v9-subtitle"><div><h2>Atendimentos do dia</h2><p>'+esc(dayLabel(date))+'</p></div><button class="btn btn-quiet" data-action="agenda-today">Hoje</button></div>'+bookingList+'</section>'+
+ '<div class="agenda-v9-bottom"><section class="agenda-v9-bookings"><div class="agenda-v9-subtitle"><div><h2>Atendimentos do dia</h2><p>'+esc(dayLabel(date))+'</p></div><button class="btn btn-quiet" data-action="agenda-today">Hoje</button></div>'+dayFilters+bookingList+'</section>'+
  '<aside class="agenda-v9-side">'+slotPanel+returnPanel+'</aside></div></div></div>';
+}
+function agendaServices(db,professionalId){
+ const pro=db.professionals.find(p=>p.id===professionalId&&p.active);
+ return pro?db.procedures.filter(p=>p.active&&(!Array.isArray(pro.procedureIds)||pro.procedureIds.includes(p.id))):[];
+}
+function agendaDuration(service,preferred){
+ const valid=n=>Number.isInteger(n)&&n>=15&&n<=240&&n%15===0;
+ const explicit=Number(preferred),standard=Number(service?.duration);
+ return valid(explicit)?explicit:valid(standard)?standard:60;
+}
+function agendaTimeOptions(slots,previous='',esc=String){
+ const selected=slots.includes(previous)?previous:'';
+ return '<option value="" '+(!selected?'selected':'')+' disabled>'+(slots.length?'Selecione um horário':'Sem horários disponíveis')+'</option>'+
+  slots.map(x=>'<option value="'+esc(x)+'" '+(x===selected?'selected':'')+'>'+esc(x)+'</option>').join('');
+}
+function agendaSlotCandidates(db,{date,professionalId,patientId,duration,service,roomId}){
+ if(!professionalId||!service||(db.clinicSettings?.requireRoom&&!roomId))return [];
+ return availableSlots(db,{date,professionalId,patientId:patientId||null,duration:Number(duration),service,roomId:roomId||null});
 }
 function agendaAppointmentForm(db,ui,{esc,icon}){
  const pref=ui.agendaPrefill||{},day=pref.date||ui.agendaDate;
- const pId=pref.patientId||ui.patientId||db.patients[0]?.id;
- const proId=pref.professionalId||(ui.agendaProf!=='all'?ui.agendaProf:null)||db.professionals[0]?.id;
- const selectedPro=db.professionals.find(p=>p.id===proId);
- const activeService=db.procedures.find(p=>p.name===pref.service&&p.active&&(!selectedPro?.procedureIds||selectedPro.procedureIds.includes(p.id)))?.name||db.procedures.find(p=>p.active&&(!selectedPro?.procedureIds||selectedPro.procedureIds.includes(p.id)))?.name||'';
- const roomId=pref.roomId||'';
- const professionalOptions=db.professionals.filter(x=>x.active).map(x=>'<option value="'+esc(x.id)+'" '+(x.id===proId?'selected':'')+'>'+esc(x.name)+'</option>').join('');
- const patientOptions=db.patients.map(x=>'<option value="'+esc(x.id)+'" '+(x.id===pId?'selected':'')+'>'+esc(x.name)+'</option>').join('');
- const serviceOptions=db.procedures.filter(x=>x.active&&(!selectedPro?.procedureIds||selectedPro.procedureIds.includes(x.id))).map(x=>'<option value="'+esc(x.name)+'" '+(x.name===activeService?'selected':'')+'>'+esc(x.name)+'</option>').join('');
+ const pId=db.patients.some(p=>p.id===pref.patientId)?pref.patientId:'';
+ const pros=db.professionals.filter(p=>p.active);
+ const requested=pref.professionalId||(ui.agendaProf!=='all'?ui.agendaProf:null);
+ const selectedPro=pros.find(p=>p.id===requested&&(!pref.service||agendaServices(db,p.id).some(s=>s.name===pref.service)))||
+  (pref.service?pros.find(p=>agendaServices(db,p.id).some(s=>s.name===pref.service)):null)||pros[0];
+ const proId=selectedPro?.id||'';
+ const choices=agendaServices(db,proId);
+ const selectedService=choices.find(p=>p.name===pref.service)||(!pref.service?choices[0]:null);
+ const activeService=selectedService?.name||'';
+ const duration=agendaDuration(selectedService,pref.duration);
+ const roomId=db.rooms.some(r=>r.id===pref.roomId&&r.active)?pref.roomId:'';
+ const professionalOptions=(pros.length?'':'<option value="">Nenhuma profissional ativa</option>')+pros.map(x=>'<option value="'+esc(x.id)+'" '+(x.id===proId?'selected':'')+'>'+esc(x.name)+'</option>').join('');
+ const patientOptions='<option value="" '+(!pId?'selected':'')+' disabled>Selecione uma paciente</option>'+db.patients.map(x=>'<option value="'+esc(x.id)+'" '+(x.id===pId?'selected':'')+'>'+esc(x.name)+'</option>').join('');
+ const serviceOptions='<option value="" '+(!activeService?'selected':'')+' disabled>Selecione um procedimento</option>'+choices.map(x=>'<option value="'+esc(x.name)+'" '+(x.name===activeService?'selected':'')+'>'+esc(x.name)+'</option>').join('');
  const roomOptions='<option value="">'+(db.clinicSettings?.requireRoom?'Escolha uma sala':'Sem sala definida')+'</option>'+db.rooms.filter(x=>x.active).map(x=>'<option value="'+esc(x.id)+'" '+(x.id===roomId?'selected':'')+'>'+esc(x.name)+'</option>').join('');
- const slots=availableSlots(db,{date:day,professionalId:proId,patientId:pId,duration:pref.duration||60,service:activeService||null,roomId:roomId||null});
- const timeOptions=slots.map(x=>'<option value="'+x+'" '+(x===pref.time?'selected':'')+'>'+x+'</option>').join('');
- return '<form id="new-appointment-form" class="modal-form"><div class="agenda-v9-modal-hint">Agendamento fictício · verificação por profissional e horário.</div>'+
+ const slots=agendaSlotCandidates(db,{date:day,professionalId:proId,patientId:pId,duration,service:activeService,roomId});
+ return '<form id="new-appointment-form" class="modal-form"><div class="agenda-v9-modal-hint">A disponibilidade é atualizada conforme paciente, profissional e procedimento.</div>'+
  '<label class="form-field"><span>Paciente *</span><select name="patientId" id="agenda-form-patient" required>'+patientOptions+'</select></label>'+
  '<label class="form-field"><span>Profissional *</span><select name="professionalId" id="agenda-form-professional" required>'+professionalOptions+'</select></label>'+
- '<label class="form-field"><span>Procedimento *</span><select name="service" id="agenda-form-service" required>'+serviceOptions+'</select></label>'+ 
+ '<label class="form-field"><span>Procedimento *</span><select name="service" id="agenda-form-service" required>'+serviceOptions+'</select></label>'+
  '<label class="form-field"><span>Sala '+(db.clinicSettings?.requireRoom?'*':'(opcional)')+'</span><select id="agenda-form-room" name="roomId" '+(db.clinicSettings?.requireRoom?'required':'')+'>'+roomOptions+'</select></label>'+
  '<div class="field-row"><label class="form-field"><span>Data *</span><input name="date" type="date" id="agenda-form-date" value="'+esc(day)+'" required/></label>'+
- '<label class="form-field"><span>Duração *</span><select name="duration" id="agenda-form-duration">'+[30,45,60,75,90,120].map(n=>'<option value="'+n+'" '+(n===(pref.duration||60)?'selected':'')+'>'+n+' minutos</option>').join('')+'</select></label></div>'+
- '<label class="form-field"><span>Horário disponível *</span><select name="time" id="agenda-form-time" required>'+timeOptions+'</select></label>'+
+ '<label class="form-field"><span>Duração (min) *</span><select name="duration" id="agenda-form-duration" required>'+Array.from({length:16},(_,i)=>(i+1)*15).map(n=>'<option value="'+n+'" '+(n===duration?'selected':'')+'>'+n+' min</option>').join('')+'</select></label></div>'+
+ '<label class="form-field"><span>Horário disponível *</span><select name="time" id="agenda-form-time" aria-describedby="agenda-time-hint" required>'+agendaTimeOptions(slots,pref.time,esc)+'</select><small id="agenda-time-hint" class="form-inline-hint" aria-live="polite">'+(slots.length?slots.length+' horário(s) disponível(is).':'Ajuste os campos para encontrar horários.')+'</small></label>'+
  (pref.returnFromSessionId?'<input type="hidden" name="returnFromSessionId" value="'+esc(pref.returnFromSessionId)+'"/><div class="agenda-v9-modal-hint">Retorno vinculado ao atendimento concluído.</div>':'')+
- '<div class="modal-actions"><button type="button" data-action="close-modal" class="btn btn-outline">Cancelar</button><button type="submit" class="btn btn-primary">'+icon('check',17)+' Confirmar agendamento</button></div></form>';
+ '<div class="modal-actions"><button type="button" data-action="close-modal" class="btn btn-outline">Cancelar</button><button type="submit" class="btn btn-primary">'+icon('check',17)+' Agendar</button></div></form>';
 }
-function agendaBlockForm(db,date,{esc}){
+function agendaBlockForm(db,date,{esc},professionalId=null){
  return '<form class="modal-form" id="agenda-block-form"><p class="agenda-v9-modal-hint">Exemplo de ausência, reunião ou intervalo da profissional. O bloqueio não poderá coincidir com agendamentos existentes.</p>'+
- '<label class="form-field"><span>Profissional *</span><select name="professionalId" required>'+db.professionals.filter(p=>p.active).map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join('')+'</select></label>'+
+ '<label class="form-field"><span>Profissional *</span><select name="professionalId" required>'+db.professionals.filter(p=>p.active).map(p=>'<option value="'+esc(p.id)+'" '+(p.id===professionalId?'selected':'')+'>'+esc(p.name)+'</option>').join('')+'</select></label>'+
  '<label class="form-field"><span>Data *</span><input name="date" type="date" required value="'+esc(date)+'"/></label>'+
  '<div class="field-row"><label class="form-field"><span>Início *</span><input name="start" type="time" required value="15:00"/></label><label class="form-field"><span>Fim *</span><input name="end" type="time" required value="16:00"/></label></div>'+
  '<label class="form-field"><span>Motivo *</span><input name="reason" required minlength="3" maxlength="100" placeholder="Ex.: Reunião de equipe"/></label>'+
@@ -3028,9 +3108,8 @@ function latestStockEvents(db,channel,max=8){
 // Fonte: stock-view.js
 function stockPanelMarkup(db,ui,{esc,icon,btn,badge,avatar}){
  const channel=ui.stockChannel==='retail'?'retail':'internal',retail=channel==='retail';
- const query=(ui.stockQuery||'').trim().toLocaleLowerCase('pt-BR');
  const today=new Date().toLocaleDateString('en-CA');
- const products=db.products.filter(x=>x.active&&(x.name.toLocaleLowerCase('pt-BR').includes(query)||x.category.toLocaleLowerCase('pt-BR').includes(query)));
+ const products=db.products.filter(x=>x.active&&matchesSearch(ui.stockQuery,x.name,x.category)&&((!ui.stockFilter||ui.stockFilter==='all')||(ui.stockFilter==='available'?stockCounts(db,x.id,channel,today).available>0:stockCounts(db,x.id,channel,today).available<(retail?x.minRetail:x.minInternal))));
  const unitCounts=db.products.filter(p=>p.active).reduce((total,p)=>total+stockCounts(db,p.id,channel,today).available,0);
  const alerts=lowStock(db,channel,today),expiring=expiringLots(db,channel,today);
  const stats='<div class="v10-stats"><div><span class="v10-stat-icon">'+icon('package',20)+'</span><strong>'+db.products.filter(p=>p.active).length+'</strong><small>Produtos cadastrados</small></div><div><span class="v10-stat-icon">'+icon('layers',20)+'</span><strong>'+unitCounts+'</strong><small>Unidades disponíveis</small></div><div><span class="v10-stat-icon warning">'+icon('warning',20)+'</span><strong>'+alerts.length+'</strong><small>Estoque abaixo do mínimo</small></div><div><span class="v10-stat-icon warning">'+icon('clock',20)+'</span><strong>'+expiring.length+'</strong><small>Lotes vencidos ou a vencer</small></div></div>';
@@ -3057,10 +3136,10 @@ function stockPanelMarkup(db,ui,{esc,icon,btn,badge,avatar}){
   return '<div class="v10-cart-row"><div><strong>'+esc(p.name)+'</strong><small>'+line.quantity+' × '+money(p.priceCents)+'</small></div><div class="v10-qtybuttons"><button data-action="stock-cart-less" data-id="'+esc(p.id)+'" aria-label="Reduzir quantidade">−</button><span>'+line.quantity+'</span><button data-action="stock-cart-more" data-id="'+esc(p.id)+'" aria-label="Aumentar quantidade">+</button></div></div>';
  }).join('');
  const total=cart.reduce((sum,line)=>{const p=db.products.find(p=>p.id===line.productId);return sum+(p?.priceCents||0)*line.quantity;},0);
- const patients=db.patients.map(p=>'<option value="'+esc(p.id)+'" '+(ui.stockSalePatientId===p.id?'selected':'')+'>'+esc(p.name)+'</option>').join('');
+ const patients='<option value="" disabled '+(!ui.stockSalePatientId?'selected':'')+'>Selecione uma paciente</option>'+db.patients.map(p=>'<option value="'+esc(p.id)+'" '+(ui.stockSalePatientId===p.id?'selected':'')+'>'+esc(p.name)+'</option>').join('');
  const cartPanel='<section class="panel v10-aside-card"><div class="v10-aside-header"><h3>Nova venda</h3>'+badge(cart.reduce((a,b)=>a+b.quantity,0)+' itens','neutral')+'</div><div class="v10-cart-body">'+(cartLines||'<div class="v10-aside-empty">'+icon('bag',23)+'<p>Adicione produtos para registrar uma venda fictícia.</p></div>')+'</div>'+
   '<div class="v10-cart-bottom"><label>Paciente<select id="stock-sale-patient" aria-label="Paciente da venda">'+patients+'</select></label><div class="v10-cart-total"><span>Total da venda</span><strong>'+money(total)+'</strong></div>'+
-   btn('Registrar venda '+icon('arrow',15),'stock-complete-sale','btn btn-primary',''+(!cart.length?'disabled':''))+
+   btn('Registrar venda '+icon('arrow',15),'stock-complete-sale','btn btn-primary',''+(!cart.length||!ui.stockSalePatientId?'disabled':''))+
    '<small>Venda simulada, sem pagamento online ou transação financeira.</small></div></section>';
  const procedureList=db.procedures.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join('');
  const internalPanel='<section class="panel v10-aside-card"><div class="v10-aside-header"><h3>Consumo por procedimento</h3>'+icon('clipboard',18)+'</div><p class="v10-side-description">Registre os materiais usados e acompanhe o custo de cada atendimento.</p>'+
@@ -3079,6 +3158,7 @@ function stockPanelMarkup(db,ui,{esc,icon,btn,badge,avatar}){
  return '<div class="v10-root"><div class="v10-top"><div><span class="eyebrow">GESTÃO DE MATERIAIS · DEMONSTRAÇÃO</span><h1>Produtos e estoque</h1><p>Controle o que a clínica utiliza e o que os pacientes podem comprar — sem misturar os saldos.</p></div><div class="v10-header-actions">'+btn(icon('plus',16)+' Novo produto','stock-new-product','btn btn-outline')+btn(icon('arrow',16)+' Transferir estoque','stock-transfer','btn btn-quiet')+'</div></div>'+
  tabs+stats+
  '<div class="v10-toolbar"><div><h2>'+(retail?'Catálogo para pacientes':'Materiais para procedimentos')+'</h2><p>'+(retail?'Produtos disponíveis para venda presencial fictícia.':'Controle de consumo, custo e reposição.')+'</p></div><div class="v10-search">'+icon('search',18)+'<input type="search" id="stock-search" placeholder="Buscar produto..." value="'+esc(ui.stockQuery||'')+'" aria-label="Buscar produtos"/></div></div>'+
+ '<div class="filter-strip stock-filters"><label><span>Disponibilidade</span><select id="stock-filter">'+[['all','Todos os produtos'],['available','Com saldo'],['low','Reposição necessária']].map(([key,label])=>'<option value="'+key+'" '+((ui.stockFilter||'all')===key?'selected':'')+'>'+label+'</option>').join('')+'</select></label><span class="filter-count">'+products.length+' produto(s)</span></div>'+
  '<div class="v10-workspace"><div class="v10-primary"><div class="v10-grid">'+(cards||'<div class="panel v10-empty">'+icon('search',25)+'<h3>Nenhum produto encontrado</h3><p>Cadastre um novo produto ou limpe a busca.</p></div>')+'</div>'+
  '<section class="panel v10-movement-panel"><div class="v10-aside-header"><div><h3>Movimentações recentes</h3><p>Apenas deste setor: '+(retail?'venda':'consumo interno')+'</p></div>'+icon('clipboard',18)+'</div>'+
  (logItems||'<p class="v10-nodata">Novas entradas e baixas aparecerão aqui.</p>')+'</section></div>'+
@@ -3090,12 +3170,15 @@ function stockPanelMarkup(db,ui,{esc,icon,btn,badge,avatar}){
 }
 function stockFormMarkup(db,type,ui,{esc,icon}){
  const channel=ui.stockChannel==='retail'?'retail':'internal';
- const selected=ui.stockSelectedProduct||db.products[0]?.id;
- const opts=db.products.filter(p=>p.active).map(p=>'<option value="'+esc(p.id)+'" '+(p.id===selected?'selected':'')+'>'+esc(p.name)+'</option>').join('');
+ const selected=db.products.some(p=>p.id===ui.stockSelectedProduct&&p.active)?ui.stockSelectedProduct:'';
+ const opts='<option value="" disabled '+(!selected?'selected':'')+'>Selecione um produto</option>'+db.products.filter(p=>p.active).map(p=>'<option value="'+esc(p.id)+'" '+(p.id===selected?'selected':'')+'>'+esc(p.name)+'</option>').join('');
  const currentSession=(db.sessions||[]).find(x=>x.id===ui.stockSessionId);
- const proc=db.procedures.map(p=>'<option value="'+esc(p.id)+'" '+(currentSession?.service===p.name?'selected':'')+'>'+esc(p.name)+'</option>').join('');
+ const procedures=currentSession?db.procedures.filter(p=>p.name===currentSession.service||p.name===currentSession.data?.procedure||(db.procedureCharges||[]).some(c=>c.sessionId===currentSession.id&&c.procedureId===p.id)):db.procedures.filter(p=>p.active);
+ const preferred=procedures.find(p=>p.name===currentSession?.data?.procedure)||procedures.find(p=>p.name===currentSession?.service);
+ const proc='<option value="" disabled '+(!preferred?'selected':'')+'>Selecione um procedimento</option>'+procedures.map(p=>'<option value="'+esc(p.id)+'" '+(p.id===preferred?.id?'selected':'')+'>'+esc(p.name)+'</option>').join('');
  const field=(name,label,body)=>'<label class="form-field"><span>'+label+'</span>'+body+'</label>';
- const actions='<div class="modal-actions"><button type="button" class="btn btn-outline" data-action="close-modal">Cancelar</button><button type="submit" class="btn btn-primary">'+icon('check',16)+' Salvar no protótipo</button></div>';
+ const actionLabel={product:'Cadastrar produto',receive:'Registrar entrada',consume:'Registrar consumo',transfer:'Transferir estoque'}[type]||'Salvar';
+ const actions='<div class="modal-actions"><button type="button" class="btn btn-outline" data-action="close-modal">Cancelar</button><button type="submit" class="btn btn-primary">'+icon('check',16)+' '+actionLabel+'</button></div>';
  if(type==='product')return '<form id="stock-product-form" class="modal-form">'+
  field('name','Nome do produto *','<input name="name" required minlength="3" maxlength="100" placeholder="Ex.: Máscara hidratante"/>')+
  field('category','Categoria','<select name="category"><option>Dermocosmético</option><option>Insumo</option><option>Descartável</option><option>Outros</option></select>')+
@@ -3111,13 +3194,14 @@ function stockFormMarkup(db,type,ui,{esc,icon}){
  '<div class="field-row">'+field('quantity','Quantidade *','<input type="number" name="quantity" required min="1" max="100000" value="10"/>')+
  field('code','Lote *','<input name="code" required minlength="3" maxlength="60" placeholder="LOTE-2027-A"/>')+'</div>'+
  field('expiresAt','Validade (quando aplicável)','<input type="date" name="expiresAt"/>')+
- '<div class="fin-purchase-option"><label><input type="checkbox" name="purchaseOnCredit" value="yes" '+(ui.stockPurchaseMode?'checked':'')+'/>Registrar também como compra a prazo / parcelada</label>'+
- '<p>Ao marcar, o lote entrará no estoque e uma dívida do fornecedor será criada no Financeiro. Nenhum pagamento será feito automaticamente.</p>'+
- field('supplierName','Fornecedor fictício','<input name="supplierName" maxlength="110" placeholder="Ex.: Distribuidora Exemplo"/>')+
- '<div class="field-row">'+field('unitCost','Custo real por unidade (R$)','<input name="unitCost" id="stock-receive-unit-cost" inputmode="decimal" value="'+
+ '<div class="fin-purchase-option"><label><input id="stock-purchase-credit" type="checkbox" name="purchaseOnCredit" value="yes" '+(ui.stockPurchaseMode?'checked':'')+'/>Registrar compra a prazo / parcelada</label>'+
+ '<p>Entrada comum usa o custo cadastrado. Compra a prazo cria uma conta a pagar.</p>'+
+ '<fieldset id="stock-credit-fields" class="stock-credit-fields" '+(!ui.stockPurchaseMode?'hidden disabled':'')+'>'+
+ field('unitCost','Custo real por unidade (R$) *','<input name="unitCost" id="stock-receive-unit-cost" inputmode="decimal" required value="'+
  ((db.products.find(p=>p.id===selected)?.costCents||0)/100).toFixed(2).replace('.',',')+'"/>')+
- field('installments','Parcelas','<input name="installments" type="number" min="1" max="36" value="3"/>')+'</div>'+
- field('firstDueDate','Primeiro vencimento','<input name="firstDueDate" type="date" value="'+new Date(Date.now()+30*86400000).toLocaleDateString('sv-SE')+'"/>')+
+ field('supplierName','Fornecedor *','<input name="supplierName" required minlength="3" maxlength="110" placeholder="Fornecedor fictício"/>')+
+ '<div class="field-row">'+field('installments','Parcelas *','<input name="installments" type="number" min="1" max="36" value="3" required/>')+
+ field('firstDueDate','Primeiro vencimento *','<input name="firstDueDate" type="date" required value="'+new Date(Date.now()+30*86400000).toLocaleDateString('sv-SE')+'"/>')+'</div></fieldset>'+
  '</div>'+actions+'</form>';
  if(type==='consume')return '<form id="stock-consume-form" class="modal-form"><p class="v10-modal-note">O consumo será lançado somente no estoque interno. Os lotes válidos mais próximos do vencimento são usados primeiro.</p>'+
  field('procedureId','Procedimento *','<select name="procedureId" required>'+proc+'</select>')+
@@ -3514,9 +3598,10 @@ function operationsAppointmentModal(db,request,{esc,icon}){
  const professional=db.professionals.filter(x=>x.active&&professionalOffers(db,x.id,request.requestedService));
  const professionalId=professional[0]?.id||'';
  const day=request.requestedDate||todayISO();
- const times=availableSlots(db,{date:day,professionalId,patientId:request.patientId,duration:60,service:request.requestedService});
+ const duration=agendaDuration(db.procedures.find(p=>p.active&&p.name===request.requestedService));
+ const times=availableSlots(db,{date:day,professionalId,patientId:request.patientId,duration,service:request.requestedService});
  const options=professional.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join('');
- const slots=times.map(t=>'<option value="'+esc(t)+'">'+esc(t)+'</option>').join('');
+ const slots=agendaTimeOptions(times,'',esc);
  return '<form id="ops-appointment-form" class="modal-form"><p class="ops-modal-note">A paciente solicitou um horário. A equipe deve selecionar uma profissional e confirmar um horário disponível. Só então será criado o agendamento.</p>'+
  '<input type="hidden" name="requestId" value="'+esc(request.id)+'"/>'+
  '<div class="ops-request-summary"><strong>'+esc(db.patients.find(p=>p.id===request.patientId)?.name||'Paciente')+'</strong>'+
@@ -3524,7 +3609,7 @@ function operationsAppointmentModal(db,request,{esc,icon}){
  '<label class="form-field"><span>Profissional *</span><select name="professionalId" id="ops-appointment-prof" required>'+options+'</select></label>'+ 
  '<label class="form-field"><span>Sala '+(db.clinicSettings?.requireRoom?'*':'(opcional)')+'</span><select name="roomId" id="ops-appointment-room" '+(db.clinicSettings?.requireRoom?'required':'')+'><option value="">'+(db.clinicSettings?.requireRoom?'Selecione uma sala':'Sem sala')+'</option>'+db.rooms.filter(x=>x.active).map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join('')+'</select></label>'+
  '<div class="field-row"><label class="form-field"><span>Data *</span><input type="date" name="date" id="ops-appointment-date" value="'+esc(day)+'" required/></label>'+
- '<label class="form-field"><span>Duração</span><select name="duration" id="ops-appointment-duration">'+[30,45,60,75,90,120].map(v=>'<option value="'+v+'" '+(v===60?'selected':'')+'>'+v+' min</option>').join('')+'</select></label></div>'+
+ '<label class="form-field"><span>Duração</span><select name="duration" id="ops-appointment-duration">'+Array.from({length:16},(_,i)=>(i+1)*15).map(v=>'<option value="'+v+'" '+(v===duration?'selected':'')+'>'+v+' min</option>').join('')+'</select></label></div>'+
  '<label class="form-field"><span>Horários disponíveis *</span><select name="time" id="ops-appointment-time" required>'+slots+'</select></label>'+
  '<div class="modal-actions"><button type="button" class="btn btn-outline" data-action="close-modal">Cancelar</button>'+
  '<button type="submit" class="btn btn-primary">'+icon('check',16)+' Confirmar agendamento</button></div></form>';
@@ -4180,11 +4265,11 @@ function financePageMarkup(db,ui,{esc,icon,btn,badge}){
  const month=ui.financeMonth||todayISO().slice(0,7),tab=ui.financeTab||'overview';
  const summary=financeSummary(db,{month});
  const ratio=(num,den)=>den?Math.min(100,Math.max(0,Math.round(num*100/den))):0;
- const monthNames=Array.from({length:6},(_,i)=>{
+ const monthNames=tab==='overview'?Array.from({length:6},(_,i)=>{
   const d=new Date(Number(month.slice(0,4)),Number(month.slice(5,7))-1-i,1,12);
   const current=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
   return {month:current,label:d.toLocaleDateString('pt-BR',{month:'short'}),summary:financeSummary(db,{month:current})};
- }).reverse();
+ }).reverse():[];
  const kpis=[
   {icon:'clipboard',label:'Valor lançado no mês',amount:summary.billed,sub:'Procedimentos e vendas registrados',kind:'green'},
   {icon:'circleCheck',label:'Recebimentos do mês',amount:summary.received,sub:'Pagamentos efetivamente informados',kind:'mint'},
@@ -4206,22 +4291,25 @@ function financePageMarkup(db,ui,{esc,icon,btn,badge}){
  ['Margem bruta estimada',summary.estimatedGrossMargin],['Despesas efetivamente pagas',summary.paidExpenses],['Saldo de caixa simulado',summary.netCash]
  ].map(([name,amount],i)=>'<div class="'+(i===7?'fin-total':'')+'"><span>'+name+'</span><strong>'+(amount===null?'Custo histórico incompleto':esc(brl(amount)))+'</strong></div>').join('')+'</div>'+
  '<p class="fin-card-footnote">O saldo considera apenas recebimentos informados menos despesas pagas. A margem estimada deduz materiais consumidos e custo das mercadorias vendidas; não é lucro contábil.</p></section>';
- const allItems=summary.items;
+ const allPeriods=tab!=='overview'&&ui.financeScope==='all';
+ const filterActive=tab!=='overview';
+ const statusFilter=(open)=>!filterActive||!ui.financeStatus||ui.financeStatus==='all'||(ui.financeStatus==='open'?open>0:open===0);
+ const allItems=(allPeriods?financeItems(db,{}):summary.items).filter(x=>statusFilter(x.open)&&(!filterActive||matchesSearch(ui.financeQuery,db.patients.find(p=>p.id===x.patientId)?.name,x.label,x.id)));
  const openItems=allItems.filter(x=>x.open>0);
  const rows=(items)=>items.map(x=>{
  const patient=db.patients.find(p=>p.id===x.patientId);
  return '<article class="fin-invoice"><div class="fin-invoice-icon">'+icon(x.kind==='retail'?'bag':'heart',19)+'</div><div class="fin-invoice-main"><strong>'+esc(patient?.name||'Paciente fictícia')+'</strong><span>'+esc(x.label)+' · '+finDate(x.date)+'</span></div>'+
  '<div class="fin-invoice-values"><strong>'+esc(brl(x.charged))+'</strong><small>Em aberto: '+esc(brl(x.open))+'</small></div>'+
  (x.open>0?(planForDebt(db,x.kind,x.id)?
- btn('Ver parcelas','fin-go-plans','btn btn-quiet'):
+ btn('Ver parcelas','fin-go-plans','btn btn-quiet','data-kind="'+x.kind+'" data-id="'+esc(x.id)+'"'):
  btn('Parcelar','fin-create-plan','btn btn-quiet','data-kind="'+x.kind+'" data-id="'+esc(x.id)+'"')):'')+
  (x.open>0?btn('Receber','fin-open-payment','btn btn-outline','data-kind="'+x.kind+'" data-id="'+esc(x.id)+'"'):
  '<span class="fin-paid-status">'+icon('check',13)+' Quitado</span>')+'</article>';
  }).join('');
- const receivables='<section class="panel fin-card"><div class="fin-card-head"><div><span class="fin-eyebrow">CONTAS A RECEBER</span><h2>Cobranças e vendas do mês</h2>'+
+ const receivables='<section class="panel fin-card"><div class="fin-card-head"><div><span class="fin-eyebrow">CONTAS A RECEBER</span><h2>Cobranças e vendas '+(allPeriods?'· todas as datas':'do mês')+'</h2>'+
  '<p>Registro dos pagamentos recebidos, inclusive parciais.</p></div>'+badge(openItems.length+' pendente(s)',openItems.length?'amber':'green')+'</div>'+
- '<div class="fin-invoice-list">'+(rows(allItems)||'<div class="fin-empty">'+icon('clipboard',28)+'<h3>Sem cobranças nesta competência</h3><p>Ao lançar valores no atendimento ou registrar vendas, eles aparecerão aqui.</p></div>')+'</div></section>';
- const expenses=summary.expenses;
+ '<div class="fin-invoice-list">'+(rows(allItems)||'<div class="fin-empty">'+icon('clipboard',28)+'<h3>Nenhuma cobrança encontrada</h3><p>Ao lançar valores no atendimento ou registrar vendas, eles aparecerão aqui.</p></div>')+'</div></section>';
+ const expenses=(allPeriods?[...db.financeExpenses].sort((a,b)=>a.dueDate.localeCompare(b.dueDate)):summary.expenses).filter(e=>statusFilter(expenseBilling(db,e.id).open)&&(!filterActive||matchesSearch(ui.financeQuery,e.description,e.supplierName,e.category,e.id)));
  const expRows=expenses.map(e=>{
  const bill=expenseBilling(db,e.id),agreement=planForDebt(db,'expense',e.id);
  const next=agreement?installmentProgress(db,agreement).nextDue:null;
@@ -4231,7 +4319,7 @@ function financePageMarkup(db,ui,{esc,icon,btn,badge}){
  '<small>'+esc(brl(bill.paid))+' pago · '+esc(brl(bill.open))+' a pagar</small></div>'+
  (bill.open>0?'<div class="fin-expense-actions">'+
  btn('Pagar / abater','fin-open-expense-payment','btn btn-outline','data-id="'+esc(e.id)+'"')+
- (agreement?btn('Parcelas','fin-go-plans','btn btn-quiet'):
+ (agreement?btn('Ver parcelas','fin-go-plans','btn btn-quiet','data-kind="expense" data-id="'+esc(e.id)+'"'):
  btn('Parcelar','fin-create-plan','btn btn-quiet','data-kind="expense" data-id="'+esc(e.id)+'"'))+
  '</div>':'<span class="fin-paid-status">'+icon('check',13)+' Quitado</span>')+'</div>';
  }).join('');
@@ -4239,15 +4327,18 @@ function financePageMarkup(db,ui,{esc,icon,btn,badge}){
  '<p>Registre uma despesa e confirme quando ela realmente for paga.</p></div>'+
  '<div class="fin-expense-heading-actions">'+btn(icon('plus',16)+' Nova despesa','fin-new-expense','btn btn-primary')+
  btn('Compra de produtos','fin-stock-purchase','btn btn-outline')+'</div></div><div class="fin-expenses">'+
- (expRows||'<div class="fin-empty">'+icon('file',28)+'<h3>Sem despesas nesta competência</h3><p>Cadastre uma despesa fictícia para começar.</p></div>')+'</div></section>';
+ (expRows||'<div class="fin-empty">'+icon('file',28)+'<h3>Nenhuma despesa encontrada</h3><p>Cadastre uma despesa fictícia para começar.</p></div>')+'</div></section>';
  const notes='<div class="fin-explainer">'+icon('info',18)+'<p><strong>Financeiro demonstrativo.</strong> Um procedimento gera cobrança pelo valor efetivamente informado no atendimento. O recebimento só é computado quando registrado. Nenhum pagamento real ou nota fiscal é processado.</p></div>';
  const tabs='<nav class="fin-tabs">'+[['overview','Visão geral'],['receivables','A receber'],['expenses','A pagar'],['agreements','Parcelamentos']].map(([key,label])=>
  '<button type="button" data-action="fin-tab" data-tab="'+key+'" class="'+(tab===key?'active':'')+'">'+label+'</button>').join('')+'</nav>';
+ const filters=tab==='overview'||(tab==='agreements'&&ui.financePlanFocus)?'':'<div class="filter-strip finance-filters"><label class="filter-search"><span>Buscar</span><input type="search" id="finance-query" value="'+esc(ui.financeQuery||'')+'" placeholder="Paciente, serviço ou fornecedor" aria-label="Buscar lançamento"/></label>'+
+ '<label><span>Situação</span><select id="finance-status">'+[['all','Todas'],['open','Em aberto'],['paid','Quitadas']].map(([key,label])=>'<option value="'+key+'" '+((ui.financeStatus||'all')===key?'selected':'')+'>'+label+'</option>').join('')+'</select></label>'+
+ (tab==='agreements'?'':'<label><span>Período da lista</span><select id="finance-scope"><option value="month" '+(!allPeriods?'selected':'')+'>Competência</option><option value="all" '+(allPeriods?'selected':'')+'>Todos os meses</option></select></label>')+'</div>';
  const overview='<div class="fin-overview">'+bars+settlement+'</div><div class="fin-secondary">'+receivables+expensePanel+'</div>';
- const content=tab==='expenses'?expensePanel:tab==='receivables'?receivables:tab==='agreements'?financeAgreementsMarkup(db,{esc,icon,btn,badge}):overview;
+ const content=tab==='expenses'?expensePanel:tab==='receivables'?receivables:tab==='agreements'?financeAgreementsMarkup(db,{esc,icon,btn,badge},ui):overview;
  return '<div class="fin-root"><div class="fin-head"><div><span class="eyebrow">CONTROLE FINANCEIRO · DEMONSTRAÇÃO</span><h1>Financeiro da clínica</h1>'+
  '<p>Receitas, despesas e valores cobrados em cada atendimento, sem confundir faturamento com recebimento.</p></div>'+
- '<label class="fin-period">Competência<input type="month" id="fin-month" value="'+esc(month)+'"/></label></div>'+cards+tabs+content+notes+'</div>';
+ '<label class="fin-period">Competência<input type="month" id="fin-month" value="'+esc(month)+'"/></label></div>'+cards+tabs+filters+content+notes+'</div>';
 }
 function financeEncounterMarkup(db,s,{esc,icon,btn},{showPaymentAction=true}={}){
  const bill=sessionBilling(db,s.id),editable=s.status==='in_progress',missing=missingProcedureCharges(db,s),cost=(db.internalConsumptions||[])
@@ -4266,7 +4357,7 @@ function financeEncounterMarkup(db,s,{esc,icon,btn},{showPaymentAction=true}={})
  '<div class="fin-encounter-cost">'+icon('package',16)+' Materiais consumidos nesta sessão: <strong>'+esc(brl(cost))+'</strong></div>'+
  (showPaymentAction&&bill.open>0?'<div class="fin-encounter-pay">'+
  btn('Registrar pagamento '+icon('arrow',15),'fin-pay-session','btn btn-outline','data-id="'+esc(s.id)+'"')+
- (planForDebt(db,'session',s.id)?btn('Ver parcelas','fin-go-plans','btn btn-quiet'):
+ (planForDebt(db,'session',s.id)?btn('Ver parcelas','fin-go-plans','btn btn-quiet','data-kind="session" data-id="'+esc(s.id)+'"'):
  btn('Criar parcelamento','fin-create-plan','btn btn-outline','data-kind="session" data-id="'+esc(s.id)+'"'))+
  '</div>':'')+
  '<p class="fin-encounter-note">Valor lançado não é pagamento recebido. Você pode concluir o atendimento mesmo com saldo a receber.</p></section>';
@@ -4341,17 +4432,23 @@ const instReference=(db,p)=>{
  return {title:session?.service||'Atendimento',party:db.patients.find(x=>x.id===session?.patientId)?.name||'Cliente fictícia'};
 };
 const financeLabel=kind=>kind==='expense'?'A pagar':kind==='retail'?'Venda de produtos':'Procedimento';
-function financeAgreementsMarkup(db,{esc,icon,btn,badge}){
- const all=(db.financePlans||[]).slice().reverse(),plans=all.filter(x=>x.status==='active'),archived=all.filter(x=>x.status!=='active');
- const totalReceivable=plans.filter(p=>p.kind!=='expense').reduce((a,p)=>a+installmentProgress(db,p).open,0);
- const totalPayable=plans.filter(p=>p.kind==='expense').reduce((a,p)=>a+installmentProgress(db,p).open,0);
- const overdue=plans.reduce((a,p)=>a+installmentProgress(db,p).overdueCents,0);
+function financeAgreementsMarkup(db,{esc,icon,btn,badge},ui={}){
+ const all=(db.financePlans||[]).slice().reverse(),plans=all.filter(x=>x.status==='active');
+ const progressById=new Map(all.map(p=>[p.id,installmentProgress(db,p)]));
+ const totalReceivable=plans.filter(p=>p.kind!=='expense').reduce((a,p)=>a+progressById.get(p.id).open,0);
+ const totalPayable=plans.filter(p=>p.kind==='expense').reduce((a,p)=>a+progressById.get(p.id).open,0);
+ const overdue=plans.reduce((a,p)=>a+progressById.get(p.id).overdueCents,0);
  const overview='<div class="fin-plan-kpis">'+[
   ['Acordos ativos',String(plans.length)],['Parcelado a receber',brl(totalReceivable)],
   ['Parcelado a pagar',brl(totalPayable)],['Vencido em aberto',brl(overdue)]
  ].map(([label,value])=>'<div><span>'+esc(label)+'</span><strong>'+esc(value)+'</strong></div>').join('')+'</div>';
- const planRows=all.map(plan=>{
-  const ref=instReference(db,plan),p=installmentProgress(db,plan),status=plan.status==='renegotiated'?'Renegociado':p.open===0?'Quitado':'Ativo';
+ const focused=all.find(p=>p.id===ui.financePlanFocus);
+ const visible=focused?[focused]:all.filter(p=>{
+  const ref=instReference(db,p),open=progressById.get(p.id).open;
+  return matchesSearch(ui.financeQuery,ref.title,ref.party,p.id)&&(!ui.financeStatus||ui.financeStatus==='all'||(p.status==='active'&&(ui.financeStatus==='open'?open>0:open===0)));
+ });
+ const planRows=visible.map(plan=>{
+  const ref=instReference(db,plan),p=progressById.get(plan.id),status=plan.status==='renegotiated'?'Renegociado':p.open===0?'Quitado':'Ativo';
   const rows=p.entries.map(part=>
    '<div class="fin-plan-installment"><span class="fin-plan-number">'+String(part.number).padStart(2,'0')+'</span>'+
    '<div><strong>'+instDate(part.dueDate)+'</strong><small>'+(
@@ -4374,7 +4471,7 @@ function financeAgreementsMarkup(db,{esc,icon,btn,badge}){
     'data-kind="'+plan.kind+'" data-id="'+esc(plan.referenceId)+'"')+
    btn('Renegociar','fin-renegotiate','btn btn-outline','data-id="'+esc(plan.id)+'"')
   ):'';
-  return '<article class="panel fin-plan-card"><div class="fin-plan-card-head"><div><span class="fin-eyebrow">'+financeLabel(plan.kind)+
+  return '<article class="panel fin-plan-card" data-plan-id="'+esc(plan.id)+'"><div class="fin-plan-card-head"><div><span class="fin-eyebrow">'+financeLabel(plan.kind)+
    '</span><h3>'+esc(ref.title)+'</h3><p>'+esc(ref.party)+'</p></div>'+badge(status,plan.status!=='active'?'neutral':p.open===0?'green':p.overdueCents?'amber':'neutral')+'</div>'+
    '<div class="fin-plan-totals"><div><span>Valor acordado</span><strong>'+esc(brl(p.charged))+'</strong></div>'+
    '<div><span>Abatido</span><strong>'+esc(brl(p.paid))+'</strong></div>'+
@@ -4382,13 +4479,13 @@ function financeAgreementsMarkup(db,{esc,icon,btn,badge}){
    '<div class="fin-plan-progress"><span style="width:'+(p.charged?Math.round(p.paid/p.charged*100):0)+'%"></span></div>'+
    '<div class="fin-plan-meta"><span>'+plan.installments.length+' parcela(s)</span><span>'+
    (p.nextDue?'Próximo vencimento: '+instDate(p.nextDue.dueDate):'Acordo quitado')+'</span></div>'+
-   '<details class="fin-plan-details"><summary>Ver parcelas e pagamentos</summary><div>'+rows+ledger+'</div></details>'+
+   '<details class="fin-plan-details" '+(focused?'open':'')+'><summary>Ver parcelas e pagamentos</summary><div>'+rows+ledger+'</div></details>'+
    (action?'<div class="fin-plan-actions">'+action+'</div>':'')+'</article>';
  }).join('');
  return '<section class="fin-agreements"><div class="fin-agreements-heading"><div><span class="fin-eyebrow">ACORDOS FINANCEIROS</span><h2>Parcelamentos e abatimentos</h2>'+
  '<p>Cada pagamento, mesmo menor que uma parcela, é abatido das parcelas mais antigas. Sem juros ou encargos automáticos.</p></div></div>'+
- overview+'<div class="fin-plan-list">'+(planRows||'<div class="panel fin-plan-empty">'+icon('calendar',28)+
- '<h3>Nenhum acordo cadastrado</h3><p>Nas contas a receber, selecione Parcelar. Para compras da clínica, abra uma despesa ou registre uma entrada parcelada no estoque.</p></div>')+
+ (focused?'<div class="filter-strip fin-context">'+(ui.financePlanBack?btn(icon('back',16)+' Voltar','fin-back-plan','btn btn-outline'):'')+btn('Todos os acordos','fin-all-plans','btn btn-outline')+'</div>':overview)+'<div class="fin-plan-list">'+(planRows||'<div class="panel fin-plan-empty">'+icon('calendar',28)+
+ '<h3>Nenhum acordo encontrado</h3><p>Altere os filtros ou use Parcelar na cobrança correspondente.</p></div>')+
  '</div></section>';
 }
 function financeAgreementModal(db,{kind,referenceId,planId=null},{esc,icon}){
@@ -4865,6 +4962,7 @@ function complementsOverview(db){
 
 
 
+
 function sessionComplementsMarkup(db,sessionId,{esc,icon,btn,badge}){
  const report=sessionComplements(db,sessionId),s=db.sessions.find(x=>x.id===sessionId);
  const lines=report.items.map(x=>'<div class="compl-item"><span class="compl-symbol">'+
@@ -4872,7 +4970,7 @@ function sessionComplementsMarkup(db,sessionId,{esc,icon,btn,badge}){
  '<div><strong>'+esc(x.label)+'</strong><small>'+esc(x.kind==='payment'?
   'Saldo ainda não recebido: '+brl(report.openCents):x.detail)+'</small></div>'+
  (x.kind==='documents'?btn('Anexar termo','compl-documents','btn btn-outline','data-id="'+esc(sessionId)+'"'):
-  x.kind==='payment'?btn('Receber / abater','compl-payment','btn btn-outline','data-id="'+esc(sessionId)+'"'):'')+
+  x.kind==='payment'?'<div class="compl-payment-actions">'+btn('Receber / abater','compl-payment','btn btn-outline','data-id="'+esc(sessionId)+'"')+(planForDebt(db,'session',sessionId)?btn('Ver parcelas','fin-go-plans','btn btn-quiet','data-kind="session" data-id="'+esc(sessionId)+'"'):btn('Parcelar','fin-create-plan','btn btn-quiet','data-kind="session" data-id="'+esc(sessionId)+'"'))+'</div>':'')+
  '</div>').join('');
  const label=report.complete?'Complementos em dia':report.missingCount+' complemento(s) pendente(s)';
  return '<section class="panel compl-panel"><div class="compl-head"><div><span class="compl-overline">ETAPA ADICIONAL · NÃO BLOQUEIA O ATENDIMENTO</span>'+
@@ -5235,10 +5333,11 @@ function esc(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
 function load(){try{const d=JSON.parse(localStorage.getItem(STORAGE_KEY));if(d&&d.version===1&&Array.isArray(d.patients)&&Array.isArray(d.sessions)){d.sessions=d.sessions.map(migrateSession);return d;}}catch{}return seedDemo();}
 let db=ensureClinicalReview(ensureDemoCommunications(ensureDemoFinance(ensureDemoAdministration(ensureDemoPortal(ensureDemoStock(ensureAgendaPro(ensureDemoDocuments(ensureDemoPhotos(ensureDemoAnamnesis(ensureDemoCare(load())))))))))));
 db=ensureIntegratedAttendance(db);
-let ui={page:'dashboard',modal:null,currentSessionId:null,patientId:null,patientTab:'overview',photoPatientId:null,photoSelectedId:null,photoMode:'compare',photoReveal:50,patientReturnSession:null,docPatientId:null,docSelectedId:null,docTemplateId:null,search:'',agendaDate:db.selectedDate||todayISO(),agendaView:'week',agendaProf:'all',agendaPrefill:null,stockChannel:'internal',stockQuery:'',stockCart:[],stockSalePatientId:null,stockSelectedProduct:null,stockSessionId:null,stockReturnSession:null,portalPatientId:'P-1001',portalMode:'team',portalTab:'home',portalProductId:null,opsFilter:'all',opsRequestId:null,adminTab:'team',adminSelectedPro:'PRO-01',adminEditId:null,financeMonth:todayISO().slice(0,7),financeTab:'overview',finRefKind:null,finRefId:null,finPriceId:null,finPlanId:null,stockPurchaseMode:false,commTab:'queue',commFilter:'pending',commTemplateId:null,mobileMenu:false,notice:'',focusTarget:null};
+let ui={page:'dashboard',modal:null,currentSessionId:null,patientId:null,patientTab:'overview',photoPatientId:null,photoSelectedId:null,photoMode:'compare',photoReveal:50,patientReturnSession:null,docPatientId:null,docSelectedId:null,docTemplateId:null,search:'',chooseQuery:'',agendaQuery:'',agendaStatus:'all',attendanceQuery:'',attendanceStatus:'all',catalogQuery:'',catalogCategory:'all',stockFilter:'all',financeQuery:'',financeStatus:'all',financeScope:'month',financePlanFocus:null,financePlanBack:null,agendaDate:db.selectedDate||todayISO(),agendaView:'week',agendaProf:'all',agendaPrefill:null,stockChannel:'internal',stockQuery:'',stockCart:[],stockSalePatientId:null,stockSelectedProduct:null,stockSessionId:null,stockReturnSession:null,portalPatientId:'P-1001',portalMode:'team',portalTab:'home',portalProductId:null,opsFilter:'all',opsRequestId:null,adminTab:'team',adminSelectedPro:'PRO-01',adminEditId:null,financeMonth:todayISO().slice(0,7),financeTab:'overview',finRefKind:null,finRefId:null,finPriceId:null,finPlanId:null,stockPurchaseMode:false,commTab:'queue',commFilter:'pending',commTemplateId:null,mobileMenu:false,notice:'',focusTarget:null};
 let noticeTimer=null;
 function persist(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(db));}catch(e){showNotice('Não foi possível salvar os dados deste navegador.','danger');}}
-function showNotice(msg,type='success'){ui.notice=msg;clearTimeout(noticeTimer);const el=document.querySelector('#toast');if(el){el.className='toast '+type;el.innerHTML=`${icon(type==='danger'?'warning':'circleCheck',17)} ${esc(msg)}`;el.hidden=false;}noticeTimer=setTimeout(()=>{const t=document.querySelector('#toast');if(t)t.hidden=true;ui.notice='';},3500);}
+function showNotice(msg,type='success'){const feedback=document.querySelector('#form-feedback');if(type==='danger'&&ui.modal&&feedback){feedback.textContent=msg;feedback.hidden=false;feedback.scrollIntoView?.({block:'nearest'});return;}ui.notice=msg;clearTimeout(noticeTimer);const el=document.querySelector('#toast');if(el){el.className='toast '+type;el.innerHTML=`${icon(type==='danger'?'warning':'circleCheck',17)} ${esc(msg)}`;el.hidden=false;}noticeTimer=setTimeout(()=>{const t=document.querySelector('#toast');if(t)t.hidden=true;ui.notice='';},3500);}
+function closeCurrentModal(){ui.modal=null;ui.stockPurchaseMode=false;render();}
 function patient(id){return db.patients.find(p=>p.id===id);}
 function appointment(id){return db.appointments.find(a=>a.id===id);}
 function session(id){return db.sessions.find(s=>s.id===id);}
@@ -5286,10 +5385,9 @@ function appointmentRow(a,mini=false){const p=patient(a.patientId);const s=sessi
 function agenda(){return agendaProMarkup(db,ui,{esc,icon,btn,badge,avatar});}
 function empty(ico,title,desc){return `<div class="empty">${icon(ico,27)}<strong>${title}</strong><p>${desc}</p></div>`;}
 function patients(){
- const q=ui.search.trim().toLocaleLowerCase('pt-BR');
- const found=db.patients.filter(p=>p.name.toLocaleLowerCase('pt-BR').includes(q)||String(p.phone||'').includes(q));
+ const found=db.patients.filter(p=>matchesSearch(ui.search,p.name,p.phone,p.email,p.id));
  return `${heading('','Pacientes','',btn(`${icon('plus',18)} Nova paciente`,'new-patient'))}
- <section class="panel patient-panel"><div class="patient-controls"><div class="search-field">${icon('search',18)}<input id="patient-search" aria-label="Buscar paciente" type="search" placeholder="Buscar por nome ou telefone..." value="${esc(ui.search)}" autocomplete="off"/></div><span class="patient-count">${found.length} paciente(s)</span></div>
+ <section class="panel patient-panel"><div class="patient-controls"><div class="search-field">${icon('search',18)}<input id="patient-search" aria-label="Buscar paciente" type="search" placeholder="Nome, telefone ou e-mail" value="${esc(ui.search)}" autocomplete="off"/></div><span class="patient-count">${found.length} paciente(s)</span></div>
  ${found.length?`<div class="patient-list-head" aria-hidden="true"><span>Paciente</span><span>Contato</span><span>Acompanhamento</span><span></span></div><ul class="patient-list" aria-label="Pacientes cadastradas">${found.map(p=>`<li><button type="button" class="patient-list-row" data-action="open-patient" data-id="${esc(p.id)}" >
  <span class="patient-row-name"><span class="avatar ${esc(p.color||'mint')} small" aria-hidden="true">${esc(initials(p.name))}</span><span><strong>${esc(p.name)}</strong><small>${esc(p.id)}</small></span></span>
  <span class="patient-row-contact"><span>${esc(p.phone||'—')}</span><small>${esc(p.email||'—')}</small></span>
@@ -5311,7 +5409,7 @@ function patientDetail(){
    (sess.length?sess.map(s=>'<button class="history-row" data-action="open-session" data-id="'+esc(s.id)+'"><div class="history-icon">'+icon(s.status==='completed'?'circleCheck':'activity',19)+'</div><div><strong>'+esc(s.service)+'</strong><small>'+prettyDate(s.date)+' · '+statusLabel(s.status)+'</small>'+(s.data.followup?'<small>Retorno sugerido: '+prettyDate(s.data.followup)+'</small>':'')+'</div>'+icon('chevron',18)+'</button>').join(''):empty('clipboard','Nenhum atendimento registrado','Inicie o primeiro atendimento para criar a linha do tempo.'))+
    '</section><section class="panel"><div class="panel-head"><div><h2>Planos ativos</h2><p>Organize o acompanhamento</p></div></div>'+
    (plans.length?plans.slice(0,3).map(plan=>{const prog=progressForPlan(plan,db.sessions);return '<button class="plan-quick" data-action="patient-tab" data-tab="plans"><span><strong>'+esc(plan.title)+'</strong><small>'+prog.completed+' de '+plan.totalSessions+' sessões concluídas</small></span>'+icon('chevron',18)+'</button>';}).join(''):empty('clipboard','Nenhum plano de tratamento','Crie um plano na aba Tratamentos.'))+
-   '<div class="panel-subdivider"></div><div class="panel-head panel-head-small"><div><h2>Agenda</h2><p>Próximos compromissos demonstrativos</p></div></div>'+
+   '<div class="panel-subdivider"></div><div class="panel-head panel-head-small"><div><h2>Agenda</h2><p>Próximos compromissos</p></div>'+btn(icon('plus',16)+' Agendar','patient-agenda','btn btn-outline','data-id="'+esc(p.id)+'"')+'</div>'+
    (appts.length?appts.slice(0,3).map(a=>'<div class="mini-appt"><span class="mini-date">'+formatDate(a.date)+' · '+esc(a.time)+'</span><strong>'+esc(a.service)+'</strong></div>').join(''):'<p class="detail-note">Nenhum compromisso cadastrado.</p>')+'</section></div>';
  }
  if(tab==='plans'){
@@ -5393,13 +5491,22 @@ function operations(){return operationsMarkup(db,ui,{esc,icon,btn,badge});}
 function admin(){return adminPanelMarkup(db,ui,{esc,icon,btn,badge});}
 function finance(){return financePageMarkup(db,ui,{esc,icon,btn,badge});}
 function communications(){return communicationsPageMarkup(db,ui,{esc,icon,btn,badge});}
-function catalog(){
- const list=db.procedures.filter(p=>p.active);
- return heading('PROTOCOLOS FICTÍCIOS','Procedimentos','Cadastre os serviços para usá-los em agendamentos e planos de tratamento.',btn(icon('plus',18)+' Novo procedimento','new-procedure'))+
-  '<div class="catalog-summary">'+icon('clipboard',18)+' '+list.length+' procedimentos disponíveis · Nenhum dado clínico real</div>'+
-  '<div class="catalog-grid">'+list.map(p=>'<article class="panel catalog-card"><div class="catalog-icon">'+icon('spark',22)+'</div><div>'+badge(p.category||'Outros','neutral')+'<h2>'+esc(p.name)+'</h2><p>'+esc(p.description||'Procedimento configurável da clínica.')+'</p><div class="fin-catalog-price"><span>Preço padrão</span><strong>'+esc(brl(p.priceCents||0))+'</strong></div></div><div class="catalog-footer"><span>'+icon('clock',16)+' '+p.duration+' minutos</span>'+btn('Alterar preço','fin-edit-price','btn btn-quiet','data-id="'+esc(p.id)+'"')+'</div></article>').join('')+'</div>';
+function listFilter(id,query,placeholder,selectId,value,options){
+ return `<div class="filter-strip"><label class="filter-search"><span>Buscar</span><input type="search" id="${id}" value="${esc(query||'')}" aria-label="${esc(placeholder)}" placeholder="${esc(placeholder)}"/></label><label><span>Filtrar</span><select id="${selectId}">${options.map(([key,label])=>`<option value="${esc(key)}" ${value===key?'selected':''}>${esc(label)}</option>`).join('')}</select></label></div>`;
 }
-function attendance(){const sessions=[...db.sessions].sort((a,b)=>b.startedAt.localeCompare(a.startedAt));return `${heading('JORNADAS CONECTADAS','Atendimentos','Registre cada etapa e retome sessões sem perder informações.',btn(`${icon('plus',18)} Iniciar atendimento`,'choose-patient'))}<section class="panel attendance-panel"><div class="panel-head"><div><h2>Histórico das sessões</h2><p>Rascunhos e sessões concluídas</p></div></div>${sessions.length?sessions.map(s=>`<button class="attend-row" data-action="open-session" data-id="${esc(s.id)}">${avatar(patient(s.patientId),'small')}<div class="attend-row-text"><strong>${esc(patient(s.patientId)?.name||'Paciente')}</strong><small>${esc(s.service)} · ${prettyDate(s.date)}</small></div>${badge(statusLabel(s.status),s.status==='completed'?'green':'amber')}${icon('chevron',18)}</button>`).join(''):empty('clipboard','Ainda não há atendimentos','Abra o atendimento de uma paciente para começar.')}</section>`;}
+function catalog(){
+ const active=db.procedures.filter(p=>p.active),categories=[...new Set(active.map(p=>p.category||'Outros'))].sort();
+ const list=active.filter(p=>(ui.catalogCategory==='all'||(p.category||'Outros')===ui.catalogCategory)&&matchesSearch(ui.catalogQuery,p.name,p.category,p.description));
+ return heading('','Procedimentos','',btn(icon('plus',18)+' Novo procedimento','new-procedure'))+
+ listFilter('catalog-query',ui.catalogQuery,'Nome ou categoria','catalog-category',ui.catalogCategory,[['all','Todas as categorias'],...categories.map(c=>[c,c])])+
+  '<div class="catalog-summary">'+icon('clipboard',18)+' '+list.length+' de '+active.length+' procedimentos</div>'+
+  '<div class="catalog-grid">'+(list.map(p=>'<article class="panel catalog-card"><div class="catalog-icon">'+icon('spark',22)+'</div><div>'+badge(p.category||'Outros','neutral')+'<h2>'+esc(p.name)+'</h2><p>'+esc(p.description||'Procedimento configurável da clínica.')+'</p><div class="fin-catalog-price"><span>Preço padrão</span><strong>'+esc(brl(p.priceCents||0))+'</strong></div></div><div class="catalog-footer"><span>'+icon('clock',16)+' '+p.duration+' minutos</span>'+btn('Alterar preço','fin-edit-price','btn btn-quiet','data-id="'+esc(p.id)+'"')+'</div></article>').join('')||empty('search','Nenhum procedimento encontrado','Ajuste a busca ou categoria.'))+'</div>';
+}
+function attendance(){
+ const all=[...db.sessions].sort((a,b)=>b.startedAt.localeCompare(a.startedAt));
+ const sessions=all.filter(s=>(ui.attendanceStatus==='all'||s.status===ui.attendanceStatus)&&matchesSearch(ui.attendanceQuery,patient(s.patientId)?.name,s.service,s.id));
+ return `${heading('','Atendimentos','',btn(`${icon('plus',18)} Iniciar atendimento`,'choose-patient'))}${listFilter('attendance-query',ui.attendanceQuery,'Paciente ou procedimento','attendance-status',ui.attendanceStatus,[['all','Todos'],['in_progress','Em andamento'],['paused','Pausados'],['completed','Concluídos']])}<section class="panel attendance-panel"><div class="panel-head"><div><h2>Histórico das sessões</h2><p>${sessions.length} de ${all.length} atendimento(s)</p></div></div>${sessions.length?sessions.map(s=>`<button class="attend-row" data-action="open-session" data-id="${esc(s.id)}">${avatar(patient(s.patientId),'small')}<div class="attend-row-text"><strong>${esc(patient(s.patientId)?.name||'Paciente')}</strong><small>${esc(s.service)} · ${prettyDate(s.date)}</small></div>${badge(statusLabel(s.status),s.status==='completed'?'green':'amber')}${icon('chevron',18)}</button>`).join(''):empty('clipboard',all.length?'Nenhum resultado':'Ainda não há atendimentos',all.length?'Ajuste a busca ou situação.':'Abra o atendimento de uma paciente para começar.')}</section>`;
+}
 function field(label,name,value,kind='textarea',placeholder='',required=false){return `<label class="form-field"><span>${label}${required?' <em>*</em>':''}</span>${kind==='textarea'?`<textarea rows="3" name="${name}" data-session-field="${name}" placeholder="${esc(placeholder)}" ${required?'required':''}>${esc(value)}</textarea>`:kind==='date'?`<input type="date" name="${name}" data-session-field="${name}" value="${esc(value)}"/>`:`<input type="text" name="${name}" data-session-field="${name}" value="${esc(value)}" placeholder="${esc(placeholder)}" ${required?'required':''}/>`}</label>`;}
 function reviewMarkup(s){
   const pending=clinicalReviewReport(db,s.id).blockers;
@@ -5451,7 +5558,7 @@ function modal(){if(!ui.modal)return '';const title={patient:'Nova paciente',app
   if(ui.modal==='procedure')contents='<form id="new-procedure-form" class="modal-form"><label class="form-field"><span>Nome do procedimento <em>*</em></span><input name="name" minlength="3" maxlength="100" required placeholder="Ex.: Procedimento demonstrativo" /></label><label class="form-field"><span>Preço padrão (R$)</span><input name="price" required inputmode="decimal" value="0,00" placeholder="120,00"/></label><div class="field-row"><label class="form-field"><span>Categoria</span><select name="category"><option>Facial</option><option>Corporal</option><option>Avaliação</option><option>Outros</option></select></label><label class="form-field"><span>Duração (minutos) <em>*</em></span><input name="duration" type="number" min="15" max="480" value="60" required /></label></div><label class="form-field"><span>Descrição opcional</span><textarea name="description" maxlength="300" rows="3" placeholder="Descrição fictícia do serviço"></textarea></label><div class="modal-actions"><button type="button" data-action="close-modal" class="btn btn-outline">Cancelar</button><button type="submit" class="btn btn-primary">Salvar procedimento</button></div></form>';
   if(ui.modal==='plan')contents='<form id="new-plan-form" class="modal-form"><label class="form-field"><span>Nome do plano <em>*</em></span><input name="title" minlength="3" maxlength="120" required placeholder="Ex.: Programa demonstrativo de cuidado" /></label><label class="form-field"><span>Procedimento <em>*</em></span><select name="procedureId" required>'+db.procedures.filter(p=>p.active).map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join('')+'</select></label><label class="form-field"><span>Quantidade de sessões <em>*</em></span><input name="totalSessions" type="number" min="1" max="24" required value="4"/></label><label class="form-field"><span>Objetivo do plano</span><textarea name="goal" maxlength="500" rows="3" placeholder="Descreva o objetivo demonstrativo"></textarea></label><div class="modal-actions"><button type="button" class="btn btn-outline" data-action="close-modal">Cancelar</button><button type="submit" class="btn btn-primary">Criar plano</button></div></form>';
   if(ui.modal==='appointment')contents=agendaAppointmentForm(db,ui,{esc,icon});
-  if(ui.modal==='agenda-block')contents=agendaBlockForm(db,ui.agendaDate,{esc});
+  if(ui.modal==='agenda-block')contents=agendaBlockForm(db,ui.agendaDate,{esc},ui.agendaProf);
   if(['stock-product','stock-receive','stock-consume','stock-transfer'].includes(ui.modal))contents=stockFormMarkup(db,ui.modal.slice(6),ui,{esc,icon});
   if(ui.modal==='portal-product'||ui.modal==='portal-appointment')contents=portalRequestModal(db,ui,{esc,icon});
   if(ui.modal==='fin-charge'){const s=session(ui.currentSessionId);if(s)contents=financeChargeModal(db,s,{esc,icon});}
@@ -5468,11 +5575,14 @@ function modal(){if(!ui.modal)return '';const title={patient:'Nova paciente',app
    const req=db.portalRequests.find(x=>x.id===ui.opsRequestId);
    if(req)contents=ui.modal==='ops-appointment'?operationsAppointmentModal(db,req,{esc,icon}):operationsProductModal(db,req,{esc,icon});
   }
-  if(ui.modal==='choose')contents=`<div class="choose-list">${db.patients.map(p=>`<button class="choose-row" data-action="start-patient" data-id="${esc(p.id)}">${avatar(p,'small')}<span>${esc(p.name)}</span>${icon('arrow',17)}</button>`).join('')}</div><div class="modal-actions">${btn(`${icon('plus',16)} Cadastrar nova paciente`,'new-patient','btn btn-outline')}</div>`;
+  if(ui.modal==='choose'){
+   const found=db.patients.filter(p=>matchesSearch(ui.chooseQuery,p.name,p.phone,p.email,p.id));
+   contents=`<div class="filter-strip choose-search"><label class="filter-search"><span>Buscar paciente</span><input id="choose-query" type="search" value="${esc(ui.chooseQuery)}" aria-label="Buscar paciente" placeholder="Nome ou telefone" autocomplete="off"/></label></div><div class="choose-list">${found.map(p=>`<button class="choose-row" data-action="start-patient" data-id="${esc(p.id)}">${avatar(p,'small')}<span>${esc(p.name)}</span>${icon('arrow',17)}</button>`).join('')||empty('search','Nenhuma paciente encontrada','Tente outro termo.')}</div><div class="modal-actions">${btn(`${icon('plus',16)} Cadastrar nova paciente`,'new-patient','btn btn-outline')}</div>`;
+  }
   if(ui.modal==='pause')contents=`<form id="pause-form" class="modal-form"><p class="modal-copy">Você poderá retomar a sessão exatamente de onde parou.</p><label class="form-field"><span>Motivo da pausa <em>*</em></span><textarea name="reason" maxlength="400" rows="3" required placeholder="Ex.: atendimento interrompido para aguardar avaliação"></textarea></label><div class="modal-actions"><button type="button" data-action="close-modal" class="btn btn-outline">Voltar</button><button type="submit" class="btn btn-primary">${icon('clock',16)} Confirmar pausa</button></div></form>`;
   if(ui.modal==='help')contents=`<div class="modal-copy"><p>Esta versão permite validar a navegação e o fluxo do atendimento. Os dados são fictícios e ficam apenas neste navegador.</p><p><strong>Não use com pacientes reais.</strong> Ainda não há autenticação, banco de dados, compartilhamento, backup clínico ou assinatura eletrônica.</p><p>GitHub e Lovable Cloud serão conectados somente quando a estratégia de publicação for aprovada.</p></div><div class="modal-actions">${btn('Entendi','close-modal','btn btn-primary')}</div>`;
   if(ui.modal==='roadmap')contents=`<div class="modal-copy"><p><strong>Este módulo está no plano de evolução.</strong></p><p>A primeira entrega prioriza o fluxo do atendimento: dashboard, agenda, pacientes e registro em quatro etapas. Fotos, termos, estoque, portal e financeiro serão implementados nas próximas fases, mediante autorização.</p></div><div class="modal-actions">${btn('Fechar','close-modal','btn btn-primary')}</div>`;
- return `<div class="modal-backdrop" data-action="close-modal" role="presentation"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" data-stop-modal="true"><div class="modal-head"><div><div class="eyebrow">ESSENZA · DEMONSTRAÇÃO</div><h2 id="modal-title">${title}</h2></div><button class="modal-close" type="button" data-action="close-modal" aria-label="Fechar">${icon('close',20)}</button></div>${contents}</section></div>`;}
+ return `<div class="modal-backdrop" data-action="close-modal" role="presentation"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" data-stop-modal="true"><div class="modal-head"><div><div class="eyebrow">ESSENZA · DEMONSTRAÇÃO</div><h2 id="modal-title">${title}</h2></div><button class="modal-close" type="button" data-action="close-modal" aria-label="Fechar">${icon('close',20)}</button></div><div id="form-feedback" class="form-feedback" role="alert" hidden></div>${contents}</section></div>`;}
 function mobileNav(){
  const active=activeNavPage(),more=ui.mobileMenu||!navItems.some(([page])=>page===active);
  return `<nav class="mobile-bottom" aria-label="Navegação rápida">${navItems.map(([page,ico,label,short])=>`<button type="button" data-action="navigate" data-page="${page}" class="${active===page?'selected':''}" ${active===page?'aria-current="page"':''}>${icon(ico,20)}<span>${short||label}</span></button>`).join('')}<button type="button" data-action="toggle-menu" class="${more?'selected':''}" aria-controls="main-navigation" aria-expanded="${ui.mobileMenu}">${icon('menu',20)}<span>Mais</span></button></nav>`;
@@ -5489,6 +5599,8 @@ function patientContextSession(){
  return ui.page==='patient-detail'&&linked?.patientId===ui.patientId?linked:null;
 }
 function route(page,{keepPatientContext=false,keepStockContext=false}={}){
+ if(page!=='finance'){ui.financePlanFocus=null;ui.financePlanBack=null;}
+ ui.stockPurchaseMode=false;
  if(page!=='patient-detail'||!keepPatientContext)ui.patientReturnSession=null;
  if(page!=='products'||!keepStockContext){ui.stockSessionId=null;ui.stockReturnSession=null;}
  ui.page=page;ui.modal=null;ui.mobileMenu=false;window.scrollTo(0,0);render();
@@ -5513,7 +5625,7 @@ function startSession(patientId,service,appointmentId=null,planId=null){
   showNotice(reused?'Rascunho existente retomado.':'Atendimento iniciado.');
  }catch(err){showNotice(err.message,'danger');}
 }
-function handleAction(el){const action=el.dataset.action,id=el.dataset.id;switch(action){case 'navigate':route(el.dataset.page);break;case 'toggle-menu':ui.mobileMenu=!ui.mobileMenu;ui.focusTarget=ui.mobileMenu?'.nav-close':'.menu-toggle';render();break;case 'open-agenda':route('agenda');break;case 'portal-team':ui.portalMode='team';route('portal');break;
+function handleAction(el){const action=el.dataset.action,id=el.dataset.id;switch(action){case 'navigate':if(el.dataset.page==='finance'){ui.financePlanFocus=null;ui.financePlanBack=null;}route(el.dataset.page);break;case 'toggle-menu':ui.mobileMenu=!ui.mobileMenu;ui.focusTarget=ui.mobileMenu?'.nav-close':'.menu-toggle';render();break;case 'open-agenda':route('agenda');break;case 'portal-team':ui.portalMode='team';route('portal');break;
 case 'comm-tab':ui.commTab=el.dataset.tab||'queue';render();break;
 case 'comm-filter':ui.commFilter=el.dataset.filter||'pending';render();break;
 case 'comm-edit-template':ui.commTemplateId=id;ui.modal='comm-template';render();break;
@@ -5539,7 +5651,7 @@ case 'comm-dismiss':{
  try{markCommunication(db,{messageId:id,status:'dismissed'},todayISO());persist();render();showNotice('Sugestão dispensada.');}
  catch(err){showNotice(err.message,'danger');}break;
 }
-case 'fin-tab':ui.financeTab=el.dataset.tab||'overview';render();break;
+case 'fin-tab':ui.financeTab=el.dataset.tab||'overview';ui.financePlanFocus=null;ui.financePlanBack=null;render();break;
 case 'fin-new-charge':{const current=session(ui.currentSessionId);if(!current||current.status!=='in_progress'){showNotice('Atendimento não está em andamento.','danger');return;}ui.modal='fin-charge';render();break;}
 case 'fin-remove-charge':{try{if(!confirm('Excluir este lançamento de valor cobrado da sessão fictícia?'))return;removeProcedureCharge(db,id);persist();render();showNotice('Valor cobrado excluído.');}catch(err){showNotice(err.message,'danger');}break;}
 case 'fin-pay-session':ui.finRefKind='session';ui.finRefId=id;ui.modal='fin-payment';render();break;
@@ -5548,12 +5660,20 @@ case 'fin-new-expense':ui.modal='fin-expense';render();break;
 case 'fin-create-plan':ui.finRefKind=el.dataset.kind;ui.finRefId=id;ui.finPlanId=null;ui.modal='fin-plan';render();break;
 case 'fin-renegotiate':{const plan=db.financePlans.find(p=>p.id===id);if(!plan)return;
  ui.finRefKind=plan.kind;ui.finRefId=plan.referenceId;ui.finPlanId=plan.id;ui.modal='fin-plan';render();break;}
-case 'fin-go-plans':ui.financeTab='agreements';route('finance');break;
+case 'fin-go-plans':{
+ const plan=planForDebt(db,el.dataset.kind,id);if(!plan){showNotice('Acordo não encontrado.','danger');break;}
+ const from=ui.page==='encounter'?{sessionId:ui.currentSessionId}:ui.page==='finance'?{tab:ui.financeTab}:null;
+ ui.financePlanFocus=plan.id;ui.financePlanBack=from;ui.financeTab='agreements';route('finance');break;
+}
+case 'fin-all-plans':ui.financePlanFocus=null;ui.financePlanBack=null;ui.financeQuery='';ui.financeStatus='all';render();break;
+case 'fin-back-plan':{const back=ui.financePlanBack;ui.financePlanFocus=null;ui.financePlanBack=null;
+ if(back?.sessionId){openSession(back.sessionId);}else{ui.financeTab=back?.tab||'receivables';render();}break;}
+
 case 'fin-pay-agreement':ui.finRefKind=el.dataset.kind;ui.finRefId=id;
  ui.modal=ui.finRefKind==='expense'?'fin-expense-payment':'fin-payment';render();break;
 case 'fin-open-expense-payment':case 'fin-pay-expense':ui.finRefKind='expense';ui.finRefId=id;
  ui.modal='fin-expense-payment';render();break;
-case 'fin-stock-purchase':ui.stockPurchaseMode=true;ui.stockChannel='internal';route('products');
+case 'fin-stock-purchase':ui.stockChannel='internal';route('products');ui.stockPurchaseMode=true;ui.stockSelectedProduct=null;
  ui.modal='stock-receive';render();break;
 case 'fin-edit-price':ui.finPriceId=id;ui.modal='fin-price';render();break;
 case 'admin-tab':ui.adminTab=el.dataset.tab||'team';render();break;
@@ -5591,13 +5711,13 @@ case 'portal-product-request':ui.portalProductId=id;ui.modal='portal-product';re
 case 'portal-share-plan':{try{shareDemoPlan(db,{patientId:ui.portalPatientId,planId:id});persist();render();showNotice('Plano liberado para o portal fictício.');}catch(err){showNotice(err.message,'danger');}break;}
 case 'portal-unshare-plan':{try{unshareDemoPlan(db,{patientId:ui.portalPatientId,planId:id});persist();render();showNotice('Acesso ao plano retirado.');}catch(err){showNotice(err.message,'danger');}break;}
 case 'portal-request-contact':case 'portal-request-resolve':{try{changePortalRequestStatus(db,{requestId:id,status:action==='portal-request-contact'?'contacted':'resolved'});persist();render();showNotice('Status da solicitação atualizado.');}catch(err){showNotice(err.message,'danger');}break;}
-case 'stock-tab':ui.stockChannel=el.dataset.channel==='retail'?'retail':'internal';ui.stockQuery='';render();break;
+case 'stock-tab':ui.stockChannel=el.dataset.channel==='retail'?'retail':'internal';ui.stockQuery='';ui.stockFilter='all';render();break;
 case 'stock-new-product':ui.modal='stock-product';render();break;
-case 'stock-receive':ui.stockSelectedProduct=null;ui.modal='stock-receive';render();break;
-case 'stock-receive-product':ui.stockSelectedProduct=id;ui.modal='stock-receive';render();break;
+case 'stock-receive':ui.stockPurchaseMode=false;ui.stockSelectedProduct=null;ui.modal='stock-receive';render();break;
+case 'stock-receive-product':ui.stockPurchaseMode=false;ui.stockSelectedProduct=id;ui.modal='stock-receive';render();break;
 case 'stock-consume':ui.stockSelectedProduct=null;ui.modal='stock-consume';render();break;
 case 'stock-consume-product':ui.stockSelectedProduct=id;ui.modal='stock-consume';render();break;
-case 'stock-transfer':ui.modal='stock-transfer';render();break;
+case 'stock-transfer':ui.stockSelectedProduct=null;ui.modal='stock-transfer';render();break;
 case 'stock-cart-add':case 'stock-cart-more':{
  const p=db.products.find(x=>x.id===id&&x.active);if(!p)return;
  const exists=ui.stockCart.find(x=>x.productId===id),units=exists?.quantity||0;
@@ -5610,25 +5730,36 @@ case 'stock-cart-less':{const line=ui.stockCart.find(x=>x.productId===id);if(!li
  line.quantity--;ui.stockCart=ui.stockCart.filter(x=>x.quantity>0);render();break;}
 case 'stock-complete-sale':{
  const patientId=app.querySelector('#stock-sale-patient')?.value;
+ if(!patient(patientId)){showNotice('Selecione a paciente da venda.','danger');return;}
  try{
   const sale=recordRetailSale(db,{patientId,lines:ui.stockCart},todayISO());
-  ui.stockCart=[];persist();render();showNotice('Venda fictícia registrada: '+brl(sale.totalCents));}
+  ui.stockCart=[];ui.stockSalePatientId=null;persist();render();showNotice('Venda fictícia registrada: '+brl(sale.totalCents));}
  catch(err){showNotice(err.message,'danger');}
  break;
 }
 case 'open-encounter-stock':{const active=session(ui.currentSessionId);if(!active||ui.page!=='encounter')return;
- ui.stockSessionId=active.id;ui.stockReturnSession=active.id;ui.stockChannel='internal';route('products',{keepStockContext:true});ui.modal='stock-consume';render();break;}
+ ui.stockSelectedProduct=null;ui.stockSessionId=active.id;ui.stockReturnSession=active.id;ui.stockChannel='internal';route('products',{keepStockContext:true});ui.modal='stock-consume';render();break;}
 case 'return-stock-session':{const active=ui.stockReturnSession;ui.stockReturnSession=null;ui.stockSessionId=null;if(active)openSession(active);else route('attendance');break;}
-case 'new-appointment':ui.agendaPrefill=null;ui.modal='appointment';render();break;
+case 'new-appointment':case 'patient-agenda':{
+ const fromPatient=action==='patient-agenda'&&patient(id);
+ ui.agendaPrefill={date:ui.page==='agenda'?ui.agendaDate:todayISO(),professionalId:ui.page==='agenda'&&ui.agendaProf!=='all'?ui.agendaProf:null,patientId:fromPatient?id:null};
+ ui.modal='appointment';render();break;
+}
 case 'agenda-view':ui.agendaView=el.dataset.view;render();break;
 case 'agenda-pick-day':ui.agendaDate=el.dataset.date;render();break;
 case 'agenda-prev':{const d=new Date(ui.agendaDate+'T12:00:00');if(ui.agendaView==='month'){d.setDate(1);d.setMonth(d.getMonth()-1);ui.agendaDate=todayISO(d);}else ui.agendaDate=datePlus(ui.agendaDate,ui.agendaView==='week'?-7:-1);render();break;}
 case 'agenda-next':{const d=new Date(ui.agendaDate+'T12:00:00');if(ui.agendaView==='month'){d.setDate(1);d.setMonth(d.getMonth()+1);ui.agendaDate=todayISO(d);}else ui.agendaDate=datePlus(ui.agendaDate,ui.agendaView==='week'?7:1);render();break;}
 case 'agenda-today':ui.agendaDate=todayISO();render();break;
-case 'agenda-book-slot':ui.agendaPrefill={date:ui.agendaDate,time:el.dataset.time,professionalId:ui.agendaProf==='all'?db.professionals[0]?.id:ui.agendaProf};ui.modal='appointment';render();break;
+case 'agenda-book-slot':{
+ const professionalId=el.dataset.professional,date=el.dataset.date||ui.agendaDate,duration=Number(el.dataset.duration)||60;
+ if(!db.professionals.some(p=>p.id===professionalId&&p.active)||!availableSlots(db,{date,professionalId,duration}).includes(el.dataset.time)){
+  showNotice('Este horário não está mais disponível. Atualize a agenda.','danger');return;
+ }
+ ui.agendaPrefill={date,time:el.dataset.time,professionalId,duration};ui.modal='appointment';render();break;
+}
 case 'agenda-block':ui.modal='agenda-block';render();break;
-case 'agenda-confirm':case 'agenda-cancel':{try{const a=changeAppointmentStatus(db,id,action==='agenda-confirm'?'confirmed':'cancelled');persist();render();showNotice('Agendamento '+(a.status==='confirmed'?'confirmado.':'cancelado.')+' (demonstração)');}catch(err){showNotice(err.message,'danger');}break;}
-case 'agenda-return':{const v=session(id);if(!v||v.status!=='completed')return;ui.agendaDate=v.data.followup||todayISO();ui.agendaPrefill={patientId:v.patientId,service:v.service,date:ui.agendaDate,returnFromSessionId:v.id};ui.modal='appointment';render();break;}case 'new-patient':ui.modal='patient';render();break;case 'choose-patient':ui.modal='choose';render();break;case 'close-modal':ui.modal=null;render();break;case 'roadmap':ui.modal='roadmap';render();break;case 'help':ui.modal='help';render();break;case 'open-patient':openPatientDetail(id,'overview',ui.page==='encounter'?ui.currentSessionId:null);break;case 'back-patients':route('patients');break;case 'back-attend':route('attendance');break;
+case 'agenda-confirm':case 'agenda-cancel':{try{if(action==='agenda-cancel'&&!confirm('Cancelar o agendamento de '+(patient(appointment(id)?.patientId)?.name||'esta paciente')+'?'))return;const a=changeAppointmentStatus(db,id,action==='agenda-confirm'?'confirmed':'cancelled');persist();render();showNotice('Agendamento '+(a.status==='confirmed'?'confirmado.':'cancelado.')+' (demonstração)');}catch(err){showNotice(err.message,'danger');}break;}
+case 'agenda-return':{const v=session(id);if(!v||v.status!=='completed')return;ui.agendaDate=v.data.followup||todayISO();ui.agendaPrefill={patientId:v.patientId,service:v.service,professionalId:v.professionalId,date:ui.agendaDate,returnFromSessionId:v.id};ui.modal='appointment';render();break;}case 'new-patient':ui.modal='patient';render();break;case 'choose-patient':ui.chooseQuery='';ui.modal='choose';render();break;case 'close-modal':closeCurrentModal();break;case 'roadmap':ui.modal='roadmap';render();break;case 'help':ui.modal='help';render();break;case 'open-patient':openPatientDetail(id,'overview',ui.page==='encounter'?ui.currentSessionId:null);break;case 'back-patients':route('patients');break;case 'back-attend':route('attendance');break;
 case 'open-encounter-anamnesis':case 'open-encounter-photos':case 'open-encounter-docs':{
  const active=session(ui.currentSessionId);if(!active||ui.page!=='encounter')return;
  const tab=action==='open-encounter-anamnesis'?'anamnesis':action==='open-encounter-photos'?'photos':'documents';
@@ -5680,7 +5811,7 @@ try{
 }catch(err){showNotice(err.message,'danger');}
 break;}
 case 'date-prev':ui.agendaDate=dateOffset(-1,new Date(`${ui.agendaDate}T12:00:00`));render();break;case 'date-next':ui.agendaDate=dateOffset(1,new Date(`${ui.agendaDate}T12:00:00`));render();break;case 'date-today':ui.agendaDate=todayISO();render();break;
-case 'reset-demo':if(confirm('Restaurar os dados demonstrativos? Esta ação apaga todos os seus testes locais.')){db=ensureClinicalReview(ensureDemoCommunications(ensureDemoFinance(ensureDemoAdministration(ensureDemoPortal(ensureDemoStock(ensureAgendaPro(ensureDemoDocuments(ensureDemoPhotos(ensureDemoAnamnesis(ensureDemoCare(seedDemo())))))))))));db=ensureIntegratedAttendance(db);persist();ui={...ui,page:'dashboard',currentSessionId:null,modal:null,mobileMenu:false,search:'',patientId:null,patientTab:'overview',patientReturnSession:null,photoSelectedId:null,photoPatientId:null,docSelectedId:null,docPatientId:null,stockSessionId:null,stockReturnSession:null};render();showNotice('Demonstração restaurada.');}break;}}
+case 'reset-demo':if(confirm('Restaurar os dados demonstrativos? Esta ação apaga todos os seus testes locais.')){db=ensureClinicalReview(ensureDemoCommunications(ensureDemoFinance(ensureDemoAdministration(ensureDemoPortal(ensureDemoStock(ensureAgendaPro(ensureDemoDocuments(ensureDemoPhotos(ensureDemoAnamnesis(ensureDemoCare(seedDemo())))))))))));db=ensureIntegratedAttendance(db);persist();ui={...ui,page:'dashboard',currentSessionId:null,modal:null,mobileMenu:false,search:'',patientId:null,patientTab:'overview',patientReturnSession:null,photoSelectedId:null,photoPatientId:null,docSelectedId:null,docPatientId:null,stockSessionId:null,stockReturnSession:null,stockPurchaseMode:false,stockCart:[],stockSalePatientId:null,stockQuery:'',stockFilter:'all',agendaQuery:'',agendaStatus:'all',attendanceQuery:'',attendanceStatus:'all',catalogQuery:'',catalogCategory:'all',financeQuery:'',financeStatus:'all',financeScope:'month',financePlanFocus:null,financePlanBack:null};render();showNotice('Demonstração restaurada.');}break;}}
 function refreshEncounterIndicators(s){
   const done=completedStages(s),pending=missingRequirements(s).length+missingProcedureCharges(db,s).length;
   const count=document.querySelector('#progress-count');if(count)count.textContent=String(done);
@@ -5702,10 +5833,30 @@ function applyEncounterField(s,el){
  }
 }
 app.addEventListener('click',event=>{const target=event.target.closest('[data-action]');if(!target)return;if(target.dataset.action==='close-modal'&&event.target.closest('[data-stop-modal]')&&event.target!==target)return;handleAction(target);});
-app.addEventListener('input',event=>{const el=event.target;if(el.matches('[data-photo-range]')){ui.photoReveal=Math.max(0,Math.min(100,Number(el.value)||0));document.querySelector('#photo-compare')?.style.setProperty('--reveal',ui.photoReveal+'%');return;}if(el.id==='stock-search'){ui.stockQuery=el.value;ui.focusTarget='#stock-search';render();return;}
-if(el.id==='patient-search'){ui.search=el.value;ui.focusTarget='#patient-search';render();return;}if(el.matches('[data-session-field]')){const s=session(ui.currentSessionId);if(!applyEncounterField(s,el))return;const indicator=document.querySelector('#save-indicator');if(indicator)indicator.textContent='Salvo agora neste navegador';if(el.name==='checkin'){el.parentElement.querySelector('span:last-child').textContent=el.checked?'Confirmado':'Confirmar';}}});
+const searchFields={'patient-search':'search','stock-search':'stockQuery','choose-query':'chooseQuery','agenda-query':'agendaQuery','attendance-query':'attendanceQuery','catalog-query':'catalogQuery','finance-query':'financeQuery'};
+const selectFilters={'agenda-status':'agendaStatus','attendance-status':'attendanceStatus','catalog-category':'catalogCategory','stock-filter':'stockFilter','finance-status':'financeStatus','finance-scope':'financeScope'};
+app.addEventListener('input',event=>{const el=event.target;
+ if(el.closest?.('form')){const feedback=document.querySelector('#form-feedback');if(feedback)feedback.hidden=true;}
+ if(el.matches('[data-photo-range]')){ui.photoReveal=Math.max(0,Math.min(100,Number(el.value)||0));document.querySelector('#photo-compare')?.style.setProperty('--reveal',ui.photoReveal+'%');return;}
+ if(searchFields[el.id]){ui[searchFields[el.id]]=el.value;ui.focusTarget='#'+el.id;render();return;}
+ if(el.matches('[data-session-field]')){const s=session(ui.currentSessionId);if(!applyEncounterField(s,el))return;const indicator=document.querySelector('#save-indicator');if(indicator)indicator.textContent='Salvo agora neste navegador';if(el.name==='checkin'){el.parentElement.querySelector('span:last-child').textContent=el.checked?'Confirmado':'Confirmar';}}});
 app.addEventListener('change',event=>{const el=event.target;
-if(el.id==='fin-month'){ui.financeMonth=el.value;render();return;}
+if(selectFilters[el.id]){ui[selectFilters[el.id]]=el.value;render();return;}
+if(el.id==='fin-month'){ui.financeMonth=/^\d{4}-(0[1-9]|1[0-2])$/.test(el.value)?el.value:todayISO().slice(0,7);render();return;}
+if(el.id==='stock-purchase-credit'){
+ const fields=el.closest('form')?.querySelector('#stock-credit-fields');
+ if(fields){fields.hidden=!el.checked;fields.disabled=!el.checked;}
+ return;
+}
+if(el.id==='photo-form-patient'||el.id==='photo-form-session'){
+ const form=el.closest('form'),sessions=form?.querySelector('#photo-form-session');
+ if(!sessions)return;
+ if(el.id==='photo-form-patient')sessions.innerHTML='<option value="">Comparativo geral da paciente</option>'+db.sessions.filter(s=>s.patientId===el.value).map(s=>'<option value="'+esc(s.id)+'">'+esc(s.service)+' · '+esc(s.date)+'</option>').join('');
+ const linked=db.sessions.find(s=>s.id===sessions.value&&s.patientId===form.querySelector('[name="patientId"]')?.value);
+ const procedure=form.querySelector('[name="procedureId"]'),selected=db.procedures.find(p=>p.active&&p.name===linked?.data?.procedure)||db.procedures.find(p=>p.active&&p.name===linked?.service);
+ if(selected&&procedure)procedure.value=selected.id;
+ return;
+}
 if(el.id==='stock-receive-product'){
  const product=db.products.find(x=>x.id===el.value);
  const amount=app.querySelector('#stock-receive-unit-cost');
@@ -5717,7 +5868,7 @@ if(el.id==='fin-charge-procedure'){
  if(input)input.value=((p?.priceCents||0)/100).toFixed(2).replace('.',',');return;
 }
 if(el.id==='admin-schedule-select'){ui.adminSelectedPro=el.value;render();return;}
-if(el.id==='stock-sale-patient'){ui.stockSalePatientId=el.value;return;}
+if(el.id==='stock-sale-patient'){ui.stockSalePatientId=el.value;render();return;}
 if(['ops-appointment-date','ops-appointment-prof','ops-appointment-duration','ops-appointment-room'].includes(el.id)){
  const form=el.closest('form'),picker=form?.querySelector('#ops-appointment-time');if(picker){
  const date=form.querySelector('[name="date"]').value,professionalId=form.querySelector('[name="professionalId"]').value;
@@ -5725,8 +5876,7 @@ if(['ops-appointment-date','ops-appointment-prof','ops-appointment-duration','op
  const request=db.portalRequests.find(x=>x.id===ui.opsRequestId);
  const roomId=form.querySelector('[name="roomId"]')?.value||null;
  const slots=availableSlots(db,{date,professionalId,patientId:request?.patientId,duration,service:request?.requestedService,roomId});
- picker.innerHTML=slots.map(x=>'<option value="'+x+'">'+x+'</option>').join('');
- if(slots.includes(previous))picker.value=previous;
+ picker.innerHTML=agendaTimeOptions(slots,previous,esc);
  }
  return;
 }
@@ -5755,21 +5905,22 @@ if(el.id==='doc-patient-select'){ui.docPatientId=el.value;ui.docSelectedId=null;
 if(el.id==='doc-file-camera'||el.id==='doc-file-upload'){const files=[...(el.files||[])];addDocFiles(files);el.value='';return;}
 if(el.id==='agenda-date'){ui.agendaDate=el.value||todayISO();render();return;}if(el.id==='agenda-pro-filter'){ui.agendaProf=el.value;render();return;}
 if(['agenda-form-date','agenda-form-professional','agenda-form-duration','agenda-form-service','agenda-form-room','agenda-form-patient'].includes(el.id)){
- const form=el.closest('form'),picker=form?.querySelector('#agenda-form-time');if(picker){const date=form.querySelector('[name="date"]').value,professionalId=form.querySelector('[name="professionalId"]').value,duration=Number(form.querySelector('[name="duration"]').value),previous=picker.value;
- const services=form.querySelector('#agenda-form-service');
+ const form=el.closest('form'),picker=form?.querySelector('#agenda-form-time');
+ if(!picker)return;
+ const date=form.querySelector('[name="date"]').value,professionalId=form.querySelector('[name="professionalId"]').value;
+ const durationInput=form.querySelector('[name="duration"]'),previous=picker.value,services=form.querySelector('#agenda-form-service');
+ const choices=agendaServices(db,professionalId);
  if(el.id==='agenda-form-professional'&&services){
-  const supported=db.professionals.find(p=>p.id===professionalId)?.procedureIds;
   const prev=services.value;
-  const choices=db.procedures.filter(p=>p.active&&(!supported||supported.includes(p.id)));
-  services.innerHTML=choices.map(p=>'<option value="'+esc(p.name)+'">'+esc(p.name)+'</option>').join('');
-  if(choices.some(p=>p.name===prev))services.value=prev;
+  services.innerHTML='<option value="" disabled '+(!choices.some(p=>p.name===prev)?'selected':'')+'>Selecione um procedimento</option>'+choices.map(p=>'<option value="'+esc(p.name)+'" '+(p.name===prev?'selected':'')+'>'+esc(p.name)+'</option>').join('');
  }
- const roomId=form.querySelector('[name="roomId"]')?.value||null,service=services?.value||null;
- const patientId=form.querySelector('[name="patientId"]')?.value||null;
- const slots=availableSlots(db,{date,professionalId,patientId,duration,service,roomId});
- picker.innerHTML=slots.map(slot=>'<option value="'+slot+'">'+slot+'</option>').join('');
- if(slots.includes(previous))picker.value=previous;}
- return;}if(el.id==='photo-patient-select'){ui.photoPatientId=el.value;ui.photoSelectedId=null;ui.photoReveal=50;render();return;}if(el.matches('[data-session-field]')){const s=session(ui.currentSessionId);applyEncounterField(s,el);}});
+ if(el.id==='agenda-form-service'&&services)durationInput.value=String(agendaDuration(choices.find(p=>p.name===services.value)));
+ const roomId=form.querySelector('[name="roomId"]')?.value||null,service=services?.value||null,patientId=form.querySelector('[name="patientId"]')?.value||null;
+ const slots=agendaSlotCandidates(db,{date,professionalId,patientId,duration:durationInput.value,service,roomId});
+ picker.innerHTML=agendaTimeOptions(slots,previous,esc);
+ const hint=form.querySelector('#agenda-time-hint');if(hint)hint.textContent=slots.length?(previous&&!slots.includes(previous)?'Horário anterior indisponível. Escolha outro.':slots.length+' horário(s) disponível(is).'):'Ajuste os campos para encontrar horários.';
+ return;
+}if(el.id==='photo-patient-select'){ui.photoPatientId=el.value;ui.photoSelectedId=null;ui.photoReveal=50;render();return;}if(el.matches('[data-session-field]')){const s=session(ui.currentSessionId);applyEncounterField(s,el);}});
 app.addEventListener('submit',event=>{const form=event.target;event.preventDefault();const d=Object.fromEntries(new FormData(form));
 if(form.id==='doc-generate-form'){
  try{
@@ -5819,7 +5970,7 @@ if(form.id==='fin-expense-form'){
 }
 if(form.id==='fin-plan-form'){
  try{const plan=d.planId?replaceInstallmentPlan(db,d.planId,d):createInstallmentPlan(db,d);
- ui.finPlanId=null;ui.modal=null;ui.financeTab='agreements';persist();route('finance');
+ ui.financePlanBack=ui.page==='encounter'?{sessionId:ui.currentSessionId}:ui.financePlanBack||(ui.page==='finance'?{tab:ui.financeTab}:null);ui.financePlanFocus=plan.id;ui.finPlanId=null;ui.modal=null;ui.financeTab='agreements';persist();route('finance');
  showNotice('Acordo fictício criado: '+plan.installments.length+' parcela(s), sem juros.');}
  catch(err){showNotice(err.message,'danger');}return;
 }
@@ -5893,14 +6044,14 @@ if(form.id==='stock-product-form'){
 }
 if(form.id==='stock-receive-form'){
  try{
+ let message;
  if(d.purchaseOnCredit==='yes'){
   const purchase=createSupplierStockPurchase(db,d);
-  showNotice('Entrada e compra parcelada registradas: '+brl(purchase.expense.amountCents));
+  message='Entrada e compra parcelada registradas: '+brl(purchase.expense.amountCents);
  }else{
-  receiveStock(db,d);
-  showNotice('Entrada de lote registrada.');
+  receiveStock(db,d);message='Entrada de lote registrada.';
  }
- ui.stockPurchaseMode=false;persist();ui.modal=null;render();
+ ui.stockPurchaseMode=false;persist();ui.modal=null;render();showNotice(message);
 }catch(err){showNotice(err.message,'danger');}return;
 }
 if(form.id==='stock-consume-form'){
@@ -5917,7 +6068,7 @@ if(form.id==='agenda-block-form'){try{addAgendaBlock(db,d);persist();ui.modal=nu
 if(form.id==='new-appointment-form'){try{const a=createAppointment(db,{...d,duration:Number(d.duration)});db.appointments.push(a);ui.agendaDate=a.date;ui.agendaPrefill=null;ui.modal=null;persist();route('agenda');showNotice((a.kind==='return'?'Retorno':'Agendamento')+' criado na demonstração.');}catch(err){showNotice(err.message,'danger');}return;}
 });
 
-window.addEventListener('keydown',event=>{if(event.key!=='Escape')return;if(ui.modal){ui.modal=null;render();}else if(ui.mobileMenu){ui.mobileMenu=false;ui.focusTarget='.menu-toggle';render();}});
+window.addEventListener('keydown',event=>{if(event.key!=='Escape')return;if(ui.modal){closeCurrentModal();}else if(ui.mobileMenu){ui.mobileMenu=false;ui.focusTarget='.menu-toggle';render();}});
 render();
 // A prévia independente não instala service worker.
 </script>

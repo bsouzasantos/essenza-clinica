@@ -1,6 +1,7 @@
 // Essenza V16.1 — Complementos após o atendimento: pendências, nunca bloqueios clínicos.
 import {sessionComplements,pendingSessionComplements,complementsOverview} from './attendance-complements.js';
 import {brl} from './stock-demo.js';
+import {planForDebt} from './finance-demo.js';
 import {prettyDate,statusLabel} from './domain.js';
 export function sessionComplementsMarkup(db,sessionId,{esc,icon,btn,badge}){
  const report=sessionComplements(db,sessionId),s=db.sessions.find(x=>x.id===sessionId);
@@ -9,7 +10,7 @@ export function sessionComplementsMarkup(db,sessionId,{esc,icon,btn,badge}){
  '<div><strong>'+esc(x.label)+'</strong><small>'+esc(x.kind==='payment'?
   'Saldo ainda não recebido: '+brl(report.openCents):x.detail)+'</small></div>'+
  (x.kind==='documents'?btn('Anexar termo','compl-documents','btn btn-outline','data-id="'+esc(sessionId)+'"'):
-  x.kind==='payment'?btn('Receber / abater','compl-payment','btn btn-outline','data-id="'+esc(sessionId)+'"'):'')+
+  x.kind==='payment'?'<div class="compl-payment-actions">'+btn('Receber / abater','compl-payment','btn btn-outline','data-id="'+esc(sessionId)+'"')+(planForDebt(db,'session',sessionId)?btn('Ver parcelas','fin-go-plans','btn btn-quiet','data-kind="session" data-id="'+esc(sessionId)+'"'):btn('Parcelar','fin-create-plan','btn btn-quiet','data-kind="session" data-id="'+esc(sessionId)+'"'))+'</div>':'')+
  '</div>').join('');
  const label=report.complete?'Complementos em dia':report.missingCount+' complemento(s) pendente(s)';
  return '<section class="panel compl-panel"><div class="compl-head"><div><span class="compl-overline">ETAPA ADICIONAL · NÃO BLOQUEIA O ATENDIMENTO</span>'+

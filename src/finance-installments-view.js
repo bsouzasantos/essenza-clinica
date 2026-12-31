@@ -2,7 +2,7 @@
 import {planForDebt,installmentProgress,sessionBilling,retailBilling,expenseBilling,
  FINANCE_METHODS} from './finance-demo.js';
 import {brl} from './stock-demo.js';
-import {todayISO} from './domain.js';
+import {todayISO,matchesSearch} from './domain.js';
 const instDate=value=>{const d=new Date(value+'T12:00:00');return Number.isNaN(d.getTime())?'—':d.toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'});};
 const instMoney=v=>(v/100).toFixed(2).replace('.',',');
 const instReference=(db,p)=>{
@@ -13,17 +13,23 @@ const instReference=(db,p)=>{
  return {title:session?.service||'Atendimento',party:db.patients.find(x=>x.id===session?.patientId)?.name||'Cliente fictícia'};
 };
 const financeLabel=kind=>kind==='expense'?'A pagar':kind==='retail'?'Venda de produtos':'Procedimento';
-export function financeAgreementsMarkup(db,{esc,icon,btn,badge}){
- const all=(db.financePlans||[]).slice().reverse(),plans=all.filter(x=>x.status==='active'),archived=all.filter(x=>x.status!=='active');
- const totalReceivable=plans.filter(p=>p.kind!=='expense').reduce((a,p)=>a+installmentProgress(db,p).open,0);
- const totalPayable=plans.filter(p=>p.kind==='expense').reduce((a,p)=>a+installmentProgress(db,p).open,0);
- const overdue=plans.reduce((a,p)=>a+installmentProgress(db,p).overdueCents,0);
+export function financeAgreementsMarkup(db,{esc,icon,btn,badge},ui={}){
+ const all=(db.financePlans||[]).slice().reverse(),plans=all.filter(x=>x.status==='active');
+ const progressById=new Map(all.map(p=>[p.id,installmentProgress(db,p)]));
+ const totalReceivable=plans.filter(p=>p.kind!=='expense').reduce((a,p)=>a+progressById.get(p.id).open,0);
+ const totalPayable=plans.filter(p=>p.kind==='expense').reduce((a,p)=>a+progressById.get(p.id).open,0);
+ const overdue=plans.reduce((a,p)=>a+progressById.get(p.id).overdueCents,0);
  const overview='<div class="fin-plan-kpis">'+[
   ['Acordos ativos',String(plans.length)],['Parcelado a receber',brl(totalReceivable)],
   ['Parcelado a pagar',brl(totalPayable)],['Vencido em aberto',brl(overdue)]
  ].map(([label,value])=>'<div><span>'+esc(label)+'</span><strong>'+esc(value)+'</strong></div>').join('')+'</div>';
- const planRows=all.map(plan=>{
-  const ref=instReference(db,plan),p=installmentProgress(db,plan),status=plan.status==='renegotiated'?'Renegociado':p.open===0?'Quitado':'Ativo';
+ const focused=all.find(p=>p.id===ui.financePlanFocus);
+ const visible=focused?[focused]:all.filter(p=>{
+  const ref=instReference(db,p),open=progressById.get(p.id).open;
+  return matchesSearch(ui.financeQuery,ref.title,ref.party,p.id)&&(!ui.financeStatus||ui.financeStatus==='all'||(p.status==='active'&&(ui.financeStatus==='open'?open>0:open===0)));
+ });
+ const planRows=visible.map(plan=>{
+  const ref=instReference(db,plan),p=progressById.get(plan.id),status=plan.status==='renegotiated'?'Renegociado':p.open===0?'Quitado':'Ativo';
   const rows=p.entries.map(part=>
    '<div class="fin-plan-installment"><span class="fin-plan-number">'+String(part.number).padStart(2,'0')+'</span>'+
    '<div><strong>'+instDate(part.dueDate)+'</strong><small>'+(
@@ -46,7 +52,7 @@ export function financeAgreementsMarkup(db,{esc,icon,btn,badge}){
     'data-kind="'+plan.kind+'" data-id="'+esc(plan.referenceId)+'"')+
    btn('Renegociar','fin-renegotiate','btn btn-outline','data-id="'+esc(plan.id)+'"')
   ):'';
-  return '<article class="panel fin-plan-card"><div class="fin-plan-card-head"><div><span class="fin-eyebrow">'+financeLabel(plan.kind)+
+  return '<article class="panel fin-plan-card" data-plan-id="'+esc(plan.id)+'"><div class="fin-plan-card-head"><div><span class="fin-eyebrow">'+financeLabel(plan.kind)+
    '</span><h3>'+esc(ref.title)+'</h3><p>'+esc(ref.party)+'</p></div>'+badge(status,plan.status!=='active'?'neutral':p.open===0?'green':p.overdueCents?'amber':'neutral')+'</div>'+
    '<div class="fin-plan-totals"><div><span>Valor acordado</span><strong>'+esc(brl(p.charged))+'</strong></div>'+
    '<div><span>Abatido</span><strong>'+esc(brl(p.paid))+'</strong></div>'+
@@ -54,13 +60,13 @@ export function financeAgreementsMarkup(db,{esc,icon,btn,badge}){
    '<div class="fin-plan-progress"><span style="width:'+(p.charged?Math.round(p.paid/p.charged*100):0)+'%"></span></div>'+
    '<div class="fin-plan-meta"><span>'+plan.installments.length+' parcela(s)</span><span>'+
    (p.nextDue?'Próximo vencimento: '+instDate(p.nextDue.dueDate):'Acordo quitado')+'</span></div>'+
-   '<details class="fin-plan-details"><summary>Ver parcelas e pagamentos</summary><div>'+rows+ledger+'</div></details>'+
+   '<details class="fin-plan-details" '+(focused?'open':'')+'><summary>Ver parcelas e pagamentos</summary><div>'+rows+ledger+'</div></details>'+
    (action?'<div class="fin-plan-actions">'+action+'</div>':'')+'</article>';
  }).join('');
  return '<section class="fin-agreements"><div class="fin-agreements-heading"><div><span class="fin-eyebrow">ACORDOS FINANCEIROS</span><h2>Parcelamentos e abatimentos</h2>'+
  '<p>Cada pagamento, mesmo menor que uma parcela, é abatido das parcelas mais antigas. Sem juros ou encargos automáticos.</p></div></div>'+
- overview+'<div class="fin-plan-list">'+(planRows||'<div class="panel fin-plan-empty">'+icon('calendar',28)+
- '<h3>Nenhum acordo cadastrado</h3><p>Nas contas a receber, selecione Parcelar. Para compras da clínica, abra uma despesa ou registre uma entrada parcelada no estoque.</p></div>')+
+ (focused?'<div class="filter-strip fin-context">'+(ui.financePlanBack?btn(icon('back',16)+' Voltar','fin-back-plan','btn btn-outline'):'')+btn('Todos os acordos','fin-all-plans','btn btn-outline')+'</div>':overview)+'<div class="fin-plan-list">'+(planRows||'<div class="panel fin-plan-empty">'+icon('calendar',28)+
+ '<h3>Nenhum acordo encontrado</h3><p>Altere os filtros ou use Parcelar na cobrança correspondente.</p></div>')+
  '</div></section>';
 }
 export function financeAgreementModal(db,{kind,referenceId,planId=null},{esc,icon}){

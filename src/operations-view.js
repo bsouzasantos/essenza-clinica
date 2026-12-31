@@ -1,5 +1,6 @@
 import {operationsOverview,operationsRequestDetail} from './operations-demo.js';
 import {availableSlots} from './agenda-pro.js';
+import {agendaDuration,agendaTimeOptions} from './agenda-view.js';
 import {professionalOffers} from './admin-demo.js';
 import {brl} from './stock-demo.js';
 import {PORTAL_REQUEST_STATUS} from './portal-demo.js';
@@ -72,9 +73,10 @@ export function operationsAppointmentModal(db,request,{esc,icon}){
  const professional=db.professionals.filter(x=>x.active&&professionalOffers(db,x.id,request.requestedService));
  const professionalId=professional[0]?.id||'';
  const day=request.requestedDate||todayISO();
- const times=availableSlots(db,{date:day,professionalId,patientId:request.patientId,duration:60,service:request.requestedService});
+ const duration=agendaDuration(db.procedures.find(p=>p.active&&p.name===request.requestedService));
+ const times=availableSlots(db,{date:day,professionalId,patientId:request.patientId,duration,service:request.requestedService});
  const options=professional.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join('');
- const slots=times.map(t=>'<option value="'+esc(t)+'">'+esc(t)+'</option>').join('');
+ const slots=agendaTimeOptions(times,'',esc);
  return '<form id="ops-appointment-form" class="modal-form"><p class="ops-modal-note">A paciente solicitou um horário. A equipe deve selecionar uma profissional e confirmar um horário disponível. Só então será criado o agendamento.</p>'+
  '<input type="hidden" name="requestId" value="'+esc(request.id)+'"/>'+
  '<div class="ops-request-summary"><strong>'+esc(db.patients.find(p=>p.id===request.patientId)?.name||'Paciente')+'</strong>'+
@@ -82,7 +84,7 @@ export function operationsAppointmentModal(db,request,{esc,icon}){
  '<label class="form-field"><span>Profissional *</span><select name="professionalId" id="ops-appointment-prof" required>'+options+'</select></label>'+ 
  '<label class="form-field"><span>Sala '+(db.clinicSettings?.requireRoom?'*':'(opcional)')+'</span><select name="roomId" id="ops-appointment-room" '+(db.clinicSettings?.requireRoom?'required':'')+'><option value="">'+(db.clinicSettings?.requireRoom?'Selecione uma sala':'Sem sala')+'</option>'+db.rooms.filter(x=>x.active).map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join('')+'</select></label>'+
  '<div class="field-row"><label class="form-field"><span>Data *</span><input type="date" name="date" id="ops-appointment-date" value="'+esc(day)+'" required/></label>'+
- '<label class="form-field"><span>Duração</span><select name="duration" id="ops-appointment-duration">'+[30,45,60,75,90,120].map(v=>'<option value="'+v+'" '+(v===60?'selected':'')+'>'+v+' min</option>').join('')+'</select></label></div>'+
+ '<label class="form-field"><span>Duração</span><select name="duration" id="ops-appointment-duration">'+Array.from({length:16},(_,i)=>(i+1)*15).map(v=>'<option value="'+v+'" '+(v===duration?'selected':'')+'>'+v+' min</option>').join('')+'</select></label></div>'+
  '<label class="form-field"><span>Horários disponíveis *</span><select name="time" id="ops-appointment-time" required>'+slots+'</select></label>'+
  '<div class="modal-actions"><button type="button" class="btn btn-outline" data-action="close-modal">Cancelar</button>'+
  '<button type="submit" class="btn btn-primary">'+icon('check',16)+' Confirmar agendamento</button></div></form>';

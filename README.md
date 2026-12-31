@@ -267,3 +267,10 @@ O HTML completo para avaliação está em `preview.html`. Para rodar de modo mod
 - Contexto de retorno validado pela sessão e paciente, inclusive nas visitas a documentos, fotos, anamnese e estoque. Busca da lista preservada.
 - Validação automatizada da navegação e HTML independente atualizado. Ver [escopo, testes e limitações](docs/V18-2-NAVEGACAO.md).
 - Ambiente exclusivamente fictício; formulários, alertas, relatórios e infraestrutura real continuam nas respectivas fases planejadas.
+
+## V18.3 — Formulários, filtros e ações
+
+- Busca reutilizada nos módulos operacionais; histórico filtrável por situação, procedimentos por categoria, estoque por disponibilidade e financeiro por situação e período da lista.
+- Horários livres ligados à profissional ativa correta, agendamento direto da ficha e escolha explícita de um horário disponível.
+- Parcelamentos abertos no acordo exato, campos de compra a prazo condicionais, seleção de paciente da venda e comparativos vinculados ao contexto.
+- Testes e detalhes: [V18.3 — escopo, validação e limitações](docs/V18-3-FORMULARIOS-FILTROS.md). Sem banco, dados reais ou alteração nas regras de encerramento clínico.

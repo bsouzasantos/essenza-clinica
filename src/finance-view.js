@@ -3,7 +3,7 @@ import {brl} from './stock-demo.js';
 import {FINANCE_METHODS,FINANCE_EXPENSE_CATEGORIES,financeSummary,financeItems,sessionBilling,
  chargesForSession,missingProcedureCharges,retailBilling,expenseBilling,planForDebt,installmentProgress} from './finance-demo.js';
 import {financeAgreementsMarkup} from './finance-installments-view.js';
-import {todayISO} from './domain.js';
+import {todayISO,matchesSearch} from './domain.js';
 const finDate=day=>{if(!day)return '—';const d=new Date(day+'T12:00:00');return Number.isNaN(d.getTime())?'—':d.toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'});};
 const finMoney=cents=>(Number(cents)/100).toFixed(2).replace('.',',');
 const statBadge=(status)=>status==='paid'?'Quitado':status==='open'?'Em aberto':status;
@@ -11,11 +11,11 @@ export function financePageMarkup(db,ui,{esc,icon,btn,badge}){
  const month=ui.financeMonth||todayISO().slice(0,7),tab=ui.financeTab||'overview';
  const summary=financeSummary(db,{month});
  const ratio=(num,den)=>den?Math.min(100,Math.max(0,Math.round(num*100/den))):0;
- const monthNames=Array.from({length:6},(_,i)=>{
+ const monthNames=tab==='overview'?Array.from({length:6},(_,i)=>{
   const d=new Date(Number(month.slice(0,4)),Number(month.slice(5,7))-1-i,1,12);
   const current=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
   return {month:current,label:d.toLocaleDateString('pt-BR',{month:'short'}),summary:financeSummary(db,{month:current})};
- }).reverse();
+ }).reverse():[];
  const kpis=[
   {icon:'clipboard',label:'Valor lançado no mês',amount:summary.billed,sub:'Procedimentos e vendas registrados',kind:'green'},
   {icon:'circleCheck',label:'Recebimentos do mês',amount:summary.received,sub:'Pagamentos efetivamente informados',kind:'mint'},
@@ -37,22 +37,25 @@ export function financePageMarkup(db,ui,{esc,icon,btn,badge}){
  ['Margem bruta estimada',summary.estimatedGrossMargin],['Despesas efetivamente pagas',summary.paidExpenses],['Saldo de caixa simulado',summary.netCash]
  ].map(([name,amount],i)=>'<div class="'+(i===7?'fin-total':'')+'"><span>'+name+'</span><strong>'+(amount===null?'Custo histórico incompleto':esc(brl(amount)))+'</strong></div>').join('')+'</div>'+
  '<p class="fin-card-footnote">O saldo considera apenas recebimentos informados menos despesas pagas. A margem estimada deduz materiais consumidos e custo das mercadorias vendidas; não é lucro contábil.</p></section>';
- const allItems=summary.items;
+ const allPeriods=tab!=='overview'&&ui.financeScope==='all';
+ const filterActive=tab!=='overview';
+ const statusFilter=(open)=>!filterActive||!ui.financeStatus||ui.financeStatus==='all'||(ui.financeStatus==='open'?open>0:open===0);
+ const allItems=(allPeriods?financeItems(db,{}):summary.items).filter(x=>statusFilter(x.open)&&(!filterActive||matchesSearch(ui.financeQuery,db.patients.find(p=>p.id===x.patientId)?.name,x.label,x.id)));
  const openItems=allItems.filter(x=>x.open>0);
  const rows=(items)=>items.map(x=>{
  const patient=db.patients.find(p=>p.id===x.patientId);
  return '<article class="fin-invoice"><div class="fin-invoice-icon">'+icon(x.kind==='retail'?'bag':'heart',19)+'</div><div class="fin-invoice-main"><strong>'+esc(patient?.name||'Paciente fictícia')+'</strong><span>'+esc(x.label)+' · '+finDate(x.date)+'</span></div>'+
  '<div class="fin-invoice-values"><strong>'+esc(brl(x.charged))+'</strong><small>Em aberto: '+esc(brl(x.open))+'</small></div>'+
  (x.open>0?(planForDebt(db,x.kind,x.id)?
- btn('Ver parcelas','fin-go-plans','btn btn-quiet'):
+ btn('Ver parcelas','fin-go-plans','btn btn-quiet','data-kind="'+x.kind+'" data-id="'+esc(x.id)+'"'):
  btn('Parcelar','fin-create-plan','btn btn-quiet','data-kind="'+x.kind+'" data-id="'+esc(x.id)+'"')):'')+
  (x.open>0?btn('Receber','fin-open-payment','btn btn-outline','data-kind="'+x.kind+'" data-id="'+esc(x.id)+'"'):
  '<span class="fin-paid-status">'+icon('check',13)+' Quitado</span>')+'</article>';
  }).join('');
- const receivables='<section class="panel fin-card"><div class="fin-card-head"><div><span class="fin-eyebrow">CONTAS A RECEBER</span><h2>Cobranças e vendas do mês</h2>'+
+ const receivables='<section class="panel fin-card"><div class="fin-card-head"><div><span class="fin-eyebrow">CONTAS A RECEBER</span><h2>Cobranças e vendas '+(allPeriods?'· todas as datas':'do mês')+'</h2>'+
  '<p>Registro dos pagamentos recebidos, inclusive parciais.</p></div>'+badge(openItems.length+' pendente(s)',openItems.length?'amber':'green')+'</div>'+
- '<div class="fin-invoice-list">'+(rows(allItems)||'<div class="fin-empty">'+icon('clipboard',28)+'<h3>Sem cobranças nesta competência</h3><p>Ao lançar valores no atendimento ou registrar vendas, eles aparecerão aqui.</p></div>')+'</div></section>';
- const expenses=summary.expenses;
+ '<div class="fin-invoice-list">'+(rows(allItems)||'<div class="fin-empty">'+icon('clipboard',28)+'<h3>Nenhuma cobrança encontrada</h3><p>Ao lançar valores no atendimento ou registrar vendas, eles aparecerão aqui.</p></div>')+'</div></section>';
+ const expenses=(allPeriods?[...db.financeExpenses].sort((a,b)=>a.dueDate.localeCompare(b.dueDate)):summary.expenses).filter(e=>statusFilter(expenseBilling(db,e.id).open)&&(!filterActive||matchesSearch(ui.financeQuery,e.description,e.supplierName,e.category,e.id)));
  const expRows=expenses.map(e=>{
  const bill=expenseBilling(db,e.id),agreement=planForDebt(db,'expense',e.id);
  const next=agreement?installmentProgress(db,agreement).nextDue:null;
@@ -62,7 +65,7 @@ export function financePageMarkup(db,ui,{esc,icon,btn,badge}){
  '<small>'+esc(brl(bill.paid))+' pago · '+esc(brl(bill.open))+' a pagar</small></div>'+
  (bill.open>0?'<div class="fin-expense-actions">'+
  btn('Pagar / abater','fin-open-expense-payment','btn btn-outline','data-id="'+esc(e.id)+'"')+
- (agreement?btn('Parcelas','fin-go-plans','btn btn-quiet'):
+ (agreement?btn('Ver parcelas','fin-go-plans','btn btn-quiet','data-kind="expense" data-id="'+esc(e.id)+'"'):
  btn('Parcelar','fin-create-plan','btn btn-quiet','data-kind="expense" data-id="'+esc(e.id)+'"'))+
  '</div>':'<span class="fin-paid-status">'+icon('check',13)+' Quitado</span>')+'</div>';
  }).join('');
@@ -70,15 +73,18 @@ export function financePageMarkup(db,ui,{esc,icon,btn,badge}){
  '<p>Registre uma despesa e confirme quando ela realmente for paga.</p></div>'+
  '<div class="fin-expense-heading-actions">'+btn(icon('plus',16)+' Nova despesa','fin-new-expense','btn btn-primary')+
  btn('Compra de produtos','fin-stock-purchase','btn btn-outline')+'</div></div><div class="fin-expenses">'+
- (expRows||'<div class="fin-empty">'+icon('file',28)+'<h3>Sem despesas nesta competência</h3><p>Cadastre uma despesa fictícia para começar.</p></div>')+'</div></section>';
+ (expRows||'<div class="fin-empty">'+icon('file',28)+'<h3>Nenhuma despesa encontrada</h3><p>Cadastre uma despesa fictícia para começar.</p></div>')+'</div></section>';
  const notes='<div class="fin-explainer">'+icon('info',18)+'<p><strong>Financeiro demonstrativo.</strong> Um procedimento gera cobrança pelo valor efetivamente informado no atendimento. O recebimento só é computado quando registrado. Nenhum pagamento real ou nota fiscal é processado.</p></div>';
  const tabs='<nav class="fin-tabs">'+[['overview','Visão geral'],['receivables','A receber'],['expenses','A pagar'],['agreements','Parcelamentos']].map(([key,label])=>
  '<button type="button" data-action="fin-tab" data-tab="'+key+'" class="'+(tab===key?'active':'')+'">'+label+'</button>').join('')+'</nav>';
+ const filters=tab==='overview'||(tab==='agreements'&&ui.financePlanFocus)?'':'<div class="filter-strip finance-filters"><label class="filter-search"><span>Buscar</span><input type="search" id="finance-query" value="'+esc(ui.financeQuery||'')+'" placeholder="Paciente, serviço ou fornecedor" aria-label="Buscar lançamento"/></label>'+
+ '<label><span>Situação</span><select id="finance-status">'+[['all','Todas'],['open','Em aberto'],['paid','Quitadas']].map(([key,label])=>'<option value="'+key+'" '+((ui.financeStatus||'all')===key?'selected':'')+'>'+label+'</option>').join('')+'</select></label>'+
+ (tab==='agreements'?'':'<label><span>Período da lista</span><select id="finance-scope"><option value="month" '+(!allPeriods?'selected':'')+'>Competência</option><option value="all" '+(allPeriods?'selected':'')+'>Todos os meses</option></select></label>')+'</div>';
  const overview='<div class="fin-overview">'+bars+settlement+'</div><div class="fin-secondary">'+receivables+expensePanel+'</div>';
- const content=tab==='expenses'?expensePanel:tab==='receivables'?receivables:tab==='agreements'?financeAgreementsMarkup(db,{esc,icon,btn,badge}):overview;
+ const content=tab==='expenses'?expensePanel:tab==='receivables'?receivables:tab==='agreements'?financeAgreementsMarkup(db,{esc,icon,btn,badge},ui):overview;
  return '<div class="fin-root"><div class="fin-head"><div><span class="eyebrow">CONTROLE FINANCEIRO · DEMONSTRAÇÃO</span><h1>Financeiro da clínica</h1>'+
  '<p>Receitas, despesas e valores cobrados em cada atendimento, sem confundir faturamento com recebimento.</p></div>'+
- '<label class="fin-period">Competência<input type="month" id="fin-month" value="'+esc(month)+'"/></label></div>'+cards+tabs+content+notes+'</div>';
+ '<label class="fin-period">Competência<input type="month" id="fin-month" value="'+esc(month)+'"/></label></div>'+cards+tabs+filters+content+notes+'</div>';
 }
 export function financeEncounterMarkup(db,s,{esc,icon,btn},{showPaymentAction=true}={}){
  const bill=sessionBilling(db,s.id),editable=s.status==='in_progress',missing=missingProcedureCharges(db,s),cost=(db.internalConsumptions||[])
@@ -97,7 +103,7 @@ export function financeEncounterMarkup(db,s,{esc,icon,btn},{showPaymentAction=tr
  '<div class="fin-encounter-cost">'+icon('package',16)+' Materiais consumidos nesta sessão: <strong>'+esc(brl(cost))+'</strong></div>'+
  (showPaymentAction&&bill.open>0?'<div class="fin-encounter-pay">'+
  btn('Registrar pagamento '+icon('arrow',15),'fin-pay-session','btn btn-outline','data-id="'+esc(s.id)+'"')+
- (planForDebt(db,'session',s.id)?btn('Ver parcelas','fin-go-plans','btn btn-quiet'):
+ (planForDebt(db,'session',s.id)?btn('Ver parcelas','fin-go-plans','btn btn-quiet','data-kind="session" data-id="'+esc(s.id)+'"'):
  btn('Criar parcelamento','fin-create-plan','btn btn-outline','data-kind="session" data-id="'+esc(s.id)+'"'))+
  '</div>':'')+
  '<p class="fin-encounter-note">Valor lançado não é pagamento recebido. Você pode concluir o atendimento mesmo com saldo a receber.</p></section>';

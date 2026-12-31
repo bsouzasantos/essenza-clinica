@@ -84,3 +84,13 @@ export function appointmentConflicts(appointments,date,time,duration=60,exceptId
     return start<other+(a.duration||60)&&other<start+span;
   });
 }
+
+// Busca de interface reutilizada: aceita acentos omitidos e termos em qualquer ordem.
+export function matchesSearch(query,...values){
+ const normalize=value=>String(value??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR').trim();
+ const q=normalize(query);if(!q)return true;
+ const text=values.map(normalize).join(' ');
+ if(q.split(/\s+/).every(word=>text.includes(word)))return true;
+ // Uma busca composta apenas por números e separadores também encontra telefones formatados.
+ return /^[\d\s()+.\-]+$/.test(q)&&/\d/.test(q)&&values.some(value=>String(value??'').replace(/\D/g,'').includes(q.replace(/\D/g,'')));
+}
