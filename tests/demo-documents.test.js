@@ -68,7 +68,7 @@ test('novo catálogo é criado sem substituir modelos antigos',()=>{
 test('o atendimento sinaliza termo obrigatório não arquivado',()=>{
  const db=setup(),s=createSession('P-1001','Peeling');db.sessions.push(s);
  assert.ok(pendingMandatoryDocuments(db,s.id).includes('Termo de consentimento'));
- const doc=generateDemoDocument(db,{...input,sessionId:s.id});db.generatedDocuments.push(doc);
+ const doc=generateDemoDocument(db,{...input,procedureId:'PROC-4',sessionId:s.id});db.generatedDocuments.push(doc);
  assert.equal(pendingMandatoryDocuments(db,s.id).length,1);
  addDemoAttachments(db,doc.id,[{...file(1),name:'scan.pdf',mimeType:'application/pdf'}]);
  archiveDemoDocument(db,doc.id,{allPages:true,signatures:true});

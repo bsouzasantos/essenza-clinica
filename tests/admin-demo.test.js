@@ -44,8 +44,8 @@ test('profissional atende somente procedimentos habilitados',()=>{
 test('salas impedem dupla reserva na mesma hora mesmo com profissionais diferentes',()=>{
  const db=make(),p=input(db);
  const a=createAppointment(db,{...p,roomId:'ROOM-01'});db.appointments.push(a);
- assert.throws(()=>createAppointment(db,{...p,professionalId:'PRO-02',roomId:'ROOM-01'}),/Sala ocupada/);
- assert.ok(createAppointment(db,{...p,professionalId:'PRO-02',roomId:'ROOM-02'}));
+ assert.throws(()=>createAppointment(db,{...p,professionalId:'PRO-02',patientId:'P-1002',roomId:'ROOM-01'}),/Sala ocupada/);
+ assert.ok(createAppointment(db,{...p,professionalId:'PRO-02',patientId:'P-1002',roomId:'ROOM-02'}));
 });
 test('sala opcional e regras de sala obrigatória',()=>{
  const db=make();assert.equal(validateRoomBooking(db,{...input(db),roomId:null}),null);

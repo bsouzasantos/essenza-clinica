@@ -34,14 +34,15 @@ export function agendaProMarkup(db,ui,{esc,icon,btn,badge,avatar}){
  };
  const booking=(a)=>{
   const pat=db.patients.find(p=>p.id===a.patientId),pr=db.professionals.find(p=>p.id===a.professionalId);
+  const linked=(db.sessions||[]).find(s=>s.appointmentId===a.id&&['in_progress','paused'].includes(s.status));
   const kind=a.kind==='return'?'<span class="v9-tag return">Retorno</span>':'';
-  const label=a.status==='confirmed'?'Confirmado':a.status==='checked_in'?'Presente':a.status==='cancelled'?'Cancelado':a.status==='no_show'?'Não compareceu':a.status==='completed'?'Finalizado':'Agendado';
+  const label=linked&&a.status!=='checked_in'?'Atendimento aberto':a.status==='confirmed'?'Confirmado':a.status==='checked_in'?'Presente':a.status==='cancelled'?'Cancelado':a.status==='no_show'?'Não compareceu':a.status==='completed'?'Finalizado':'Agendado';
   return '<article class="agenda-v9-appointment '+(['cancelled','no_show'].includes(a.status)?'muted':'')+'">'+
    '<div class="agenda-v9-appointment-time"><strong>'+esc(a.time)+'</strong><small>'+a.duration+' min</small></div>'+
    '<div class="agenda-v9-appointment-person">'+avatar(pat,'small')+'<div><strong>'+esc(pat?.name||'Paciente')+'</strong><span>'+esc(a.service)+'</span><small>'+esc(pr?.name||'Profissional')+(a.roomId?' · '+esc(db.rooms.find(r=>r.id===a.roomId)?.name||'Sala'):'')+'</small></div></div>'+
    '<div class="agenda-v9-appointment-last">'+kind+'<span class="v9-tag status-'+esc(a.status)+'">'+label+'</span>'+
-   '<div class="agenda-v9-actions">'+(a.status==='scheduled'?btn('Confirmar','agenda-confirm','btn btn-quiet','data-id="'+esc(a.id)+'"'):'')+
-   (['scheduled','confirmed'].includes(a.status)?btn('Cancelar','agenda-cancel','btn btn-quiet','data-id="'+esc(a.id)+'"'):'')+
+   '<div class="agenda-v9-actions">'+(!linked&&a.status==='scheduled'?btn('Confirmar','agenda-confirm','btn btn-quiet','data-id="'+esc(a.id)+'"'):'')+
+   (!linked&&['scheduled','confirmed'].includes(a.status)?btn('Cancelar','agenda-cancel','btn btn-quiet','data-id="'+esc(a.id)+'"'):'')+
    (!['cancelled','no_show'].includes(a.status)?btn(icon('chevron',17),'start-appointment','btn btn-outline','data-id="'+esc(a.id)+'"'):'')+
    '</div></div></article>';
  };
@@ -84,10 +85,10 @@ export function agendaAppointmentForm(db,ui,{esc,icon}){
  const patientOptions=db.patients.map(x=>'<option value="'+esc(x.id)+'" '+(x.id===pId?'selected':'')+'>'+esc(x.name)+'</option>').join('');
  const serviceOptions=db.procedures.filter(x=>x.active&&(!selectedPro?.procedureIds||selectedPro.procedureIds.includes(x.id))).map(x=>'<option value="'+esc(x.name)+'" '+(x.name===activeService?'selected':'')+'>'+esc(x.name)+'</option>').join('');
  const roomOptions='<option value="">'+(db.clinicSettings?.requireRoom?'Escolha uma sala':'Sem sala definida')+'</option>'+db.rooms.filter(x=>x.active).map(x=>'<option value="'+esc(x.id)+'" '+(x.id===roomId?'selected':'')+'>'+esc(x.name)+'</option>').join('');
- const slots=availableSlots(db,{date:day,professionalId:proId,duration:pref.duration||60,service:activeService||null,roomId:roomId||null});
+ const slots=availableSlots(db,{date:day,professionalId:proId,patientId:pId,duration:pref.duration||60,service:activeService||null,roomId:roomId||null});
  const timeOptions=slots.map(x=>'<option value="'+x+'" '+(x===pref.time?'selected':'')+'>'+x+'</option>').join('');
  return '<form id="new-appointment-form" class="modal-form"><div class="agenda-v9-modal-hint">Agendamento fictício · verificação por profissional e horário.</div>'+
- '<label class="form-field"><span>Paciente *</span><select name="patientId" required>'+patientOptions+'</select></label>'+
+ '<label class="form-field"><span>Paciente *</span><select name="patientId" id="agenda-form-patient" required>'+patientOptions+'</select></label>'+
  '<label class="form-field"><span>Profissional *</span><select name="professionalId" id="agenda-form-professional" required>'+professionalOptions+'</select></label>'+
  '<label class="form-field"><span>Procedimento *</span><select name="service" id="agenda-form-service" required>'+serviceOptions+'</select></label>'+ 
  '<label class="form-field"><span>Sala '+(db.clinicSettings?.requireRoom?'*':'(opcional)')+'</span><select id="agenda-form-room" name="roomId" '+(db.clinicSettings?.requireRoom?'required':'')+'>'+roomOptions+'</select></label>'+

@@ -1,5 +1,6 @@
 // Essenza V8: documentos exclusivamente DEMONSTRATIVOS. Sem assinatura digital ou dados reais.
 // Arquivos de scanner/foto usam IndexedDB do próprio navegador via document-files.js.
+import {isCalendarDate} from './domain.js';
 export const DOC_FIELDS=Object.freeze([
   ['paciente','Paciente'],['procedimento','Procedimento'],['profissional','Profissional'],
   ['data','Data'],['clinica','Clínica'],['numero','Nº do documento']
@@ -56,18 +57,32 @@ export function paginateDocument(text,maxChars=950){
  }
  flush();return pages.length?pages:['Documento sem conteúdo.'];
 }
+// Procedimento clínico selecionado + procedimentos adicionais efetivamente cobrados.
+export function sessionDocumentProcedures(db,session){
+ if(!session)return [];
+ const actual=String(session.data?.procedure||session.service||'').trim();
+ const catalog=(db.procedures||[]).find(p=>p.name===actual);
+ const charges=(db.procedureCharges||[]).filter(c=>c.sessionId===session.id&&c.patientId===session.patientId);
+ const primary=catalog||charges.find(c=>c.procedureName===actual);
+ const ids=new Map();
+ if(primary){const id=catalog?.id||primary.procedureId;ids.set(id,{id,name:actual});}
+ for(const c of charges)if(c.procedureId&&!ids.has(c.procedureId))ids.set(c.procedureId,{id:c.procedureId,name:c.procedureName||c.procedureId});
+ return [...ids.values()];
+}
 export function generateDemoDocument(db,{patientId,templateId,procedureId,professional,sessionId=null,clinic='Essenza · Demonstração',date,customText=null}){
  if(!(db.patients||[]).some(x=>x.id===patientId))throw new Error('Paciente fictícia não encontrada.');
  const model=(db.documentTemplates||[]).find(x=>x.id===templateId);
  if(!model)throw new Error('Modelo não encontrado.');
  const proc=(db.procedures||[]).find(x=>x.id===procedureId);
  if(!proc)throw new Error('Procedimento não encontrado.');
- if(sessionId&&!(db.sessions||[]).some(x=>x.id===sessionId&&x.patientId===patientId))
-   throw new Error('A sessão não pertence à paciente.');
+ const linked=sessionId?(db.sessions||[]).find(x=>x.id===sessionId&&x.patientId===patientId):null;
+ if(sessionId&&!linked)throw new Error('A sessão não pertence à paciente.');
+ if(linked&&!sessionDocumentProcedures(db,linked).some(p=>p.id===procedureId))
+   throw new Error('O procedimento do documento não corresponde ao atendimento vinculado.');
  const prof=clean(professional);
  if(prof.length<3||prof.length>100)throw new Error('Informe um nome fictício para o profissional.');
  const d=clean(date)||new Date().toISOString().slice(0,10);
- if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||Number.isNaN(new Date(d+'T12:00:00').valueOf()))
+ if(!isCalendarDate(d))
    throw new Error('Data inválida.');
  const body=customText===null?model.body:String(customText);
  if(body.length<50||body.length>20000)throw new Error('O conteúdo do termo precisa ter entre 50 e 20.000 caracteres.');
@@ -119,5 +134,11 @@ export function pendingMandatoryDocuments(db,sessionId){
  const session=(db.sessions||[]).find(x=>x.id===sessionId);
  if(!session)return [];
  const required=(db.documentTemplates||[]).filter(x=>x.mandatory);
- return required.filter(t=>!(db.generatedDocuments||[]).some(d=>d.sessionId===sessionId&&d.patientId===session.patientId&&d.templateId===t.id&&d.status==='archived')).map(x=>x.name);
+ const procedures=sessionDocumentProcedures(db,session);
+ // Não considerar um termo de outro procedimento como regularização.
+ // Sessões antigas com procedimento desconhecido permanecem pendentes, sem inventar vínculo.
+ const expected=procedures.length?procedures:[{id:null,name:session.data?.procedure||session.service||'Procedimento não identificado'}];
+ return required.flatMap(t=>expected.filter(p=>!p.id||!(db.generatedDocuments||[]).some(d=>
+  d.sessionId===sessionId&&d.patientId===session.patientId&&d.templateId===t.id&&d.procedureId===p.id&&d.status==='archived'))
+  .map(p=>procedures.length>1?t.name+' · '+p.name:t.name));
 }

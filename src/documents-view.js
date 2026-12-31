@@ -1,4 +1,4 @@
-import {DOC_FIELDS,documentStatus,documentRowsForPatient,paginateDocument} from './demo-documents.js';
+import {DOC_FIELDS,documentStatus,documentRowsForPatient,paginateDocument,sessionDocumentProcedures} from './demo-documents.js';
 
 // Visualizadores de papel e imagens fictícias, nunca documentos assinados digitalmente.
 const escDefault=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -51,10 +51,16 @@ export function documentPageMarkup(db,ui,{esc,icon,btn,badge}){
  '<input id="doc-file-camera" type="file" accept="image/*" capture="environment" multiple hidden/>'+
  '<input id="doc-file-upload" type="file" accept="application/pdf,image/png,image/jpeg,image/webp" multiple hidden/>';
 }
+export function documentProcedureOptions(db,linked,esc){
+ const eligible=linked?sessionDocumentProcedures(db,linked):(db.procedures||[]).filter(p=>p.active);
+ return eligible.map(p=>'<option value="'+esc(p.id)+'" '+(linked?.data?.procedure===p.name?'selected':'')+'>'+esc(p.name)+'</option>').join('');
+}
 export function documentGenerateModal(db,patientId,{esc,sessionId=null}){
  const linked=db.sessions.find(s=>s.id===sessionId&&s.patientId===patientId);
  const patients=db.patients.map(p=>'<option value="'+esc(p.id)+'" '+(p.id===patientId?'selected':'')+'>'+esc(p.name)+'</option>').join('');
- const procedures=db.procedures.filter(p=>p.active).map(p=>'<option value="'+esc(p.id)+'" '+(linked?.data?.procedure===p.name||linked?.service===p.name?'selected':'')+'>'+esc(p.name)+'</option>').join('');
+ const procedures=documentProcedureOptions(db,linked,esc);
+ const professional=linked?.professionalName||db.professionals?.find(x=>x.id===linked?.professionalId)?.name||'';
+
  const templates=db.documentTemplates.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+(p.mandatory?' (obrigatório)':'')+'</option>').join('');
  const sessionOptions='<option value="">Documento geral — sem vínculo com atendimento</option>'+
   db.sessions.filter(s=>s.patientId===patientId).map(s=>'<option value="'+esc(s.id)+'" '+(sessionId===s.id?'selected':'')+'>'+
@@ -67,7 +73,7 @@ export function documentGenerateModal(db,patientId,{esc,sessionId=null}){
  '<div class="doc-modal-banner">É possível gerar, anexar e conferir o termo <strong>após o atendimento concluído</strong>. Sem vínculo com a sessão, o termo não resolve a pendência daquele atendimento.</div>'+
  '<label class="form-field"><span>Modelo de documento *</span><select name="templateId" required>'+templates+'</select></label>'+
  '<label class="form-field"><span>Procedimento *</span><select name="procedureId" required>'+procedures+'</select></label>'+
- '<label class="form-field"><span>Profissional responsável *</span><input name="professional" required minlength="3" value="Dra. Profissional Exemplo"/></label>'+
+ '<label class="form-field"><span>Profissional responsável *</span><input name="professional" required minlength="3" value="'+esc(professional)+'"/></label>'+
  '<label class="form-field"><span>Data de emissão</span><input type="date" name="date" value="'+new Date().toISOString().slice(0,10)+'" required/></label>'+
  '<div class="modal-actions"><button type="button" class="btn btn-outline" data-action="close-modal">Cancelar</button><button type="submit" class="btn btn-primary">Gerar documento</button></div></form>';
 }

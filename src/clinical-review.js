@@ -1,7 +1,7 @@
 // Essenza V16 — conferência clínica consolidada, EXCLUSIVAMENTE fictícia e local.
 // Não equivale a assinatura, prontuário legal ou auditoria verificável.
 import {STAGES,stageRequirements} from './domain.js';
-import {getAnamnesisStatus} from './anamnesis-demo.js';
+import {getAnamnesisStatus,getAnamnesisRecord} from './anamnesis-demo.js';
 import {pendingMandatoryDocuments} from './demo-documents.js';
 import {sessionBilling,missingProcedureCharges} from './finance-demo.js';
 const CHECKS=Object.freeze([
@@ -31,8 +31,10 @@ function relevantEvidence(db,s){
 }
 export function clinicalReviewFingerprint(db,s){
  if(!s)throw new Error('Atendimento não encontrado.');
+ const evidence=s.status==='completed'&&s.clinicalReview?.snapshot?.evidence?
+  s.clinicalReview.snapshot.evidence:relevantEvidence(db,s);
  const payload=JSON.stringify({id:s.id,patientId:s.patientId,service:s.service,
-  data:s.data||{},evidence:relevantEvidence(db,s)});
+  data:s.data||{},evidence});
  // Impressão digital LOCAL usada apenas para detectar alterações acidentais no protótipo.
  let value=2166136261;
  for(let i=0;i<payload.length;i++){value^=payload.charCodeAt(i);value=Math.imul(value,16777619);}
@@ -42,30 +44,33 @@ export function clinicalReviewReport(db,sessionId){
  const s=(db.sessions||[]).find(x=>x.id===sessionId);
  if(!s)throw new Error('Atendimento não encontrado.');
  const patient=db.patients.find(x=>x.id===s.patientId);
- const anam=getAnamnesisStatus(db,s.patientId);
+ const review=s.clinicalReview||null;
+ const historical=s.status==='completed';
+ const snapshot=historical?review?.snapshot:null;
+ const legacyReview=historical&&!!review?.checkedAt&&!snapshot;
+ const anam=snapshot?.anamnesis?.status||getAnamnesisStatus(db,s.patientId);
  const docsPending=pendingMandatoryDocuments(db,s.id),billing=sessionBilling(db,s.id);
  const docCount=(db.generatedDocuments||[]).filter(d=>d.sessionId===s.id&&d.status==='archived').length;
  const consumption=(db.internalConsumptions||[]).filter(x=>x.sessionId===s.id);
  const photos=(db.photoPairs||[]).filter(x=>x.sessionId===s.id&&x.patientId===s.patientId);
  const stage={0:stageRequirements(s,0),1:stageRequirements(s,1),2:stageRequirements(s,2),3:stageRequirements(s,3)};
  const pending={
-  checkin:stage[0],anamnesis:anam.reviewed?[]:['Anamnese pendente de conferência profissional.'],
+  checkin:stage[0],anamnesis:legacyReview?['Versão histórica da anamnese não foi preservada.']:anam.reviewed?[]:['Anamnese pendente de conferência profissional.'],
   assessment:stage[1],documents:docsPending.map(x=>'Termo obrigatório: '+x),
   procedure:stage[2],billing:missingProcedureCharges(db,s),closing:stage[3]
  };
  const checks=CHECKS.map(([id,label])=>({id,label,
   ok:pending[id].length===0,missing:pending[id],optional:id==='documents'}));
  // Termos físicos assinados podem ser anexados depois da finalização clínica.
- const blockers=checks.filter(x=>!x.optional&&!x.ok).flatMap(x=>x.missing);
+ const blockers=historical?[]:checks.filter(x=>!x.optional&&!x.ok).flatMap(x=>x.missing);
  const administrativePending=checks.filter(x=>x.optional&&!x.ok).flatMap(x=>x.missing);
  if(billing.open>0)administrativePending.push('Pagamento pendente: saldo a receber.');
  const fingerprint=clinicalReviewFingerprint(db,s);
- const review=s.clinicalReview||null;
- const validReview=!!review?.checkedAt&&review.fingerprint===fingerprint;
+ const validReview=!!review?.checkedAt&&review.fingerprint===fingerprint&&!legacyReview;
  const cost=consumption.reduce((a,x)=>a+Number(x.totalCostCents||0),0);
  return {
   session:s,patient,checks,blockers,administrativePending,ready:!blockers.length,validReview,
-  staleReview:!!review?.checkedAt&&!validReview,reviewedAt:review?.checkedAt||null,
+  staleReview:!!review?.checkedAt&&!validReview&&!legacyReview,legacyReview,anamnesisSnapshot:snapshot?.anamnesis||null,reviewedAt:review?.checkedAt||null,
   docsArchived:docCount,photos:photos.length,consumptions:consumption.length,
   totalCostCents:cost,chargeCount:billing.charges.length,
   billedCents:billing.charged,paidCents:billing.paid,openCents:billing.open,
@@ -78,7 +83,13 @@ export function confirmClinicalReview(db,sessionId){
  if(s.status!=='in_progress'||s.step!==3)throw new Error('A conferência final só pode ser feita na última etapa do atendimento em andamento.');
  if(r.blockers.length)throw new Error('Pendência para conferir: '+r.blockers[0]);
  const now=new Date().toISOString();
- s.clinicalReview={checkedAt:now,fingerprint:r.fingerprint,kind:'manual-demo'};
+ // Copiar a versão e as respostas conferidas, sem depender de alterações futuras da ficha.
+ const snapshot=JSON.parse(JSON.stringify({
+  evidence:relevantEvidence(db,s),
+  anamnesis:{record:getAnamnesisRecord(db,s.patientId),questions:db.anamnesisTemplate||[],
+   status:getAnamnesisStatus(db,s.patientId)}
+ }));
+ s.clinicalReview={checkedAt:now,fingerprint:r.fingerprint,kind:'manual-demo',snapshot};
  s.events.push({type:'clinical_review',details:'Conferência final confirmada na demonstração',at:now});
  return s.clinicalReview;
 }

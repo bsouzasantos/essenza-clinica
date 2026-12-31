@@ -14,7 +14,7 @@ import {ensureDemoFinance,addProcedureCharge,sessionBilling,recordPayment,retail
  installmentProgress,createSupplierStockPurchase,recordExpensePayment,expenseBilling,financeSummary} from '../src/finance-demo.js';
 import {ensureDemoCommunications,communicationsOutbox} from '../src/communications-demo.js';
 import {ensureClinicalReview,confirmClinicalReview,clinicalReviewReport} from '../src/clinical-review.js';
-import {beginIntegratedAttendance,finishIntegratedAttendance,integratedConsistencyReport} from '../src/workflow-integration.js';
+import {beginIntegratedAttendance,finishIntegratedAttendance,integratedConsistencyReport,setIntegratedCheckin} from '../src/workflow-integration.js';
 import {sessionComplements,pendingSessionComplements} from '../src/attendance-complements.js';
 import {completeAppointmentRequest,completeProductRequest,operationsOverview} from '../src/operations-demo.js';
 const setup=()=>{
@@ -29,6 +29,7 @@ const booking=(db,overrides={})=>createAppointment(db,{
  time:'15:00',duration:60,service:'Hidratação facial',...overrides
 });
 const prepare=(db,s)=>{
+ setIntegratedCheckin(db,s.id,true);
  Object.assign(s.data,{checkin:'yes',goal:'Cuidado fictício',assessment:'Avaliação estética simulada',
   reviewStatus:'reviewed',procedure:'Hidratação facial',notes:'Procedimento registrado',
   incidentStatus:'no',outcome:'Resultado de demonstração',instructions:'Orientações fictícias'});
@@ -48,6 +49,8 @@ test('agendamento iniciado entra em atendimento, herda data e não duplica sess�
  assert.equal(first.reused,false);
  assert.equal(first.session.date,ap.date);
  assert.equal(first.session.appointmentId,ap.id);
+ assert.equal(ap.status,'scheduled');
+ setIntegratedCheckin(db,first.session.id,true);
  assert.equal(ap.status,'checked_in');
  const second=beginIntegratedAttendance(db,{patientId:ap.patientId,service:ap.service,appointmentId:ap.id});
  assert.equal(second.reused,true);assert.equal(second.session.id,first.session.id);
@@ -58,7 +61,7 @@ test('agenda não pode cancelar nem confirmar horário já em atendimento',()=>{
  beginIntegratedAttendance(db,{patientId:ap.patientId,appointmentId:ap.id});
  assert.throws(()=>changeAppointmentStatus(db,ap.id,'cancelled'),/vinculado/);
  assert.throws(()=>changeAppointmentStatus(db,ap.id,'confirmed'),/vinculado/);
- assert.equal(ap.status,'checked_in');
+ assert.equal(ap.status,'scheduled');
 });
 test('rejeita agendamento cancelado e de paciente diferente sem criar sessão',()=>{
  const db=setup(),ap=booking(db);db.appointments.push(ap);

@@ -72,7 +72,7 @@ export function operationsAppointmentModal(db,request,{esc,icon}){
  const professional=db.professionals.filter(x=>x.active&&professionalOffers(db,x.id,request.requestedService));
  const professionalId=professional[0]?.id||'';
  const day=request.requestedDate||todayISO();
- const times=availableSlots(db,{date:day,professionalId,duration:60,service:request.requestedService});
+ const times=availableSlots(db,{date:day,professionalId,patientId:request.patientId,duration:60,service:request.requestedService});
  const options=professional.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join('');
  const slots=times.map(t=>'<option value="'+esc(t)+'">'+esc(t)+'</option>').join('');
  return '<form id="ops-appointment-form" class="modal-form"><p class="ops-modal-note">A paciente solicitou um horário. A equipe deve selecionar uma profissional e confirmar um horário disponível. Só então será criado o agendamento.</p>'+

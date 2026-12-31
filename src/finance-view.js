@@ -33,9 +33,10 @@ export function financePageMarkup(db,ui,{esc,icon,btn,badge}){
  '<div class="fin-breakdown">'+[
  ['Procedimentos lançados',summary.billedServices],['Vendas de produtos lançadas',summary.billedRetail],
  ['Recebimentos confirmados',summary.received],['Custo de materiais consumidos',summary.materialsCost],
- ['Despesas efetivamente pagas',summary.paidExpenses],['Saldo de caixa simulado',summary.netCash]
- ].map(([name,amount],i)=>'<div class="'+(i===5?'fin-total':'')+'"><span>'+name+'</span><strong>'+esc(brl(amount))+'</strong></div>').join('')+'</div>'+
- '<p class="fin-card-footnote">O saldo considera apenas recebimentos informados menos despesas pagas. Não é lucro contábil e não inclui vendas não recebidas.</p></section>';
+ ['Custo dos produtos vendidos',summary.retailCostIncomplete?null:summary.retailCost],
+ ['Margem bruta estimada',summary.estimatedGrossMargin],['Despesas efetivamente pagas',summary.paidExpenses],['Saldo de caixa simulado',summary.netCash]
+ ].map(([name,amount],i)=>'<div class="'+(i===7?'fin-total':'')+'"><span>'+name+'</span><strong>'+(amount===null?'Custo histórico incompleto':esc(brl(amount)))+'</strong></div>').join('')+'</div>'+
+ '<p class="fin-card-footnote">O saldo considera apenas recebimentos informados menos despesas pagas. A margem estimada deduz materiais consumidos e custo das mercadorias vendidas; não é lucro contábil.</p></section>';
  const allItems=summary.items;
  const openItems=allItems.filter(x=>x.open>0);
  const rows=(items)=>items.map(x=>{

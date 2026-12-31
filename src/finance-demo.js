@@ -1,10 +1,10 @@
 // Essenza V14 — Financeiro exclusivamente demonstrativo. Sem transações reais.
 // Valores em centavos; receita faturada, pagamentos recebidos e custos são conceitos distintos.
 import {centsOf,receiveStock} from './stock-demo.js';
-import {todayISO} from './domain.js';
+import {todayISO,isCalendarDate} from './domain.js';
 const moneyName=v=>String(v??'').trim();
 const nextFinId=prefix=>prefix+'-'+(globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2,10));
-const validDay=v=>/^\d{4}-\d{2}-\d{2}$/.test(v)&&!Number.isNaN(Date.parse(v+'T12:00:00Z'))&&new Date(v+'T12:00:00Z').toISOString().slice(0,10)===v;
+const validDay=isCalendarDate;
 const paymentMethods=['pix','cash','debit','credit','transfer','other'];
 export const FINANCE_METHODS=Object.freeze([
  ['pix','Pix'],['cash','Dinheiro'],['debit','Cartão de débito'],
@@ -172,6 +172,23 @@ export function financeItems(db,{month}={}){
  }
  return items.sort((a,b)=>b.date.localeCompare(a.date));
 }
+// Não estimar retrospectivamente pelo preço atual: vendas antigas usam os
+// movimentos históricos quando a alocação ainda não armazenava o custo.
+export function retailSaleCost(db,sale){
+ const lines=sale.lines||[];
+ const valid=n=>Number.isInteger(n)&&n>=0;
+ let cost=0;
+ for(const line of lines){
+  const alloc=line.allocations||[];
+  const moves=(db.stockMovements||[]).filter(m=>m.reason==='sale'&&m.referenceId===sale.id&&m.productId===line.productId);
+  if(alloc.length&&alloc.every(a=>Number.isInteger(a.quantity)&&a.quantity>0&&valid(a.unitCostCents))&&alloc.reduce((n,a)=>n+a.quantity,0)===line.quantity)
+   cost+=alloc.reduce((n,a)=>n+a.quantity*a.unitCostCents,0);
+  else if(moves.length&&moves.every(m=>Number.isInteger(m.quantity)&&m.quantity<0&&valid(m.unitCostCents))&&moves.reduce((n,m)=>n-m.quantity,0)===line.quantity)
+   cost+=moves.reduce((n,m)=>n-m.quantity*m.unitCostCents,0);
+  else return null;
+ }
+ return lines.length?cost:null;
+}
 export function financeSummary(db,{month=todayISO().slice(0,7)}={}){
  if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(month))throw new Error('Competência inválida.');
  const list=financeItems(db,{month}),charges=list.filter(x=>x.kind==='session');
@@ -185,12 +202,15 @@ export function financeSummary(db,{month=todayISO().slice(0,7)}={}){
  const billed=sum(list,'charged'),received=sum(paidDuring,'amountCents');
  const outstandingAll=financeItems(db,{}).reduce((sum,x)=>sum+x.open,0);
  const paidExpenses=sum(expensePayments,'amountCents')+sum(legacyExpensePayments,'amountCents'),materialsCost=sum(costs,'totalCostCents');
+ const retailCosts=(db.retailSales||[]).filter(s=>String(s.at||'').slice(0,7)===month).map(s=>retailSaleCost(db,s));
+ const retailCostIncomplete=retailCosts.some(c=>c===null);
+ const retailCost=retailCosts.reduce((sum,c)=>sum+(c??0),0);
  return {
   month,billedServices:sum(charges,'charged'),billedRetail:sum(list.filter(x=>x.kind==='retail'),'charged'),
   billed,received,
   receivableOpen:outstandingAll,payableOpen:db.financeExpenses.reduce((s,x)=>s+expenseBilling(db,x.id).open,0),
-  dueExpenses:sum(expenses,'amountCents'),paidExpenses,materialsCost,
-  netCash:received-paidExpenses,estimatedGrossMargin:billed-materialsCost,
+  dueExpenses:sum(expenses,'amountCents'),paidExpenses,materialsCost,retailCost,retailCostIncomplete,
+  netCash:received-paidExpenses,estimatedGrossMargin:retailCostIncomplete?null:billed-materialsCost-retailCost,
   items:list,expenses:db.financeExpenses.filter(e=>e.dueDate.slice(0,7)===month)
    .sort((a,b)=>a.dueDate.localeCompare(b.dueDate)),
   receipts:paidDuring
@@ -219,6 +239,7 @@ export function createInstallmentPlan(db,{kind,referenceId,installments,firstDue
  if(planForDebt(db,kind,referenceId))throw new Error('Já existe parcelamento ativo para esta dívida.');
  const n=Number(installments);
  if(!Number.isInteger(n)||n<1||n>36)throw new Error('Escolha de 1 a 36 parcelas.');
+ if(n>debt.open)throw new Error('Quantidade de parcelas excede o saldo em centavos. Cada parcela deve ser de pelo menos R$ 0,01.');
  if(!validDay(firstDueDate))throw new Error('Data do primeiro vencimento inválida.');
  const base=Math.floor(debt.open/n),extra=debt.open%n;
  const entries=Array.from({length:n},(_,i)=>({
@@ -281,7 +302,7 @@ export function createSupplierStockPurchase(db,{productId,channel,quantity,code,
   supplierName,productId,sourceLotId:lot.id
  });
  const plan=createInstallmentPlan(draft,{kind:'expense',referenceId:expense.id,installments,firstDueDate,notes});
- lot.financeExpenseId=expense.id;lot.purchaseUnitCostCents=costCents;
+ lot.financeExpenseId=expense.id;lot.purchaseUnitCostCents=costCents;lot.unitCostCents=costCents;
  const movement=draft.stockMovements.find(m=>m.lotId===lot.id&&m.reason==='receipt');
  if(movement){movement.unitCostCents=costCents;movement.referenceId=expense.id;}
  db.stockLots=draft.stockLots;db.stockMovements=draft.stockMovements;

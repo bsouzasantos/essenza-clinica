@@ -1,5 +1,6 @@
 // Essenza V10: estoque EXCLUSIVAMENTE fictício e local ao navegador.
 // Preços/custos em centavos; lotes e trilha de movimentações em duas destinações separadas.
+import {isCalendarDate} from './domain.js';
 export const STOCK_CHANNELS=Object.freeze(['internal','retail']);
 const DEBIT_REASON=Object.freeze({internal:'consumption',retail:'sale'});
 const PRODUCTS_DEMO=Object.freeze([
@@ -20,7 +21,7 @@ const INITIAL_LOTS=[
 ];
 const txt=x=>String(x??'').trim();
 const id=prefix=>prefix+'-'+(globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10));
-const dateISO=d=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&!Number.isNaN(Date.parse(d+'T12:00:00Z'))&&new Date(d+'T12:00:00Z').toISOString().slice(0,10)===d;
+const dateISO=isCalendarDate;
 export const centsOf=value=>{
  const str=txt(value).replace(/\s+/g,'').replace(/^R\$/,'').trim();
  if(!/^\d{1,9}([,.]\d{1,2})?$/.test(str))throw new Error('Informe um valor monetário válido, ex.: 49,90.');
@@ -31,7 +32,8 @@ export const brl=cents=>(Number(cents||0)/100).toLocaleString('pt-BR',{style:'cu
 export function ensureDemoStock(data){
  const products=Array.isArray(data.products)?data.products:PRODUCTS_DEMO.map(p=>({...p}));
  const lots=Array.isArray(data.stockLots)?data.stockLots:INITIAL_LOTS.map(([productId,channel,code,quantity,expiresAt],i)=>({
-   id:'LOT-SEED-'+(i+1),productId,channel,code,quantity,expiresAt,receivedAt:'2026-12-01T10:00:00.000Z'
+   id:'LOT-SEED-'+(i+1),productId,channel,code,quantity,expiresAt,receivedAt:'2026-12-01T10:00:00.000Z',
+   unitCostCents:products.find(p=>p.id===productId)?.costCents||0
  }));
  return {...data,products,stockLots:lots,
    stockMovements:Array.isArray(data.stockMovements)?data.stockMovements:[],
@@ -90,11 +92,20 @@ export function receiveStock(db,form){
  if(expiresAt&&!dateISO(expiresAt))throw new Error('Validade inválida.');
  if(db.stockLots.some(l=>l.productId===product.id&&l.channel===channel&&l.code===code))
    throw new Error('Lote já registrado nesse setor. Faça uma nova entrada com outro código.');
- const lot={id:id('LOT'),productId:product.id,channel,quantity,code,expiresAt,receivedAt:new Date().toISOString()};
+ const lot={id:id('LOT'),productId:product.id,channel,quantity,code,expiresAt,receivedAt:new Date().toISOString(),unitCostCents:product.costCents};
  db.stockLots.push(lot);
  db.stockMovements.push({id:id('MOV'),productId:product.id,channel,lotId:lot.id,quantity,reason:'receipt',
    at:lot.receivedAt,unitCostCents:product.costCents});
  return lot;
+}
+// Priorizar aquisição efetiva, depois o valor histórico da entrada e só então o catálogo
+// para lotes legados sem registro de custo.
+export function stockLotUnitCost(db,lot){
+ const valid=n=>Number.isInteger(n)&&n>=0;
+ if(valid(lot.purchaseUnitCostCents))return lot.purchaseUnitCostCents;
+ if(valid(lot.unitCostCents))return lot.unitCostCents;
+ const receipt=(db.stockMovements||[]).find(m=>m.lotId===lot.id&&['receipt','transfer_in'].includes(m.reason)&&valid(m.unitCostCents));
+ return receipt?.unitCostCents??db.products.find(p=>p.id===lot.productId)?.costCents??0;
 }
 function allocation(db,productId,channel,requested,today){
  const list=db.stockLots.filter(l=>l.productId===productId&&l.channel===channel&&l.quantity>0&&usable(l,today))
@@ -103,8 +114,7 @@ function allocation(db,productId,channel,requested,today){
  for(const lot of list){
   if(needed<=0)break;
   const take=Math.min(needed,lot.quantity);needed-=take;
-  const unitCostCents=Number.isInteger(lot.purchaseUnitCostCents)&&lot.purchaseUnitCostCents>=0?
-    lot.purchaseUnitCostCents:(db.products.find(p=>p.id===lot.productId)?.costCents||0);
+  const unitCostCents=stockLotUnitCost(db,lot);
   result.push({lotId:lot.id,code:lot.code,quantity:take,unitCostCents});
  }
  if(needed>0)throw new Error('Saldo insuficiente ou lote vencido no setor selecionado.');
@@ -141,7 +151,7 @@ export function recordConsumption(db,form,today='2026-12-30'){
  }
  const alloc=allocation(db,product.id,'internal',n,today),at=new Date().toISOString(),refId=id('CON');
  const out={id:refId,productId:product.id,procedureId:procedure.id,sessionId:form.sessionId||null,
-   patientId:patientId||form.patientId||null,quantity:n,unitCostCents:product.costCents,
+   patientId:patientId||form.patientId||null,quantity:n,unitCostCents:alloc.every(x=>x.unitCostCents===alloc[0].unitCostCents)?alloc[0].unitCostCents:null,
    totalCostCents:alloc.reduce((total,x)=>total+x.quantity*x.unitCostCents,0),at,
    notes:txt(form.notes).slice(0,180),allocations:alloc};
  db.internalConsumptions.push(out);
@@ -162,7 +172,7 @@ export function recordRetailSale(db,form,today='2026-12-30'){
  // A venda é atômica: todas as alocações são validadas ANTES de qualquer baixa.
  const at=new Date().toISOString(),sale={id:id('SALE'),patientId:patient.id,at,
   lines:prepared.map(({productId,quantity,priceCents,allocations})=>({productId,quantity,unitPriceCents:priceCents,
-   totalCents:priceCents*quantity,allocations})),
+   totalCents:priceCents*quantity,costCents:allocations.reduce((sum,x)=>sum+x.quantity*x.unitCostCents,0),allocations})),
   totalCents:prepared.reduce((sum,p)=>sum+p.quantity*p.priceCents,0),status:'completed'};
  db.retailSales.push(sale);
  for(const p of prepared)applyAllocation(db,p.allocations,{reason:'sale',at,refId:sale.id,patientId:patient.id,costCents:p.costCents,priceCents:p.priceCents});
@@ -173,14 +183,19 @@ export function transferStock(db,form,today='2026-12-30'){
  const to=from==='internal'?'retail':'internal',n=qty(form.quantity);
  const alloc=allocation(db,product.id,from,n,today);
  const byCode=alloc.map(part=>{const origin=db.stockLots.find(l=>l.id===part.lotId);
-  const destination=db.stockLots.find(l=>l.productId===product.id&&l.channel===to&&l.code===origin.code);
-  return {...part,origin,destination};});
+  const originLotId=origin.originLotId||origin.id;
+  // Código de lote sozinho não identifica o custo/validade nem a compra. Só
+  // reunir por mesma origem rastreável, custo e vencimento; demais ficam separados.
+  const destination=db.stockLots.find(l=>l.productId===product.id&&l.channel===to&&l.code===origin.code&&
+   (l.originLotId||l.id)===originLotId&&(l.expiresAt||null)===(origin.expiresAt||null)&&stockLotUnitCost(db,l)===part.unitCostCents);
+  return {...part,origin,destination,originLotId};});
  const at=new Date().toISOString(),refId=id('TRANSFER');
  for(const part of byCode){
   part.origin.quantity-=part.quantity;
   let destination=part.destination;
   if(!destination){destination={id:id('LOT'),productId:product.id,channel:to,code:part.origin.code,
    expiresAt:part.origin.expiresAt,quantity:0,receivedAt:at,
+   originLotId:part.originLotId,unitCostCents:part.unitCostCents,
    purchaseUnitCostCents:part.origin.purchaseUnitCostCents};db.stockLots.push(destination);}
   destination.quantity+=part.quantity;
   db.stockMovements.push({id:id('MOV'),productId:product.id,channel:from,lotId:part.origin.id,quantity:-part.quantity,reason:'transfer_out',at,referenceId:refId,unitCostCents:part.unitCostCents});

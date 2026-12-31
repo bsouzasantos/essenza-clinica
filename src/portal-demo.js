@@ -2,11 +2,12 @@
 // A "visão da paciente" é uma projeção de campos explicitamente liberados, sem login ou isolamento de backend.
 // Uma aplicação real PRECISA de autenticação, permissões no servidor e armazenamento seguro.
 import {stockCounts} from './stock-demo.js';
+import {isCalendarDate} from './domain.js';
 import {progressForPlan} from './demo-care.js';
 
 const getId=p=>p+'-'+(globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,9));
 const portalText=x=>String(x??'').trim();
-const validDate=date=>/^\d{4}-\d{2}-\d{2}$/.test(date)&&!Number.isNaN(new Date(date+'T12:00:00').valueOf())&&new Date(date+'T12:00:00').toISOString().slice(0,10)===date;
+const validDate=isCalendarDate;
 const statuses=['pending','contacted','resolved','declined'];
 export const PORTAL_REQUEST_STATUS=Object.freeze({pending:'Aguardando retorno',contacted:'Em atendimento',resolved:'Concluída',declined:'Não atendida'});
 export function ensureDemoPortal(db){

@@ -4,7 +4,7 @@ import {prettyDate} from './domain.js';
 const clinicalReviewWhen=iso=>iso?new Date(iso).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}):'—';
 export function clinicalReviewMarkup(db,sessionId,{esc,icon,btn,badge},compact=false){
  const r=clinicalReviewReport(db,sessionId),s=r.session;
- const reviewStatus=r.validReview?'Conferência válida':r.staleReview?'Nova conferência necessária':
+ const reviewStatus=r.validReview?'Conferência válida':r.legacyReview?'Conferência histórica registrada':r.staleReview?(s.status==='completed'?'Divergência histórica':'Nova conferência necessária'):
    s.status==='completed'?'Atendimento legado':'Aguardando conferência';
  const rows=r.checks.map(x=>'<div class="clinical-check '+(x.ok?'ok':x.optional?'optional':'missing')+'">'+
  '<span class="clinical-check-icon">'+icon(x.ok?'circleCheck':'warning',17)+'</span>'+
@@ -24,7 +24,8 @@ export function clinicalReviewMarkup(db,sessionId,{esc,icon,btn,badge},compact=f
  '</div>';
  const statusBadge=badge(reviewStatus,r.validReview?'green':r.blockers.length?'amber':'neutral');
  const info=(r.staleReview?'<div class="clinical-review-warning">'+icon('warning',16)+
- 'Os registros clínicos foram alterados após a conferência. Confirme novamente.</div>':
+ (s.status==='completed'?'Há divergência no registro histórico; não reabra automaticamente.':'Os registros clínicos foram alterados após a conferência. Confirme novamente.')+'</div>':
+ r.legacyReview?'<div class="clinical-review-warning">'+icon('info',16)+'Conferência anterior à preservação de versões; a anamnese atual não substitui o histórico.</div>':
  r.blockers.length?'<div class="clinical-review-warning">'+icon('info',16)+
  r.blockers.length+' pendência(s) clínica(s) para encerrar a conferência.</div>':'')+
  (r.administrativePending.length?'<div class="clinical-review-admin-note">'+icon('info',16)+
@@ -36,14 +37,14 @@ export function clinicalReviewMarkup(db,sessionId,{esc,icon,btn,badge},compact=f
  '<div class="clinical-checks">'+rows+'</div>'+
  '<div class="clinical-review-section-title">Registros vinculados</div>'+evidence+
  '<div class="clinical-review-section-title">Valores desta sessão</div>'+finances+
- info+finalActions+
+ info+(r.anamnesisSnapshot?.record?'<p class="clinical-review-note">Anamnese preservada na versão '+esc(r.anamnesisSnapshot.record.version)+' · '+esc(clinicalReviewWhen(r.anamnesisSnapshot.record.reviewedAt))+'</p>':'')+finalActions+
  '<p class="clinical-review-note">A finalização exige os registros clínicos e o valor cobrado por procedimento. O anexo dos termos assinados e o registro do valor recebido são complementos posteriores e não impedem a conclusão.</p></section>';
 }
 export function clinicalPatientMarkup(db,patientId,{esc,icon,btn,badge}){
  const results=clinicalPatientSummary(db,patientId);
  const boxes=results.map(r=>{
   const s=r.session;
-  const state=r.validReview?(r.administrativePending.length?'Clínica concluída · complementos':'Conferido'):s.status==='completed'?'Histórico anterior à V16':
+  const state=r.validReview?(r.administrativePending.length?'Clínica concluída · complementos':'Conferido'):r.legacyReview?'Conferência histórica registrada':s.status==='completed'?(r.staleReview?'Divergência histórica':'Atendimento histórico'):
     r.staleReview?'Conferência vencida':'Em preparação';
   return '<article class="clinical-history-item"><div class="clinical-history-icon">'+icon('clipboard',20)+'</div>'+
  '<div class="clinical-history-main"><span>'+esc(prettyDate(s.date))+' · '+esc(s.id)+'</span>'+
@@ -71,6 +72,8 @@ export function printableClinicalSummary(db,sessionId,esc){
  ['Paciente fictícia',patient?.name],
  ['Identificação da sessão',s.id],
  ['Data',prettyDate(s.date)],
+ ['Profissional vinculada',s.professionalName||db.professionals?.find(p=>p.id===s.professionalId)?.name],
+ ['Versão da anamnese',r.anamnesisSnapshot?.record?'Versão '+r.anamnesisSnapshot.record.version:(r.legacyReview?'Versão histórica não preservada':'Não informado')],
  ['Procedimento',s.data?.procedure||s.service],
  ['Objetivo',s.data?.goal],
  ['Avaliação profissional',s.data?.assessment],
@@ -89,7 +92,7 @@ export function printableClinicalSummary(db,sessionId,esc){
  ['Custo demonstrativo de materiais',brl(r.totalCostCents)],
  ['Complementos administrativos pendentes',r.administrativePending.join(' · ')||'Nenhum'],
  ['Conferência final',r.validReview?'Registrada em '+clinicalReviewWhen(r.reviewedAt):
-   s.status==='completed'?'Atendimento histórico sem confirmação V16':'Pendente / não válida']
+   r.legacyReview?'Registrada em '+clinicalReviewWhen(r.reviewedAt)+' (versão histórica não preservada)':s.status==='completed'?'Atendimento histórico sem conferência verificável':'Pendente / não válida']
  ];
  const rowMarkup=rows.map(([label,value])=>'<tr><th style="padding:10px 12px;text-align:left;vertical-align:top;width:33%;border-bottom:1px solid #e3e9e1;background:#f7f9f6">'+
  esc(label)+'</th><td style="padding:10px 12px;white-space:pre-wrap;overflow-wrap:anywhere;border-bottom:1px solid #e3e9e1">'+text(value)+'</td></tr>').join('');

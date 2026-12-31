@@ -1,5 +1,6 @@
 // Essenza V9/V13 — agenda avançada local, exclusivamente dados fictícios.
 import {scheduleFor,professionalOffers,validateRoomBooking} from './admin-demo.js';
+import {isCalendarDate} from './domain.js';
 export const DEMO_PROFESSIONALS=Object.freeze([
  {id:'PRO-01',name:'Dra. Helena Costa',specialty:'Estética facial',color:'sage',active:true},
  {id:'PRO-02',name:'Dra. Lívia Martins',specialty:'Estética integrativa',color:'rose',active:true},
@@ -10,7 +11,7 @@ export const AGENDA_STATUSES=Object.freeze(['scheduled','confirmed','checked_in'
 const pad=n=>String(n).padStart(2,'0');
 export const toMinutes=time=>{if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(String(time)))return NaN;const [h,m]=time.split(':').map(Number);return h*60+m;};
 export const toTime=n=>pad(Math.floor(n/60))+':'+pad(n%60);
-const isoDate=v=>/^\d{4}-\d{2}-\d{2}$/.test(v)&&!Number.isNaN(new Date(v+'T12:00:00').getTime());
+const isoDate=isCalendarDate;
 export const datePlus=(value,days)=>{
  const d=new Date(value+'T12:00:00');d.setDate(d.getDate()+days);
  return [d.getFullYear(),pad(d.getMonth()+1),pad(d.getDate())].join('-');
@@ -49,7 +50,7 @@ export function ensureAgendaPro(data){
  db.appointments=(data.appointments||[]).map((a,i)=>a.professionalId?{...a}:{...a,professionalId:db.professionals[i%Math.max(db.professionals.length,1)]?.id||null,kind:a.kind||'regular'});
  return db;
 }
-export function validateAppointment(db,input,{exceptId=null}={}){
+export function validateAppointment(db,input,{exceptId=null,skipPatientConflict=false}={}){
  const date=String(input.date||''),time=String(input.time||'');
  const duration=Number(input.duration),start=toMinutes(time);
  const patientId=String(input.patientId||''),professionalId=String(input.professionalId||'');
@@ -64,6 +65,8 @@ export function validateAppointment(db,input,{exceptId=null}={}){
  if(window[2]&&start<window[2][1]&&start+duration>window[2][0])throw new Error('Horário dentro da pausa de almoço.');
  const conflicts=db.appointments.some(a=>a.id!==exceptId&&a.professionalId===professionalId&&a.date===date&&!excludes(a)&&start<endOf(a)&&toMinutes(a.time)<start+duration);
  if(conflicts)throw new Error('Profissional já possui atendimento neste horário.');
+ if(!skipPatientConflict&&db.appointments.some(a=>a.id!==exceptId&&a.patientId===patientId&&a.date===date&&!excludes(a)&&start<endOf(a)&&toMinutes(a.time)<start+duration))
+  throw new Error('Paciente já possui agendamento neste horário.');
  const blocked=db.agendaBlocks.some(b=>b.professionalId===professionalId&&b.date===date&&start<toMinutes(b.end)&&toMinutes(b.start)<start+duration);
  if(blocked)throw new Error('Profissional indisponível neste horário.');
  if(input.returnFromSessionId){
@@ -77,7 +80,7 @@ export function validateAppointment(db,input,{exceptId=null}={}){
  validateRoomBooking(db,{roomId,date,time,duration});
  return {...input,patientId,professionalId,date,time,duration,roomId,kind:input.returnFromSessionId?'return':'regular'};
 }
-export function availableSlots(db,{date,professionalId,duration=60,service=null,roomId=null}){
+export function availableSlots(db,{date,professionalId,patientId=null,duration=60,service=null,roomId=null}){
  if(!isoDate(date))return [];
  const pro=db.professionals.find(p=>p.id===professionalId);
  const fallbackService=service||(db.procedures||[]).find(p=>p.active&&(!pro?.procedureIds||pro.procedureIds.includes(p.id)))?.name||'Avaliação estética';
@@ -85,7 +88,7 @@ export function availableSlots(db,{date,professionalId,duration=60,service=null,
  const result=[];
  for(let m=hours[0];m+duration<=hours[1];m+=15){
   const time=toTime(m);
-  try{validateAppointment(db,{date,time,duration,professionalId,patientId:db.patients[0]?.id,service:fallbackService,roomId});result.push(time);}
+  try{validateAppointment(db,{date,time,duration,professionalId,patientId:patientId||db.patients[0]?.id,service:fallbackService,roomId},{skipPatientConflict:!patientId});result.push(time);}
   catch{}
  }
  return result;

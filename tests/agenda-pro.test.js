@@ -14,10 +14,10 @@ test('mes e semana iniciam segunda-feira sem deslocamento UTC',()=>{
  assert.equal(weekStart('2027-01-01'),'2026-12-28');
  const x=monthDates('2027-01-17');assert.equal(x.length,42);assert.equal(x[0],'2026-12-28');
 });
-test('profissionais diferentes podem atender no mesmo horário',()=>{
+test('profissionais diferentes podem atender pacientes diferentes no mesmo horário',()=>{
  const db=fresh();const a=createAppointment(db,base(db));db.appointments.push(a);
  assert.throws(()=>createAppointment(db,base(db)),/já possui/);
- assert.ok(createAppointment(db,{...base(db),professionalId:db.professionals[1].id}));
+ assert.ok(createAppointment(db,{...base(db),patientId:'P-1002',professionalId:db.professionals[1].id}));
 });
 test('impede domingo e almoço e duração longa',()=>{
  const db=fresh();assert.throws(()=>createAppointment(db,{...base(db),date:'2027-01-03'}),/expediente/);

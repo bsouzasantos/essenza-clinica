@@ -1,13 +1,14 @@
 <!doctype html>
+<!-- Prévia gerada por scripts/build-preview.mjs; não editar manualmente. -->
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#f8f7f4" />
   <meta name="description" content="Protótipo da gestão de clínica de estética, com jornada de atendimento guiada." />
-  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj4KIDxyZWN0IHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiByeD0iNDgiIGZpbGw9IiMyNDNlMzYiLz4KIDxjaXJjbGUgY3g9Ijk2IiBjeT0iOTYiIHI9IjU2IiBmaWxsPSJub25lIiBzdHJva2U9IiNkM2RmY2QiIHN0cm9rZS13aWR0aD0iMiIvPgogPHBhdGggZD0iTTEyNiA1OEg3MnY3Nmg1NU03MiA5Nmg0NSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjRmMmViIiBzdHJva2Utd2lkdGg9IjExIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KIDxwYXRoIGQ9Ik0xMjggNDh2MjEiIHN0cm9rZT0iI2RhYmZhMyIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPC9zdmc+Cg==" type="image/svg+xml" />
   <title>Essenza | Gestão da clínica — Demonstração</title>
   <style>
+/* styles.css */
 :root{color-scheme:light;--ink:#1e312d;--secondary:#697970;--muted:#94a19a;--line:#e8ece7;--line-strong:#dde4dd;--background:#f6f7f4;--surface:#fff;--green:#27483e;--green2:#476e5f;--softgreen:#e9f1e9;--cream:#f1e9dd;--radius:17px;--shadow:0 7px 26px rgba(32,54,45,.028);font-family:'DM Sans',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:14px;font-weight:400;background:var(--background);color:var(--ink);font-synthesis:none}
 *{box-sizing:border-box}body{margin:0;min-width:320px;min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.55}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #adcbbb;outline-offset:2px}a{color:inherit}h1,h2,h3,p{margin-top:0}h1,h2,h3{font-family:'Manrope','DM Sans',sans-serif;letter-spacing:-.045em}h1{font-size:29px;line-height:1.2;margin-bottom:9px;font-weight:800}h2{font-size:17px;line-height:1.35;font-weight:750;margin:0}h3{font-size:20px}p{line-height:1.55}.ic{display:inline-block;vertical-align:middle;flex-shrink:0}#app{min-height:100vh}.app-shell{min-height:100vh;display:flex}.sidebar{background:#fff;width:248px;flex:0 0 248px;min-height:100vh;display:flex;flex-direction:column;padding:28px 15px 18px;border-right:1px solid var(--line);position:sticky;top:0;max-height:100vh;overflow-y:auto;z-index:21}.brand{display:flex;align-items:center;gap:12px;margin:3px 12px 49px}.brand-mark{height:43px;width:43px;border-radius:14px;background:var(--green);display:grid;place-items:center;position:relative}.brand-mark span{color:#f7f4eb;font-size:35px;font-weight:600;font-family:Georgia,serif;line-height:1;margin-top:-7px}.brand-mark i{position:absolute;width:5px;height:5px;background:#e7b895;border-radius:50%;bottom:10px;right:10px}.brand-name{font-family:Georgia,serif;font-size:25px;letter-spacing:-.06em;line-height:1.12;color:#20392f}.brand-dot{color:#d6a684}.brand-caption{font-size:9px;font-weight:800;letter-spacing:.25em;color:#9ca9a1;margin-top:5px}.side-overline{color:#a1afa7;font-size:10px;letter-spacing:.105em;font-weight:800;margin:0 12px 11px}.side-nav{display:flex;flex-direction:column;gap:4px}.nav-link{width:100%;min-height:44px;text-align:left;display:flex;align-items:center;gap:13px;padding:11px 12px;color:#6a7a70;border:0;background:transparent;border-radius:10px;white-space:nowrap;font-weight:600;font-size:13px}.nav-link svg{color:#89988f}.nav-link:hover{background:#f4f7f2;color:#2d5043}.nav-link.active{background:#ecf3ec;color:#254a39;font-weight:750}.nav-link.active svg{color:#397158}.nav-link.dim{color:#9ca8a1}.nav-soon{font-size:9px;background:#f2f3ef;color:#a4ada8;border-radius:5px;padding:3px 5px;margin-left:auto;font-weight:600}.sidebar-bottom{margin-top:auto;padding-top:35px}.side-card{display:flex;align-items:flex-start;gap:10px;background:#eff4ed;border-radius:13px;padding:16px 13px;color:#587b65}.side-card strong{font-size:12px;color:#2e5241}.side-card p{font-size:11px;line-height:1.6;margin:6px 0 0}.reset-demo{border:0;background:none;color:#82948a;font-size:11px;display:flex;align-items:center;gap:7px;padding:14px 8px;width:100%;justify-content:center}.reset-demo:hover{color:#365e4a}.account{border-top:1px solid var(--line);padding:18px 2px 0;display:flex;align-items:center;gap:9px}.account div:nth-child(2){flex:1;display:flex;flex-direction:column;gap:3px;min-width:0}.account strong{font-size:11px}.account span{font-size:10px;color:#9ba69f}.account>.ic{color:#93a198}.main-shell{flex:1;min-width:0}.topbar{height:78px;display:flex;align-items:center;justify-content:space-between;padding:0 42px;border-bottom:1px solid #e8ece8;background:rgba(255,255,255,.62)}.topbar-left,.topbar-right,.today-label{display:flex;align-items:center;gap:20px}.crumb{font-size:12px;color:#99a69f}.crumb strong{color:#355547;font-weight:750}.slash{margin:0 10px;color:#c0c9c1}.today-label{gap:7px;font-size:12px;font-weight:650;color:#62776b}.demo-indicator{border:1px solid #e2e8e0;border-radius:20px;background:#f6f8f4;padding:8px 11px;display:flex;align-items:center;gap:7px;color:#6d8574;font-size:11px;font-weight:650}.demo-indicator span{background:#7aa98b;height:7px;width:7px;border-radius:50%}.top-icon,.menu-toggle{height:35px;width:35px;display:grid;place-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;color:#698175}.menu-toggle{display:none}.content{padding:41px 42px 50px;max-width:1650px;margin:0 auto}.heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:29px}.eyebrow{font-size:10px;letter-spacing:.16em;color:#87a08f;font-weight:800;margin-bottom:11px}.heading>div p{color:#8a9b91;margin:0;font-size:13px}.heading .btn{margin-bottom:1px}.sun{color:#d8ad7b;font-weight:400;font-size:26px}.btn{border:1px solid transparent;border-radius:10px;display:inline-flex;justify-content:center;align-items:center;gap:9px;padding:11px 16px;white-space:nowrap;min-height:40px;font-weight:700;font-size:12px;transition:background .15s,border-color .15s,transform .15s}.btn:hover:not(:disabled){transform:translateY(-1px)}.btn-primary{background:var(--green);color:#fff;box-shadow:0 5px 10px rgba(36,70,55,.09)}.btn-primary:hover{background:#376453}.btn-outline{background:#fff;border-color:#e0e8df;color:#3d5c4b}.btn-outline:hover{background:#f2f7f2}.btn-quiet{background:transparent;color:#4b715f;padding-left:9px;padding-right:9px}.btn-quiet:hover{background:#f1f6f0}.btn-light{color:#2d4e3b;background:#fff}.btn-light:hover{background:#f9fcf8}.stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px;margin-bottom:22px}.stat-card{background:var(--surface);border:1px solid #edf0eb;border-radius:var(--radius);padding:19px 22px;min-height:177px;box-shadow:var(--shadow)}.stat-icon{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;margin-bottom:14px}.stat-icon.sage{background:#e8f1e9;color:#4d8766}.stat-icon.peach{background:#faf0e6;color:#c69461}.stat-icon.lilac{background:#f1edf7;color:#8872ab}.stat-icon.blue{background:#eaf1f6;color:#6c94a5}.stat-label{font-size:12px;font-weight:650;color:#73867a}.stat-number{font-family:'Manrope',sans-serif;font-size:31px;line-height:1.3;font-weight:750;letter-spacing:-.075em;color:#263d31;margin-top:4px}.stat-caption{font-size:11px;color:#a2afa7;margin-top:4px}.dashboard-grid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(275px,.91fr);gap:20px}.panel{background:#fff;border:1px solid #e9efea;border-radius:var(--radius);box-shadow:var(--shadow);min-width:0}.schedule-panel{overflow:hidden;align-self:start}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:24px 24px 21px}.panel-head h2{font-size:16px}.panel-head p{font-size:12px;color:#98a69d;margin:6px 0 0}.panel-head .btn{font-size:11px}.appointments-list{padding:0 24px 13px}.appointment-row{display:flex;align-items:center;gap:15px;border-top:1px solid #f0f2ee;min-height:94px}.appointment-row:last-child{border-bottom:none}.time-block{width:55px;flex:0 0 55px}.time-block span{display:block;font-size:14px;font-weight:800;color:#344e3d}.time-block small{font-size:10px;color:#a0aea2}.line-dot{height:9px;width:9px;border-radius:50%;background:#c4d7c8;position:relative;margin-right:1px;flex:0 0 9px}.line-dot:before{content:'';position:absolute;top:-13px;left:4px;height:10px;width:1px;background:#dae5dc}.line-dot:after{content:'';position:absolute;bottom:-13px;left:4px;height:10px;width:1px;background:#dae5dc}.avatar{height:42px;width:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:14px;font-size:12px;font-weight:800;letter-spacing:.03em}.avatar.small{height:36px;width:36px;flex:0 0 36px;border-radius:12px;font-size:11px}.avatar.large{height:76px;width:76px;flex:0 0 76px;border-radius:23px;font-size:21px}.avatar.lilac{background:#eee8ef;color:#927596}.avatar.sand{background:#f5ecdf;color:#b68b67}.avatar.rose{background:#f7e9e4;color:#bd827a}.avatar.mint{background:#e7f0e8;color:#699078}.appointment-body{min-width:0;flex:1;display:flex;flex-direction:column;gap:5px}.appointment-body strong{font-size:12px;font-weight:800;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.appointment-body span{font-size:11px;color:#9aa99e}.badge{display:inline-flex;align-items:center;justify-content:center;border:1px solid transparent;border-radius:8px;padding:6px 9px;white-space:nowrap;font-size:10px;font-weight:750}.badge.neutral{background:#f5f6f4;color:#8c9b90;border-color:#e7ede7}.badge.green{background:#eaf5ee;color:#5e936c;border-color:#dceee1}.badge.amber{background:#fff5e7;color:#be9868;border-color:#f7e9d0}.right-column{display:flex;flex-direction:column;gap:20px}.focus-card{border-radius:17px;min-height:222px;background:radial-gradient(ellipse at top right,rgba(184,212,179,.22),transparent 45%),linear-gradient(135deg,#315a48,#234438);padding:26px 27px;color:#fff;position:relative;overflow:hidden}.focus-card:after{content:'';border:1px solid rgba(255,255,255,.15);position:absolute;right:-38px;bottom:-92px;width:240px;height:240px;border-radius:50%;box-shadow:0 0 0 28px rgba(255,255,255,.025),0 0 0 58px rgba(255,255,255,.018)}.focus-card>*{position:relative;z-index:1}.focus-overline{font-size:10px;letter-spacing:.14em;color:#b3cfc0;font-weight:800}.focus-card h3{font-size:23px;font-weight:750;line-height:1.23;margin:12px 0 8px;max-width:220px}.focus-card p{font-size:11px;color:#c5dbce;max-width:245px;line-height:1.6;margin-bottom:18px}.focus-card .btn{font-size:11px;min-height:34px;padding:9px 12px}.compact-panel .panel-head{padding-bottom:10px}.ongoing-row,.history-row,.attend-row{display:flex;align-items:center;gap:12px;width:100%;padding:15px 22px;border:0;border-top:1px solid #f1f3ef;background:transparent;color:var(--ink);text-align:left}.ongoing-row:hover,.history-row:hover,.attend-row:hover{background:#fafcf9}.ongoing-row>span,.attend-row-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}.ongoing-row strong,.history-row strong,.attend-row strong{font-size:12px}.ongoing-row small,.history-row small,.attend-row small{font-size:11px;color:#93a398}.ongoing-row>svg:last-child,.history-row>svg:last-child,.attend-row>svg:last-child{color:#a8b6ab}.tiny-empty{font-size:12px;color:#a0ada4;padding:10px 24px 26px}.subtle-footnote{display:flex;gap:8px;align-items:center;color:#98a89d;font-size:11px;padding:18px 4px}.empty{padding:50px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;color:#8da197}.empty>svg{color:#97b3a0;margin-bottom:8px}.empty strong{font-size:13px;color:#475e50}.empty p{font-size:11px;margin:0}.agenda-panel,.patient-panel,.attendance-panel{overflow:hidden}.date-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:25px 26px}.date-nav h2{text-transform:capitalize;font-size:19px}.date-controls{display:flex;align-items:center;gap:5px}.date-controls button{background:#fff;border:1px solid #e3eae3;color:#4b6c57;height:38px;min-width:38px;border-radius:10px;padding:0 10px}.date-controls button:hover{background:#f2f7f2}.today-action{font-size:11px;font-weight:800}.date-input{height:38px;color:#456752;border:1px solid #e3eae3;border-radius:10px;padding:0 8px;font-size:11px}.agenda-overview{display:flex;align-items:center;gap:26px;border-top:1px solid #eef2ed;border-bottom:1px solid #eef2ed;background:#fcfdfa;color:#8ca093;padding:13px 26px}.agenda-overview>div{display:flex;align-items:center;gap:7px;font-size:11px}.agenda-list .appointment-row{min-height:90px}.patient-controls{display:flex;align-items:center;justify-content:space-between;padding:23px 24px;border-bottom:1px solid #edf1ed}.search-field{max-width:430px;width:100%;display:flex;gap:10px;align-items:center;padding:0 13px;height:41px;border:1px solid #e5eae4;border-radius:10px;color:#91a499;background:#fafcf9}.search-field input{background:transparent;border:0;outline:0;flex:1;min-width:0;color:#344d3e;font-size:12px}.search-field input:focus-visible{outline:0}.patient-count{font-size:11px;color:#a0b0a5}.table-scroll{overflow-x:auto}.patients-table{border-collapse:collapse;width:100%;text-align:left;min-width:650px}.patients-table th{background:#fafcf9;color:#a4b1a6;font-size:10px;letter-spacing:.08em;padding:15px 24px;font-weight:800}.patients-table td{padding:16px 24px;border-top:1px solid #f1f3ef;font-size:12px}.patients-table td>small{display:block;color:#a0aca3;font-size:10px;margin-top:5px}.name-with-avatar{display:flex;align-items:center;gap:12px}.name-with-avatar>div:last-child{display:flex;flex-direction:column;gap:5px}.name-with-avatar strong{font-size:12px}.name-with-avatar small{color:#a1b1a6;font-size:10px}.detail-back{margin:-15px 0 17px}.patient-hero{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:24px}.patient-hero-main{display:flex;align-items:center;gap:20px}.patient-hero h1{margin:0 0 8px}.patient-hero p{font-size:12px;color:#93a499;display:flex;align-items:center;gap:4px;margin:0}.detail-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:20px}.detail-grid>.panel{align-self:start}.history-row{min-height:75px}.history-icon{height:37px;width:37px;display:grid;place-items:center;border-radius:11px;background:#eef6ec;color:#64936f}.history-row>div:nth-child(2){flex:1;display:flex;flex-direction:column;gap:5px}.mini-appt{display:flex;gap:5px;flex-direction:column;padding:15px 24px;border-top:1px solid #f0f3ef}.mini-appt .mini-date{font-size:11px;color:#8ca598}.mini-appt strong{font-size:12px}.attend-row{min-height:80px}.attend-row-text{margin-right:auto}.encounter-header{margin-bottom:23px}.encounter-overline{font-size:10px;letter-spacing:.12em;color:#87a08f;font-weight:800;margin-bottom:10px}.encounter-overline span{padding:0 9px}.encounter-title-row{display:flex;align-items:center;justify-content:space-between;gap:10px}.encounter-title-row h1{font-size:27px;margin-bottom:4px}.encounter-title-row p{font-size:12px;color:#9ba99f;margin:0}.encounter-layout{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(245px,.72fr);gap:20px;align-items:start}.step-panel{overflow:hidden}.stepper{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:#fbfcfa;border-bottom:1px solid #eaf0e8;padding:25px 24px}.stepper-step{border:0;background:transparent;display:flex;gap:8px;align-items:center;color:#a1b0a5;font-size:11px;font-weight:750;position:relative;padding:0;text-align:left}.stepper-step:after{content:'';display:block;position:absolute;width:calc(100% - 115px);height:1px;background:#d9e3d9;left:100px;top:17px;z-index:0}.stepper-step:last-child:after{display:none}.stepper-step.is-active{color:#29573e}.stepper-step.is-complete{color:#608b6e}.step-circle{width:34px;height:34px;border-radius:50%;border:1px solid #dce5dd;background:#fff;display:grid;place-items:center;flex:0 0 34px;font-size:11px}.is-active .step-circle{background:#345f48;color:#fff;border-color:#345f48}.is-complete .step-circle{background:#e2f1e7;border-color:#cde6d4;color:#59956c}.step-intro{padding:33px 34px 8px;display:flex;align-items:center;gap:14px}.section-number{width:51px;height:51px;display:grid;place-items:center;color:#67917a;background:#eaf3e9;border-radius:15px;font-family:'Manrope',sans-serif;font-weight:800;font-size:19px}.step-intro h2{font-size:19px}.step-intro p{font-size:12px;color:#9bab9f;margin:7px 0 0}.step-form{padding:15px 34px 36px;display:flex;flex-direction:column;gap:20px}.form-field{display:flex;flex-direction:column;gap:9px;min-width:0}.form-field>span{color:#4b6555;font-size:12px;font-weight:800}.form-field em{color:#cb9b85;font-style:normal}.form-field textarea,.form-field input,.form-field select{width:100%;border:1px solid #e0e9e1;border-radius:11px;padding:12px 14px;background:#fff;font-size:12px;color:#284c35;outline:0;min-height:45px}.form-field textarea{resize:vertical;min-height:105px;line-height:1.6}.form-field textarea::placeholder,.form-field input::placeholder{color:#b1bbb3}.form-field textarea:focus,.form-field input:focus,.form-field select:focus{border-color:#84ab92;box-shadow:0 0 0 3px #e9f2e9}.checkin-box{display:flex;gap:16px;align-items:center;border:1px solid #e5eee4;border-radius:13px;padding:19px;background:#fbfdf9}.checkin-icon{display:grid;place-items:center;background:#e9f4e9;color:#659476;border-radius:11px;width:43px;height:43px;flex-shrink:0}.checkin-box>div:nth-child(2){flex:1}.checkin-box strong{display:block;font-size:13px}.checkin-box p{margin:5px 0 0;font-size:11px;color:#9aaa9f}.checkin-toggle{display:flex;gap:7px;align-items:center;color:#648a6c;font-size:11px;font-weight:800;white-space:nowrap;cursor:pointer}.checkin-toggle input{position:absolute;opacity:0;width:1px;height:1px}.toggle-track{height:23px;width:40px;border-radius:16px;background:#c4cfc4;position:relative;transition:.2s}.toggle-track:after{content:'';height:17px;width:17px;border-radius:50%;background:#fff;position:absolute;top:3px;left:3px;transition:.2s}.checkin-toggle input:checked+.toggle-track{background:#4e8564}.checkin-toggle input:checked+.toggle-track:after{left:20px}.checkin-toggle input:focus-visible+.toggle-track{outline:3px solid #b4c6b5}.info-strip{display:flex;gap:10px;align-items:flex-start;background:#f5f7f3;color:#8ba195;padding:13px 15px;border-radius:10px;font-size:11px;line-height:1.55}.info-strip svg{margin-top:1px}.upload-placeholder{border:1px dashed #dce5dc;border-radius:11px;padding:17px;display:flex;gap:12px;align-items:center;color:#83a08b}.upload-placeholder div{flex:1}.upload-placeholder strong{font-size:12px;color:#526f5c;display:block}.upload-placeholder small{font-size:10px;color:#9dad9f;display:block;margin-top:5px}.review-list{border:1px solid #e7eee5;border-radius:11px;padding:18px;background:#fafcf9}.review-list>strong{display:block;font-size:12px;margin-bottom:12px}.review-line{display:flex;gap:8px;align-items:center;padding:6px 0;font-size:11px}.review-line.missing{color:#b28b69}.review-line.ready{color:#4f9669}.step-bottom{border-top:1px solid #edf1ec;padding:19px 34px;display:flex;align-items:center;justify-content:space-between;gap:15px}.save-label{display:flex;align-items:center;gap:7px;color:#91a399;font-size:11px}.step-actions{display:flex;gap:9px}.encounter-aside{display:flex;flex-direction:column;gap:17px}.context-card{padding:23px}.context-heading{display:flex;align-items:center;justify-content:space-between;color:#a2b0a7;font-size:10px;letter-spacing:.09em;font-weight:800}.context-patient{display:flex;align-items:center;gap:11px;margin-top:20px}.context-patient div:last-child{min-width:0}.context-patient strong{font-size:12px;display:block}.context-patient small{font-size:11px;display:block;color:#9dac9f;margin-top:5px}.context-divider{border-top:1px solid #ecf0ec;margin:20px 0}.context-info{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:15px 0;font-size:11px}.context-info span{color:#a0b0a5}.context-info strong{color:#4c6755;font-weight:750;text-align:right}.context-card .btn{font-size:11px;padding:4px}.help-card{padding:22px;border:1px solid #e3ece2;border-radius:16px;background:#eff5ed;color:#77957d}.help-card h3{color:#43654c;font-size:16px;margin:13px 0 7px}.help-card p{font-size:11px;line-height:1.7;margin:0}.finished-screen{text-align:center;padding:50px 32px 60px}.finish-symbol{width:83px;height:83px;border-radius:25px;color:#578f63;background:#ebf6eb;display:grid;place-items:center;margin:0 auto 22px}.finished-screen h2{font-size:24px;margin-bottom:9px}.finished-screen>p{font-size:12px;color:#8da296}.finish-summary{border:1px solid #e6ede4;border-radius:12px;text-align:left;max-width:500px;padding:23px;margin:27px auto}.finish-summary strong{display:block;font-size:13px}.finish-summary>span{display:block;font-size:11px;color:#91a69a;margin:7px 0 20px}.finish-summary p{font-size:12px;line-height:1.7;color:#68816d}.modal-backdrop{position:fixed;inset:0;background:rgba(23,43,31,.4);z-index:50;display:flex;align-items:center;justify-content:center;padding:22px;backdrop-filter:blur(5px)}.modal{width:min(520px,100%);max-height:min(92vh,780px);overflow-y:auto;background:#fff;border-radius:19px;box-shadow:0 18px 80px rgba(27,53,40,.22);padding:27px}.modal-head{display:flex;align-items:flex-start;justify-content:space-between;border-bottom:1px solid #eff3ee;padding-bottom:18px;margin-bottom:20px}.modal-head h2{font-size:21px}.modal-close{border:0;background:#f4f6f2;border-radius:9px;height:34px;width:34px;color:#698476;display:grid;place-items:center}.modal-form{display:flex;flex-direction:column;gap:18px}.field-row{display:grid;grid-template-columns:1fr 1fr;gap:15px}.modal-actions{margin-top:12px;display:flex;justify-content:flex-end;gap:9px}.choose-list{max-height:360px;overflow-y:auto}.choose-row{background:transparent;border:0;border-bottom:1px solid #eef2ee;display:flex;align-items:center;gap:12px;width:100%;padding:15px 8px;text-align:left;color:#365643;font-weight:750}.choose-row span{flex:1}.choose-row:hover{background:#f8fbf6}.modal-copy{font-size:13px;color:#6b8271;line-height:1.7}.modal-copy p{margin-bottom:12px}.toast{position:fixed;bottom:24px;right:25px;z-index:90;background:#294b39;color:#fff;display:flex;align-items:center;gap:9px;box-shadow:0 12px 35px rgba(24,51,31,.23);border-radius:12px;padding:14px 18px;font-size:12px;font-weight:650;max-width:400px}.toast.danger{background:#8e5e42}.toast[hidden]{display:none!important}.mobile-bottom{display:none}.menu-scrim{display:none}
 @media(max-width:1240px){.sidebar{width:225px;flex-basis:225px}.content{padding:32px 28px}.topbar{padding:0 28px}.stat-grid{gap:12px}.stat-card{padding:18px}.dashboard-grid{grid-template-columns:minmax(0,1.5fr) minmax(240px,1fr)}.appointment-row{gap:10px}.appt-state{display:none}.stepper-step:after{display:none}.stepper{padding:25px 18px}.stepper-step{gap:6px}}
@@ -234,6 +235,9 @@
  .photo-preview-heading{gap:12px}
 }
 
+</style>
+  <style media="(min-width: 721px)">
+/* desktop.css */
 /*
  * Essenza | Refinamento v2 — área de trabalho
  * Somente acima de 720px. A interface mobile aprovada não é alterada.
@@ -403,6 +407,9 @@
   .compact-panel .tiny-empty { color: #849488; }
 }
 
+</style>
+  <style>
+/* documents.css */
 /* Essenza V8 — documentos físicos assinados e digitalização demonstrativa.
    O rodapé de cada página é fixado ao fundo da sua própria folha. */
 .docs-workspace{display:grid;grid-template-columns:minmax(0,1fr);gap:15px;align-items:start}
@@ -543,6 +550,9 @@
  #essenza-print-root .doc-print-page-info{margin-top:8mm!important}
 }
 
+</style>
+  <style>
+/* agenda-pro.css */
 /* Essenza V9 — Agenda avançada. Isolada da experiência mobile já aprovada. */
 .agenda-v9-root{min-width:0}
 .agenda-v9-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:19px}
@@ -689,7 +699,9 @@
  .agenda-v9-day{min-height:49px}
 }
 
-
+</style>
+  <style>
+/* stock.css */
 /* Essenza V10 — módulo único, estoques separados. Componentes responsivos. */
 .v10-root{min-width:0}
 .v10-top{display:flex;justify-content:space-between;align-items:flex-start;gap:17px;margin:0 0 18px;flex-wrap:wrap}
@@ -842,7 +854,9 @@
  .v10-patient-purchases{padding:10px 15px}
 }
 
-
+</style>
+  <style>
+/* portal.css */
 /* Essenza V11 — Portal visual fictício, mobile-first, independente do layout da equipe. */
 .v11-patient-frame{min-height:100vh;background:#f8f8f5;color:#294b39;font-family:inherit}
 .v11-patient-frame *{box-sizing:border-box}
@@ -1052,7 +1066,9 @@
  .v11-product-grid{grid-template-columns:1fr 1fr}
  .v11-patient-nav button{font-size:8px}
 }
-
+</style>
+  <style>
+/* operations.css */
 /* Essenza V12 — Central de Operações, desktop e mobile. */
 .ops-root{min-width:0}
 .ops-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-bottom:18px}
@@ -1200,7 +1216,9 @@
 }
 @media(max-width:350px){.ops-heading-actions .btn{font-size:9px}.ops-tabs button{font-size:9px;padding:9px 6px}}
 
-
+</style>
+  <style>
+/* admin.css */
 /* Essenza V13 — Administração de demonstração, mobile-first e sem login real. */
 .adm-root{min-width:0}
 .adm-hero{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-bottom:17px}
@@ -1319,7 +1337,9 @@
  .adm-modal-proc>div{grid-template-columns:1fr}
 }
 
-
+</style>
+  <style>
+/* finance.css */
 /* Essenza V14 — módulo Financeiro e valores efetivamente cobrados no atendimento */
 .fin-root{min-width:0}
 .fin-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-bottom:19px}
@@ -1449,8 +1469,6 @@
 }
 
 
-
-
 /* V14.1: parcelas, fornecedores e abatimentos parciais */
 .fin-agreements-heading{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
 .fin-agreements-heading h2{font-size:22px;margin:7px 0;color:#355c44;letter-spacing:-.03em}
@@ -1521,7 +1539,15 @@
 .fin-tabs button{font-size:9px}
 }
 
+.fin-plan-ledger{padding:11px 3px;border-top:1px solid #e5ede4}
+.fin-plan-ledger>strong{font-size:10px;color:#567962;display:block;margin:3px 0 9px}
+.fin-plan-ledger>div{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;font-size:10px;color:#849d87}
+.fin-plan-ledger>div strong{color:#527a5b;font-size:10px}
+.fin-plan-ledger>p{font-size:10px;color:#9dac9e}
 
+</style>
+  <style>
+/* communications.css */
 /* Essenza V15 — Comunicação manual e fila de modelos, sem mensageria externa */
 .comm-root{min-width:0}
 .comm-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;margin-bottom:17px}
@@ -1602,14 +1628,9 @@
  .comm-template-row .btn{margin-left:44px;flex:1;justify-content:center}
 }
 
-
-.fin-plan-ledger{padding:11px 3px;border-top:1px solid #e5ede4}
-.fin-plan-ledger>strong{font-size:10px;color:#567962;display:block;margin:3px 0 9px}
-.fin-plan-ledger>div{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;font-size:10px;color:#849d87}
-.fin-plan-ledger>div strong{color:#527a5b;font-size:10px}
-.fin-plan-ledger>p{font-size:10px;color:#9dac9e}
-
-
+</style>
+  <style>
+/* clinical-review.css */
 /* Essenza V16 — Conferência clínica e prontuário fictício consolidado */
 .clinical-review{padding:0;overflow:hidden;border-color:#e1ebe1;margin-top:18px}
 .clinical-review-head{display:flex;align-items:start;justify-content:space-between;gap:13px;flex-wrap:wrap;padding:19px 20px;border-bottom:1px solid #e8efe8}
@@ -1691,7 +1712,9 @@
  #essenza-print-root.essenza-clinical-print-root h2{break-after:avoid;page-break-after:avoid}
 }
 
-
+</style>
+  <style>
+/* attendance-complements.css */
 /* Essenza V16.1 · Complementos pós-atendimento (não bloqueantes) */
 .compl-panel{margin-top:16px;overflow:hidden;min-width:0}
 .compl-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:18px 19px;border-bottom:1px solid #edf1eb;flex-wrap:wrap}
@@ -1753,7 +1776,9 @@
  .clinical-review-admin-note{margin:0 13px 12px}
 }
 
-
+</style>
+  <style>
+/* workflow-integration.css */
 /* V17: verificação de vínculos da demonstração, somente leitura */
 .v17-audit{padding:19px;min-width:0}
 .v17-audit-lead{margin:0 0 14px;font-size:11px;line-height:1.65;color:#839b87}
@@ -1775,9 +1800,10 @@
 </style>
 </head>
 <body>
-<div id="app" aria-live="polite"></div>
-<noscript>Ative JavaScript para usar esta demonstração.</noscript>
-<script type="module">
+  <div id="app" aria-live="polite"></div>
+  <noscript>Ative o JavaScript para abrir esta demonstração.</noscript>
+  <script>
+// Fonte: domain.js
 // Modelo de demonstração: sem dados reais, autenticação ou validade de prontuário.
 const STAGES = Object.freeze([
   { id:'checkin', label:'Chegada', short:'Chegada', description:'Acolhimento e identificação da paciente' },
@@ -1787,13 +1813,18 @@ const STAGES = Object.freeze([
 ]);
 const SERVICES = ['Limpeza de pele','Hidratação facial','Peeling','Microagulhamento','Avaliação estética','Massagem facial','Outro procedimento'];
 const statusLabel = (s) => ({scheduled:'Agendado',checked_in:'Paciente presente',in_progress:'Em atendimento',paused:'Pausado',completed:'Finalizado',cancelled:'Cancelado'}[s] || 'Rascunho');
+// Datas civis devem existir no calendário, sem normalização automática de fevereiro/meses.
+function isCalendarDate(value){
+  return typeof value==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&
+    !Number.isNaN(Date.parse(value+'T12:00:00Z'))&&new Date(value+'T12:00:00Z').toISOString().slice(0,10)===value;
+}
 function todayISO(now=new Date()){const d=new Date(now.getTime()-now.getTimezoneOffset()*60000);return d.toISOString().slice(0,10);}
 function dateOffset(days=0,start=new Date()){const d=new Date(start);d.setDate(d.getDate()+days);return todayISO(d);}
 function formatDate(iso,options={day:'2-digit',month:'short'}){if(!iso)return '—';return new Date(`${iso}T12:00:00`).toLocaleDateString('pt-BR',options);}
 function prettyDate(iso){return iso?formatDate(iso,{day:'2-digit',month:'long',year:'numeric'}):'Não definido';}
 function initials(name=''){return name.trim().split(/\s+/).slice(0,2).map(x=>x[0]?.toUpperCase()||'').join('');}
 function nextStep(index){return Math.min(STAGES.length-1,Math.max(0,index)+1);}
-function createSession(patientId,service,date=todayISO(),identifier=`A-${Date.now()}`){
+function createSession(patientId,service,date=todayISO(),identifier=`A-${Date.now().toString(36)}-${(globalThis.crypto?.randomUUID?.()||Math.random().toString(36).slice(2)).slice(0,8)}`){
   return {id:identifier,patientId,service:service||'Avaliação estética',date,step:0,status:'in_progress',startedAt:new Date().toISOString(),completedAt:null,pausedAt:null,pausedReason:'',events:[],
     data:{checkin:'',arrivalNote:'',goal:'',assessment:'',reviewStatus:'',procedure:service||'Avaliação estética',technique:'',products:'',notes:'',incidentStatus:'',incidentNotes:'',outcome:'',instructions:'',followup:''}};
 }
@@ -1860,7 +1891,7 @@ function appointmentConflicts(appointments,date,time,duration=60,exceptId=null){
   });
 }
 
-
+// Fonte: demo-care.js
 // Essenza: catálogo, planos e linha do tempo EXCLUSIVAMENTE demonstrativos.
 const DEMO_PROCEDURES=Object.freeze([
   {id:'PROC-1',name:'Avaliação estética',category:'Avaliação',duration:45,description:'Consulta inicial e definição de objetivos.',active:true},
@@ -1932,7 +1963,7 @@ function timelineForPatient(db,patientId){
     .sort((a,b)=>Date.parse(b.at)-Date.parse(a.at)||a.id.localeCompare(b.id));
 }
 
-
+// Fonte: anamnesis-demo.js
 // Essenza: anamnese apenas para validacao da experiencia com dados ficticios.
 // Este modulo nao substitui prontuario, assinatura ou avaliacao profissional.
 const DEMO_ANAMNESIS_QUESTIONS=Object.freeze([
@@ -2006,7 +2037,7 @@ function reviewAnamnesis(db,patientId){
   return item;
 }
 
-
+// Fonte: anamnesis-view.js
 // Visualização da anamnese fictícia. Recebe dados e helpers, não acessa backend.
 function anamnesisMarkup(db,p,{esc,icon,badge,btn,getRecord,getStatus}){
  const qs=db.anamnesisTemplate,record=getRecord(db,p.id),status=getStatus(db,p.id);
@@ -2036,7 +2067,7 @@ function anamnesisQuestionModal(){
  return '<form id="anamnesis-question-form" class="modal-form"><label class="form-field"><span>Pergunta <em>*</em></span><input name="label" required minlength="5" maxlength="150" placeholder="Digite uma pergunta fictícia" /></label><label class="form-field"><span>Seção</span><select name="section"><option>Motivo do atendimento</option><option>Histórico informado</option><option>Rotina e cuidados</option><option>Perguntas adicionais</option></select></label><label class="form-field"><span>Tipo da resposta</span><select name="type"><option value="yesno">Sim / Não</option><option value="textarea">Texto livre</option></select></label><label class="form-field"><span>Obrigatoriedade</span><select name="required"><option value="no">Opcional</option><option value="yes">Obrigatória</option></select></label><div class="modal-actions"><button type="button" data-action="close-modal" class="btn btn-outline">Cancelar</button><button type="submit" class="btn btn-primary">Adicionar pergunta</button></div></form>';
 }
 
-
+// Fonte: demo-photos.js
 // Essenza V7. Comparativos de ILUSTRACOES ficticias, sem imagens de pacientes.
 const PHOTO_PALETTES=Object.freeze([
   {id:'sage',name:'Verde suave'},
@@ -2089,7 +2120,7 @@ function photoTimeline(db,patientId){
  return photoPairsForPatient(db,patientId).map(x=>({id:x.id,date:x.dateAfter,title:x.title,procedureId:x.procedureId}));
 }
 
-
+// Fonte: photo-view.js
 // Imagens ilustrativas sinteticas, apenas para testes de interface.
 const ART_COLORS={
  sage:{bg:'#e2ece0',halo:'#b3ceb7',skin:'#e5bd9f',shadow:'#c18e77',hair:'#51473d',cloth:'#799e84',glow:'#f1f7ea'},
@@ -2131,13 +2162,17 @@ function photoGalleryMarkup(db,patientId,ui,{esc,icon,badge,btn,prettyDate}){
  viewer+'<div class="photo-legal">'+icon('info',16)+' Imagens ilustrativas, sem fotografias clínicas. Nada é enviado ou compartilhado.</div>'+
  '<div class="photo-description"><span>OBSERVAÇÕES</span><p>'+esc(selected.notes||'Sem observações adicionais.')+'</p></div></section><aside class="photo-aside"><section class="panel photo-history"><div class="photo-history-head"><h3>Histórico visual</h3><p>Comparativos em ordem cronológica</p></div>'+cards+'</section><section class="photo-info-card">'+icon('shield',20)+'<h3>Privacidade do paciente</h3><p>Este módulo usa apenas ilustrações fictícias. Fotos reais dependerão de armazenamento privado e autorização.</p>'+badge('Portal não habilitado','neutral')+'</section></aside></div>';
 }
-function photoPairModal(db,patientId,{esc,icon}){
+function photoPairModal(db,patientId,{esc,icon,sessionId=null}){
  const patients=(db.patients||[]).map(p=>'<option value="'+esc(p.id)+'" '+(p.id===patientId?'selected':'')+'>'+esc(p.name)+'</option>').join('');
  const procedures=(db.procedures||[]).filter(p=>p.active).map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join('');
+ const sessions=(db.sessions||[]).filter(s=>s.patientId===patientId).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+ const sessionOptions='<option value="">Comparativo geral da paciente</option>'+sessions.map(s=>
+ '<option value="'+esc(s.id)+'" '+(s.id===sessionId?'selected':'')+'>'+esc(s.service)+' · '+esc(s.date)+' · '+esc(s.id)+'</option>').join('');
  const d=new Date(),end=d.toISOString().slice(0,10),start=new Date(d.getTime()-30*86400000).toISOString().slice(0,10);
  return '<form id="photo-pair-form" class="modal-form"><p class="modal-copy">Os dois lados serão ilustrações fictícias. Não envie fotos reais nesta etapa.</p>'+
  '<label class="form-field"><span>Paciente fictícia *</span><select name="patientId" required>'+patients+'</select></label>'+
  '<label class="form-field"><span>Procedimento *</span><select name="procedureId" required>'+procedures+'</select></label>'+
+ '<label class="form-field"><span>Atendimento vinculado (opcional)</span><select name="sessionId">'+sessionOptions+'</select></label>'+
  '<label class="form-field"><span>Título do comparativo *</span><input name="title" required minlength="5" maxlength="120" placeholder="Ex.: Evolução ilustrativa — sessão 1"/></label>'+
  '<div class="field-row"><label class="form-field"><span>Data antes *</span><input type="date" name="dateBefore" required value="'+start+'"/></label><label class="form-field"><span>Data depois *</span><input type="date" name="dateAfter" required value="'+end+'"/></label></div>'+
  '<label class="form-field"><span>Estilo da ilustração</span><select name="palette"><option value="sage">Verde suave</option><option value="rose">Rosé</option><option value="peach">Pêssego</option></select></label>'+
@@ -2145,9 +2180,10 @@ function photoPairModal(db,patientId,{esc,icon}){
  '<div class="modal-actions"><button type="button" data-action="close-modal" class="btn btn-outline">Cancelar</button><button type="submit" class="btn btn-primary">'+icon('check',16)+' Criar comparativo</button></div></form>';
 }
 
-
+// Fonte: demo-documents.js
 // Essenza V8: documentos exclusivamente DEMONSTRATIVOS. Sem assinatura digital ou dados reais.
 // Arquivos de scanner/foto usam IndexedDB do próprio navegador via document-files.js.
+
 const DOC_FIELDS=Object.freeze([
   ['paciente','Paciente'],['procedimento','Procedimento'],['profissional','Profissional'],
   ['data','Data'],['clinica','Clínica'],['numero','Nº do documento']
@@ -2204,18 +2240,32 @@ function paginateDocument(text,maxChars=950){
  }
  flush();return pages.length?pages:['Documento sem conteúdo.'];
 }
+// Procedimento clínico selecionado + procedimentos adicionais efetivamente cobrados.
+function sessionDocumentProcedures(db,session){
+ if(!session)return [];
+ const actual=String(session.data?.procedure||session.service||'').trim();
+ const catalog=(db.procedures||[]).find(p=>p.name===actual);
+ const charges=(db.procedureCharges||[]).filter(c=>c.sessionId===session.id&&c.patientId===session.patientId);
+ const primary=catalog||charges.find(c=>c.procedureName===actual);
+ const ids=new Map();
+ if(primary){const id=catalog?.id||primary.procedureId;ids.set(id,{id,name:actual});}
+ for(const c of charges)if(c.procedureId&&!ids.has(c.procedureId))ids.set(c.procedureId,{id:c.procedureId,name:c.procedureName||c.procedureId});
+ return [...ids.values()];
+}
 function generateDemoDocument(db,{patientId,templateId,procedureId,professional,sessionId=null,clinic='Essenza · Demonstração',date,customText=null}){
  if(!(db.patients||[]).some(x=>x.id===patientId))throw new Error('Paciente fictícia não encontrada.');
  const model=(db.documentTemplates||[]).find(x=>x.id===templateId);
  if(!model)throw new Error('Modelo não encontrado.');
  const proc=(db.procedures||[]).find(x=>x.id===procedureId);
  if(!proc)throw new Error('Procedimento não encontrado.');
- if(sessionId&&!(db.sessions||[]).some(x=>x.id===sessionId&&x.patientId===patientId))
-   throw new Error('A sessão não pertence à paciente.');
+ const linked=sessionId?(db.sessions||[]).find(x=>x.id===sessionId&&x.patientId===patientId):null;
+ if(sessionId&&!linked)throw new Error('A sessão não pertence à paciente.');
+ if(linked&&!sessionDocumentProcedures(db,linked).some(p=>p.id===procedureId))
+   throw new Error('O procedimento do documento não corresponde ao atendimento vinculado.');
  const prof=clean(professional);
  if(prof.length<3||prof.length>100)throw new Error('Informe um nome fictício para o profissional.');
  const d=clean(date)||new Date().toISOString().slice(0,10);
- if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||Number.isNaN(new Date(d+'T12:00:00').valueOf()))
+ if(!isCalendarDate(d))
    throw new Error('Data inválida.');
  const body=customText===null?model.body:String(customText);
  if(body.length<50||body.length>20000)throw new Error('O conteúdo do termo precisa ter entre 50 e 20.000 caracteres.');
@@ -2267,11 +2317,16 @@ function pendingMandatoryDocuments(db,sessionId){
  const session=(db.sessions||[]).find(x=>x.id===sessionId);
  if(!session)return [];
  const required=(db.documentTemplates||[]).filter(x=>x.mandatory);
- return required.filter(t=>!(db.generatedDocuments||[]).some(d=>d.sessionId===sessionId&&d.patientId===session.patientId&&d.templateId===t.id&&d.status==='archived')).map(x=>x.name);
+ const procedures=sessionDocumentProcedures(db,session);
+ // Não considerar um termo de outro procedimento como regularização.
+ // Sessões antigas com procedimento desconhecido permanecem pendentes, sem inventar vínculo.
+ const expected=procedures.length?procedures:[{id:null,name:session.data?.procedure||session.service||'Procedimento não identificado'}];
+ return required.flatMap(t=>expected.filter(p=>!p.id||!(db.generatedDocuments||[]).some(d=>
+  d.sessionId===sessionId&&d.patientId===session.patientId&&d.templateId===t.id&&d.procedureId===p.id&&d.status==='archived'))
+  .map(p=>procedures.length>1?t.name+' · '+p.name:t.name));
 }
 
-
-
+// Fonte: documents-view.js
 // Visualizadores de papel e imagens fictícias, nunca documentos assinados digitalmente.
 const escDefault=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function printableDocumentMarkup(doc,esc=escDefault){
@@ -2323,10 +2378,16 @@ function documentPageMarkup(db,ui,{esc,icon,btn,badge}){
  '<input id="doc-file-camera" type="file" accept="image/*" capture="environment" multiple hidden/>'+
  '<input id="doc-file-upload" type="file" accept="application/pdf,image/png,image/jpeg,image/webp" multiple hidden/>';
 }
+function documentProcedureOptions(db,linked,esc){
+ const eligible=linked?sessionDocumentProcedures(db,linked):(db.procedures||[]).filter(p=>p.active);
+ return eligible.map(p=>'<option value="'+esc(p.id)+'" '+(linked?.data?.procedure===p.name?'selected':'')+'>'+esc(p.name)+'</option>').join('');
+}
 function documentGenerateModal(db,patientId,{esc,sessionId=null}){
  const linked=db.sessions.find(s=>s.id===sessionId&&s.patientId===patientId);
  const patients=db.patients.map(p=>'<option value="'+esc(p.id)+'" '+(p.id===patientId?'selected':'')+'>'+esc(p.name)+'</option>').join('');
- const procedures=db.procedures.filter(p=>p.active).map(p=>'<option value="'+esc(p.id)+'" '+(linked?.data?.procedure===p.name||linked?.service===p.name?'selected':'')+'>'+esc(p.name)+'</option>').join('');
+ const procedures=documentProcedureOptions(db,linked,esc);
+ const professional=linked?.professionalName||db.professionals?.find(x=>x.id===linked?.professionalId)?.name||'';
+
  const templates=db.documentTemplates.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+(p.mandatory?' (obrigatório)':'')+'</option>').join('');
  const sessionOptions='<option value="">Documento geral — sem vínculo com atendimento</option>'+
   db.sessions.filter(s=>s.patientId===patientId).map(s=>'<option value="'+esc(s.id)+'" '+(sessionId===s.id?'selected':'')+'>'+
@@ -2339,7 +2400,7 @@ function documentGenerateModal(db,patientId,{esc,sessionId=null}){
  '<div class="doc-modal-banner">É possível gerar, anexar e conferir o termo <strong>após o atendimento concluído</strong>. Sem vínculo com a sessão, o termo não resolve a pendência daquele atendimento.</div>'+
  '<label class="form-field"><span>Modelo de documento *</span><select name="templateId" required>'+templates+'</select></label>'+
  '<label class="form-field"><span>Procedimento *</span><select name="procedureId" required>'+procedures+'</select></label>'+
- '<label class="form-field"><span>Profissional responsável *</span><input name="professional" required minlength="3" value="Dra. Profissional Exemplo"/></label>'+
+ '<label class="form-field"><span>Profissional responsável *</span><input name="professional" required minlength="3" value="'+esc(professional)+'"/></label>'+
  '<label class="form-field"><span>Data de emissão</span><input type="date" name="date" value="'+new Date().toISOString().slice(0,10)+'" required/></label>'+
  '<div class="modal-actions"><button type="button" class="btn btn-outline" data-action="close-modal">Cancelar</button><button type="submit" class="btn btn-primary">Gerar documento</button></div></form>';
 }
@@ -2355,7 +2416,7 @@ function templateModal(db,templateId,{esc}){
  '<div class="modal-actions"><button type="button" class="btn btn-outline" data-action="close-modal">Cancelar</button><button type="submit" class="btn btn-primary">Salvar modelo</button></div></form>';
 }
 
-
+// Fonte: document-files.js
 // IndexedDB somente no aparelho; não é uma base clínica remota.
 const DATABASE='essenza-demo-doc-files-v8', STORE='blobs';
 function connect(){
@@ -2410,8 +2471,10 @@ async function createSampleScans(count){
  return docs;
 }
 
+// Fonte: agenda-pro.js
+// Essenza V9/V13 — agenda avançada local, exclusivamente dados fictícios.
 
-// Essenza V9 — agenda avançada local, exclusivamente dados fictícios.
+
 const DEMO_PROFESSIONALS=Object.freeze([
  {id:'PRO-01',name:'Dra. Helena Costa',specialty:'Estética facial',color:'sage',active:true},
  {id:'PRO-02',name:'Dra. Lívia Martins',specialty:'Estética integrativa',color:'rose',active:true},
@@ -2422,7 +2485,7 @@ const AGENDA_STATUSES=Object.freeze(['scheduled','confirmed','checked_in','compl
 const pad=n=>String(n).padStart(2,'0');
 const toMinutes=time=>{if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(String(time)))return NaN;const [h,m]=time.split(':').map(Number);return h*60+m;};
 const toTime=n=>pad(Math.floor(n/60))+':'+pad(n%60);
-const isoDate=v=>/^\d{4}-\d{2}-\d{2}$/.test(v)&&!Number.isNaN(new Date(v+'T12:00:00').getTime());
+const isoDate=isCalendarDate;
 const datePlus=(value,days)=>{
  const d=new Date(value+'T12:00:00');d.setDate(d.getDate()+days);
  return [d.getFullYear(),pad(d.getMonth()+1),pad(d.getDate())].join('-');
@@ -2436,7 +2499,14 @@ const monthDates=date=>{
  const start=datePlus(first,-day);
  return Array.from({length:42},(_,i)=>datePlus(start,i));
 };
-function rangeForDay(date){
+function rangeForDay(date,db=null,professionalId=null){
+ const pro=db?.professionals?.find(p=>p.id===professionalId);
+ if(pro?.weeklySchedule){
+  const row=scheduleFor(db,professionalId,date);
+  if(!row)return null;
+  return [toMinutes(row.start),toMinutes(row.end),
+    row.breakStart&&row.breakEnd?[toMinutes(row.breakStart),toMinutes(row.breakEnd)]:null];
+ }
  const day=new Date(date+'T12:00:00').getDay();
  if(day===0)return null;
  if(day===6)return [8*60,12*60,null];
@@ -2454,7 +2524,7 @@ function ensureAgendaPro(data){
  db.appointments=(data.appointments||[]).map((a,i)=>a.professionalId?{...a}:{...a,professionalId:db.professionals[i%Math.max(db.professionals.length,1)]?.id||null,kind:a.kind||'regular'});
  return db;
 }
-function validateAppointment(db,input,{exceptId=null}={}){
+function validateAppointment(db,input,{exceptId=null,skipPatientConflict=false}={}){
  const date=String(input.date||''),time=String(input.time||'');
  const duration=Number(input.duration),start=toMinutes(time);
  const patientId=String(input.patientId||''),professionalId=String(input.professionalId||'');
@@ -2464,11 +2534,13 @@ function validateAppointment(db,input,{exceptId=null}={}){
  if(!isoDate(date))throw new Error('Data inválida.');
  if(!Number.isInteger(duration)||duration<15||duration>240||duration%15!==0)throw new Error('Duração deve estar entre 15 e 240 minutos (passos de 15).');
  if(!Number.isFinite(start)||start%15!==0)throw new Error('Selecione um horário em intervalos de 15 minutos.');
- const window=rangeForDay(date);
+ const window=rangeForDay(date,db,professionalId);
  if(!window||start<window[0]||start+duration>window[1])throw new Error('Fora do expediente da clínica.');
  if(window[2]&&start<window[2][1]&&start+duration>window[2][0])throw new Error('Horário dentro da pausa de almoço.');
  const conflicts=db.appointments.some(a=>a.id!==exceptId&&a.professionalId===professionalId&&a.date===date&&!excludes(a)&&start<endOf(a)&&toMinutes(a.time)<start+duration);
  if(conflicts)throw new Error('Profissional já possui atendimento neste horário.');
+ if(!skipPatientConflict&&db.appointments.some(a=>a.id!==exceptId&&a.patientId===patientId&&a.date===date&&!excludes(a)&&start<endOf(a)&&toMinutes(a.time)<start+duration))
+  throw new Error('Paciente já possui agendamento neste horário.');
  const blocked=db.agendaBlocks.some(b=>b.professionalId===professionalId&&b.date===date&&start<toMinutes(b.end)&&toMinutes(b.start)<start+duration);
  if(blocked)throw new Error('Profissional indisponível neste horário.');
  if(input.returnFromSessionId){
@@ -2477,15 +2549,20 @@ function validateAppointment(db,input,{exceptId=null}={}){
   if(db.appointments.some(a=>a.returnFromSessionId===s.id&&a.id!==exceptId&&!excludes(a)))throw new Error('Já existe retorno agendado desta sessão.');
  }
  if(!String(input.service||'').trim())throw new Error('Selecione o procedimento.');
- return {...input,patientId,professionalId,date,time,duration,kind:input.returnFromSessionId?'return':'regular'};
+ if((db.procedures||[]).length&&!professionalOffers(db,professionalId,input.service))throw new Error('Esta profissional não realiza o procedimento selecionado.');
+ const roomId=String(input.roomId||'')||null;
+ validateRoomBooking(db,{roomId,date,time,duration});
+ return {...input,patientId,professionalId,date,time,duration,roomId,kind:input.returnFromSessionId?'return':'regular'};
 }
-function availableSlots(db,{date,professionalId,duration=60}){
+function availableSlots(db,{date,professionalId,patientId=null,duration=60,service=null,roomId=null}){
  if(!isoDate(date))return [];
- const hours=rangeForDay(date);if(!hours)return [];
+ const pro=db.professionals.find(p=>p.id===professionalId);
+ const fallbackService=service||(db.procedures||[]).find(p=>p.active&&(!pro?.procedureIds||pro.procedureIds.includes(p.id)))?.name||'Avaliação estética';
+ const hours=rangeForDay(date,db,professionalId);if(!hours)return [];
  const result=[];
  for(let m=hours[0];m+duration<=hours[1];m+=15){
   const time=toTime(m);
-  try{validateAppointment(db,{date,time,duration,professionalId,patientId:db.patients[0]?.id,service:'Avaliação estética'});result.push(time);}
+  try{validateAppointment(db,{date,time,duration,professionalId,patientId:patientId||db.patients[0]?.id,service:fallbackService,roomId},{skipPatientConflict:!patientId});result.push(time);}
   catch{}
  }
  return result;
@@ -2494,7 +2571,7 @@ function createAppointment(db,values){
  const item=validateAppointment(db,values);
  return {id:'G-'+(globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2,8)),
   patientId:item.patientId,professionalId:item.professionalId,service:item.service,date:item.date,time:item.time,
-  duration:item.duration,kind:item.kind,returnFromSessionId:item.returnFromSessionId||null,status:'scheduled',
+  duration:item.duration,roomId:item.roomId,kind:item.kind,returnFromSessionId:item.returnFromSessionId||null,status:'scheduled',
   createdAt:new Date().toISOString()};
 }
 function changeAppointmentStatus(db,id,status){
@@ -2534,7 +2611,7 @@ function daySummary(db,date,professionalId='all'){
   returns:list.filter(a=>a.kind==='return').length};
 }
 
-
+// Fonte: agenda-view.js
 const DAYS=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
 const toDate=date=>new Date(date+'T12:00:00');
 const monthLabel=date=>toDate(date).toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
@@ -2569,14 +2646,15 @@ function agendaProMarkup(db,ui,{esc,icon,btn,badge,avatar}){
  };
  const booking=(a)=>{
   const pat=db.patients.find(p=>p.id===a.patientId),pr=db.professionals.find(p=>p.id===a.professionalId);
+  const linked=(db.sessions||[]).find(s=>s.appointmentId===a.id&&['in_progress','paused'].includes(s.status));
   const kind=a.kind==='return'?'<span class="v9-tag return">Retorno</span>':'';
-  const label=a.status==='confirmed'?'Confirmado':a.status==='checked_in'?'Presente':a.status==='cancelled'?'Cancelado':a.status==='no_show'?'Não compareceu':a.status==='completed'?'Finalizado':'Agendado';
+  const label=linked&&a.status!=='checked_in'?'Atendimento aberto':a.status==='confirmed'?'Confirmado':a.status==='checked_in'?'Presente':a.status==='cancelled'?'Cancelado':a.status==='no_show'?'Não compareceu':a.status==='completed'?'Finalizado':'Agendado';
   return '<article class="agenda-v9-appointment '+(['cancelled','no_show'].includes(a.status)?'muted':'')+'">'+
    '<div class="agenda-v9-appointment-time"><strong>'+esc(a.time)+'</strong><small>'+a.duration+' min</small></div>'+
-   '<div class="agenda-v9-appointment-person">'+avatar(pat,'small')+'<div><strong>'+esc(pat?.name||'Paciente')+'</strong><span>'+esc(a.service)+'</span><small>'+esc(pr?.name||'Profissional')+'</small></div></div>'+
+   '<div class="agenda-v9-appointment-person">'+avatar(pat,'small')+'<div><strong>'+esc(pat?.name||'Paciente')+'</strong><span>'+esc(a.service)+'</span><small>'+esc(pr?.name||'Profissional')+(a.roomId?' · '+esc(db.rooms.find(r=>r.id===a.roomId)?.name||'Sala'):'')+'</small></div></div>'+
    '<div class="agenda-v9-appointment-last">'+kind+'<span class="v9-tag status-'+esc(a.status)+'">'+label+'</span>'+
-   '<div class="agenda-v9-actions">'+(a.status==='scheduled'?btn('Confirmar','agenda-confirm','btn btn-quiet','data-id="'+esc(a.id)+'"'):'')+
-   (['scheduled','confirmed'].includes(a.status)?btn('Cancelar','agenda-cancel','btn btn-quiet','data-id="'+esc(a.id)+'"'):'')+
+   '<div class="agenda-v9-actions">'+(!linked&&a.status==='scheduled'?btn('Confirmar','agenda-confirm','btn btn-quiet','data-id="'+esc(a.id)+'"'):'')+
+   (!linked&&['scheduled','confirmed'].includes(a.status)?btn('Cancelar','agenda-cancel','btn btn-quiet','data-id="'+esc(a.id)+'"'):'')+
    (!['cancelled','no_show'].includes(a.status)?btn(icon('chevron',17),'start-appointment','btn btn-outline','data-id="'+esc(a.id)+'"'):'')+
    '</div></div></article>';
  };
@@ -2595,7 +2673,7 @@ function agendaProMarkup(db,ui,{esc,icon,btn,badge,avatar}){
  const availableProf=prof==='all'?pros[0]?.id:prof;
  const slots=availableProf?availableSlots(db,{date,professionalId:availableProf,duration:60}):[];
  const slotPanel='<section class="panel agenda-v9-sidepanel"><div class="agenda-v9-panel-head"><h3>Horários livres</h3><p>'+esc(pros.find(p=>p.id===availableProf)?.name||'Profissional')+' · '+shortDate(date)+'</p></div>'+
- '<div class="agenda-v9-freegrid">'+(slots.length?slots.slice(0,14).map(x=>'<button type="button" data-action="agenda-book-slot" data-time="'+x+'">'+x+'</button>').join(''):'<p>Sem horários disponíveis nesta data.</p>')+'</div><p class="agenda-v9-sidehint">Disponibilidade demonstrativa, das 8h às 18h (pausa 12h–13h). Sábado até 12h.</p></section>';
+ '<div class="agenda-v9-freegrid">'+(slots.length?slots.slice(0,14).map(x=>'<button type="button" data-action="agenda-book-slot" data-time="'+x+'">'+x+'</button>').join(''):'<p>Sem horários disponíveis nesta data.</p>')+'</div><p class="agenda-v9-sidehint">Disponibilidade conforme a escala individual cadastrada em Administração.</p></section>';
  const returnPanel='<section class="panel agenda-v9-sidepanel"><div class="agenda-v9-panel-head"><h3>Retornos sugeridos</h3><p>Gerados pelas datas registradas ao concluir atendimentos.</p></div>'+
  (returns.length?returns.slice(0,4).map(s=>{
  const pat=db.patients.find(p=>p.id===s.patientId);
@@ -2612,15 +2690,20 @@ function agendaAppointmentForm(db,ui,{esc,icon}){
  const pref=ui.agendaPrefill||{},day=pref.date||ui.agendaDate;
  const pId=pref.patientId||ui.patientId||db.patients[0]?.id;
  const proId=pref.professionalId||(ui.agendaProf!=='all'?ui.agendaProf:null)||db.professionals[0]?.id;
+ const selectedPro=db.professionals.find(p=>p.id===proId);
+ const activeService=db.procedures.find(p=>p.name===pref.service&&p.active&&(!selectedPro?.procedureIds||selectedPro.procedureIds.includes(p.id)))?.name||db.procedures.find(p=>p.active&&(!selectedPro?.procedureIds||selectedPro.procedureIds.includes(p.id)))?.name||'';
+ const roomId=pref.roomId||'';
  const professionalOptions=db.professionals.filter(x=>x.active).map(x=>'<option value="'+esc(x.id)+'" '+(x.id===proId?'selected':'')+'>'+esc(x.name)+'</option>').join('');
  const patientOptions=db.patients.map(x=>'<option value="'+esc(x.id)+'" '+(x.id===pId?'selected':'')+'>'+esc(x.name)+'</option>').join('');
- const serviceOptions=db.procedures.filter(x=>x.active).map(x=>'<option value="'+esc(x.name)+'" '+(x.name===pref.service?'selected':'')+'>'+esc(x.name)+'</option>').join('');
- const slots=availableSlots(db,{date:day,professionalId:proId,duration:pref.duration||60});
+ const serviceOptions=db.procedures.filter(x=>x.active&&(!selectedPro?.procedureIds||selectedPro.procedureIds.includes(x.id))).map(x=>'<option value="'+esc(x.name)+'" '+(x.name===activeService?'selected':'')+'>'+esc(x.name)+'</option>').join('');
+ const roomOptions='<option value="">'+(db.clinicSettings?.requireRoom?'Escolha uma sala':'Sem sala definida')+'</option>'+db.rooms.filter(x=>x.active).map(x=>'<option value="'+esc(x.id)+'" '+(x.id===roomId?'selected':'')+'>'+esc(x.name)+'</option>').join('');
+ const slots=availableSlots(db,{date:day,professionalId:proId,patientId:pId,duration:pref.duration||60,service:activeService||null,roomId:roomId||null});
  const timeOptions=slots.map(x=>'<option value="'+x+'" '+(x===pref.time?'selected':'')+'>'+x+'</option>').join('');
  return '<form id="new-appointment-form" class="modal-form"><div class="agenda-v9-modal-hint">Agendamento fictício · verificação por profissional e horário.</div>'+
- '<label class="form-field"><span>Paciente *</span><select name="patientId" required>'+patientOptions+'</select></label>'+
+ '<label class="form-field"><span>Paciente *</span><select name="patientId" id="agenda-form-patient" required>'+patientOptions+'</select></label>'+
  '<label class="form-field"><span>Profissional *</span><select name="professionalId" id="agenda-form-professional" required>'+professionalOptions+'</select></label>'+
- '<label class="form-field"><span>Procedimento *</span><select name="service" required>'+serviceOptions+'</select></label>'+
+ '<label class="form-field"><span>Procedimento *</span><select name="service" id="agenda-form-service" required>'+serviceOptions+'</select></label>'+ 
+ '<label class="form-field"><span>Sala '+(db.clinicSettings?.requireRoom?'*':'(opcional)')+'</span><select id="agenda-form-room" name="roomId" '+(db.clinicSettings?.requireRoom?'required':'')+'>'+roomOptions+'</select></label>'+
  '<div class="field-row"><label class="form-field"><span>Data *</span><input name="date" type="date" id="agenda-form-date" value="'+esc(day)+'" required/></label>'+
  '<label class="form-field"><span>Duração *</span><select name="duration" id="agenda-form-duration">'+[30,45,60,75,90,120].map(n=>'<option value="'+n+'" '+(n===(pref.duration||60)?'selected':'')+'>'+n+' minutos</option>').join('')+'</select></label></div>'+
  '<label class="form-field"><span>Horário disponível *</span><select name="time" id="agenda-form-time" required>'+timeOptions+'</select></label>'+
@@ -2636,12 +2719,10 @@ function agendaBlockForm(db,date,{esc}){
  '<div class="modal-actions"><button class="btn btn-outline" type="button" data-action="close-modal">Cancelar</button><button type="submit" class="btn btn-primary">Bloquear horário</button></div></form>';
 }
 
-
-
-
-
+// Fonte: stock-demo.js
 // Essenza V10: estoque EXCLUSIVAMENTE fictício e local ao navegador.
 // Preços/custos em centavos; lotes e trilha de movimentações em duas destinações separadas.
+
 const STOCK_CHANNELS=Object.freeze(['internal','retail']);
 const DEBIT_REASON=Object.freeze({internal:'consumption',retail:'sale'});
 const PRODUCTS_DEMO=Object.freeze([
@@ -2662,7 +2743,7 @@ const INITIAL_LOTS=[
 ];
 const txt=x=>String(x??'').trim();
 const id=prefix=>prefix+'-'+(globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10));
-const dateISO=d=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&!Number.isNaN(Date.parse(d+'T12:00:00Z'))&&new Date(d+'T12:00:00Z').toISOString().slice(0,10)===d;
+const dateISO=isCalendarDate;
 const centsOf=value=>{
  const str=txt(value).replace(/\s+/g,'').replace(/^R\$/,'').trim();
  if(!/^\d{1,9}([,.]\d{1,2})?$/.test(str))throw new Error('Informe um valor monetário válido, ex.: 49,90.');
@@ -2673,7 +2754,8 @@ const brl=cents=>(Number(cents||0)/100).toLocaleString('pt-BR',{style:'currency'
 function ensureDemoStock(data){
  const products=Array.isArray(data.products)?data.products:PRODUCTS_DEMO.map(p=>({...p}));
  const lots=Array.isArray(data.stockLots)?data.stockLots:INITIAL_LOTS.map(([productId,channel,code,quantity,expiresAt],i)=>({
-   id:'LOT-SEED-'+(i+1),productId,channel,code,quantity,expiresAt,receivedAt:'2026-12-01T10:00:00.000Z'
+   id:'LOT-SEED-'+(i+1),productId,channel,code,quantity,expiresAt,receivedAt:'2026-12-01T10:00:00.000Z',
+   unitCostCents:products.find(p=>p.id===productId)?.costCents||0
  }));
  return {...data,products,stockLots:lots,
    stockMovements:Array.isArray(data.stockMovements)?data.stockMovements:[],
@@ -2732,11 +2814,20 @@ function receiveStock(db,form){
  if(expiresAt&&!dateISO(expiresAt))throw new Error('Validade inválida.');
  if(db.stockLots.some(l=>l.productId===product.id&&l.channel===channel&&l.code===code))
    throw new Error('Lote já registrado nesse setor. Faça uma nova entrada com outro código.');
- const lot={id:id('LOT'),productId:product.id,channel,quantity,code,expiresAt,receivedAt:new Date().toISOString()};
+ const lot={id:id('LOT'),productId:product.id,channel,quantity,code,expiresAt,receivedAt:new Date().toISOString(),unitCostCents:product.costCents};
  db.stockLots.push(lot);
  db.stockMovements.push({id:id('MOV'),productId:product.id,channel,lotId:lot.id,quantity,reason:'receipt',
    at:lot.receivedAt,unitCostCents:product.costCents});
  return lot;
+}
+// Priorizar aquisição efetiva, depois o valor histórico da entrada e só então o catálogo
+// para lotes legados sem registro de custo.
+function stockLotUnitCost(db,lot){
+ const valid=n=>Number.isInteger(n)&&n>=0;
+ if(valid(lot.purchaseUnitCostCents))return lot.purchaseUnitCostCents;
+ if(valid(lot.unitCostCents))return lot.unitCostCents;
+ const receipt=(db.stockMovements||[]).find(m=>m.lotId===lot.id&&['receipt','transfer_in'].includes(m.reason)&&valid(m.unitCostCents));
+ return receipt?.unitCostCents??db.products.find(p=>p.id===lot.productId)?.costCents??0;
 }
 function allocation(db,productId,channel,requested,today){
  const list=db.stockLots.filter(l=>l.productId===productId&&l.channel===channel&&l.quantity>0&&usable(l,today))
@@ -2745,8 +2836,7 @@ function allocation(db,productId,channel,requested,today){
  for(const lot of list){
   if(needed<=0)break;
   const take=Math.min(needed,lot.quantity);needed-=take;
-  const unitCostCents=Number.isInteger(lot.purchaseUnitCostCents)&&lot.purchaseUnitCostCents>=0?
-    lot.purchaseUnitCostCents:(db.products.find(p=>p.id===lot.productId)?.costCents||0);
+  const unitCostCents=stockLotUnitCost(db,lot);
   result.push({lotId:lot.id,code:lot.code,quantity:take,unitCostCents});
  }
  if(needed>0)throw new Error('Saldo insuficiente ou lote vencido no setor selecionado.');
@@ -2783,7 +2873,7 @@ function recordConsumption(db,form,today='2026-12-30'){
  }
  const alloc=allocation(db,product.id,'internal',n,today),at=new Date().toISOString(),refId=id('CON');
  const out={id:refId,productId:product.id,procedureId:procedure.id,sessionId:form.sessionId||null,
-   patientId:patientId||form.patientId||null,quantity:n,unitCostCents:product.costCents,
+   patientId:patientId||form.patientId||null,quantity:n,unitCostCents:alloc.every(x=>x.unitCostCents===alloc[0].unitCostCents)?alloc[0].unitCostCents:null,
    totalCostCents:alloc.reduce((total,x)=>total+x.quantity*x.unitCostCents,0),at,
    notes:txt(form.notes).slice(0,180),allocations:alloc};
  db.internalConsumptions.push(out);
@@ -2804,7 +2894,7 @@ function recordRetailSale(db,form,today='2026-12-30'){
  // A venda é atômica: todas as alocações são validadas ANTES de qualquer baixa.
  const at=new Date().toISOString(),sale={id:id('SALE'),patientId:patient.id,at,
   lines:prepared.map(({productId,quantity,priceCents,allocations})=>({productId,quantity,unitPriceCents:priceCents,
-   totalCents:priceCents*quantity,allocations})),
+   totalCents:priceCents*quantity,costCents:allocations.reduce((sum,x)=>sum+x.quantity*x.unitCostCents,0),allocations})),
   totalCents:prepared.reduce((sum,p)=>sum+p.quantity*p.priceCents,0),status:'completed'};
  db.retailSales.push(sale);
  for(const p of prepared)applyAllocation(db,p.allocations,{reason:'sale',at,refId:sale.id,patientId:patient.id,costCents:p.costCents,priceCents:p.priceCents});
@@ -2815,14 +2905,19 @@ function transferStock(db,form,today='2026-12-30'){
  const to=from==='internal'?'retail':'internal',n=qty(form.quantity);
  const alloc=allocation(db,product.id,from,n,today);
  const byCode=alloc.map(part=>{const origin=db.stockLots.find(l=>l.id===part.lotId);
-  const destination=db.stockLots.find(l=>l.productId===product.id&&l.channel===to&&l.code===origin.code);
-  return {...part,origin,destination};});
+  const originLotId=origin.originLotId||origin.id;
+  // Código de lote sozinho não identifica o custo/validade nem a compra. Só
+  // reunir por mesma origem rastreável, custo e vencimento; demais ficam separados.
+  const destination=db.stockLots.find(l=>l.productId===product.id&&l.channel===to&&l.code===origin.code&&
+   (l.originLotId||l.id)===originLotId&&(l.expiresAt||null)===(origin.expiresAt||null)&&stockLotUnitCost(db,l)===part.unitCostCents);
+  return {...part,origin,destination,originLotId};});
  const at=new Date().toISOString(),refId=id('TRANSFER');
  for(const part of byCode){
   part.origin.quantity-=part.quantity;
   let destination=part.destination;
   if(!destination){destination={id:id('LOT'),productId:product.id,channel:to,code:part.origin.code,
    expiresAt:part.origin.expiresAt,quantity:0,receivedAt:at,
+   originLotId:part.originLotId,unitCostCents:part.unitCostCents,
    purchaseUnitCostCents:part.origin.purchaseUnitCostCents};db.stockLots.push(destination);}
   destination.quantity+=part.quantity;
   db.stockMovements.push({id:id('MOV'),productId:product.id,channel:from,lotId:part.origin.id,quantity:-part.quantity,reason:'transfer_out',at,referenceId:refId,unitCostCents:part.unitCostCents});
@@ -2835,7 +2930,7 @@ function latestStockEvents(db,channel,max=8){
  return db.stockMovements.filter(m=>m.channel===channel).slice().reverse().slice(0,max);
 }
 
-
+// Fonte: stock-view.js
 function stockPanelMarkup(db,ui,{esc,icon,btn,badge,avatar}){
  const channel=ui.stockChannel==='retail'?'retail':'internal',retail=channel==='retail';
  const query=(ui.stockQuery||'').trim().toLocaleLowerCase('pt-BR');
@@ -2916,11 +3011,19 @@ function stockFormMarkup(db,type,ui,{esc,icon}){
  field('minRetail','Mínimo para venda','<input type="number" name="minRetail" value="3" min="0" required/>')+'</div>'+
  field('description','Descrição','<textarea name="description" maxlength="250" rows="3" placeholder="Descrição fictícia"></textarea>')+actions+'</form>';
  if(type==='receive')return '<form id="stock-receive-form" class="modal-form"><p class="v10-modal-note">Entrada de lote e quantidade no destino selecionado.</p>'+
- field('productId','Produto *','<select name="productId" required>'+opts+'</select>')+
+ field('productId','Produto *','<select id="stock-receive-product" name="productId" required>'+opts+'</select>')+
  field('channel','Destino *','<select name="channel"><option value="internal" '+(channel==='internal'?'selected':'')+'>Consumo interno</option><option value="retail" '+(channel==='retail'?'selected':'')+'>Produtos para venda</option></select>')+
  '<div class="field-row">'+field('quantity','Quantidade *','<input type="number" name="quantity" required min="1" max="100000" value="10"/>')+
  field('code','Lote *','<input name="code" required minlength="3" maxlength="60" placeholder="LOTE-2027-A"/>')+'</div>'+
- field('expiresAt','Validade (quando aplicável)','<input type="date" name="expiresAt"/>')+actions+'</form>';
+ field('expiresAt','Validade (quando aplicável)','<input type="date" name="expiresAt"/>')+
+ '<div class="fin-purchase-option"><label><input type="checkbox" name="purchaseOnCredit" value="yes" '+(ui.stockPurchaseMode?'checked':'')+'/>Registrar também como compra a prazo / parcelada</label>'+
+ '<p>Ao marcar, o lote entrará no estoque e uma dívida do fornecedor será criada no Financeiro. Nenhum pagamento será feito automaticamente.</p>'+
+ field('supplierName','Fornecedor fictício','<input name="supplierName" maxlength="110" placeholder="Ex.: Distribuidora Exemplo"/>')+
+ '<div class="field-row">'+field('unitCost','Custo real por unidade (R$)','<input name="unitCost" id="stock-receive-unit-cost" inputmode="decimal" value="'+
+ ((db.products.find(p=>p.id===selected)?.costCents||0)/100).toFixed(2).replace('.',',')+'"/>')+
+ field('installments','Parcelas','<input name="installments" type="number" min="1" max="36" value="3"/>')+'</div>'+
+ field('firstDueDate','Primeiro vencimento','<input name="firstDueDate" type="date" value="'+new Date(Date.now()+30*86400000).toLocaleDateString('sv-SE')+'"/>')+
+ '</div>'+actions+'</form>';
  if(type==='consume')return '<form id="stock-consume-form" class="modal-form"><p class="v10-modal-note">O consumo será lançado somente no estoque interno. Os lotes válidos mais próximos do vencimento são usados primeiro.</p>'+
  field('procedureId','Procedimento *','<select name="procedureId" required>'+proc+'</select>')+
  (ui.stockSessionId?'<input type="hidden" name="sessionId" value="'+esc(ui.stockSessionId)+'"/><div class="v10-modal-note">Consumo vinculado ao atendimento em andamento.</div>':'')+
@@ -2940,17 +3043,16 @@ function patientSalesMarkup(db,patientId,{esc,icon,brl}){
  s.lines.map(l=>'<p>'+esc(db.products.find(p=>p.id===l.productId)?.name||'Produto')+' · '+l.quantity+' × '+esc(brl(l.unitPriceCents))+'</p>').join('')+'</div>').join('')||'<p class="v10-nodata">Ainda não há compras demonstrativas desta paciente.</p>')+'</div></section>';
 }
 
-
-
-
-
+// Fonte: portal-demo.js
 // Essenza V11 — Portal de demonstração. NUNCA utilizar com dados reais.
 // A "visão da paciente" é uma projeção de campos explicitamente liberados, sem login ou isolamento de backend.
 // Uma aplicação real PRECISA de autenticação, permissões no servidor e armazenamento seguro.
 
+
+
 const getId=p=>p+'-'+(globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,9));
 const portalText=x=>String(x??'').trim();
-const validDate=date=>/^\d{4}-\d{2}-\d{2}$/.test(date)&&!Number.isNaN(new Date(date+'T12:00:00').valueOf())&&new Date(date+'T12:00:00').toISOString().slice(0,10)===date;
+const validDate=isCalendarDate;
 const statuses=['pending','contacted','resolved','declined'];
 const PORTAL_REQUEST_STATUS=Object.freeze({pending:'Aguardando retorno',contacted:'Em atendimento',resolved:'Concluída',declined:'Não atendida'});
 function ensureDemoPortal(db){
@@ -3059,8 +3161,10 @@ function clinicPortalQueue(db){
   Number(a.status!=='pending')-Number(b.status!=='pending')||b.createdAt.localeCompare(a.createdAt));
 }
 
-
+// Fonte: portal-view.js
 // V11: Portal da paciente e painel da equipe. Visualização demonstrativa sem autenticação.
+
+
 const fmtDate=iso=>{if(!iso)return '—';const d=new Date(iso+'T12:00:00');return Number.isNaN(d.getTime())?'—':d.toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'});};
 const requestLabel=kind=>kind==='product'?'Produto':'Agendamento';
 function portalPatientMarkup(db,ui,{esc,icon,btn}){
@@ -3123,7 +3227,7 @@ function portalTeamMarkup(db,ui,{esc,icon,btn,badge}){
   return '<div class="v11-queue-row"><span class="v11-queue-icon">'+icon(r.kind==='product'?'bag':'calendar',19)+'</span><div class="v11-queue-main"><strong>'+esc(r.title)+'</strong><small>'+esc(p?.name||'Paciente')+' · '+(r.kind==='product'?'Qtd. '+r.quantity:esc(r.requestedService||'Procedimento')+' — '+esc(r.requestedDate))+'</small></div>'+
   '<div class="v11-queue-actions">'+badge(status,r.status==='pending'?'amber':r.status==='resolved'?'green':'neutral')+
   (['pending','contacted'].includes(r.status)?btn('Em contato','portal-request-contact','btn btn-quiet','data-id="'+esc(r.id)+'"')+
-  btn('Concluir','portal-request-resolve','btn btn-outline','data-id="'+esc(r.id)+'"'):'')+'</div></div>';
+  btn('Tratar pedido','portal-ops','btn btn-outline','data-id="'+esc(r.id)+'"'):'')+'</div></div>';
  }).join('');
  const planRows=plans.map(p=>'<div class="v11-plan-manage"><div><strong>'+esc(p.title)+'</strong><small>'+p.totalSessions+' sessões planejadas</small></div>'+
  (shared.has(p.id)?btn('Retirar acesso','portal-unshare-plan','btn btn-quiet','data-id="'+esc(p.id)+'"'):
@@ -3165,9 +3269,13 @@ function portalRequestModal(db,ui,{esc}){
  '<div class="modal-actions"><button type="button" data-action="close-modal" class="btn btn-outline">Cancelar</button><button type="submit" class="btn btn-primary">Solicitar horário</button></div></form>';
 }
 
-
-
+// Fonte: operations-demo.js
 // Essenza V12 — integração demonstrativa de módulos, sem banco de dados e sem integrações externas.
+
+
+
+
+
 
 const opsId=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
 const terminal=new Set(['resolved','declined']);
@@ -3243,8 +3351,7 @@ function operationsRequestDetail(db,requestId){
   productPrice:product?.priceCents||0};
 }
 
-
-
+// Fonte: operations-view.js
 const pretty=day=>{if(!day)return 'Não definida';const d=new Date(day+'T12:00:00');return Number.isNaN(d.valueOf())?'Não definida':d.toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'});};
 function operationsMarkup(db,ui,{esc,icon,btn,badge}){
  const v=operationsOverview(db,todayISO()),filter=ui.opsFilter||'all';
@@ -3312,7 +3419,7 @@ function operationsAppointmentModal(db,request,{esc,icon}){
  const professional=db.professionals.filter(x=>x.active&&professionalOffers(db,x.id,request.requestedService));
  const professionalId=professional[0]?.id||'';
  const day=request.requestedDate||todayISO();
- const times=availableSlots(db,{date:day,professionalId,duration:60,service:request.requestedService});
+ const times=availableSlots(db,{date:day,professionalId,patientId:request.patientId,duration:60,service:request.requestedService});
  const options=professional.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join('');
  const slots=times.map(t=>'<option value="'+esc(t)+'">'+esc(t)+'</option>').join('');
  return '<form id="ops-appointment-form" class="modal-form"><p class="ops-modal-note">A paciente solicitou um horário. A equipe deve selecionar uma profissional e confirmar um horário disponível. Só então será criado o agendamento.</p>'+
@@ -3338,8 +3445,9 @@ function operationsProductModal(db,request,{esc,icon}){
  '<button type="submit" class="btn btn-primary">'+icon('check',16)+' Registrar entrega e venda</button></div></form>';
 }
 
-
+// Fonte: admin-demo.js
 // Essenza V13 — administração exclusivamente fictícia (sem contas, login ou banco).
+
 const ADMIN_DAYS=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
 const STAFF_ROLES=Object.freeze([
  {id:'admin',name:'Administração',description:'Configuração e gestão geral (simulação)'},
@@ -3501,8 +3609,9 @@ function updateClinicSettings(db,form){
  return db.clinicSettings;
 }
 
-
+// Fonte: admin-view.js
 // Essenza V13 — interface de administração. Todos os cadastros são fictícios.
+
 const weekdays=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
 const small=x=>String(x??'');
 const countActive=items=>items.filter(x=>x.active).length;
@@ -3650,14 +3759,14 @@ function adminModalMarkup(db,ui,{esc,icon}){
  return '';
 }
 
-
-
-
+// Fonte: finance-demo.js
 // Essenza V14 — Financeiro exclusivamente demonstrativo. Sem transações reais.
 // Valores em centavos; receita faturada, pagamentos recebidos e custos são conceitos distintos.
+
+
 const moneyName=v=>String(v??'').trim();
 const nextFinId=prefix=>prefix+'-'+(globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2,10));
-const validDay=v=>/^\d{4}-\d{2}-\d{2}$/.test(v)&&!Number.isNaN(Date.parse(v+'T12:00:00Z'))&&new Date(v+'T12:00:00Z').toISOString().slice(0,10)===v;
+const validDay=isCalendarDate;
 const paymentMethods=['pix','cash','debit','credit','transfer','other'];
 const FINANCE_METHODS=Object.freeze([
  ['pix','Pix'],['cash','Dinheiro'],['debit','Cartão de débito'],
@@ -3825,6 +3934,23 @@ function financeItems(db,{month}={}){
  }
  return items.sort((a,b)=>b.date.localeCompare(a.date));
 }
+// Não estimar retrospectivamente pelo preço atual: vendas antigas usam os
+// movimentos históricos quando a alocação ainda não armazenava o custo.
+function retailSaleCost(db,sale){
+ const lines=sale.lines||[];
+ const valid=n=>Number.isInteger(n)&&n>=0;
+ let cost=0;
+ for(const line of lines){
+  const alloc=line.allocations||[];
+  const moves=(db.stockMovements||[]).filter(m=>m.reason==='sale'&&m.referenceId===sale.id&&m.productId===line.productId);
+  if(alloc.length&&alloc.every(a=>Number.isInteger(a.quantity)&&a.quantity>0&&valid(a.unitCostCents))&&alloc.reduce((n,a)=>n+a.quantity,0)===line.quantity)
+   cost+=alloc.reduce((n,a)=>n+a.quantity*a.unitCostCents,0);
+  else if(moves.length&&moves.every(m=>Number.isInteger(m.quantity)&&m.quantity<0&&valid(m.unitCostCents))&&moves.reduce((n,m)=>n-m.quantity,0)===line.quantity)
+   cost+=moves.reduce((n,m)=>n-m.quantity*m.unitCostCents,0);
+  else return null;
+ }
+ return lines.length?cost:null;
+}
 function financeSummary(db,{month=todayISO().slice(0,7)}={}){
  if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(month))throw new Error('Competência inválida.');
  const list=financeItems(db,{month}),charges=list.filter(x=>x.kind==='session');
@@ -3838,12 +3964,15 @@ function financeSummary(db,{month=todayISO().slice(0,7)}={}){
  const billed=sum(list,'charged'),received=sum(paidDuring,'amountCents');
  const outstandingAll=financeItems(db,{}).reduce((sum,x)=>sum+x.open,0);
  const paidExpenses=sum(expensePayments,'amountCents')+sum(legacyExpensePayments,'amountCents'),materialsCost=sum(costs,'totalCostCents');
+ const retailCosts=(db.retailSales||[]).filter(s=>String(s.at||'').slice(0,7)===month).map(s=>retailSaleCost(db,s));
+ const retailCostIncomplete=retailCosts.some(c=>c===null);
+ const retailCost=retailCosts.reduce((sum,c)=>sum+(c??0),0);
  return {
   month,billedServices:sum(charges,'charged'),billedRetail:sum(list.filter(x=>x.kind==='retail'),'charged'),
   billed,received,
   receivableOpen:outstandingAll,payableOpen:db.financeExpenses.reduce((s,x)=>s+expenseBilling(db,x.id).open,0),
-  dueExpenses:sum(expenses,'amountCents'),paidExpenses,materialsCost,
-  netCash:received-paidExpenses,estimatedGrossMargin:billed-materialsCost,
+  dueExpenses:sum(expenses,'amountCents'),paidExpenses,materialsCost,retailCost,retailCostIncomplete,
+  netCash:received-paidExpenses,estimatedGrossMargin:retailCostIncomplete?null:billed-materialsCost-retailCost,
   items:list,expenses:db.financeExpenses.filter(e=>e.dueDate.slice(0,7)===month)
    .sort((a,b)=>a.dueDate.localeCompare(b.dueDate)),
   receipts:paidDuring
@@ -3872,6 +4001,7 @@ function createInstallmentPlan(db,{kind,referenceId,installments,firstDueDate,no
  if(planForDebt(db,kind,referenceId))throw new Error('Já existe parcelamento ativo para esta dívida.');
  const n=Number(installments);
  if(!Number.isInteger(n)||n<1||n>36)throw new Error('Escolha de 1 a 36 parcelas.');
+ if(n>debt.open)throw new Error('Quantidade de parcelas excede o saldo em centavos. Cada parcela deve ser de pelo menos R$ 0,01.');
  if(!validDay(firstDueDate))throw new Error('Data do primeiro vencimento inválida.');
  const base=Math.floor(debt.open/n),extra=debt.open%n;
  const entries=Array.from({length:n},(_,i)=>({
@@ -3934,7 +4064,7 @@ function createSupplierStockPurchase(db,{productId,channel,quantity,code,expires
   supplierName,productId,sourceLotId:lot.id
  });
  const plan=createInstallmentPlan(draft,{kind:'expense',referenceId:expense.id,installments,firstDueDate,notes});
- lot.financeExpenseId=expense.id;lot.purchaseUnitCostCents=costCents;
+ lot.financeExpenseId=expense.id;lot.purchaseUnitCostCents=costCents;lot.unitCostCents=costCents;
  const movement=draft.stockMovements.find(m=>m.lotId===lot.id&&m.reason==='receipt');
  if(movement){movement.unitCostCents=costCents;movement.referenceId=expense.id;}
  db.stockLots=draft.stockLots;db.stockMovements=draft.stockMovements;
@@ -3942,105 +4072,11 @@ function createSupplierStockPurchase(db,{productId,channel,quantity,code,expires
  return {lot,expense,plan};
 }
 
-
-// Essenza V14.1 — Visualização de acordos e amortizações fictícias, sem bancos.
-
-const instDate=value=>{const d=new Date(value+'T12:00:00');return Number.isNaN(d.getTime())?'—':d.toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'});};
-const instMoney=v=>(v/100).toFixed(2).replace('.',',');
-const instReference=(db,p)=>{
- if(p.kind==='expense'){const exp=db.financeExpenses.find(e=>e.id===p.referenceId);return {title:exp?.description||'Conta do fornecedor',
-  party:exp?.supplierName||'Fornecedor / despesa da clínica'};}
- if(p.kind==='retail'){const sale=db.retailSales.find(s=>s.id===p.referenceId);return {title:'Compra de produtos',party:db.patients.find(x=>x.id===sale?.patientId)?.name||'Cliente fictícia'};}
- const session=db.sessions.find(x=>x.id===p.referenceId);
- return {title:session?.service||'Atendimento',party:db.patients.find(x=>x.id===session?.patientId)?.name||'Cliente fictícia'};
-};
-const financeLabel=kind=>kind==='expense'?'A pagar':kind==='retail'?'Venda de produtos':'Procedimento';
-function financeAgreementsMarkup(db,{esc,icon,btn,badge}){
- const all=(db.financePlans||[]).slice().reverse(),plans=all.filter(x=>x.status==='active'),archived=all.filter(x=>x.status!=='active');
- const totalReceivable=plans.filter(p=>p.kind!=='expense').reduce((a,p)=>a+installmentProgress(db,p).open,0);
- const totalPayable=plans.filter(p=>p.kind==='expense').reduce((a,p)=>a+installmentProgress(db,p).open,0);
- const overdue=plans.reduce((a,p)=>a+installmentProgress(db,p).overdueCents,0);
- const overview='<div class="fin-plan-kpis">'+[
-  ['Acordos ativos',String(plans.length)],['Parcelado a receber',brl(totalReceivable)],
-  ['Parcelado a pagar',brl(totalPayable)],['Vencido em aberto',brl(overdue)]
- ].map(([label,value])=>'<div><span>'+esc(label)+'</span><strong>'+esc(value)+'</strong></div>').join('')+'</div>';
- const planRows=all.map(plan=>{
-  const ref=instReference(db,plan),p=installmentProgress(db,plan),status=plan.status==='renegotiated'?'Renegociado':p.open===0?'Quitado':'Ativo';
-  const rows=p.entries.map(part=>
-   '<div class="fin-plan-installment"><span class="fin-plan-number">'+String(part.number).padStart(2,'0')+'</span>'+
-   '<div><strong>'+instDate(part.dueDate)+'</strong><small>'+(
-    part.openCents===0?'Quitada':part.paidCents?'Pagamento parcial':part.overdue?'Vencida':'Aguardando vencimento')+
-   '</small></div><div class="fin-plan-values"><strong>'+esc(brl(part.amountCents))+'</strong>'+
-   '<small>'+esc(brl(part.openCents))+' em aberto</small></div></div>'
-  ).join('');
-  const historicalPayments=(plan.kind==='expense'?(db.financeExpensePayments||[]):(db.financePayments||[]))
-   .filter(x=>plan.kind==='expense'?x.expenseId===plan.referenceId:
-    x.kind===plan.kind&&x.referenceId===plan.referenceId)
-   .filter(x=>!x.createdAt||x.createdAt>=plan.createdAt)
-   .filter(x=>!plan.replacedAt||!x.createdAt||x.createdAt<=plan.replacedAt)
-   .sort((a,b)=>(a.date||'').localeCompare(b.date||''));
-  const ledger='<div class="fin-plan-ledger"><strong>Histórico de abatimentos</strong>'+
-   (historicalPayments.length?historicalPayments.map(item=>
-    '<div><span>'+instDate(item.date)+' · '+esc(item.method||'Outro')+'</span><strong>'+esc(brl(item.amountCents))+'</strong></div>'
-   ).join(''):'<p>Nenhum pagamento registrado neste acordo.</p>')+'</div>';
-  const action=plan.status==='active'&&p.open>0?(
-   btn(plan.kind==='expense'?'Pagar / abater':'Receber / abater','fin-pay-agreement','btn btn-primary',
-    'data-kind="'+plan.kind+'" data-id="'+esc(plan.referenceId)+'"')+
-   btn('Renegociar','fin-renegotiate','btn btn-outline','data-id="'+esc(plan.id)+'"')
-  ):'';
-  return '<article class="panel fin-plan-card"><div class="fin-plan-card-head"><div><span class="fin-eyebrow">'+financeLabel(plan.kind)+
-   '</span><h3>'+esc(ref.title)+'</h3><p>'+esc(ref.party)+'</p></div>'+badge(status,plan.status!=='active'?'neutral':p.open===0?'green':p.overdueCents?'amber':'neutral')+'</div>'+
-   '<div class="fin-plan-totals"><div><span>Valor acordado</span><strong>'+esc(brl(p.charged))+'</strong></div>'+
-   '<div><span>Abatido</span><strong>'+esc(brl(p.paid))+'</strong></div>'+
-   '<div><span>Saldo parcelado</span><strong>'+esc(brl(p.open))+'</strong></div></div>'+
-   '<div class="fin-plan-progress"><span style="width:'+(p.charged?Math.round(p.paid/p.charged*100):0)+'%"></span></div>'+
-   '<div class="fin-plan-meta"><span>'+plan.installments.length+' parcela(s)</span><span>'+
-   (p.nextDue?'Próximo vencimento: '+instDate(p.nextDue.dueDate):'Acordo quitado')+'</span></div>'+
-   '<details class="fin-plan-details"><summary>Ver parcelas e pagamentos</summary><div>'+rows+ledger+'</div></details>'+
-   (action?'<div class="fin-plan-actions">'+action+'</div>':'')+'</article>';
- }).join('');
- return '<section class="fin-agreements"><div class="fin-agreements-heading"><div><span class="fin-eyebrow">ACORDOS FINANCEIROS</span><h2>Parcelamentos e abatimentos</h2>'+
- '<p>Cada pagamento, mesmo menor que uma parcela, é abatido das parcelas mais antigas. Sem juros ou encargos automáticos.</p></div></div>'+
- overview+'<div class="fin-plan-list">'+(planRows||'<div class="panel fin-plan-empty">'+icon('calendar',28)+
- '<h3>Nenhum acordo cadastrado</h3><p>Nas contas a receber, selecione Parcelar. Para compras da clínica, abra uma despesa ou registre uma entrada parcelada no estoque.</p></div>')+
- '</div></section>';
-}
-function financeAgreementModal(db,{kind,referenceId,planId=null},{esc,icon}){
- const old=planId?(db.financePlans||[]).find(p=>p.id===planId):planForDebt(db,kind,referenceId);
- const bill=kind==='expense'?expenseBilling(db,referenceId):kind==='retail'?retailBilling(db,referenceId):sessionBilling(db,referenceId);
- const ref=instReference(db,{kind,referenceId}),remaining=bill.open;
- const first=new Date();first.setDate(first.getDate()+30);
- const date=first.toLocaleDateString('sv-SE');
- return '<form id="fin-plan-form" class="modal-form"><div class="fin-form-hint">Acordo fictício com parcelas mensais e sem juros. Pagamentos de qualquer valor serão abatidos do saldo, mesmo menores que uma parcela.</div>'+
- '<input type="hidden" name="kind" value="'+esc(kind)+'"/><input type="hidden" name="referenceId" value="'+esc(referenceId)+'"/>'+
- (old?'<input type="hidden" name="planId" value="'+esc(old.id)+'"/>':'')+
- '<div class="fin-install-summary"><div><strong>'+esc(ref.party)+'</strong><small>'+esc(ref.title)+'</small></div>'+
- '<strong>'+esc(brl(remaining))+' pendente</strong></div>'+
- '<div class="field-row"><label class="form-field"><span>Quantidade de parcelas</span><input type="number" name="installments" min="1" max="36" value="3" required/></label>'+
- '<label class="form-field"><span>Primeiro vencimento</span><input type="date" name="firstDueDate" required value="'+date+'"/></label></div>'+
- '<label class="form-field"><span>Observação do acordo (opcional)</span><textarea name="notes" rows="2" maxlength="200" placeholder="Ex.: acordo verbal com cliente ou fornecedor"></textarea></label>'+
- '<div class="fin-form-hint">O valor da dívida não aumenta com este acordo. Para renegociar, será parcelado apenas o saldo não pago; o histórico anterior permanece.</div>'+
- '<div class="modal-actions"><button type="button" class="btn btn-outline" data-action="close-modal">Cancelar</button>'+
- '<button type="submit" class="btn btn-primary">'+icon('check',16)+' '+(old?'Confirmar renegociação':'Criar acordo')+'</button></div></form>';
-}
-function financeExpensePaymentModal(db,expenseId,{esc,icon}){
- const e=db.financeExpenses.find(x=>x.id===expenseId),bill=expenseBilling(db,expenseId);
- const plan=planForDebt(db,'expense',expenseId),progress=plan?installmentProgress(db,plan):null;
- const initial=progress?.nextDue?Math.min(progress.nextDue.openCents,bill.open):bill.open;
- return '<form id="fin-expense-payment-form" class="modal-form"><div class="fin-form-hint">Pague ou abata somente o valor efetivamente entregue ao fornecedor. Você pode pagar menos de uma parcela.</div>'+
- '<input type="hidden" name="expenseId" value="'+esc(expenseId)+'"/><div class="fin-install-summary"><div><strong>'+esc(e.description)+'</strong>'+
- '<small>'+esc(e.supplierName||'Fornecedor fictício')+'</small></div><strong>'+esc(brl(bill.open))+' a pagar</strong></div>'+
- (progress?.nextDue?'<div class="fin-form-hint">Próxima parcela: '+instDate(progress.nextDue.dueDate)+' · Restante: '+esc(brl(progress.nextDue.openCents))+'</div>':'')+
- '<label class="form-field"><span>Valor efetivamente pago (R$)</span><input name="amount" inputmode="decimal" value="'+instMoney(initial)+'" required/></label>'+
- '<div class="field-row"><label class="form-field"><span>Forma de pagamento</span><select name="method">'+FINANCE_METHODS.map(([k,n])=>'<option value="'+k+'">'+n+'</option>').join('')+'</select></label>'+
- '<label class="form-field"><span>Data do pagamento</span><input name="date" type="date" value="'+todayISO()+'" required/></label></div>'+
- '<label class="form-field"><span>Observações (opcional)</span><input name="notes" maxlength="200" placeholder="Ex.: abatimento parcial"/></label>'+
- '<div class="modal-actions"><button type="button" class="btn btn-outline" data-action="close-modal">Cancelar</button>'+
- '<button type="submit" class="btn btn-primary">'+icon('check',16)+' Registrar abatimento</button></div></form>';
-}
-
-
+// Fonte: finance-view.js
 // V14 — Financeiro visual da demonstração. Sem cobrança, emissão fiscal ou dados reais.
+
+
+
 
 const finDate=day=>{if(!day)return '—';const d=new Date(day+'T12:00:00');return Number.isNaN(d.getTime())?'—':d.toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'});};
 const finMoney=cents=>(Number(cents)/100).toFixed(2).replace('.',',');
@@ -4071,9 +4107,10 @@ function financePageMarkup(db,ui,{esc,icon,btn,badge}){
  '<div class="fin-breakdown">'+[
  ['Procedimentos lançados',summary.billedServices],['Vendas de produtos lançadas',summary.billedRetail],
  ['Recebimentos confirmados',summary.received],['Custo de materiais consumidos',summary.materialsCost],
- ['Despesas efetivamente pagas',summary.paidExpenses],['Saldo de caixa simulado',summary.netCash]
- ].map(([name,amount],i)=>'<div class="'+(i===5?'fin-total':'')+'"><span>'+name+'</span><strong>'+esc(brl(amount))+'</strong></div>').join('')+'</div>'+
- '<p class="fin-card-footnote">O saldo considera apenas recebimentos informados menos despesas pagas. Não é lucro contábil e não inclui vendas não recebidas.</p></section>';
+ ['Custo dos produtos vendidos',summary.retailCostIncomplete?null:summary.retailCost],
+ ['Margem bruta estimada',summary.estimatedGrossMargin],['Despesas efetivamente pagas',summary.paidExpenses],['Saldo de caixa simulado',summary.netCash]
+ ].map(([name,amount],i)=>'<div class="'+(i===7?'fin-total':'')+'"><span>'+name+'</span><strong>'+(amount===null?'Custo histórico incompleto':esc(brl(amount)))+'</strong></div>').join('')+'</div>'+
+ '<p class="fin-card-footnote">O saldo considera apenas recebimentos informados menos despesas pagas. A margem estimada deduz materiais consumidos e custo das mercadorias vendidas; não é lucro contábil.</p></section>';
  const allItems=summary.items;
  const openItems=allItems.filter(x=>x.open>0);
  const rows=(items)=>items.map(x=>{
@@ -4194,12 +4231,109 @@ function financeExpenseModal(db,{esc,icon}){
  '<div class="modal-actions"><button type="button" class="btn btn-outline" data-action="close-modal">Cancelar</button><button type="submit" class="btn btn-primary">Registrar conta</button></div></form>';
 }
 
+// Fonte: finance-installments-view.js
+// Essenza V14.1 — Visualização de acordos e amortizações fictícias, sem bancos.
 
 
 
+const instDate=value=>{const d=new Date(value+'T12:00:00');return Number.isNaN(d.getTime())?'—':d.toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'});};
+const instMoney=v=>(v/100).toFixed(2).replace('.',',');
+const instReference=(db,p)=>{
+ if(p.kind==='expense'){const exp=db.financeExpenses.find(e=>e.id===p.referenceId);return {title:exp?.description||'Conta do fornecedor',
+  party:exp?.supplierName||'Fornecedor / despesa da clínica'};}
+ if(p.kind==='retail'){const sale=db.retailSales.find(s=>s.id===p.referenceId);return {title:'Compra de produtos',party:db.patients.find(x=>x.id===sale?.patientId)?.name||'Cliente fictícia'};}
+ const session=db.sessions.find(x=>x.id===p.referenceId);
+ return {title:session?.service||'Atendimento',party:db.patients.find(x=>x.id===session?.patientId)?.name||'Cliente fictícia'};
+};
+const financeLabel=kind=>kind==='expense'?'A pagar':kind==='retail'?'Venda de produtos':'Procedimento';
+function financeAgreementsMarkup(db,{esc,icon,btn,badge}){
+ const all=(db.financePlans||[]).slice().reverse(),plans=all.filter(x=>x.status==='active'),archived=all.filter(x=>x.status!=='active');
+ const totalReceivable=plans.filter(p=>p.kind!=='expense').reduce((a,p)=>a+installmentProgress(db,p).open,0);
+ const totalPayable=plans.filter(p=>p.kind==='expense').reduce((a,p)=>a+installmentProgress(db,p).open,0);
+ const overdue=plans.reduce((a,p)=>a+installmentProgress(db,p).overdueCents,0);
+ const overview='<div class="fin-plan-kpis">'+[
+  ['Acordos ativos',String(plans.length)],['Parcelado a receber',brl(totalReceivable)],
+  ['Parcelado a pagar',brl(totalPayable)],['Vencido em aberto',brl(overdue)]
+ ].map(([label,value])=>'<div><span>'+esc(label)+'</span><strong>'+esc(value)+'</strong></div>').join('')+'</div>';
+ const planRows=all.map(plan=>{
+  const ref=instReference(db,plan),p=installmentProgress(db,plan),status=plan.status==='renegotiated'?'Renegociado':p.open===0?'Quitado':'Ativo';
+  const rows=p.entries.map(part=>
+   '<div class="fin-plan-installment"><span class="fin-plan-number">'+String(part.number).padStart(2,'0')+'</span>'+
+   '<div><strong>'+instDate(part.dueDate)+'</strong><small>'+(
+    part.openCents===0?'Quitada':part.paidCents?'Pagamento parcial':part.overdue?'Vencida':'Aguardando vencimento')+
+   '</small></div><div class="fin-plan-values"><strong>'+esc(brl(part.amountCents))+'</strong>'+
+   '<small>'+esc(brl(part.openCents))+' em aberto</small></div></div>'
+  ).join('');
+  const historicalPayments=(plan.kind==='expense'?(db.financeExpensePayments||[]):(db.financePayments||[]))
+   .filter(x=>plan.kind==='expense'?x.expenseId===plan.referenceId:
+    x.kind===plan.kind&&x.referenceId===plan.referenceId)
+   .filter(x=>!x.createdAt||x.createdAt>=plan.createdAt)
+   .filter(x=>!plan.replacedAt||!x.createdAt||x.createdAt<=plan.replacedAt)
+   .sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+  const ledger='<div class="fin-plan-ledger"><strong>Histórico de abatimentos</strong>'+
+   (historicalPayments.length?historicalPayments.map(item=>
+    '<div><span>'+instDate(item.date)+' · '+esc(item.method||'Outro')+'</span><strong>'+esc(brl(item.amountCents))+'</strong></div>'
+   ).join(''):'<p>Nenhum pagamento registrado neste acordo.</p>')+'</div>';
+  const action=plan.status==='active'&&p.open>0?(
+   btn(plan.kind==='expense'?'Pagar / abater':'Receber / abater','fin-pay-agreement','btn btn-primary',
+    'data-kind="'+plan.kind+'" data-id="'+esc(plan.referenceId)+'"')+
+   btn('Renegociar','fin-renegotiate','btn btn-outline','data-id="'+esc(plan.id)+'"')
+  ):'';
+  return '<article class="panel fin-plan-card"><div class="fin-plan-card-head"><div><span class="fin-eyebrow">'+financeLabel(plan.kind)+
+   '</span><h3>'+esc(ref.title)+'</h3><p>'+esc(ref.party)+'</p></div>'+badge(status,plan.status!=='active'?'neutral':p.open===0?'green':p.overdueCents?'amber':'neutral')+'</div>'+
+   '<div class="fin-plan-totals"><div><span>Valor acordado</span><strong>'+esc(brl(p.charged))+'</strong></div>'+
+   '<div><span>Abatido</span><strong>'+esc(brl(p.paid))+'</strong></div>'+
+   '<div><span>Saldo parcelado</span><strong>'+esc(brl(p.open))+'</strong></div></div>'+
+   '<div class="fin-plan-progress"><span style="width:'+(p.charged?Math.round(p.paid/p.charged*100):0)+'%"></span></div>'+
+   '<div class="fin-plan-meta"><span>'+plan.installments.length+' parcela(s)</span><span>'+
+   (p.nextDue?'Próximo vencimento: '+instDate(p.nextDue.dueDate):'Acordo quitado')+'</span></div>'+
+   '<details class="fin-plan-details"><summary>Ver parcelas e pagamentos</summary><div>'+rows+ledger+'</div></details>'+
+   (action?'<div class="fin-plan-actions">'+action+'</div>':'')+'</article>';
+ }).join('');
+ return '<section class="fin-agreements"><div class="fin-agreements-heading"><div><span class="fin-eyebrow">ACORDOS FINANCEIROS</span><h2>Parcelamentos e abatimentos</h2>'+
+ '<p>Cada pagamento, mesmo menor que uma parcela, é abatido das parcelas mais antigas. Sem juros ou encargos automáticos.</p></div></div>'+
+ overview+'<div class="fin-plan-list">'+(planRows||'<div class="panel fin-plan-empty">'+icon('calendar',28)+
+ '<h3>Nenhum acordo cadastrado</h3><p>Nas contas a receber, selecione Parcelar. Para compras da clínica, abra uma despesa ou registre uma entrada parcelada no estoque.</p></div>')+
+ '</div></section>';
+}
+function financeAgreementModal(db,{kind,referenceId,planId=null},{esc,icon}){
+ const old=planId?(db.financePlans||[]).find(p=>p.id===planId):planForDebt(db,kind,referenceId);
+ const bill=kind==='expense'?expenseBilling(db,referenceId):kind==='retail'?retailBilling(db,referenceId):sessionBilling(db,referenceId);
+ const ref=instReference(db,{kind,referenceId}),remaining=bill.open;
+ const first=new Date();first.setDate(first.getDate()+30);
+ const date=first.toLocaleDateString('sv-SE');
+ return '<form id="fin-plan-form" class="modal-form"><div class="fin-form-hint">Acordo fictício com parcelas mensais e sem juros. Pagamentos de qualquer valor serão abatidos do saldo, mesmo menores que uma parcela.</div>'+
+ '<input type="hidden" name="kind" value="'+esc(kind)+'"/><input type="hidden" name="referenceId" value="'+esc(referenceId)+'"/>'+
+ (old?'<input type="hidden" name="planId" value="'+esc(old.id)+'"/>':'')+
+ '<div class="fin-install-summary"><div><strong>'+esc(ref.party)+'</strong><small>'+esc(ref.title)+'</small></div>'+
+ '<strong>'+esc(brl(remaining))+' pendente</strong></div>'+
+ '<div class="field-row"><label class="form-field"><span>Quantidade de parcelas</span><input type="number" name="installments" min="1" max="'+Math.min(36,remaining)+'" value="'+Math.min(3,remaining)+'" required/></label>'+
+ '<label class="form-field"><span>Primeiro vencimento</span><input type="date" name="firstDueDate" required value="'+date+'"/></label></div>'+
+ '<label class="form-field"><span>Observação do acordo (opcional)</span><textarea name="notes" rows="2" maxlength="200" placeholder="Ex.: acordo verbal com cliente ou fornecedor"></textarea></label>'+
+ '<div class="fin-form-hint">O valor da dívida não aumenta com este acordo. Para renegociar, será parcelado apenas o saldo não pago; o histórico anterior permanece.</div>'+
+ '<div class="modal-actions"><button type="button" class="btn btn-outline" data-action="close-modal">Cancelar</button>'+
+ '<button type="submit" class="btn btn-primary">'+icon('check',16)+' '+(old?'Confirmar renegociação':'Criar acordo')+'</button></div></form>';
+}
+function financeExpensePaymentModal(db,expenseId,{esc,icon}){
+ const e=db.financeExpenses.find(x=>x.id===expenseId),bill=expenseBilling(db,expenseId);
+ const plan=planForDebt(db,'expense',expenseId),progress=plan?installmentProgress(db,plan):null;
+ const initial=progress?.nextDue?Math.min(progress.nextDue.openCents,bill.open):bill.open;
+ return '<form id="fin-expense-payment-form" class="modal-form"><div class="fin-form-hint">Pague ou abata somente o valor efetivamente entregue ao fornecedor. Você pode pagar menos de uma parcela.</div>'+
+ '<input type="hidden" name="expenseId" value="'+esc(expenseId)+'"/><div class="fin-install-summary"><div><strong>'+esc(e.description)+'</strong>'+
+ '<small>'+esc(e.supplierName||'Fornecedor fictício')+'</small></div><strong>'+esc(brl(bill.open))+' a pagar</strong></div>'+
+ (progress?.nextDue?'<div class="fin-form-hint">Próxima parcela: '+instDate(progress.nextDue.dueDate)+' · Restante: '+esc(brl(progress.nextDue.openCents))+'</div>':'')+
+ '<label class="form-field"><span>Valor efetivamente pago (R$)</span><input name="amount" inputmode="decimal" value="'+instMoney(initial)+'" required/></label>'+
+ '<div class="field-row"><label class="form-field"><span>Forma de pagamento</span><select name="method">'+FINANCE_METHODS.map(([k,n])=>'<option value="'+k+'">'+n+'</option>').join('')+'</select></label>'+
+ '<label class="form-field"><span>Data do pagamento</span><input name="date" type="date" value="'+todayISO()+'" required/></label></div>'+
+ '<label class="form-field"><span>Observações (opcional)</span><input name="notes" maxlength="200" placeholder="Ex.: abatimento parcial"/></label>'+
+ '<div class="modal-actions"><button type="button" class="btn btn-outline" data-action="close-modal">Cancelar</button>'+
+ '<button type="submit" class="btn btn-primary">'+icon('check',16)+' Registrar abatimento</button></div></form>';
+}
 
+// Fonte: communications-demo.js
 // Essenza V15 — Central de comunicação 100% local e fictícia.
 // Nunca envia WhatsApp, SMS, e-mail ou notificações reais.
+
 const COMMS_DEFAULT_TEMPLATES=Object.freeze([
  {id:'COM-TPL-CONF',kind:'confirmation',name:'Confirmação de agendamento',
  body:'Olá, {{paciente}}! Seu horário na {{clinica}} está agendado para {{data}}, às {{horario}}. Caso precise remarcar, fale com a equipe.'},
@@ -4297,7 +4431,7 @@ function communicationStats(db,today=todayISO()){
   copied:messages.filter(m=>m.status==='copied').length,sent:messages.filter(m=>m.status==='sent_manual').length};
 }
 
-
+// Fonte: communications-view.js
 const commDate=d=>{if(!d)return '—';const x=new Date(d+'T12:00:00');return Number.isNaN(x.getTime())?'—':x.toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'});};
 const commStatus=status=>({pending:'Pendente',copied:'Copiada',sent_manual:'Enviada manualmente',dismissed:'Dispensada'}[status]||status);
 function communicationsPageMarkup(db,ui,{esc,icon,btn,badge}){
@@ -4361,12 +4495,241 @@ function communicationsTemplateModal(db,templateId,{esc,icon}){
  '<button type="submit" class="btn btn-primary">'+icon('check',16)+' Salvar modelo</button></div></form>';
 }
 
+// Fonte: clinical-review.js
+// Essenza V16 — conferência clínica consolidada, EXCLUSIVAMENTE fictícia e local.
+// Não equivale a assinatura, prontuário legal ou auditoria verificável.
 
 
 
 
+const CHECKS=Object.freeze([
+ ['checkin','Chegada identificada'],['anamnesis','Anamnese revisada'],
+ ['assessment','Avaliação registrada'],['documents','Termos físicos arquivados'],
+ ['procedure','Procedimento e intercorrências'],['billing','Valores cobrados informados'],
+ ['closing','Resultado e orientações finais']
+]);
+const reviewText=value=>String(value??'').trim();
+const sortRecords=arr=>(arr||[]).slice().sort((a,b)=>String(a.id).localeCompare(String(b.id)));
+function ensureClinicalReview(db){
+ return {...db,sessions:(db.sessions||[]).map(s=>({
+  ...s,
+  clinicalReview:s.clinicalReview&&typeof s.clinicalReview==='object'?s.clinicalReview:null,
+  events:Array.isArray(s.events)?s.events:[]
+ }))};
+}
+function relevantEvidence(db,s){
+ const charges=sortRecords((db.procedureCharges||[]).filter(x=>x.sessionId===s.id));
+ const consumption=sortRecords((db.internalConsumptions||[]).filter(x=>x.sessionId===s.id));
+ const photos=sortRecords((db.photoPairs||[]).filter(x=>x.sessionId===s.id&&x.patientId===s.patientId));
+ const anam=(db.anamnesisRecords||[]).find(x=>x.patientId===s.patientId);
+ return {charges:charges.map(x=>({id:x.id,procedureId:x.procedureId,unitPriceCents:x.unitPriceCents,quantity:x.quantity,notes:x.notes})),
+  consumption:consumption.map(x=>({id:x.id,productId:x.productId,quantity:x.quantity,totalCostCents:x.totalCostCents})),
+  photos:photos.map(x=>({id:x.id,procedureId:x.procedureId,dateBefore:x.dateBefore,dateAfter:x.dateAfter})),
+  anamnesis:anam?{id:anam.id,version:anam.version,reviewedVersion:anam.reviewedVersion,reviewedAt:anam.reviewedAt}:null};
+}
+function clinicalReviewFingerprint(db,s){
+ if(!s)throw new Error('Atendimento não encontrado.');
+ const evidence=s.status==='completed'&&s.clinicalReview?.snapshot?.evidence?
+  s.clinicalReview.snapshot.evidence:relevantEvidence(db,s);
+ const payload=JSON.stringify({id:s.id,patientId:s.patientId,service:s.service,
+  data:s.data||{},evidence});
+ // Impressão digital LOCAL usada apenas para detectar alterações acidentais no protótipo.
+ let value=2166136261;
+ for(let i=0;i<payload.length;i++){value^=payload.charCodeAt(i);value=Math.imul(value,16777619);}
+ return 'demo-v16-'+(value>>>0).toString(16).padStart(8,'0');
+}
+function clinicalReviewReport(db,sessionId){
+ const s=(db.sessions||[]).find(x=>x.id===sessionId);
+ if(!s)throw new Error('Atendimento não encontrado.');
+ const patient=db.patients.find(x=>x.id===s.patientId);
+ const review=s.clinicalReview||null;
+ const historical=s.status==='completed';
+ const snapshot=historical?review?.snapshot:null;
+ const legacyReview=historical&&!!review?.checkedAt&&!snapshot;
+ const anam=snapshot?.anamnesis?.status||getAnamnesisStatus(db,s.patientId);
+ const docsPending=pendingMandatoryDocuments(db,s.id),billing=sessionBilling(db,s.id);
+ const docCount=(db.generatedDocuments||[]).filter(d=>d.sessionId===s.id&&d.status==='archived').length;
+ const consumption=(db.internalConsumptions||[]).filter(x=>x.sessionId===s.id);
+ const photos=(db.photoPairs||[]).filter(x=>x.sessionId===s.id&&x.patientId===s.patientId);
+ const stage={0:stageRequirements(s,0),1:stageRequirements(s,1),2:stageRequirements(s,2),3:stageRequirements(s,3)};
+ const pending={
+  checkin:stage[0],anamnesis:legacyReview?['Versão histórica da anamnese não foi preservada.']:anam.reviewed?[]:['Anamnese pendente de conferência profissional.'],
+  assessment:stage[1],documents:docsPending.map(x=>'Termo obrigatório: '+x),
+  procedure:stage[2],billing:missingProcedureCharges(db,s),closing:stage[3]
+ };
+ const checks=CHECKS.map(([id,label])=>({id,label,
+  ok:pending[id].length===0,missing:pending[id],optional:id==='documents'}));
+ // Termos físicos assinados podem ser anexados depois da finalização clínica.
+ const blockers=historical?[]:checks.filter(x=>!x.optional&&!x.ok).flatMap(x=>x.missing);
+ const administrativePending=checks.filter(x=>x.optional&&!x.ok).flatMap(x=>x.missing);
+ if(billing.open>0)administrativePending.push('Pagamento pendente: saldo a receber.');
+ const fingerprint=clinicalReviewFingerprint(db,s);
+ const validReview=!!review?.checkedAt&&review.fingerprint===fingerprint&&!legacyReview;
+ const cost=consumption.reduce((a,x)=>a+Number(x.totalCostCents||0),0);
+ return {
+  session:s,patient,checks,blockers,administrativePending,ready:!blockers.length,validReview,
+  staleReview:!!review?.checkedAt&&!validReview&&!legacyReview,legacyReview,anamnesisSnapshot:snapshot?.anamnesis||null,reviewedAt:review?.checkedAt||null,
+  docsArchived:docCount,photos:photos.length,consumptions:consumption.length,
+  totalCostCents:cost,chargeCount:billing.charges.length,
+  billedCents:billing.charged,paidCents:billing.paid,openCents:billing.open,
+  timeline:(s.events||[]).slice().reverse(),
+  fingerprint
+ };
+}
+function confirmClinicalReview(db,sessionId){
+ const r=clinicalReviewReport(db,sessionId),s=r.session;
+ if(s.status!=='in_progress'||s.step!==3)throw new Error('A conferência final só pode ser feita na última etapa do atendimento em andamento.');
+ if(r.blockers.length)throw new Error('Pendência para conferir: '+r.blockers[0]);
+ const now=new Date().toISOString();
+ // Copiar a versão e as respostas conferidas, sem depender de alterações futuras da ficha.
+ const snapshot=JSON.parse(JSON.stringify({
+  evidence:relevantEvidence(db,s),
+  anamnesis:{record:getAnamnesisRecord(db,s.patientId),questions:db.anamnesisTemplate||[],
+   status:getAnamnesisStatus(db,s.patientId)}
+ }));
+ s.clinicalReview={checkedAt:now,fingerprint:r.fingerprint,kind:'manual-demo',snapshot};
+ s.events.push({type:'clinical_review',details:'Conferência final confirmada na demonstração',at:now});
+ return s.clinicalReview;
+}
+function assertClinicalFinalization(db,sessionId){
+ const r=clinicalReviewReport(db,sessionId);
+ if(r.blockers.length)throw new Error('Conferência incompleta: '+r.blockers[0]);
+ if(!r.validReview)throw new Error(r.staleReview?
+  'Registros alterados após a conferência. Confirme novamente antes de finalizar.':
+  'Confirme a conferência clínica final antes de finalizar.');
+ return r;
+}
+function clinicalPatientSummary(db,patientId){
+ if(!(db.patients||[]).some(x=>x.id===patientId))throw new Error('Paciente não encontrada.');
+ return (db.sessions||[]).filter(x=>x.patientId===patientId)
+  .sort((a,b)=>String(b.startedAt||b.date).localeCompare(String(a.startedAt||a.date)))
+  .map(x=>clinicalReviewReport(db,x.id));
+}
+function summarizeClinicalEvents(db,sessionId){
+ const r=clinicalReviewReport(db,sessionId);
+ return r.timeline.map(e=>({label:({
+   started:'Atendimento iniciado',stage:'Etapa registrada',
+   paused:'Atendimento pausado',resumed:'Atendimento retomado',
+   clinical_review:'Conferência final registrada',completed:'Atendimento concluído'
+  })[e.type]||'Registro de etapa',at:e.at,details:reviewText(e.details)}));
+}
+
+// Fonte: clinical-review-view.js
+const clinicalReviewWhen=iso=>iso?new Date(iso).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}):'—';
+function clinicalReviewMarkup(db,sessionId,{esc,icon,btn,badge},compact=false){
+ const r=clinicalReviewReport(db,sessionId),s=r.session;
+ const reviewStatus=r.validReview?'Conferência válida':r.legacyReview?'Conferência histórica registrada':r.staleReview?(s.status==='completed'?'Divergência histórica':'Nova conferência necessária'):
+   s.status==='completed'?'Atendimento legado':'Aguardando conferência';
+ const rows=r.checks.map(x=>'<div class="clinical-check '+(x.ok?'ok':x.optional?'optional':'missing')+'">'+
+ '<span class="clinical-check-icon">'+icon(x.ok?'circleCheck':'warning',17)+'</span>'+
+ '<div><strong>'+esc(x.label)+(x.optional?' · Complemento':'')+'</strong><small>'+esc(x.ok?'Conferido no registro de demonstração':x.missing[0]+(x.optional?' — não bloqueia finalização':''))+'</small></div></div>').join('');
+ const evidence='<div class="clinical-evidence-stats">'+[
+ ['Termos arquivados',r.docsArchived],['Comparativos ilustrativos',r.photos],
+ ['Itens consumidos',r.consumptions],['Procedimentos cobrados',r.chargeCount]
+ ].map(([label,num])=>'<div><strong>'+num+'</strong><small>'+label+'</small></div>').join('')+'</div>';
+ const finances='<div class="clinical-finance-totals">'+[
+ ['Cobrado',r.billedCents],['Recebido',r.paidCents],
+ ['A receber',r.openCents],['Custo de materiais',r.totalCostCents]
+ ].map(([label,amount])=>'<div><small>'+label+'</small><strong>'+esc(brl(amount))+'</strong></div>').join('')+'</div>';
+ const finalActions='<div class="clinical-review-actions">'+
+ (s.status==='in_progress'&&s.step===3?btn(icon('check',16)+(r.validReview?' Conferir novamente':' Confirmar conferência'),
+  'clinical-confirm','btn btn-primary','data-id="'+esc(s.id)+'" '+(!r.ready?'disabled':'')):'')+
+ btn(icon('file',16)+' Imprimir resumo','clinical-print','btn btn-outline','data-id="'+esc(s.id)+'"')+
+ '</div>';
+ const statusBadge=badge(reviewStatus,r.validReview?'green':r.blockers.length?'amber':'neutral');
+ const info=(r.staleReview?'<div class="clinical-review-warning">'+icon('warning',16)+
+ (s.status==='completed'?'Há divergência no registro histórico; não reabra automaticamente.':'Os registros clínicos foram alterados após a conferência. Confirme novamente.')+'</div>':
+ r.legacyReview?'<div class="clinical-review-warning">'+icon('info',16)+'Conferência anterior à preservação de versões; a anamnese atual não substitui o histórico.</div>':
+ r.blockers.length?'<div class="clinical-review-warning">'+icon('info',16)+
+ r.blockers.length+' pendência(s) clínica(s) para encerrar a conferência.</div>':'')+
+ (r.administrativePending.length?'<div class="clinical-review-admin-note">'+icon('info',16)+
+ r.administrativePending.length+' complemento(s) administrativo(s) pendente(s). Poderão ser resolvidos depois da finalização.</div>':'');
+ return '<section class="clinical-review panel '+(compact?'compact':'')+'"><div class="clinical-review-head"><div>'+
+ '<span class="clinical-micro">CONFERÊNCIA CLÍNICA · DEMONSTRAÇÃO</span><h2>Resumo e validações do atendimento</h2>'+
+ '<p>Informações vinculadas à sessão, documentos, procedimento e financeiro. A conferência não é assinatura digital.</p></div>'+
+ statusBadge+'</div>'+
+ '<div class="clinical-checks">'+rows+'</div>'+
+ '<div class="clinical-review-section-title">Registros vinculados</div>'+evidence+
+ '<div class="clinical-review-section-title">Valores desta sessão</div>'+finances+
+ info+(r.anamnesisSnapshot?.record?'<p class="clinical-review-note">Anamnese preservada na versão '+esc(r.anamnesisSnapshot.record.version)+' · '+esc(clinicalReviewWhen(r.anamnesisSnapshot.record.reviewedAt))+'</p>':'')+finalActions+
+ '<p class="clinical-review-note">A finalização exige os registros clínicos e o valor cobrado por procedimento. O anexo dos termos assinados e o registro do valor recebido são complementos posteriores e não impedem a conclusão.</p></section>';
+}
+function clinicalPatientMarkup(db,patientId,{esc,icon,btn,badge}){
+ const results=clinicalPatientSummary(db,patientId);
+ const boxes=results.map(r=>{
+  const s=r.session;
+  const state=r.validReview?(r.administrativePending.length?'Clínica concluída · complementos':'Conferido'):r.legacyReview?'Conferência histórica registrada':s.status==='completed'?(r.staleReview?'Divergência histórica':'Atendimento histórico'):
+    r.staleReview?'Conferência vencida':'Em preparação';
+  return '<article class="clinical-history-item"><div class="clinical-history-icon">'+icon('clipboard',20)+'</div>'+
+ '<div class="clinical-history-main"><span>'+esc(prettyDate(s.date))+' · '+esc(s.id)+'</span>'+
+ '<h3>'+esc(s.service)+'</h3><p>'+esc(r.checks.filter(x=>x.ok).length)+' de '+r.checks.length+
+ ' verificações atendidas · '+r.docsArchived+' termo(s) arquivado(s) · '+r.administrativePending.length+' complemento(s) pendente(s)</p>'+
+ '<div class="clinical-history-chips"><span>'+esc(brl(r.billedCents))+' cobrado</span>'+
+ '<span>'+esc(brl(r.openCents))+' em aberto</span></div></div>'+
+ '<div class="clinical-history-actions">'+badge(state,r.validReview?'green':'neutral')+
+ btn('Abrir sessão','open-session','btn btn-outline','data-id="'+esc(s.id)+'"')+
+ btn('Imprimir resumo','clinical-print','btn btn-quiet','data-id="'+esc(s.id)+'"')+'</div></article>';
+ }).join('');
+ return '<section class="panel clinical-patient-panel"><div class="clinical-patient-head"><div>'+
+ '<span class="clinical-micro">PRONTUÁRIO FICTÍCIO · CONFERÊNCIA</span>'+
+ '<h2>Conferência dos atendimentos</h2><p>Confira o histórico consolidado e imprima um resumo de demonstração.</p></div>'+
+ badge(results.length+' sessões','neutral')+'</div>'+
+ '<div class="clinical-history-list">'+(boxes||'<div class="clinical-empty">'+icon('clipboard',30)+
+ '<h3>Ainda não há sessões para conferir</h3><p>O resumo aparecerá assim que um atendimento for iniciado.</p></div>')+
+ '</div></section>';
+}
+const clinicalPrintStyle="font-family:Arial,sans-serif;color:#273c2f";
+function printableClinicalSummary(db,sessionId,esc){
+ const r=clinicalReviewReport(db,sessionId),s=r.session,patient=r.patient;
+ const text=x=>esc(String(x||'Não informado'));
+ const rows=[
+ ['Paciente fictícia',patient?.name],
+ ['Identificação da sessão',s.id],
+ ['Data',prettyDate(s.date)],
+ ['Profissional vinculada',s.professionalName||db.professionals?.find(p=>p.id===s.professionalId)?.name],
+ ['Versão da anamnese',r.anamnesisSnapshot?.record?'Versão '+r.anamnesisSnapshot.record.version:(r.legacyReview?'Versão histórica não preservada':'Não informado')],
+ ['Procedimento',s.data?.procedure||s.service],
+ ['Objetivo',s.data?.goal],
+ ['Avaliação profissional',s.data?.assessment],
+ ['Técnica',s.data?.technique],
+ ['Registro de execução',s.data?.notes],
+ ['Intercorrências',s.data?.incidentStatus==='no'?'Não registradas':s.data?.incidentNotes],
+ ['Resultado',s.data?.outcome],
+ ['Orientações finais',s.data?.instructions],
+ ['Retorno sugerido',s.data?.followup?prettyDate(s.data.followup):'Não informado'],
+ ['Termos físicos arquivados',String(r.docsArchived)],
+ ['Comparativos ilustrativos da sessão',String(r.photos)],
+ ['Materiais consumidos nesta sessão',String(r.consumptions)],
+ ['Valor cobrado',brl(r.billedCents)],
+ ['Valor recebido',brl(r.paidCents)],
+ ['Saldo a receber',brl(r.openCents)],
+ ['Custo demonstrativo de materiais',brl(r.totalCostCents)],
+ ['Complementos administrativos pendentes',r.administrativePending.join(' · ')||'Nenhum'],
+ ['Conferência final',r.validReview?'Registrada em '+clinicalReviewWhen(r.reviewedAt):
+   r.legacyReview?'Registrada em '+clinicalReviewWhen(r.reviewedAt)+' (versão histórica não preservada)':s.status==='completed'?'Atendimento histórico sem conferência verificável':'Pendente / não válida']
+ ];
+ const rowMarkup=rows.map(([label,value])=>'<tr><th style="padding:10px 12px;text-align:left;vertical-align:top;width:33%;border-bottom:1px solid #e3e9e1;background:#f7f9f6">'+
+ esc(label)+'</th><td style="padding:10px 12px;white-space:pre-wrap;overflow-wrap:anywhere;border-bottom:1px solid #e3e9e1">'+text(value)+'</td></tr>').join('');
+ const timeline=summarizeClinicalEvents(db,sessionId);
+ const events=timeline.map(e=>'<li style="padding:4px 0">'+esc(e.label)+' · '+esc(clinicalReviewWhen(e.at))+'</li>').join('');
+ return '<div class="clinical-printable" style="'+clinicalPrintStyle+';max-width:750px;margin:auto;padding:30px">'+
+ '<header style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #537a58;padding-bottom:17px">'+
+ '<div><h1 style="font:32px Georgia,serif;color:#305a3d;margin:0">essenza.</h1><small>RESUMO DE ATENDIMENTO · SOMENTE DEMONSTRAÇÃO</small></div>'+
+ '<div style="text-align:right;font-size:11px">Emissão: '+esc(new Date().toLocaleDateString('pt-BR'))+'</div></header>'+
+ '<h2 style="font-size:19px;margin:24px 0 6px">Conferência clínica consolidada</h2>'+
+ '<p style="font-size:12px;color:#657f6b">Este resumo não constitui prontuário real, assinatura eletrônica ou comprovação de revisão profissional.</p>'+
+ '<table style="width:100%;border-collapse:collapse;font-size:12px;margin-top:18px">'+rowMarkup+'</table>'+
+ '<h3 style="font-size:14px;margin:25px 0 10px">Eventos demonstrativos</h3>'+
+ '<ul style="font-size:11px;line-height:1.6">'+(events||'<li>Sem eventos registrados.</li>')+'</ul>'+
+ '<footer style="margin-top:35px;border-top:1px solid #e1e8df;padding-top:12px;font-size:10px;color:#718774">'+
+ 'Documento demonstrativo, sem valor clínico ou jurídico. Os termos físicos assinados são documentos separados.</footer></div>';
+}
+
+// Fonte: attendance-complements.js
 // Essenza V16.1 — complementos administrativos. Nunca bloqueiam o encerramento clínico.
 // Somente estado fictício do navegador. Termos físicos devem ser assinados e conferidos antes de arquivar.
+
+
 function sessionComplements(db,sessionId){
  const s=(db.sessions||[]).find(x=>x.id===sessionId);
  if(!s)throw new Error('Atendimento não encontrado.');
@@ -4402,220 +4765,11 @@ function complementsOverview(db){
   amountCents:payment.reduce((sum,r)=>sum+r.amountCents,0)};
 }
 
-
-// Essenza V16 — conferência clínica consolidada, EXCLUSIVAMENTE fictícia e local.
-// Não equivale a assinatura, prontuário legal ou auditoria verificável.
-const CHECKS=Object.freeze([
- ['checkin','Chegada identificada'],['anamnesis','Anamnese revisada'],
- ['assessment','Avaliação registrada'],['documents','Termos físicos arquivados'],
- ['procedure','Procedimento e intercorrências'],['billing','Valores cobrados informados'],
- ['closing','Resultado e orientações finais']
-]);
-const reviewText=value=>String(value??'').trim();
-const sortRecords=arr=>(arr||[]).slice().sort((a,b)=>String(a.id).localeCompare(String(b.id)));
-function ensureClinicalReview(db){
- return {...db,sessions:(db.sessions||[]).map(s=>({
-  ...s,
-  clinicalReview:s.clinicalReview&&typeof s.clinicalReview==='object'?s.clinicalReview:null,
-  events:Array.isArray(s.events)?s.events:[]
- }))};
-}
-function relevantEvidence(db,s){
- const charges=sortRecords((db.procedureCharges||[]).filter(x=>x.sessionId===s.id));
- const consumption=sortRecords((db.internalConsumptions||[]).filter(x=>x.sessionId===s.id));
- const photos=sortRecords((db.photoPairs||[]).filter(x=>x.sessionId===s.id&&x.patientId===s.patientId));
- const anam=(db.anamnesisRecords||[]).find(x=>x.patientId===s.patientId);
- return {charges:charges.map(x=>({id:x.id,procedureId:x.procedureId,unitPriceCents:x.unitPriceCents,quantity:x.quantity,notes:x.notes})),
-  consumption:consumption.map(x=>({id:x.id,productId:x.productId,quantity:x.quantity,totalCostCents:x.totalCostCents})),
-  photos:photos.map(x=>({id:x.id,procedureId:x.procedureId,dateBefore:x.dateBefore,dateAfter:x.dateAfter})),
-  anamnesis:anam?{id:anam.id,version:anam.version,reviewedVersion:anam.reviewedVersion,reviewedAt:anam.reviewedAt}:null};
-}
-function clinicalReviewFingerprint(db,s){
- if(!s)throw new Error('Atendimento não encontrado.');
- const payload=JSON.stringify({id:s.id,patientId:s.patientId,service:s.service,
-  data:s.data||{},evidence:relevantEvidence(db,s)});
- // Impressão digital LOCAL usada apenas para detectar alterações acidentais no protótipo.
- let value=2166136261;
- for(let i=0;i<payload.length;i++){value^=payload.charCodeAt(i);value=Math.imul(value,16777619);}
- return 'demo-v16-'+(value>>>0).toString(16).padStart(8,'0');
-}
-function clinicalReviewReport(db,sessionId){
- const s=(db.sessions||[]).find(x=>x.id===sessionId);
- if(!s)throw new Error('Atendimento não encontrado.');
- const patient=db.patients.find(x=>x.id===s.patientId);
- const anam=getAnamnesisStatus(db,s.patientId);
- const docsPending=pendingMandatoryDocuments(db,s.id),billing=sessionBilling(db,s.id);
- const docCount=(db.generatedDocuments||[]).filter(d=>d.sessionId===s.id&&d.status==='archived').length;
- const consumption=(db.internalConsumptions||[]).filter(x=>x.sessionId===s.id);
- const photos=(db.photoPairs||[]).filter(x=>x.sessionId===s.id&&x.patientId===s.patientId);
- const stage={0:stageRequirements(s,0),1:stageRequirements(s,1),2:stageRequirements(s,2),3:stageRequirements(s,3)};
- const pending={
-  checkin:stage[0],anamnesis:anam.reviewed?[]:['Anamnese pendente de conferência profissional.'],
-  assessment:stage[1],documents:docsPending.map(x=>'Termo obrigatório: '+x),
-  procedure:stage[2],billing:missingProcedureCharges(db,s),closing:stage[3]
- };
- const checks=CHECKS.map(([id,label])=>({id,label,
-  ok:pending[id].length===0,missing:pending[id],optional:id==='documents'}));
- // Termos físicos assinados podem ser anexados depois da finalização clínica.
- const blockers=checks.filter(x=>!x.optional&&!x.ok).flatMap(x=>x.missing);
- const administrativePending=checks.filter(x=>x.optional&&!x.ok).flatMap(x=>x.missing);
- if(billing.open>0)administrativePending.push('Pagamento pendente: saldo a receber.');
- const fingerprint=clinicalReviewFingerprint(db,s);
- const review=s.clinicalReview||null;
- const validReview=!!review?.checkedAt&&review.fingerprint===fingerprint;
- const cost=consumption.reduce((a,x)=>a+Number(x.totalCostCents||0),0);
- return {
-  session:s,patient,checks,blockers,administrativePending,ready:!blockers.length,validReview,
-  staleReview:!!review?.checkedAt&&!validReview,reviewedAt:review?.checkedAt||null,
-  docsArchived:docCount,photos:photos.length,consumptions:consumption.length,
-  totalCostCents:cost,chargeCount:billing.charges.length,
-  billedCents:billing.charged,paidCents:billing.paid,openCents:billing.open,
-  timeline:(s.events||[]).slice().reverse(),
-  fingerprint
- };
-}
-function confirmClinicalReview(db,sessionId){
- const r=clinicalReviewReport(db,sessionId),s=r.session;
- if(s.status!=='in_progress'||s.step!==3)throw new Error('A conferência final só pode ser feita na última etapa do atendimento em andamento.');
- if(r.blockers.length)throw new Error('Pendência para conferir: '+r.blockers[0]);
- const now=new Date().toISOString();
- s.clinicalReview={checkedAt:now,fingerprint:r.fingerprint,kind:'manual-demo'};
- s.events.push({type:'clinical_review',details:'Conferência final confirmada na demonstração',at:now});
- return s.clinicalReview;
-}
-function assertClinicalFinalization(db,sessionId){
- const r=clinicalReviewReport(db,sessionId);
- if(r.blockers.length)throw new Error('Conferência incompleta: '+r.blockers[0]);
- if(!r.validReview)throw new Error(r.staleReview?
-  'Registros alterados após a conferência. Confirme novamente antes de finalizar.':
-  'Confirme a conferência clínica final antes de finalizar.');
- return r;
-}
-function clinicalPatientSummary(db,patientId){
- if(!(db.patients||[]).some(x=>x.id===patientId))throw new Error('Paciente não encontrada.');
- return (db.sessions||[]).filter(x=>x.patientId===patientId)
-  .sort((a,b)=>String(b.startedAt||b.date).localeCompare(String(a.startedAt||a.date)))
-  .map(x=>clinicalReviewReport(db,x.id));
-}
-function summarizeClinicalEvents(db,sessionId){
- const r=clinicalReviewReport(db,sessionId);
- return r.timeline.map(e=>({label:({
-   started:'Atendimento iniciado',stage:'Etapa registrada',
-   paused:'Atendimento pausado',resumed:'Atendimento retomado',
-   clinical_review:'Conferência final registrada',completed:'Atendimento concluído'
-  })[e.type]||'Registro de etapa',at:e.at,details:reviewText(e.details)}));
-}
-
-
-const clinicalReviewWhen=iso=>iso?new Date(iso).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}):'—';
-function clinicalReviewMarkup(db,sessionId,{esc,icon,btn,badge},compact=false){
- const r=clinicalReviewReport(db,sessionId),s=r.session;
- const reviewStatus=r.validReview?'Conferência válida':r.staleReview?'Nova conferência necessária':
-   s.status==='completed'?'Atendimento legado':'Aguardando conferência';
- const rows=r.checks.map(x=>'<div class="clinical-check '+(x.ok?'ok':x.optional?'optional':'missing')+'">'+
- '<span class="clinical-check-icon">'+icon(x.ok?'circleCheck':'warning',17)+'</span>'+
- '<div><strong>'+esc(x.label)+(x.optional?' · Complemento':'')+'</strong><small>'+esc(x.ok?'Conferido no registro de demonstração':x.missing[0]+(x.optional?' — não bloqueia finalização':''))+'</small></div></div>').join('');
- const evidence='<div class="clinical-evidence-stats">'+[
- ['Termos arquivados',r.docsArchived],['Comparativos ilustrativos',r.photos],
- ['Itens consumidos',r.consumptions],['Procedimentos cobrados',r.chargeCount]
- ].map(([label,num])=>'<div><strong>'+num+'</strong><small>'+label+'</small></div>').join('')+'</div>';
- const finances='<div class="clinical-finance-totals">'+[
- ['Cobrado',r.billedCents],['Recebido',r.paidCents],
- ['A receber',r.openCents],['Custo de materiais',r.totalCostCents]
- ].map(([label,amount])=>'<div><small>'+label+'</small><strong>'+esc(brl(amount))+'</strong></div>').join('')+'</div>';
- const finalActions='<div class="clinical-review-actions">'+
- (s.status==='in_progress'&&s.step===3?btn(icon('check',16)+(r.validReview?' Conferir novamente':' Confirmar conferência'),
-  'clinical-confirm','btn btn-primary','data-id="'+esc(s.id)+'" '+(!r.ready?'disabled':'')):'')+
- btn(icon('file',16)+' Imprimir resumo','clinical-print','btn btn-outline','data-id="'+esc(s.id)+'"')+
- '</div>';
- const statusBadge=badge(reviewStatus,r.validReview?'green':r.blockers.length?'amber':'neutral');
- const info=(r.staleReview?'<div class="clinical-review-warning">'+icon('warning',16)+
- 'Os registros clínicos foram alterados após a conferência. Confirme novamente.</div>':
- r.blockers.length?'<div class="clinical-review-warning">'+icon('info',16)+
- r.blockers.length+' pendência(s) clínica(s) para encerrar a conferência.</div>':'')+
- (r.administrativePending.length?'<div class="clinical-review-admin-note">'+icon('info',16)+
- r.administrativePending.length+' complemento(s) administrativo(s) pendente(s). Poderão ser resolvidos depois da finalização.</div>':'');
- return '<section class="clinical-review panel '+(compact?'compact':'')+'"><div class="clinical-review-head"><div>'+
- '<span class="clinical-micro">CONFERÊNCIA CLÍNICA · DEMONSTRAÇÃO</span><h2>Resumo e validações do atendimento</h2>'+
- '<p>Informações vinculadas à sessão, documentos, procedimento e financeiro. A conferência não é assinatura digital.</p></div>'+
- statusBadge+'</div>'+
- '<div class="clinical-checks">'+rows+'</div>'+
- '<div class="clinical-review-section-title">Registros vinculados</div>'+evidence+
- '<div class="clinical-review-section-title">Valores desta sessão</div>'+finances+
- info+finalActions+
- '<p class="clinical-review-note">A finalização exige os registros clínicos e o valor cobrado por procedimento. O anexo dos termos assinados e o registro do valor recebido são complementos posteriores e não impedem a conclusão.</p></section>';
-}
-function clinicalPatientMarkup(db,patientId,{esc,icon,btn,badge}){
- const results=clinicalPatientSummary(db,patientId);
- const boxes=results.map(r=>{
-  const s=r.session;
-  const state=r.validReview?(r.administrativePending.length?'Clínica concluída · complementos':'Conferido'):s.status==='completed'?'Histórico anterior à V16':
-    r.staleReview?'Conferência vencida':'Em preparação';
-  return '<article class="clinical-history-item"><div class="clinical-history-icon">'+icon('clipboard',20)+'</div>'+
- '<div class="clinical-history-main"><span>'+esc(prettyDate(s.date))+' · '+esc(s.id)+'</span>'+
- '<h3>'+esc(s.service)+'</h3><p>'+esc(r.checks.filter(x=>x.ok).length)+' de '+r.checks.length+
- ' verificações atendidas · '+r.docsArchived+' termo(s) arquivado(s) · '+r.administrativePending.length+' complemento(s) pendente(s)</p>'+
- '<div class="clinical-history-chips"><span>'+esc(brl(r.billedCents))+' cobrado</span>'+
- '<span>'+esc(brl(r.openCents))+' em aberto</span></div></div>'+
- '<div class="clinical-history-actions">'+badge(state,r.validReview?'green':'neutral')+
- btn('Abrir sessão','open-session','btn btn-outline','data-id="'+esc(s.id)+'"')+
- btn('Imprimir resumo','clinical-print','btn btn-quiet','data-id="'+esc(s.id)+'"')+'</div></article>';
- }).join('');
- return '<section class="panel clinical-patient-panel"><div class="clinical-patient-head"><div>'+
- '<span class="clinical-micro">PRONTUÁRIO FICTÍCIO · CONFERÊNCIA</span>'+
- '<h2>Conferência dos atendimentos</h2><p>Confira o histórico consolidado e imprima um resumo de demonstração.</p></div>'+
- badge(results.length+' sessões','neutral')+'</div>'+
- '<div class="clinical-history-list">'+(boxes||'<div class="clinical-empty">'+icon('clipboard',30)+
- '<h3>Ainda não há sessões para conferir</h3><p>O resumo aparecerá assim que um atendimento for iniciado.</p></div>')+
- '</div></section>';
-}
-const clinicalPrintStyle="font-family:Arial,sans-serif;color:#273c2f";
-function printableClinicalSummary(db,sessionId,esc){
- const r=clinicalReviewReport(db,sessionId),s=r.session,patient=r.patient;
- const text=x=>esc(String(x||'Não informado'));
- const rows=[
- ['Paciente fictícia',patient?.name],
- ['Identificação da sessão',s.id],
- ['Data',prettyDate(s.date)],
- ['Procedimento',s.data?.procedure||s.service],
- ['Objetivo',s.data?.goal],
- ['Avaliação profissional',s.data?.assessment],
- ['Técnica',s.data?.technique],
- ['Registro de execução',s.data?.notes],
- ['Intercorrências',s.data?.incidentStatus==='no'?'Não registradas':s.data?.incidentNotes],
- ['Resultado',s.data?.outcome],
- ['Orientações finais',s.data?.instructions],
- ['Retorno sugerido',s.data?.followup?prettyDate(s.data.followup):'Não informado'],
- ['Termos físicos arquivados',String(r.docsArchived)],
- ['Comparativos ilustrativos da sessão',String(r.photos)],
- ['Materiais consumidos nesta sessão',String(r.consumptions)],
- ['Valor cobrado',brl(r.billedCents)],
- ['Valor recebido',brl(r.paidCents)],
- ['Saldo a receber',brl(r.openCents)],
- ['Custo demonstrativo de materiais',brl(r.totalCostCents)],
- ['Complementos administrativos pendentes',r.administrativePending.join(' · ')||'Nenhum'],
- ['Conferência final',r.validReview?'Registrada em '+clinicalReviewWhen(r.reviewedAt):
-   s.status==='completed'?'Atendimento histórico sem confirmação V16':'Pendente / não válida']
- ];
- const rowMarkup=rows.map(([label,value])=>'<tr><th style="padding:10px 12px;text-align:left;vertical-align:top;width:33%;border-bottom:1px solid #e3e9e1;background:#f7f9f6">'+
- esc(label)+'</th><td style="padding:10px 12px;white-space:pre-wrap;overflow-wrap:anywhere;border-bottom:1px solid #e3e9e1">'+text(value)+'</td></tr>').join('');
- const timeline=summarizeClinicalEvents(db,sessionId);
- const events=timeline.map(e=>'<li style="padding:4px 0">'+esc(e.label)+' · '+esc(clinicalReviewWhen(e.at))+'</li>').join('');
- return '<div class="clinical-printable" style="'+clinicalPrintStyle+';max-width:750px;margin:auto;padding:30px">'+
- '<header style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #537a58;padding-bottom:17px">'+
- '<div><h1 style="font:32px Georgia,serif;color:#305a3d;margin:0">essenza.</h1><small>RESUMO DE ATENDIMENTO · SOMENTE DEMONSTRAÇÃO</small></div>'+
- '<div style="text-align:right;font-size:11px">Emissão: '+esc(new Date().toLocaleDateString('pt-BR'))+'</div></header>'+
- '<h2 style="font-size:19px;margin:24px 0 6px">Conferência clínica consolidada</h2>'+
- '<p style="font-size:12px;color:#657f6b">Este resumo não constitui prontuário real, assinatura eletrônica ou comprovação de revisão profissional.</p>'+
- '<table style="width:100%;border-collapse:collapse;font-size:12px;margin-top:18px">'+rowMarkup+'</table>'+
- '<h3 style="font-size:14px;margin:25px 0 10px">Eventos demonstrativos</h3>'+
- '<ul style="font-size:11px;line-height:1.6">'+(events||'<li>Sem eventos registrados.</li>')+'</ul>'+
- '<footer style="margin-top:35px;border-top:1px solid #e1e8df;padding-top:12px;font-size:10px;color:#718774">'+
- 'Documento demonstrativo, sem valor clínico ou jurídico. Os termos físicos assinados são documentos separados.</footer></div>';
-}
-
-
+// Fonte: attendance-complements-view.js
 // Essenza V16.1 — Complementos após o atendimento: pendências, nunca bloqueios clínicos.
+
+
+
 function sessionComplementsMarkup(db,sessionId,{esc,icon,btn,badge}){
  const report=sessionComplements(db,sessionId),s=db.sessions.find(x=>x.id===sessionId);
  const lines=report.items.map(x=>'<div class="compl-item"><span class="compl-symbol">'+
@@ -4664,18 +4818,55 @@ function complementsDashboardNudge(db,{esc,icon,btn}){
  btn('Ver pendências '+icon('arrow',15),'navigate','btn btn-primary','data-page="operations"')+'</div>';
 }
 
-
-
-
-
-
-
-
-
+// Fonte: workflow-integration.js
 // Essenza V17 — operações de integração entre a agenda e o atendimento clínico.
 // Exclusivamente dados fictícios e persistência local; NÃO é mecanismo de auditoria jurídica.
+
+
+
+
 const terminalAppointments=new Set(['cancelled','no_show','completed']);
 const activeSessions=new Set(['in_progress','paused']);
+// Entrada pela ficha: retomar sessão existente ou escolher explicitamente quando houver
+// mais de uma reserva elegível. Nunca abrir um atendimento avulso por engano.
+function patientAttendanceAppointment(db,patientId,{date=todayISO(),service=null}={}){
+ const prior=(db.sessions||[]).find(s=>s.patientId===patientId&&activeSessions.has(s.status));
+ if(prior)return null; // beginIntegratedAttendance retoma exatamente essa sessão.
+ const eligible=(db.appointments||[]).filter(a=>a.patientId===patientId&&a.date===date&&
+  !terminalAppointments.has(a.status)&&!(db.sessions||[]).some(s=>s.appointmentId===a.id));
+ const candidates=service?eligible.filter(a=>a.service===service):eligible;
+ if(candidates.length>1||(!candidates.length&&eligible.length))
+  throw new Error('Há agendamentos dessa paciente hoje. Abra a Agenda e selecione o atendimento correto.');
+ return candidates[0]||null;
+}
+function ensureIntegratedAttendance(db){
+ // Recuperação segura de identificadores já existentes: não inventar responsável
+ // em sessões sem agendamento, nem alterar a conferência antiga.
+ for(const s of db.sessions||[]){
+  const a=(db.appointments||[]).find(x=>x.id===s.appointmentId&&x.patientId===s.patientId);
+  if(!a)continue;
+  if(!s.professionalId&&a.professionalId)s.professionalId=a.professionalId;
+  if(!s.roomId&&a.roomId)s.roomId=a.roomId;
+ }
+ return db;
+}
+function setIntegratedCheckin(db,sessionId,present){
+ const s=(db.sessions||[]).find(x=>x.id===sessionId);
+ if(!s||s.status!=='in_progress')throw new Error('Atendimento não está em andamento.');
+ const a=s.appointmentId?(db.appointments||[]).find(x=>x.id===s.appointmentId):null;
+ if(s.appointmentId&&(!a||a.patientId!==s.patientId||terminalAppointments.has(a.status)))
+  throw new Error('Vínculo de agendamento inválido ou encerrado.');
+ if(a){
+  if(present){
+   if(a.status!=='checked_in')s.appointmentStatusBeforeCheckin=a.status;
+   a.status='checked_in';
+  }else if(a.status==='checked_in'){
+   a.status=['scheduled','confirmed'].includes(s.appointmentStatusBeforeCheckin)?s.appointmentStatusBeforeCheckin:'scheduled';
+  }
+ }
+ s.data.checkin=present?'yes':'';
+ return s;
+}
 function beginIntegratedAttendance(db,{patientId,service,appointmentId=null,planId=null,at=new Date().toISOString()}){
  if(!(db.patients||[]).some(p=>p.id===patientId))throw new Error('Paciente não encontrada.');
  const appointment=appointmentId?(db.appointments||[]).find(a=>a.id===appointmentId):null;
@@ -4684,6 +4875,7 @@ function beginIntegratedAttendance(db,{patientId,service,appointmentId=null,plan
   throw new Error('Agendamento encerrado ou de outra paciente. Não é possível iniciar o atendimento.');
  const prior=(db.sessions||[]).find(s=>s.patientId===patientId&&activeSessions.has(s.status));
  if(prior){
+  if(planId&&prior.planId!==planId)throw new Error('Já existe atendimento em andamento da paciente. Conclua ou retome essa sessão antes de iniciar o plano.');
   if(appointmentId&&prior.appointmentId!==appointmentId)
    throw new Error('Já existe atendimento em andamento da paciente. Conclua ou retome essa sessão primeiro.');
   return {session:prior,reused:true};
@@ -4696,14 +4888,19 @@ function beginIntegratedAttendance(db,{patientId,service,appointmentId=null,plan
  const startedAt=new Date(at);
  if(Number.isNaN(startedAt.getTime()))throw new Error('Data de início inválida.');
  const date=appointment?.date||todayISO(startedAt);
+ if(!isCalendarDate(date))throw new Error('Data de agendamento inválida.');
  const s=createSession(patientId,appointment?.service||service,date);
  s.startedAt=startedAt.toISOString();
  s.appointmentId=appointment?.id||null;
+ s.professionalId=appointment?.professionalId||null;
+ s.professionalName=(db.professionals||[]).find(p=>p.id===s.professionalId)?.name||null;
+ s.roomId=appointment?.roomId||null;
+ s.appointmentStatusBeforeCheckin=appointment?.status==='checked_in'?null:appointment?.status||null;
+ if(appointment?.status==='checked_in')s.data.checkin='yes';
  s.planId=planId;
  s.events.push({type:'started',details:'Sessão demonstrativa iniciada',at:s.startedAt});
  if(!Array.isArray(db.sessions))db.sessions=[];
  db.sessions.unshift(s);
- if(appointment)appointment.status='checked_in';
  return {session:s,reused:false};
 }
 function finishIntegratedAttendance(db,sessionId,{at=new Date().toISOString()}={}){
@@ -4730,8 +4927,27 @@ function integratedConsistencyReport(db){
  const appointments=new Map((db.appointments||[]).map(a=>[a.id,a]));
  const sales=new Map((db.retailSales||[]).map(s=>[s.id,s]));
  const expenses=new Map((db.financeExpenses||[]).map(e=>[e.id,e]));
+ const professionals=new Set((db.professionals||[]).map(p=>p.id));
+ const products=new Set((db.products||[]).map(p=>p.id));
+ const lots=new Map((db.stockLots||[]).map(l=>[l.id,l]));
+ const consumptions=new Map((db.internalConsumptions||[]).map(c=>[c.id,c]));
+ const procedures=new Set((db.procedures||[]).map(p=>p.id));
  const ids=new Set();
  const add=(type,id,message)=>issues.push({type,id,message});
+ const patientDays=new Map();
+ for(const a of db.appointments||[]){
+  if(!patients.has(a.patientId))add('agenda',a.id,'Agendamento sem paciente cadastrada.');
+  if(!professionals.has(a.professionalId))add('agenda',a.id,'Agendamento sem profissional cadastrada.');
+  const start=toMinutes(a.time),duration=Number(a.duration);
+  if(!isCalendarDate(a.date)||!Number.isFinite(start)||!Number.isInteger(duration)||duration<15||duration>240||duration%15||start%15||start+duration>1440)
+   add('agenda',a.id,'Data, horário ou duração inválidos.');
+  else if(!['cancelled','no_show'].includes(a.status)){
+   const key=a.patientId+':'+a.date,entries=patientDays.get(key)||[];
+   if(entries.some(e=>start<e.end&&e.start<start+duration))
+    add('agenda',a.id,'Paciente com agendamentos simultâneos.');
+   entries.push({start,end:start+duration});patientDays.set(key,entries);
+  }
+ }
  for(const s of db.sessions||[]){
   if(!patients.has(s.patientId))add('attendance',s.id,'Sessão sem paciente cadastrada.');
   if(!s.appointmentId)continue;
@@ -4741,14 +4957,24 @@ function integratedConsistencyReport(db){
   ids.add(s.appointmentId);
   if(a&&s.status==='completed'&&a.status!=='completed')
    add('attendance',s.id,'Atendimento concluído, mas agendamento ainda não está concluído.');
+  if(a&&s.professionalId&&s.professionalId!==a.professionalId)add('attendance',s.id,'Profissional da sessão diverge do agendamento.');
+  if(a&&activeSessions.has(s.status)&&((s.data?.checkin==='yes')!==(a.status==='checked_in')))
+   add('attendance',s.id,'Presença divergente entre agenda e atendimento.');
  }
  for(const d of db.generatedDocuments||[]){
-  if(d.sessionId&&(!sessions.has(d.sessionId)||sessions.get(d.sessionId).patientId!==d.patientId))
-   add('document',d.id,'Documento vinculado a sessão de outra paciente ou inexistente.');
+  if(!patients.has(d.patientId))add('document',d.id,'Documento sem paciente cadastrada.');
+  if(d.sessionId){
+   const linked=sessions.get(d.sessionId);
+   if(!linked||linked.patientId!==d.patientId)
+    add('document',d.id,'Documento vinculado a sessão de outra paciente ou inexistente.');
+   else if(!sessionDocumentProcedures(db,linked).some(p=>p.id===d.procedureId))
+    add('document',d.id,'Documento associado a procedimento diferente do atendimento.');
+  }
  }
  for(const c of db.procedureCharges||[]){
   const s=sessions.get(c.sessionId);
   if(!s||s.patientId!==c.patientId)add('finance',c.id,'Cobrança sem sessão da mesma paciente.');
+  if(!procedures.has(c.procedureId))add('finance',c.id,'Cobrança sem procedimento cadastrado.');
   if(!Number.isInteger(c.unitPriceCents)||!Number.isInteger(c.quantity)||
      c.unitPriceCents<0||c.quantity<1||c.totalCents!==c.unitPriceCents*c.quantity)
    add('finance',c.id,'Valor de cobrança inconsistente.');
@@ -4757,6 +4983,7 @@ function integratedConsistencyReport(db){
   const target=p.kind==='session'?sessions.get(p.referenceId):p.kind==='retail'?sales.get(p.referenceId):null;
   if(!target)add('finance',p.id,'Pagamento sem dívida correspondente.');
   if(!Number.isInteger(p.amountCents)||p.amountCents<=0)add('finance',p.id,'Valor de pagamento inválido.');
+  if(!isCalendarDate(p.date))add('finance',p.id,'Data de pagamento inválida.');
  }
  for(const s of db.sessions||[]){
   const charged=(db.procedureCharges||[]).filter(c=>c.sessionId===s.id)
@@ -4771,7 +4998,12 @@ function integratedConsistencyReport(db){
   if(!patients.has(sale.patientId))add('sales',sale.id,'Venda sem paciente cadastrada.');
   if(paid>sale.totalCents)add('finance',sale.id,'Recebimentos excedem o valor da venda.');
  }
+ for(const p of db.financeExpensePayments||[]){
+  if(!expenses.has(p.expenseId))add('finance',p.id,'Pagamento de fornecedor sem despesa correspondente.');
+  if(!Number.isInteger(p.amountCents)||p.amountCents<=0||!isCalendarDate(p.date))add('finance',p.id,'Valor ou data de pagamento de despesa inválido.');
+ }
  for(const e of db.financeExpenses||[]){
+  if(e.sourceLotId&&!lots.has(e.sourceLotId))add('finance',e.id,'Compra de fornecedor sem lote de origem.');
   const paid=(db.financeExpensePayments||[]).filter(p=>p.expenseId===e.id)
    .reduce((sum,p)=>sum+p.amountCents,0);
   if(paid>e.amountCents)add('finance',e.id,'Pagamentos excedem o valor da despesa.');
@@ -4782,6 +5014,8 @@ function integratedConsistencyReport(db){
   if(!exists)add('installment',p.id,'Parcelamento sem dívida de origem.');
   if((p.installments||[]).reduce((sum,x)=>sum+x.amountCents,0)!==p.amountCents)
    add('installment',p.id,'Soma das parcelas diferente do saldo acordado.');
+  if((p.installments||[]).some(x=>!Number.isInteger(x.amountCents)||x.amountCents<=0||!isCalendarDate(x.dueDate)))
+   add('installment',p.id,'Parcela com valor zero, inválido ou vencimento inexistente.');
  }
  const active=new Set();
  for(const p of db.financePlans||[]){
@@ -4803,6 +5037,35 @@ function integratedConsistencyReport(db){
  }
  for(const lot of db.stockLots||[]){
   if(!Number.isInteger(lot.quantity)||lot.quantity<0)add('stock',lot.id,'Quantidade do lote negativa ou inválida.');
+  if(!products.has(lot.productId))add('stock',lot.id,'Lote sem produto cadastrado.');
+  if(lot.expiresAt&&!isCalendarDate(lot.expiresAt))add('stock',lot.id,'Validade do lote inexistente.');
+  if(lot.originLotId&&!lots.has(lot.originLotId))add('stock',lot.id,'Lote transferido sem origem rastreável.');
+  if(lot.financeExpenseId&&!expenses.has(lot.financeExpenseId))add('stock',lot.id,'Lote comprado sem conta de fornecedor correspondente.');
+ }
+ const transfers=new Map();
+ for(const m of db.stockMovements||[]){
+  const lot=lots.get(m.lotId);
+  if(!lot||lot.productId!==m.productId||lot.channel!==m.channel)
+   add('stock',m.id,'Movimentação sem lote correspondente no setor.');
+  if(!Number.isInteger(m.quantity)||m.quantity===0)add('stock',m.id,'Quantidade de movimentação inválida.');
+  if(m.reason==='consumption'&&!consumptions.has(m.referenceId))add('stock',m.id,'Baixa de consumo sem registro de origem.');
+  if(m.reason==='sale'&&!sales.has(m.referenceId))add('stock',m.id,'Baixa de venda sem venda correspondente.');
+  if(m.reason==='receipt'&&m.referenceId&&!expenses.has(m.referenceId))add('stock',m.id,'Entrada de compra sem despesa correspondente.');
+  if(['transfer_in','transfer_out'].includes(m.reason)){
+   if(!m.referenceId)add('stock',m.id,'Transferência sem identificador.');
+   else{
+    const key=m.referenceId+':'+m.productId,previous=transfers.get(key)||{in:0,out:0};
+    previous[m.reason==='transfer_in'?'in':'out']+=Math.abs(m.quantity);
+    transfers.set(key,previous);
+   }
+  }
+ }
+ for(const [key,x] of transfers)if(x.in!==x.out||!x.in||!x.out)add('stock',key,'Transferência sem contrapartida equivalente.');
+ for(const c of db.internalConsumptions||[]){
+  if(c.sessionId&&(!sessions.has(c.sessionId)||sessions.get(c.sessionId).patientId!==c.patientId))
+   add('stock',c.id,'Consumo vinculado a sessão inexistente ou de outra paciente.');
+  if(!products.has(c.productId)||!procedures.has(c.procedureId))
+   add('stock',c.id,'Consumo sem produto ou procedimento cadastrado.');
  }
  return {ok:issues.length===0,issues,counts:{
   patients:patients.size,sessions:sessions.size,appointments:appointments.size,
@@ -4811,8 +5074,9 @@ function integratedConsistencyReport(db){
  }};
 }
 
-
+// Fonte: workflow-integration-view.js
 // Essenza V17 — conferência técnica SOMENTE LEITURA dos vínculos fictícios.
+
 function integrationAuditMarkup(db,{esc,icon,btn}){
  const report=integratedConsistencyReport(db);
  const stats=[['Pacientes',report.counts.patients],['Atendimentos',report.counts.sessions],
@@ -4835,7 +5099,7 @@ function integrationAuditMarkup(db,{esc,icon,btn}){
   '<div class="modal-actions">'+btn('Fechar','close-modal','btn btn-primary')+'</div></div>';
 }
 
-
+// Fonte: app.js
 const STORAGE_KEY='essenza-demo-prototipo-v1';
 const app=document.querySelector('#app');
 const svgPaths={
@@ -4875,6 +5139,7 @@ function icon(name,size=18){return `<svg class="ic" width="${size}" height="${si
 function esc(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function load(){try{const d=JSON.parse(localStorage.getItem(STORAGE_KEY));if(d&&d.version===1&&Array.isArray(d.patients)&&Array.isArray(d.sessions)){d.sessions=d.sessions.map(migrateSession);return d;}}catch{}return seedDemo();}
 let db=ensureClinicalReview(ensureDemoCommunications(ensureDemoFinance(ensureDemoAdministration(ensureDemoPortal(ensureDemoStock(ensureAgendaPro(ensureDemoDocuments(ensureDemoPhotos(ensureDemoAnamnesis(ensureDemoCare(load())))))))))));
+db=ensureIntegratedAttendance(db);
 let ui={page:'dashboard',modal:null,currentSessionId:null,patientId:null,patientTab:'overview',photoPatientId:null,photoSelectedId:null,photoMode:'compare',photoReveal:50,photoReturnSession:null,docPatientId:null,docSelectedId:null,docTemplateId:null,docReturnSession:null,search:'',agendaDate:db.selectedDate||todayISO(),agendaView:'week',agendaProf:'all',agendaPrefill:null,stockChannel:'internal',stockQuery:'',stockCart:[],stockSalePatientId:null,stockSelectedProduct:null,stockSessionId:null,stockReturnSession:null,portalPatientId:'P-1001',portalMode:'team',portalTab:'home',portalProductId:null,opsFilter:'all',opsRequestId:null,adminTab:'team',adminSelectedPro:'PRO-01',adminEditId:null,financeMonth:todayISO().slice(0,7),financeTab:'overview',finRefKind:null,finRefId:null,finPriceId:null,finPlanId:null,stockPurchaseMode:false,commTab:'queue',commFilter:'pending',commTemplateId:null,mobileMenu:false,notice:'',focusTarget:null};
 let noticeTimer=null;
 function persist(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(db));}catch(e){showNotice('Não foi possível salvar os dados deste navegador.','danger');}}
@@ -5058,10 +5323,10 @@ function encounter(){
   const s=session(ui.currentSessionId);if(!s){ui.page='attendance';return attendance();}
   const p=patient(s.patientId),finished=s.status==='completed',paused=s.status==='paused';
   return `<div class="detail-back">${btn(`${icon('back',18)} Atendimentos`,'back-attend','btn btn-quiet')}</div>
-<div class="encounter-header"><div class="encounter-overline">JORNADA DE ATENDIMENTO <span>•</span> ${esc(prettyDate(s.date))}</div><div class="encounter-title-row"><div><h1>Atendimento de ${esc(p?.name?.split(' ')[0]||'Paciente')}</h1><p>${esc(s.service)} · ${esc(s.id)}</p></div><div class="encounter-head-actions">${!finished?(paused?btn(`${icon('repeat',16)} Retomar`,'resume-session','btn btn-outline'):btn(`${icon('clock',16)} Pausar`,'pause-session','btn btn-outline')):''}${badge(statusLabel(s.status),finished?'green':'amber')}</div></div></div>
+<div class="encounter-header"><div class="encounter-overline">JORNADA DE ATENDIMENTO <span>•</span> ${esc(prettyDate(s.date))}</div><div class="encounter-title-row"><div><h1>Atendimento de ${esc(p?.name?.split(' ')[0]||'Paciente')}</h1><p>${esc(s.service)} · ${esc(s.id)}${s.professionalName||s.professionalId?' · '+esc(s.professionalName||db.professionals.find(p=>p.id===s.professionalId)?.name||'Profissional vinculada'):''}</p></div><div class="encounter-head-actions">${!finished?(paused?btn(`${icon('repeat',16)} Retomar`,'resume-session','btn btn-outline'):btn(`${icon('clock',16)} Pausar`,'pause-session','btn btn-outline')):''}${badge(statusLabel(s.status),finished?'green':'amber')}</div></div></div>
 <div class="encounter-layout"><main class="encounter-main"><div class="panel step-panel">${progressMarkup(s)}<div class="stepper" aria-label="Etapas do atendimento">${STAGES.map((st,i)=>`<button type="button" class="stepper-step ${s.step===i?'is-active':''} ${stageRequirements(s,i).length===0?'is-complete':''}" data-action="set-step" data-step="${i}" ${finished||paused?'disabled':''} aria-current="${s.step===i?'step':'false'}"><span class="step-circle">${stageRequirements(s,i).length===0?icon('check',15):i+1}</span><span class="step-name">${st.short}</span></button>`).join('')}</div>
 ${finished?`<div class="finished-screen"><div class="finish-symbol">${icon('circleCheck',38)}</div><h2>Atendimento concluído</h2><p>As etapas clínicas foram concluídas. Termos assinados e pagamentos podem ser complementados depois, sem reabrir a sessão.</p><div class="finish-summary"><strong>${esc(s.service)}</strong><span>${prettyDate(s.date)} · ${esc(p?.name||'Paciente')}</span><p><b>Resultado:</b> ${esc(s.data.outcome)}</p><p><b>Orientações:</b> ${esc(s.data.instructions)}</p>${s.data.followup?`<p><b>Retorno sugerido:</b> ${esc(prettyDate(s.data.followup))} (não agendado)</p>`:''}<p><b>Valor cobrado:</b> ${sessionBilling(db,s.id).hasPricing?esc(brl(sessionBilling(db,s.id).charged)):'Não registrado (sessão antiga)'}</p><p><b>Valor a receber:</b> ${esc(brl(sessionBilling(db,s.id).open))}</p></div>${sessionComplementsMarkup(db,s.id,{esc,icon,btn,badge})}${clinicalReviewMarkup(db,s.id,{esc,icon,btn,badge},true)}${btn(`${icon('back',16)} Voltar à paciente`,'open-patient','btn btn-outline',`data-id="${esc(s.patientId)}"`)}</div>`:paused?`<div class="paused-screen"><div class="paused-icon">${icon('clock',30)}</div><h2>Atendimento pausado</h2><p>Os dados permanecem salvos neste navegador. Retome para continuar.</p><div class="pause-reason"><strong>Justificativa da pausa</strong><span>${esc(s.pausedReason||'Não informada')}</span></div>${btn(`${icon('repeat',17)} Retomar atendimento`,'resume-session','btn btn-primary')}</div>`:`${stageFields(s)}<div class="step-bottom"><div class="save-label">${icon('save',16)} <span id="save-indicator">Rascunho salvo neste navegador</span></div><div class="step-actions">${s.step>0?btn(`${icon('back',16)} Anterior`,'prev-step','btn btn-outline'):''}${s.step===STAGES.length-1?btn(`${icon('circleCheck',18)} Finalizar atendimento`,'finish-session','btn btn-primary'):btn(`Continuar ${icon('arrow',17)}`,'next-step','btn btn-primary')}</div></div>`}</div></main>
-<aside class="encounter-aside"><section class="panel context-card"><div class="context-heading"><span>CONTEXTO DA PACIENTE</span>${icon('users',17)}</div><div class="context-patient">${avatar(p)}<div><strong>${esc(p?.name||'Paciente')}</strong><small>${esc(p?.id||'')}</small></div></div><div class="context-divider"></div><div class="context-info"><span>Procedimento</span><strong>${esc(s.service)}</strong></div><div class="context-info"><span>Início</span><strong>${esc(prettyDate(s.date))}</strong></div><div class="context-info"><span>Estado</span><strong>${statusLabel(s.status)}</strong></div><div class="context-info"><span>Pendências</span><strong id="pending-count">${clinicalReviewReport(db,s.id).blockers.length+sessionComplements(db,s.id).missingCount} itens</strong></div><div class="context-info"><span>Cobrado</span><strong>${sessionBilling(db,s.id).hasPricing?esc(brl(sessionBilling(db,s.id).charged)):'Não informado'}</strong></div>${s.data.followup?`<div class="context-info"><span>Retorno sugerido</span><strong>${esc(formatDate(s.data.followup))}</strong></div>`:''}<div class="context-divider"></div>${btn(`Abrir ficha completa ${icon('arrow',16)}`,'open-patient','btn btn-quiet',`data-id="${esc(s.patientId)}"`)}</section><section class="help-card">${icon('spark',23)}<h3>Um passo de cada vez.</h3><p>O sistema mostra o que falta para avançar. A avaliação e a conduta permanecem responsabilidade da profissional.</p></section><section class="panel journey-log"><div class="context-heading"><span>LINHA DO TEMPO LOCAL</span>${icon('clock',17)}</div><div id="event-list">${eventList(s)}</div></section></aside></div>`;
+<aside class="encounter-aside"><section class="panel context-card"><div class="context-heading"><span>CONTEXTO DA PACIENTE</span>${icon('users',17)}</div><div class="context-patient">${avatar(p)}<div><strong>${esc(p?.name||'Paciente')}</strong><small>${esc(p?.id||'')}</small></div></div><div class="context-divider"></div><div class="context-info"><span>Procedimento</span><strong>${esc(s.service)}</strong></div><div class="context-info"><span>Início</span><strong>${esc(prettyDate(s.date))}</strong></div><div class="context-info"><span>Profissional</span><strong>${esc(s.professionalName||db.professionals.find(p=>p.id===s.professionalId)?.name||'Não vinculada')}</strong></div><div class="context-info"><span>Estado</span><strong>${statusLabel(s.status)}</strong></div><div class="context-info"><span>Pendências</span><strong id="pending-count">${clinicalReviewReport(db,s.id).blockers.length+sessionComplements(db,s.id).missingCount} itens</strong></div><div class="context-info"><span>Cobrado</span><strong>${sessionBilling(db,s.id).hasPricing?esc(brl(sessionBilling(db,s.id).charged)):'Não informado'}</strong></div>${s.data.followup?`<div class="context-info"><span>Retorno sugerido</span><strong>${esc(formatDate(s.data.followup))}</strong></div>`:''}<div class="context-divider"></div>${btn(`Abrir ficha completa ${icon('arrow',16)}`,'open-patient','btn btn-quiet',`data-id="${esc(s.patientId)}"`)}</section><section class="help-card">${icon('spark',23)}<h3>Um passo de cada vez.</h3><p>O sistema mostra o que falta para avançar. A avaliação e a conduta permanecem responsabilidade da profissional.</p></section><section class="panel journey-log"><div class="context-heading"><span>LINHA DO TEMPO LOCAL</span>${icon('clock',17)}</div><div id="event-list">${eventList(s)}</div></section></aside></div>`;
 }
 function modal(){if(!ui.modal)return '';const title={patient:'Nova paciente',appointment:'Novo agendamento',choose:'Escolher paciente',help:'Sobre esta demonstração',roadmap:'Módulo planejado',pause:'Pausar atendimento',procedure:'Novo procedimento',plan:'Novo plano de tratamento','anamnesis-question':'Personalizar anamnese','photo-pair':'Novo comparativo ilustrativo','doc-create':'Gerar termo personalizado','doc-template':'Editor de modelo','agenda-block':'Bloquear horário','stock-product':'Cadastrar produto','stock-receive':'Entrada de estoque','stock-consume':'Registrar consumo interno','stock-transfer':'Transferir produtos','portal-product':'Solicitar produto','portal-appointment':'Solicitar agendamento','ops-appointment':'Confirmar solicitação de horário','ops-product':'Registrar entrega presencial','admin-professional':'Cadastro de profissional','admin-schedule':'Horários da profissional','admin-room':'Sala de atendimento','admin-staff':'Cadastro da equipe','admin-settings':'Configurações gerais','fin-charge':'Valor cobrado no atendimento','fin-price':'Preço padrão do procedimento','fin-payment':'Registrar pagamento recebido','fin-expense':'Nova conta a pagar','fin-plan':'Acordo de parcelamento','fin-expense-payment':'Pagar ou abater dívida com fornecedor','comm-template':'Editar modelo de mensagem','ops-audit':'Conferência de integrações · V17'}[ui.modal]||'Ação';let contents='';
   if(ui.modal==='patient')contents=`<form id="new-patient-form" class="modal-form"><label class="form-field"><span>Nome completo <em>*</em></span><input name="name" maxlength="100" required autofocus placeholder="Nome da paciente" /></label><label class="form-field"><span>Telefone</span><input name="phone" type="tel" maxlength="25" placeholder="(00) 00000-0000"/></label><label class="form-field"><span>E-mail</span><input name="email" type="email" maxlength="150" placeholder="nome@exemplo.com"/></label><div class="modal-actions"><button type="button" data-action="close-modal" class="btn btn-outline">Cancelar</button><button type="submit" class="btn btn-primary">${icon('check',17)} Cadastrar paciente</button></div></form>`;
@@ -5108,7 +5373,7 @@ function startSession(patientId,service,appointmentId=null,planId=null){
   const {session:linked,reused}=beginIntegratedAttendance(db,{patientId,service,appointmentId,planId});
   if(!reused)persist();
   openSession(linked.id);
-  showNotice(reused?'Rascunho existente retomado.':'Atendimento iniciado e agenda atualizada.');
+  showNotice(reused?'Rascunho existente retomado.':'Atendimento iniciado.');
  }catch(err){showNotice(err.message,'danger');}
 }
 function handleAction(el){const action=el.dataset.action,id=el.dataset.id;switch(action){case 'navigate':route(el.dataset.page);break;case 'toggle-menu':ui.mobileMenu=!ui.mobileMenu;render();break;case 'open-agenda':route('agenda');break;case 'portal-team':ui.portalMode='team';route('portal');break;
@@ -5212,7 +5477,7 @@ case 'stock-cart-less':{const line=ui.stockCart.find(x=>x.productId===id);if(!li
 case 'stock-complete-sale':{
  const patientId=app.querySelector('#stock-sale-patient')?.value;
  try{
-  const sale=recordRetailSale(db,{patientId,lines:ui.stockCart});
+  const sale=recordRetailSale(db,{patientId,lines:ui.stockCart},todayISO());
   ui.stockCart=[];persist();render();showNotice('Venda fictícia registrada: '+brl(sale.totalCents));}
  catch(err){showNotice(err.message,'danger');}
  break;
@@ -5257,8 +5522,8 @@ case 'review-anamnesis':{try{reviewAnamnesis(db,ui.patientId);persist();render()
 case 'new-procedure':ui.modal='procedure';render();break;
 case 'new-plan':ui.modal='plan';render();break;
 case 'patient-tab':ui.patientTab=el.dataset.tab||'overview';render();break;
-case 'start-plan':{const plan=db.treatmentPlans.find(x=>x.id===id);if(!plan||plan.status!=='active')return;const progress=progressForPlan(plan,db.sessions);if(progress.remaining<=0){showNotice('O plano já possui todas as sessões concluídas.','danger');return;}const proc=db.procedures.find(x=>x.id===plan.procedureId);startSession(plan.patientId,proc?.name||'Avaliação estética',null,plan.id);break;}
-case 'start-patient':{const p=patient(id);if(!p)return;const ap=db.appointments.find(a=>a.patientId===p.id&&a.date===todayISO()&&a.status==='scheduled');startSession(id,ap?.service||'Avaliação estética',ap?.id);break;}
+case 'start-plan':{const plan=db.treatmentPlans.find(x=>x.id===id);if(!plan||plan.status!=='active')return;const progress=progressForPlan(plan,db.sessions);if(progress.remaining<=0){showNotice('O plano já possui todas as sessões concluídas.','danger');return;}const proc=db.procedures.find(x=>x.id===plan.procedureId);try{const ap=patientAttendanceAppointment(db,plan.patientId,{service:proc?.name});startSession(plan.patientId,proc?.name||'Avaliação estética',ap?.id||null,plan.id);}catch(err){showNotice(err.message,'danger');}break;}
+case 'start-patient':{const p=patient(id);if(!p)return;try{const ap=patientAttendanceAppointment(db,id);startSession(id,ap?.service||'Avaliação estética',ap?.id||null);}catch(err){showNotice(err.message,'danger');}break;}
 case 'start-appointment':{const a=appointment(id);if(!a)return;const s=sessionForAppointment(a);if(s)openSession(s.id);else startSession(a.patientId,a.service,a.id);break;}
 case 'open-session':openSession(id);break;
 case 'pause-session':{const s=session(ui.currentSessionId);if(!s||s.status!=='in_progress')return;ui.modal='pause';render();break;}
@@ -5281,7 +5546,7 @@ try{
 }catch(err){showNotice(err.message,'danger');}
 break;}
 case 'date-prev':ui.agendaDate=dateOffset(-1,new Date(`${ui.agendaDate}T12:00:00`));render();break;case 'date-next':ui.agendaDate=dateOffset(1,new Date(`${ui.agendaDate}T12:00:00`));render();break;case 'date-today':ui.agendaDate=todayISO();render();break;
-case 'reset-demo':if(confirm('Restaurar os dados demonstrativos? Esta ação apaga todos os seus testes locais.')){db=ensureClinicalReview(ensureDemoCommunications(ensureDemoFinance(ensureDemoAdministration(ensureDemoPortal(ensureDemoStock(ensureAgendaPro(ensureDemoDocuments(ensureDemoPhotos(ensureDemoAnamnesis(ensureDemoCare(seedDemo())))))))))));persist();ui={...ui,page:'dashboard',currentSessionId:null,modal:null,mobileMenu:false,search:'',patientId:null};render();showNotice('Demonstração restaurada.');}break;}}
+case 'reset-demo':if(confirm('Restaurar os dados demonstrativos? Esta ação apaga todos os seus testes locais.')){db=ensureClinicalReview(ensureDemoCommunications(ensureDemoFinance(ensureDemoAdministration(ensureDemoPortal(ensureDemoStock(ensureAgendaPro(ensureDemoDocuments(ensureDemoPhotos(ensureDemoAnamnesis(ensureDemoCare(seedDemo())))))))))));db=ensureIntegratedAttendance(db);persist();ui={...ui,page:'dashboard',currentSessionId:null,modal:null,mobileMenu:false,search:'',patientId:null};render();showNotice('Demonstração restaurada.');}break;}}
 function refreshEncounterIndicators(s){
   const done=completedStages(s),pending=missingRequirements(s).length+missingProcedureCharges(db,s).length;
   const count=document.querySelector('#progress-count');if(count)count.textContent=String(done);
@@ -5290,9 +5555,21 @@ function refreshEncounterIndicators(s){
   const review=document.querySelector('#review-list');if(review)review.innerHTML=reviewMarkup(s);
   const incident=document.querySelector('#incident-details');if(incident)incident.hidden=s.data.incidentStatus!=='yes';
 }
+function applyEncounterField(s,el){
+ if(!s||s.status!=='in_progress')return false;
+ try{
+  if(el.name==='checkin')setIntegratedCheckin(db,s.id,el.checked);
+  else s.data[el.name]=el.value;
+  persist();refreshEncounterIndicators(s);
+  return true;
+ }catch(err){
+  if(el.name==='checkin')el.checked=s.data.checkin==='yes';
+  showNotice(err.message,'danger');return false;
+ }
+}
 app.addEventListener('click',event=>{const target=event.target.closest('[data-action]');if(!target)return;if(target.dataset.action==='close-modal'&&event.target.closest('[data-stop-modal]')&&event.target!==target)return;handleAction(target);});
 app.addEventListener('input',event=>{const el=event.target;if(el.matches('[data-photo-range]')){ui.photoReveal=Math.max(0,Math.min(100,Number(el.value)||0));document.querySelector('#photo-compare')?.style.setProperty('--reveal',ui.photoReveal+'%');return;}if(el.id==='stock-search'){ui.stockQuery=el.value;ui.focusTarget='#stock-search';render();return;}
-if(el.id==='patient-search'){ui.search=el.value;ui.focusTarget='#patient-search';render();return;}if(el.matches('[data-session-field]')){const s=session(ui.currentSessionId);if(!s||s.status==='completed')return;const value=el.name==='checkin'?(el.checked?'yes':''):el.value;s.data[el.name]=value;persist();const indicator=document.querySelector('#save-indicator');if(indicator)indicator.textContent='Salvo agora neste navegador';if(el.name==='checkin'){el.parentElement.querySelector('span:last-child').textContent=el.checked?'Confirmado':'Confirmar';}refreshEncounterIndicators(s);}});
+if(el.id==='patient-search'){ui.search=el.value;ui.focusTarget='#patient-search';render();return;}if(el.matches('[data-session-field]')){const s=session(ui.currentSessionId);if(!applyEncounterField(s,el))return;const indicator=document.querySelector('#save-indicator');if(indicator)indicator.textContent='Salvo agora neste navegador';if(el.name==='checkin'){el.parentElement.querySelector('span:last-child').textContent=el.checked?'Confirmado':'Confirmar';}}});
 app.addEventListener('change',event=>{const el=event.target;
 if(el.id==='fin-month'){ui.financeMonth=el.value;render();return;}
 if(el.id==='stock-receive-product'){
@@ -5313,7 +5590,7 @@ if(['ops-appointment-date','ops-appointment-prof','ops-appointment-duration','op
  const duration=Number(form.querySelector('[name="duration"]').value),previous=picker.value;
  const request=db.portalRequests.find(x=>x.id===ui.opsRequestId);
  const roomId=form.querySelector('[name="roomId"]')?.value||null;
- const slots=availableSlots(db,{date,professionalId,duration,service:request?.requestedService,roomId});
+ const slots=availableSlots(db,{date,professionalId,patientId:request?.patientId,duration,service:request?.requestedService,roomId});
  picker.innerHTML=slots.map(x=>'<option value="'+x+'">'+x+'</option>').join('');
  if(slots.includes(previous))picker.value=previous;
  }
@@ -5322,20 +5599,28 @@ if(['ops-appointment-date','ops-appointment-prof','ops-appointment-duration','op
 if(el.id==='portal-patient-selector'||el.id==='portal-team-patient'){
  ui.portalPatientId=el.value;render();return;
 }
-if(el.id==='doc-generate-patient'){
- const selector=app.querySelector('#doc-generate-session');
- if(selector){
+if(el.id==='doc-generate-patient'||el.id==='doc-generate-session'){
+ const form=el.closest('form'),selector=form?.querySelector('#doc-generate-session');
+ if(selector&&el.id==='doc-generate-patient'){
   selector.innerHTML='<option value="">Documento geral — sem vínculo com atendimento</option>'+
    db.sessions.filter(s=>s.patientId===el.value).map(s=>
    '<option value="'+esc(s.id)+'">'+esc(s.service)+' · '+esc(s.date)+
    ' · '+(s.status==='completed'?'Concluído':'Em andamento')+'</option>').join('');
+ }
+ if(form&&selector){
+  const linked=db.sessions.find(s=>s.id===selector.value&&s.patientId===form.querySelector('[name="patientId"]')?.value);
+  const procedures=form.querySelector('[name="procedureId"]');
+  if(procedures){const previous=procedures.value;procedures.innerHTML=documentProcedureOptions(db,linked,esc);
+   if([...procedures.options].some(o=>o.value===previous))procedures.value=previous;}
+  const professional=form.querySelector('[name="professional"]');
+  if(professional&&linked)professional.value=linked.professionalName||db.professionals.find(p=>p.id===linked.professionalId)?.name||'';
  }
  return;
 }
 if(el.id==='doc-patient-select'){ui.docPatientId=el.value;ui.docSelectedId=null;render();return;}
 if(el.id==='doc-file-camera'||el.id==='doc-file-upload'){const files=[...(el.files||[])];addDocFiles(files);el.value='';return;}
 if(el.id==='agenda-date'){ui.agendaDate=el.value||todayISO();render();return;}if(el.id==='agenda-pro-filter'){ui.agendaProf=el.value;render();return;}
-if(['agenda-form-date','agenda-form-professional','agenda-form-duration','agenda-form-service','agenda-form-room'].includes(el.id)){
+if(['agenda-form-date','agenda-form-professional','agenda-form-duration','agenda-form-service','agenda-form-room','agenda-form-patient'].includes(el.id)){
  const form=el.closest('form'),picker=form?.querySelector('#agenda-form-time');if(picker){const date=form.querySelector('[name="date"]').value,professionalId=form.querySelector('[name="professionalId"]').value,duration=Number(form.querySelector('[name="duration"]').value),previous=picker.value;
  const services=form.querySelector('#agenda-form-service');
  if(el.id==='agenda-form-professional'&&services){
@@ -5346,10 +5631,11 @@ if(['agenda-form-date','agenda-form-professional','agenda-form-duration','agenda
   if(choices.some(p=>p.name===prev))services.value=prev;
  }
  const roomId=form.querySelector('[name="roomId"]')?.value||null,service=services?.value||null;
- const slots=availableSlots(db,{date,professionalId,duration,service,roomId});
+ const patientId=form.querySelector('[name="patientId"]')?.value||null;
+ const slots=availableSlots(db,{date,professionalId,patientId,duration,service,roomId});
  picker.innerHTML=slots.map(slot=>'<option value="'+slot+'">'+slot+'</option>').join('');
  if(slots.includes(previous))picker.value=previous;}
- return;}if(el.id==='photo-patient-select'){ui.photoPatientId=el.value;ui.photoSelectedId=null;ui.photoReveal=50;render();return;}if(el.matches('[data-session-field]')){const s=session(ui.currentSessionId);if(s&&s.status!=='completed'){s.data[el.name]=el.name==='checkin'?(el.checked?'yes':''):el.value;persist();refreshEncounterIndicators(s);}}});
+ return;}if(el.id==='photo-patient-select'){ui.photoPatientId=el.value;ui.photoSelectedId=null;ui.photoReveal=50;render();return;}if(el.matches('[data-session-field]')){const s=session(ui.currentSessionId);applyEncounterField(s,el);}});
 app.addEventListener('submit',event=>{const form=event.target;event.preventDefault();const d=Object.fromEntries(new FormData(form));
 if(form.id==='doc-generate-form'){
  try{
@@ -5499,8 +5785,7 @@ if(form.id==='new-appointment-form'){try{const a=createAppointment(db,{...d,dura
 
 window.addEventListener('keydown',event=>{if(event.key==='Escape'&&ui.modal){ui.modal=null;render();}});
 render();
-if(false&&'serviceWorker' in navigator&&['localhost','127.0.0.1'].includes(location.hostname))navigator.serviceWorker.register('./sw.js').catch(()=>{});
-
+// A prévia independente não instala service worker.
 </script>
 </body>
 </html>

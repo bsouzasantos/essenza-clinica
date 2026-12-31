@@ -250,3 +250,12 @@ O HTML completo para avaliação está em `preview.html`. Para rodar de modo mod
 - Testes de integração de ponta a ponta em tests/workflow-integration-v17.test.js, junto aos testes unitários anteriores.
 - Dados continuam fictícios e locais; **não** usar pacientes reais nem migrar o banco antes da autorização final. Infraestrutura Supabase mantida para a última fase.
 
+
+## V17.1 — Correções de integração após revisão (30/12/2026)
+
+- Entrada pela ficha integra reserva confirmada e identifica a profissional; conflitos da própria paciente e datas inválidas são rejeitados.
+- A presença é sincronizada somente quando confirmada na etapa de chegada. Conferências encerradas preservam a versão da anamnese utilizada; registros antigos sem snapshot são identificados explicitamente.
+- Termos são conferidos por procedimento realizado/cobrado; complementos administrativos não bloqueiam a finalização clínica.
+- Transferências preservam validade, custo e origem, a margem estimada deduz o custo de mercadorias vendidas e parcelas zeradas são rejeitadas.
+- Diagnóstico de vínculos ampliado; nenhuma regularização histórica silenciosa. Ver [regras e validação](docs/V17-1-CORRECOES.md).
+- Prévia sincronizada com as fontes por `npm run build:preview`, com verificação em `npm run check`. Seguem dados fictícios; Supabase e autenticação real somente na última fase.

@@ -74,7 +74,7 @@ export function financeAgreementModal(db,{kind,referenceId,planId=null},{esc,ico
  (old?'<input type="hidden" name="planId" value="'+esc(old.id)+'"/>':'')+
  '<div class="fin-install-summary"><div><strong>'+esc(ref.party)+'</strong><small>'+esc(ref.title)+'</small></div>'+
  '<strong>'+esc(brl(remaining))+' pendente</strong></div>'+
- '<div class="field-row"><label class="form-field"><span>Quantidade de parcelas</span><input type="number" name="installments" min="1" max="36" value="3" required/></label>'+
+ '<div class="field-row"><label class="form-field"><span>Quantidade de parcelas</span><input type="number" name="installments" min="1" max="'+Math.min(36,remaining)+'" value="'+Math.min(3,remaining)+'" required/></label>'+
  '<label class="form-field"><span>Primeiro vencimento</span><input type="date" name="firstDueDate" required value="'+date+'"/></label></div>'+
  '<label class="form-field"><span>Observação do acordo (opcional)</span><textarea name="notes" rows="2" maxlength="200" placeholder="Ex.: acordo verbal com cliente ou fornecedor"></textarea></label>'+
  '<div class="fin-form-hint">O valor da dívida não aumenta com este acordo. Para renegociar, será parcelado apenas o saldo não pago; o histórico anterior permanece.</div>'+

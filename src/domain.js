@@ -7,13 +7,18 @@ export const STAGES = Object.freeze([
 ]);
 export const SERVICES = ['Limpeza de pele','Hidratação facial','Peeling','Microagulhamento','Avaliação estética','Massagem facial','Outro procedimento'];
 export const statusLabel = (s) => ({scheduled:'Agendado',checked_in:'Paciente presente',in_progress:'Em atendimento',paused:'Pausado',completed:'Finalizado',cancelled:'Cancelado'}[s] || 'Rascunho');
+// Datas civis devem existir no calendário, sem normalização automática de fevereiro/meses.
+export function isCalendarDate(value){
+  return typeof value==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&
+    !Number.isNaN(Date.parse(value+'T12:00:00Z'))&&new Date(value+'T12:00:00Z').toISOString().slice(0,10)===value;
+}
 export function todayISO(now=new Date()){const d=new Date(now.getTime()-now.getTimezoneOffset()*60000);return d.toISOString().slice(0,10);}
 export function dateOffset(days=0,start=new Date()){const d=new Date(start);d.setDate(d.getDate()+days);return todayISO(d);}
 export function formatDate(iso,options={day:'2-digit',month:'short'}){if(!iso)return '—';return new Date(`${iso}T12:00:00`).toLocaleDateString('pt-BR',options);}
 export function prettyDate(iso){return iso?formatDate(iso,{day:'2-digit',month:'long',year:'numeric'}):'Não definido';}
 export function initials(name=''){return name.trim().split(/\s+/).slice(0,2).map(x=>x[0]?.toUpperCase()||'').join('');}
 export function nextStep(index){return Math.min(STAGES.length-1,Math.max(0,index)+1);}
-export function createSession(patientId,service,date=todayISO(),identifier=`A-${Date.now()}`){
+export function createSession(patientId,service,date=todayISO(),identifier=`A-${Date.now().toString(36)}-${(globalThis.crypto?.randomUUID?.()||Math.random().toString(36).slice(2)).slice(0,8)}`){
   return {id:identifier,patientId,service:service||'Avaliação estética',date,step:0,status:'in_progress',startedAt:new Date().toISOString(),completedAt:null,pausedAt:null,pausedReason:'',events:[],
     data:{checkin:'',arrivalNote:'',goal:'',assessment:'',reviewStatus:'',procedure:service||'Avaliação estética',technique:'',products:'',notes:'',incidentStatus:'',incidentNotes:'',outcome:'',instructions:'',followup:''}};
 }
