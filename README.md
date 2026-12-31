@@ -292,3 +292,10 @@ O HTML completo para avaliação está em `preview.html`. Para rodar de modo mod
 - Respostas originais preservadas; preenchimento profissional continua disponível. Conflitos com edição simultânea exigem escolha explícita.
 - Revisão profissional, documento da versão conferida, impressão com assinaturas físicas por página, anexos e conferência do arquivo.
 - [Fluxo, critérios e validação V18.6](docs/V18-6-ANAMNESE-COMPARTILHADA.md).
+
+## V19.1 — Estrutura técnica
+- Uma entrada para carregar, migrar, inicializar e restaurar a demonstração, mantendo a chave de armazenamento existente.
+- Estado de navegação, projeção do dashboard, elementos de interface e conversão de horários compartilhados. Sem dependências novas.
+- Registro de páginas da clínica e limites de ações/formulários do portal demonstrativo. Não equivalem a autenticação ou permissões reais.
+- Prévia e cache offline derivados automaticamente do grafo de dependências; remoção de ciclo entre agenda e administração.
+- [Arquitetura, validações e limites V19.1](docs/V19-1-ESTRUTURA-TECNICA.md).

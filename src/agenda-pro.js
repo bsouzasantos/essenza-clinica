@@ -1,3 +1,5 @@
+import {toMinutes} from './time-utils.js';
+export {toMinutes} from './time-utils.js';
 // Essenza V9/V13 — agenda avançada local, exclusivamente dados fictícios.
 import {scheduleFor,professionalOffers,validateRoomBooking} from './admin-demo.js';
 import {isCalendarDate} from './domain.js';
@@ -9,7 +11,7 @@ export const DEMO_PROFESSIONALS=Object.freeze([
 export const AGENDA_VIEWS=Object.freeze(['month','week','day']);
 export const AGENDA_STATUSES=Object.freeze(['scheduled','confirmed','checked_in','completed','cancelled','no_show']);
 const pad=n=>String(n).padStart(2,'0');
-export const toMinutes=time=>{if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(String(time)))return NaN;const [h,m]=time.split(':').map(Number);return h*60+m;};
+
 export const toTime=n=>pad(Math.floor(n/60))+':'+pad(n%60);
 const isoDate=isCalendarDate;
 export const datePlus=(value,days)=>{

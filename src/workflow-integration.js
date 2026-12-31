@@ -1,7 +1,7 @@
 // Essenza V17 — operações de integração entre a agenda e o atendimento clínico.
 // Exclusivamente dados fictícios e persistência local; NÃO é mecanismo de auditoria jurídica.
 import {createSession,todayISO,isCalendarDate} from './domain.js';
-import {toMinutes} from './agenda-pro.js';
+import {toMinutes} from './time-utils.js';
 import {sessionDocumentProcedures} from './demo-documents.js';
 import {assertClinicalFinalization} from './clinical-review.js';
 const terminalAppointments=new Set(['cancelled','no_show','completed']);

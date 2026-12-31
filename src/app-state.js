@@ -1,0 +1,10 @@
+import {todayISO} from './domain.js';
+import {reportMonthRange} from './reports-demo.js';
+export function createDemoUiState(db){const range=reportMonthRange();return {page:'dashboard',modal:null,currentSessionId:null,patientId:null,patientTab:'overview',photoPatientId:null,photoSelectedId:null,photoMode:'compare',photoReveal:50,patientReturnSession:null,docPatientId:null,docSelectedId:null,docTemplateId:null,search:'',chooseQuery:'',agendaQuery:'',agendaStatus:'all',attendanceQuery:'',attendanceStatus:'all',catalogQuery:'',catalogCategory:'all',stockFilter:'all',financeQuery:'',financeStatus:'all',financeScope:'month',financePlanFocus:null,financePlanBack:null,agendaDate:db.selectedDate||todayISO(),agendaView:'week',agendaProf:'all',agendaPrefill:null,stockChannel:'internal',stockQuery:'',stockFocusId:null,stockCart:[],stockSalePatientId:null,stockSelectedProduct:null,stockSessionId:null,stockReturnSession:null,portalPatientId:db.patients.find(p=>p.id==='P-1001')?.id||db.patients[0]?.id||null,portalMode:'team',portalAnamReturn:null,portalTab:'home',portalProductId:null,opsFilter:'all',opsPriority:'all',opsDeadline:'all',opsQuery:'',opsRequestId:null,adminTab:'team',adminSelectedPro:'PRO-01',adminEditId:null,reportTab:'clinical',reportFrom:range.from,reportTo:range.to,reportProfessional:'all',financeMonth:todayISO().slice(0,7),financeTab:'overview',finRefKind:null,finRefId:null,finPriceId:null,finPlanId:null,stockPurchaseMode:false,commTab:'queue',commFilter:'pending',commFocusId:null,commTemplateId:null,mobileMenu:false,notice:'',focusTarget:null};}
+// Uma projeção por renderização: listas e indicadores reutilizam o mesmo resultado.
+export function dashboardSnapshot(db,today){
+ const upcoming=db.appointments.filter(a=>a.date===today&&a.status!=='cancelled').sort((a,b)=>a.time.localeCompare(b.time));
+ const inprog=[];let completeToday=0;
+ for(const s of db.sessions){if(s.status==='in_progress'||s.status==='paused')inprog.push(s);else if(s.date===today&&s.status==='completed')completeToday++;}
+ return {upcoming,inprog,completeToday};
+}

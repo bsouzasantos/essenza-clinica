@@ -1,3 +1,4 @@
+import {money} from './ui-kit.js';
 // Essenza V10: estoque EXCLUSIVAMENTE fictício e local ao navegador.
 // Preços/custos em centavos; lotes e trilha de movimentações em duas destinações separadas.
 import {isCalendarDate} from './domain.js';
@@ -28,7 +29,7 @@ export const centsOf=value=>{
  const [whole,part='']=str.replace(',','.').split('.');
  return Number(whole)*100+Number(part.padEnd(2,'0'));
 };
-export const brl=cents=>(Number(cents||0)/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+export const brl=cents=>money(Number(cents||0)/100);
 export function ensureDemoStock(data){
  const products=Array.isArray(data.products)?data.products:PRODUCTS_DEMO.map(p=>({...p}));
  const lots=Array.isArray(data.stockLots)?data.stockLots:INITIAL_LOTS.map(([productId,channel,code,quantity,expiresAt],i)=>({

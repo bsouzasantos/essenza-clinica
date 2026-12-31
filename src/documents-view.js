@@ -1,7 +1,8 @@
+import {esc} from './ui-kit.js';
 import {DOC_FIELDS,documentStatus,documentRowsForPatient,documentPages,sessionDocumentProcedures} from './demo-documents.js';
 
 // Visualizadores de papel e imagens fictícias, nunca documentos assinados digitalmente.
-const escDefault=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const escDefault=esc;
 export function printableDocumentMarkup(doc,esc=escDefault){
  const pages=documentPages(doc);
  const body=pages.map((page,i)=>'<section class="doc-print-page" aria-label="Página '+(i+1)+' de '+pages.length+'">'+

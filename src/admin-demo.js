@@ -1,5 +1,5 @@
 // Essenza V13 — administração exclusivamente fictícia (sem contas, login ou banco).
-import {toMinutes} from './agenda-pro.js';
+import {toMinutes} from './time-utils.js';
 const ADMIN_DAYS=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
 export const STAFF_ROLES=Object.freeze([
  {id:'admin',name:'Administração',description:'Configuração e gestão geral (simulação)'},
